@@ -1,0 +1,21 @@
+{
+  "name": "opensc",
+  "dependencies": [
+    "openssl"
+  ],
+  "features": {
+    "zlib": {
+      "description": "Compressed data support (PIV, actalis)",
+      "dependencies": ["zlib"]
+    },
+    "openpace": {
+      "description": "EAC/PACE support via OpenPACE",
+      "dependencies": ["openpace"]
+    },
+    "tests": {
+      "description": "Unit tests",
+      "dependencies": ["cmocka"]
+    }
+  },
+  "builtin-baseline": "d7174ea7ca8398c3aa270ce7d8e48470913fd71b"
+}
