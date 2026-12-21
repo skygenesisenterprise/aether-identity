@@ -108,7 +108,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.ack"
+            "com.aether-identity.edge.worker.queue.ack"
           ]
         }
       },
@@ -229,7 +229,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.read"
+            "com.aether-identity.edge.worker.queue.read"
           ]
         }
       },

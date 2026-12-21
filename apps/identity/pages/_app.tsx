@@ -1,4 +1,4 @@
-import "@zenthcloud/react/styles.css";
+import "@aether-identity/react/styles.css";
 import "@/styles/globals.css";
 
 import type { NextPage } from "next";

@@ -58,14 +58,14 @@ export const validateBuildpacks = () => `
   fi
 `;
 export const validateMainDirectory = () => `
-  if [ -d "/etc/aether-mailer" ]; then
+  if [ -d "/etc/aether-identity" ]; then
 	echo true
   else
 	echo false
   fi
 `;
-export const validateAetherMailerNetwork = () => `
-  if docker network ls | grep -q 'aether-mailer-network'; then
+export const validateAetherIdentityNetwork = () => `
+  if docker network ls | grep -q 'aether-identity-network'; then
 	echo true
   else
 	echo false
@@ -121,7 +121,7 @@ export const serverValidate = async (serverId) => {
           buildpacksVersion=$(echo $buildpacksVersionEnabled | awk '{print $1}')
           buildpacksEnabled=$(echo $buildpacksVersionEnabled | awk '{print $2}')
 
-          isAetherMailerNetworkInstalled=$(${validateAetherMailerNetwork()})
+          isAetherIdentityNetworkInstalled=$(${validateAetherIdentityNetwork()})
           isSwarmInstalled=$(${validateSwarm()})
           isMainDirectoryInstalled=$(${validateMainDirectory()})
 
@@ -129,7 +129,7 @@ export const serverValidate = async (serverId) => {
           privilegeMode=$(echo $sudoAccessResult | awk '{print $1}')
           isDockerGroupMember=$(${validateDockerGroup()})
 
-  echo "{\\"docker\\": {\\"version\\": \\"$dockerVersion\\", \\"enabled\\": $dockerEnabled}, \\"rclone\\": {\\"version\\": \\"$rcloneVersion\\", \\"enabled\\": $rcloneEnabled}, \\"nixpacks\\": {\\"version\\": \\"$nixpacksVersion\\", \\"enabled\\": $nixpacksEnabled}, \\"buildpacks\\": {\\"version\\": \\"$buildpacksVersion\\", \\"enabled\\": $buildpacksEnabled}, \\"railpack\\": {\\"version\\": \\"$railpackVersion\\", \\"enabled\\": $railpackEnabled}, \\"isAetherMailerNetworkInstalled\\": $isAetherMailerNetworkInstalled, \\"isSwarmInstalled\\": $isSwarmInstalled, \\"isMainDirectoryInstalled\\": $isMainDirectoryInstalled, \\"privilegeMode\\": \\"$privilegeMode\\", \\"dockerGroupMember\\": $isDockerGroupMember}"
+  echo "{\\"docker\\": {\\"version\\": \\"$dockerVersion\\", \\"enabled\\": $dockerEnabled}, \\"rclone\\": {\\"version\\": \\"$rcloneVersion\\", \\"enabled\\": $rcloneEnabled}, \\"nixpacks\\": {\\"version\\": \\"$nixpacksVersion\\", \\"enabled\\": $nixpacksEnabled}, \\"buildpacks\\": {\\"version\\": \\"$buildpacksVersion\\", \\"enabled\\": $buildpacksEnabled}, \\"railpack\\": {\\"version\\": \\"$railpackVersion\\", \\"enabled\\": $railpackEnabled}, \\"isAetherIdentityNetworkInstalled\\": $isAetherIdentityNetworkInstalled, \\"isSwarmInstalled\\": $isSwarmInstalled, \\"isMainDirectoryInstalled\\": $isMainDirectoryInstalled, \\"privilegeMode\\": \\"$privilegeMode\\", \\"dockerGroupMember\\": $isDockerGroupMember}"
         `;
             client.exec(bashCommand, (err, stream) => {
                 if (err) {

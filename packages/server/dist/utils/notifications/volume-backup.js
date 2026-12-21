@@ -116,7 +116,7 @@ export const sendVolumeBackupNotifications = async ({ projectName, applicationNa
                     ],
                     timestamp: date.toISOString(),
                     footer: {
-                        text: "Aether Mailer Volume Backup Notification",
+                        text: "Aether Identity Volume Backup Notification",
                     },
                 });
             }
@@ -231,7 +231,7 @@ export const sendVolumeBackupNotifications = async ({ projectName, applicationNa
                 await sendMattermostNotification(mattermost, {
                     text: `**${statusEmoji} Volume Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Volume Name:** ${volumeName}\n**Service Type:** ${serviceType}${sizeInfo}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
                     channel: mattermost.channel,
-                    username: mattermost.username || "Aether Mailer",
+                    username: mattermost.username || "Aether Identity",
                 });
             }
             if (lark) {

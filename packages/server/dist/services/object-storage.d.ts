@@ -39,7 +39,7 @@ export declare const createObjectStorageProvider: (input: z.infer<typeof apiCrea
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 }>;
 export declare const findObjectStorageProviderById: (objectStorageProviderId: string) => Promise<{
     category: "external" | "internal" | "self-hosted";
@@ -57,7 +57,7 @@ export declare const findObjectStorageProviderById: (objectStorageProviderId: st
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 }>;
 export declare const findObjectStorageProviderInOrganization: (objectStorageProviderId: string, organizationId: string) => Promise<{
     category: "external" | "internal" | "self-hosted";
@@ -75,7 +75,7 @@ export declare const findObjectStorageProviderInOrganization: (objectStorageProv
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 }>;
 /**
  * The organization's first-party storage provider, if it created one. Mirrors
@@ -97,7 +97,7 @@ export declare const findInternalObjectStorageProvider: (organizationId: string)
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 } | undefined>;
 export declare const findObjectStorageProvidersByOrganizationId: (organizationId: string) => Promise<{
     category: "external" | "internal" | "self-hosted";
@@ -115,12 +115,12 @@ export declare const findObjectStorageProvidersByOrganizationId: (organizationId
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 }[]>;
 export declare const updateObjectStorageProvider: (objectStorageProviderId: string, input: Pick<z.infer<typeof apiCreateObjectStorageProvider>, "name" | "providerType" | "category" | "config">) => Promise<{
     objectStorageProviderId: string;
     name: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
     category: "external" | "internal" | "self-hosted";
     config: {
         endpoint: string;
@@ -151,7 +151,7 @@ export declare const removeObjectStorageProvider: (objectStorageProviderId: stri
     name: string;
     objectStorageProviderId: string;
     organizationId: string;
-    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+    providerType: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
 }>;
 export declare const createObjectStorageBucket: (input: Omit<typeof objectStorageBucket.$inferInsert, "objectStorageBucketId" | "organizationId" | "createdAt">, organizationId: string) => Promise<{
     bucket: string;
@@ -250,7 +250,7 @@ interface RcloneConnectionInput {
  */
 /**
  * Root directory backing the first-party internal provider. Providers may
- * override it, otherwise it lives under the Aether Mailer config path so it survives
+ * override it, otherwise it lives under the Aether Identity config path so it survives
  * restarts and can itself be backed up.
  */
 export declare const internalObjectStorageRoot: (rootPath?: string) => string;
@@ -285,7 +285,7 @@ export declare const resolveObjectStorageConnection: (objectStorageBucketId: str
     path: string;
     region: string;
     endpoint: string;
-    providerType: "aether-mailer-internal";
+    providerType: "aether-identity-internal";
     pathStyle: boolean;
     allowInsecureTls: boolean;
     additionalFlags: string[];

@@ -22,7 +22,7 @@ traefik.yml
 /.next/
 /out/
 next-env.d.ts
-/aether-mailer
+/aether-identity
 /config
 
 # production

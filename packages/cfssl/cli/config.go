@@ -4,10 +4,10 @@ import (
 	"flag"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/universal"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/universal"
 )
 
 // Config is a type to hold flag values used by cfssl commands.

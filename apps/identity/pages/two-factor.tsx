@@ -4,8 +4,8 @@ import {
 	WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { startAuthentication } from "@simplewebauthn/browser";
-import { Banner, Button, Field, Input, Text } from "@zenthcloud/react";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
+import { Banner, Button, Field, Input, Text } from "@aether-identity/react";
+import { validateRequest } from "@aether-identity/server/lib/auth";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -487,7 +487,7 @@ export default function TwoFactorPage() {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>ZenthCloud Dashboard | Two-factor authentication</title>
+				<title>Aether Identity Dashboard | Two-factor authentication</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">

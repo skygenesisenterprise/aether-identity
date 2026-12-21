@@ -27,7 +27,7 @@ export const gitForgeConnection = pgTable("git_forge_connection", {
         .references(() => gitProvider.gitProviderId, { onDelete: "cascade" }),
     /** SaaS endpoint or self-hosted base URL, without a trailing slash. */
     baseUrl: text("baseUrl"),
-    /** Internal URL used from the Aether Mailer host (Docker service name, LAN). */
+    /** Internal URL used from the Aether Identity host (Docker service name, LAN). */
     internalUrl: text("internalUrl"),
     /**
      * Organization, workspace, project key or collection the connection acts in.

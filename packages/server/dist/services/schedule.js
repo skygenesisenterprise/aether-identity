@@ -8,14 +8,14 @@ import { encodeBase64 } from "../utils/docker/utils.js";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync.js";
 import { findMemberByUserId } from "./permission.js";
 import { findServerById } from "./server.js";
-// Host-level schedules (server / aether-mailer-server) run their script as root on the
+// Host-level schedules (server / aether-identity-server) run their script as root on the
 // host and must stay restricted to owners/admins, regardless of whether the
 // request is also tied to a service. Attaching an accessible applicationId must
 // not downgrade this to a service-access check.
 export const assertHostScheduleAccess = async (ctx, scheduleType, serverId) => {
-    if (scheduleType !== "server" && scheduleType !== "aether-mailer-server")
+    if (scheduleType !== "server" && scheduleType !== "aether-identity-server")
         return;
-    if (scheduleType === "aether-mailer-server" && IS_CLOUD) {
+    if (scheduleType === "aether-identity-server" && IS_CLOUD) {
         throw new TRPCError({
             code: "FORBIDDEN",
             message: "Host-level schedules are not available in the cloud version.",
@@ -45,7 +45,7 @@ export const createSchedule = async (input) => {
         .values(rest)
         .returning();
     if (newSchedule &&
-        (newSchedule.scheduleType === "aether-mailer-server" ||
+        (newSchedule.scheduleType === "aether-identity-server" ||
             newSchedule.scheduleType === "server")) {
         await handleScript(newSchedule);
     }
@@ -147,7 +147,7 @@ export const updateSchedule = async (input) => {
             message: "Schedule not found",
         });
     }
-    if (updatedSchedule?.scheduleType === "aether-mailer-server" ||
+    if (updatedSchedule?.scheduleType === "aether-identity-server" ||
         updatedSchedule?.scheduleType === "server") {
         await handleScript(updatedSchedule);
     }
@@ -167,7 +167,7 @@ ${schedule?.script || ""}`;
 		 chmod +x ${fullPath}/script.sh
 		 echo "${encodedContent}" | base64 -d > ${fullPath}/script.sh
 	`;
-    if (schedule?.scheduleType === "aether-mailer-server") {
+    if (schedule?.scheduleType === "aether-identity-server") {
         await execAsync(script);
     }
     else if (schedule?.scheduleType === "server") {

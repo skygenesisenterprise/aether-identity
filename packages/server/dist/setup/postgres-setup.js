@@ -2,26 +2,26 @@ import { docker } from "../constants/index.js";
 import { pullImage } from "../utils/docker/utils.js";
 export const initializePostgres = async () => {
     const imageName = "postgres:16";
-    const containerName = "aether-mailer-postgres";
+    const containerName = "aether-identity-postgres";
     const settings = {
         Name: containerName,
         TaskTemplate: {
             ContainerSpec: {
                 Image: imageName,
                 Env: [
-                    "POSTGRES_USER=aether-mailer",
-                    "POSTGRES_DB=aether-mailer",
+                    "POSTGRES_USER=aether-identity",
+                    "POSTGRES_DB=aether-identity",
                     "POSTGRES_PASSWORD=amukds4wi9001583845717ad2",
                 ],
                 Mounts: [
                     {
                         Type: "volume",
-                        Source: "aether-mailer-postgres",
+                        Source: "aether-identity-postgres",
                         Target: "/var/lib/postgresql/data",
                     },
                 ],
             },
-            Networks: [{ Target: "aether-mailer-network" }],
+            Networks: [{ Target: "aether-identity-network" }],
             Placement: {
                 Constraints: ["node.role==manager"],
             },

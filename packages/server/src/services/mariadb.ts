@@ -1,17 +1,17 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateMariaDB,
 	backups,
 	buildAppName,
 	mariadb,
-} from "@aether-mailer/server/db/schema";
-import { generatePassword } from "@aether-mailer/server/templates";
-import { buildMariadb } from "@aether-mailer/server/utils/databases/mariadb";
+} from "@aether-identity/server/db/schema";
+import { generatePassword } from "@aether-identity/server/templates";
+import { buildMariadb } from "@aether-identity/server/utils/databases/mariadb";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@aether-mailer/server/utils/docker/utils";
-import { execAsyncRemote } from "@aether-mailer/server/utils/process/execAsync";
+} from "@aether-identity/server/utils/docker/utils";
+import { execAsyncRemote } from "@aether-identity/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

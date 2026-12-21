@@ -4,7 +4,7 @@ import {
 	execAsyncRemote,
 	findServerById,
 	getRemoteDocker,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import { z } from "zod";

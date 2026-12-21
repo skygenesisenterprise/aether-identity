@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/aether-mailer/releases */
+/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/aether-identity/releases */
 const release = (tagName: string, extra: Record<string, unknown> = {}) => ({
 	tag_name: tagName,
 	draft: false,
@@ -14,9 +14,9 @@ const completeRelease = (
 	extra: Record<string, unknown> = {},
 ) =>
 	release(tagName, {
-		html_url: `https://github.com/skygenesisenterprise/aether-mailer/releases/tag/${tagName}`,
+		html_url: `https://github.com/skygenesisenterprise/aether-identity/releases/tag/${tagName}`,
 		published_at: "2026-01-01T00:00:00Z",
-		assets: [{ name: "install.sh" }, { name: "install-aether-mailer.sh" }],
+		assets: [{ name: "install.sh" }, { name: "install-aether-identity.sh" }],
 		...extra,
 	});
 
@@ -33,7 +33,7 @@ const okResponse = (releases: unknown[]) =>
  */
 const importFresh = async () => {
 	vi.resetModules();
-	return await import("@aether-mailer/server/services/settings");
+	return await import("@aether-identity/server/services/settings");
 };
 
 describe("update check", () => {
@@ -47,7 +47,7 @@ describe("update check", () => {
 
 	afterEach(() => {
 		vi.useRealTimers();
-		vi.doUnmock("@aether-mailer/server/utils/process/execAsync");
+		vi.doUnmock("@aether-identity/server/utils/process/execAsync");
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});
@@ -94,7 +94,7 @@ describe("update check", () => {
 				updateAvailable: true,
 			});
 			expect(fetchMock).toHaveBeenCalledWith(
-				"https://api.github.com/repos/skygenesisenterprise/aether-mailer/releases?per_page=100",
+				"https://api.github.com/repos/skygenesisenterprise/aether-identity/releases?per_page=100",
 				expect.objectContaining({ method: "GET" }),
 			);
 		});
@@ -254,7 +254,7 @@ describe("update check", () => {
 
 			const result = checkReleaseAssets([
 				{ name: "install.sh" },
-				{ name: "install-aether-mailer.sh" },
+				{ name: "install-aether-identity.sh" },
 			]);
 			expect(result.available).toBe(true);
 			expect(result.reason).toBeNull();
@@ -496,27 +496,27 @@ describe("update check", () => {
 				.fn()
 				.mockResolvedValueOnce({ stdout: "service\n", stderr: "" })
 				.mockResolvedValueOnce({ stdout: "", stderr: "" });
-			vi.doMock("@aether-mailer/server/utils/process/execAsync", () => ({
+			vi.doMock("@aether-identity/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { reloadDockerResource } = await import(
-				"@aether-mailer/server/services/settings"
+				"@aether-identity/server/services/settings"
 			);
 
-			await reloadDockerResource("aether-mailer", undefined, "0.30.7");
+			await reloadDockerResource("aether-identity", undefined, "0.30.7");
 
 			expect(execAsync).toHaveBeenLastCalledWith(
-				"docker service update --force --image ghcr.io/skygenesisenterprise/aether-mailer:v0.30.7-app aether-mailer",
+				"docker service update --force --image ghcr.io/skygenesisenterprise/aether-identity:v0.30.7-app aether-identity",
 			);
 		});
 	});
 
 	it("publishes the self-hosted image on the GitHub Container Registry", async () => {
-		const { AETHER_MAILER_IMAGE } = await importFresh();
+		const { AETHER_IDENTITY_IMAGE } = await importFresh();
 
-		expect(AETHER_MAILER_IMAGE).toBe("ghcr.io/skygenesisenterprise/aether-mailer");
+		expect(AETHER_IDENTITY_IMAGE).toBe("ghcr.io/skygenesisenterprise/aether-identity");
 	});
 });

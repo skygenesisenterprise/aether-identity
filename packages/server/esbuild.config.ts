@@ -17,7 +17,7 @@ build({
 	format: "esm",
 	plugins: [
 		alias({
-			"@aether-mailer/server": path.resolve(__dirname, "src"),
+			"@aether-identity/server": path.resolve(__dirname, "src"),
 		}),
 	],
 	packages: "external",

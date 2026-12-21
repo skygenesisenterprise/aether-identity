@@ -5,10 +5,10 @@ import { TRPCError } from "@trpc/server";
 import { and, eq, inArray, lt } from "drizzle-orm";
 import { DEVICE_FLOW_MAX_POLL_INTERVAL_SECONDS, GITHUB_DEVICE_FLOW_ENDPOINTS, GITHUB_DEVICE_FLOW_SCOPE, GITHUB_DEVICE_GRANT_TYPE, GITHUB_REFRESH_GRANT_TYPE, isGithubAccessTokenExpiring, nextPollIntervalSeconds, OFFICIAL_GITHUB_APP, parseGithubDeviceCode, parseGithubDeviceTokenResponse, parseGithubInstallations, } from "../utils/providers/github-official.js";
 /**
- * Native GitHub device flow for the official Aether Mailer App (#165).
+ * Native GitHub device flow for the official Aether Identity App (#165).
  *
  * Each instance calls github.com directly with the public client id. Nothing
- * here talks to a Aether Mailer service, needs a public callback URL, or holds a
+ * here talks to a Aether Identity service, needs a public callback URL, or holds a
  * shared client secret. The private key of the App is not used at all: device
  * flow issues a *user* access token, which is a different credential from an
  * installation token (different owner, permissions and lifetime).
@@ -36,7 +36,7 @@ const openSecret = (value) => {
 const requestGithub = async (url, init) => {
     const headers = {
         Accept: "application/json",
-        "User-Agent": "Aether Mailer",
+        "User-Agent": "Aether Identity",
         ...init?.headers,
     };
     let body;
@@ -72,7 +72,7 @@ const apiUrl = (path) => `${GITHUB_DEVICE_FLOW_ENDPOINTS.api}${path}`;
  * Numeric id of a GitHub account (user or organization).
  *
  * The install page accepts `suggested_target_id` to preselect the account, so a
- * user who already typed the organization in Aether Mailer does not have to pick it
+ * user who already typed the organization in Aether Identity does not have to pick it
  * again on github.com. Best effort: a private, misspelled or unreachable login
  * returns `null`, and the caller falls back to the plain install page.
  */
@@ -540,7 +540,7 @@ export const getGithubUserToken = async (provider) => {
         await markGithubReauthorizationRequired(provider.githubId);
         throw new TRPCError({
             code: "UNAUTHORIZED",
-            message: "GitHub authorization expired. Reauthorize this connection with the official Aether Mailer App.",
+            message: "GitHub authorization expired. Reauthorize this connection with the official Aether Identity App.",
         });
     }
     return refreshGithubUserToken(provider, refreshToken);

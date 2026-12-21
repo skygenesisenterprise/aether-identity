@@ -1,7 +1,7 @@
 /**
  * Catalog seeding tests.
  *
- * The seed is what gives a fresh install the six AetherMailer offerings. Two
+ * The seed is what gives a fresh install the six AetherIdentity offerings. Two
  * properties matter: it must produce exactly the catalog, and it must be safe
  * to re-run — a second run never duplicates a component nor overwrites an
  * operator edit.
@@ -9,7 +9,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	buildPublicPage,
-	AETHER_MAILER_STATUS_CATALOG,
+	AETHER_IDENTITY_STATUS_CATALOG,
 	resolveSettings,
 	seedCatalog,
 	updateComponent,
@@ -17,7 +17,7 @@ import {
 import { createHarness } from "./helpers";
 
 const EXPECTED = [
-	"AetherMailer Cloud",
+	"Aether Identity",
 	"API",
 	"MCP Server",
 	"GitHub App",
@@ -25,16 +25,16 @@ const EXPECTED = [
 	"Docs",
 ];
 
-describe("AetherMailer catalog", () => {
+describe("AetherIdentity catalog", () => {
 	it("declares the six offerings the status page tracks", () => {
-		expect(AETHER_MAILER_STATUS_CATALOG.components.map((c) => c.name)).toEqual(
+		expect(AETHER_IDENTITY_STATUS_CATALOG.components.map((c) => c.name)).toEqual(
 			EXPECTED,
 		);
 	});
 
 	it("creates the page and every component, grouped for the public page", () => {
 		const { ctx } = createHarness();
-		const result = seedCatalog(ctx, AETHER_MAILER_STATUS_CATALOG);
+		const result = seedCatalog(ctx, AETHER_IDENTITY_STATUS_CATALOG);
 
 		expect(result.created).toEqual(EXPECTED);
 		expect(result.existing).toEqual([]);
@@ -56,9 +56,9 @@ describe("AetherMailer catalog", () => {
 
 	it("is idempotent and preserves operator edits", () => {
 		const { ctx } = createHarness();
-		seedCatalog(ctx, AETHER_MAILER_STATUS_CATALOG);
+		seedCatalog(ctx, AETHER_IDENTITY_STATUS_CATALOG);
 
-		const page = ctx.repos.pages.findBySlug(AETHER_MAILER_STATUS_CATALOG.page.slug);
+		const page = ctx.repos.pages.findBySlug(AETHER_IDENTITY_STATUS_CATALOG.page.slug);
 		if (!page) {
 			throw new Error("seed did not create the page");
 		}
@@ -75,7 +75,7 @@ describe("AetherMailer catalog", () => {
 			{ type: "system", id: null, label: "test" },
 		);
 
-		const second = seedCatalog(ctx, AETHER_MAILER_STATUS_CATALOG);
+		const second = seedCatalog(ctx, AETHER_IDENTITY_STATUS_CATALOG);
 		expect(second.created).toEqual([]);
 		expect(second.existing).toEqual(EXPECTED);
 		expect(ctx.repos.components.listByPage(page.id)).toHaveLength(
@@ -89,12 +89,12 @@ describe("AetherMailer catalog", () => {
 
 	it("can seed an alternative page without touching the default one", () => {
 		const { ctx } = createHarness();
-		seedCatalog(ctx, AETHER_MAILER_STATUS_CATALOG);
-		const staging = seedCatalog(ctx, AETHER_MAILER_STATUS_CATALOG, {
-			slug: "aether-mailer-staging",
-			name: "AetherMailer Status (staging)",
+		seedCatalog(ctx, AETHER_IDENTITY_STATUS_CATALOG);
+		const staging = seedCatalog(ctx, AETHER_IDENTITY_STATUS_CATALOG, {
+			slug: "aether-identity-staging",
+			name: "AetherIdentity Status (staging)",
 		});
-		expect(staging.page.slug).toBe("aether-mailer-staging");
+		expect(staging.page.slug).toBe("aether-identity-staging");
 		expect(staging.created).toEqual(EXPECTED);
 		expect(ctx.repos.pages.list()).toHaveLength(2);
 	});

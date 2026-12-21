@@ -1,5 +1,5 @@
-import type { Domain } from "@aether-mailer/server";
-import { createDomainLabels } from "@aether-mailer/server";
+import type { Domain } from "@aether-identity/server";
+import { createDomainLabels } from "@aether-identity/server";
 import { describe, expect, it } from "vitest";
 
 describe("createDomainLabels", () => {

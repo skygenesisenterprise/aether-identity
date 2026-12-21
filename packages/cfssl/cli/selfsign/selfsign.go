@@ -8,12 +8,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/genkey"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/selfsign"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli/genkey"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/selfsign"
 )
 
 var selfSignUsageText = `cfssl selfsign -- generate a new self-signed key and signed certificate

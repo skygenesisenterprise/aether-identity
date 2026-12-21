@@ -1,9 +1,9 @@
-import { env, exports } from 'aether-mailer:workers'
+import { env, exports } from 'aether-identity:workers'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { describeRedirectUri } from '../../src/auth/registration-log'
 import { clearKv } from '../helpers/kv'
 
-const MCP_ORIGIN = 'https://github.com/skygenesisenterprise/aether-mailer'
+const MCP_ORIGIN = 'https://github.com/skygenesisenterprise/aether-identity'
 
 function register(metadata: Record<string, unknown>): Promise<Response> {
   return exports.default.fetch(

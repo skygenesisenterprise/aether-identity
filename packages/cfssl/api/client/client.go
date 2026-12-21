@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 )
 
 // A server points to a single remote CFSSL instance.

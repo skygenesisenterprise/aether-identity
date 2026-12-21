@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@aether-mailer/server/db", () => ({
+vi.mock("@aether-identity/server/db", () => ({
 	db: {
 		query: { dnsProvider: { findFirst: vi.fn(), findMany: vi.fn() } },
 		insert: vi.fn(),
@@ -13,17 +13,17 @@ import {
 	DNS_SECRET_MASK,
 	maskDnsProviderConfig,
 	mergeDnsProviderConfig,
-} from "@aether-mailer/server/services/dns-provider";
+} from "@aether-identity/server/services/dns-provider";
 
 describe("maskDnsProviderConfig", () => {
-	it("masks the apiToken for a aether-mailer config", () => {
+	it("masks the apiToken for a aether-identity config", () => {
 		const masked = maskDnsProviderConfig({
-			providerType: "aether-mailer",
+			providerType: "aether-identity",
 			apiToken: "real-token",
 		});
 
 		expect(masked).toEqual({
-			providerType: "aether-mailer",
+			providerType: "aether-identity",
 			apiToken: DNS_SECRET_MASK,
 		});
 	});
@@ -44,22 +44,22 @@ describe("maskDnsProviderConfig", () => {
 
 	it("leaves an empty sensitive field untouched instead of masking a blank value", () => {
 		const masked = maskDnsProviderConfig({
-			providerType: "aether-mailer",
+			providerType: "aether-identity",
 			apiToken: "",
 		});
 
-		expect(masked).toEqual({ providerType: "aether-mailer", apiToken: "" });
+		expect(masked).toEqual({ providerType: "aether-identity", apiToken: "" });
 	});
 });
 
 describe("mergeDnsProviderConfig", () => {
 	it("restores the real secret when the incoming config still has the mask placeholder", () => {
 		const existing = {
-			providerType: "aether-mailer" as const,
+			providerType: "aether-identity" as const,
 			apiToken: "real-token",
 		};
 		const incoming = {
-			providerType: "aether-mailer" as const,
+			providerType: "aether-identity" as const,
 			apiToken: DNS_SECRET_MASK,
 		};
 
@@ -68,11 +68,11 @@ describe("mergeDnsProviderConfig", () => {
 
 	it("keeps a freshly entered secret instead of the stored one", () => {
 		const existing = {
-			providerType: "aether-mailer" as const,
+			providerType: "aether-identity" as const,
 			apiToken: "old-token",
 		};
 		const incoming = {
-			providerType: "aether-mailer" as const,
+			providerType: "aether-identity" as const,
 			apiToken: "new-token",
 		};
 
@@ -81,7 +81,7 @@ describe("mergeDnsProviderConfig", () => {
 
 	it("throws when switching provider type while the field is still masked", () => {
 		const existing = {
-			providerType: "aether-mailer" as const,
+			providerType: "aether-identity" as const,
 			apiToken: "real-token",
 		};
 		const incoming = {

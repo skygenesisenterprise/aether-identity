@@ -19,9 +19,9 @@ export const rulesets_UrlNormalization: JSONObject = {
       "type": "string"
     },
     "type": {
-      "description": "The type of URL normalization performed by AetherMailer.",
+      "description": "The type of URL normalization performed by AetherIdentity.",
       "enum": [
-        "aether-mailer",
+        "aether-identity",
         "rfc3986"
       ],
       "type": "string"

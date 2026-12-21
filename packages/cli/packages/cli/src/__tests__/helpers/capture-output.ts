@@ -1,5 +1,5 @@
 import { format } from "node:util";
-import { normalizeString } from "@aether-mailer/workers-utils/test-helpers";
+import { normalizeString } from "@aether-identity/workers-utils/test-helpers";
 import { afterEach, beforeEach, vi } from "vite-plus/test";
 
 /**

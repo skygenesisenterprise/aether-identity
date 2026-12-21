@@ -1,6 +1,6 @@
-# AetherMailer Monitoring (Go Version)
+# AetherIdentity Monitoring (Go Version)
 
-Application that powers AetherMailer's monitoring service.
+Application that powers AetherIdentity's monitoring service.
 
 You can use it for monitoring any external service.
 
@@ -17,7 +17,7 @@ METRICS_CONFIG='{
   "server": {
     "refreshRate": 25,
     "port": 3001,
-    "type": "Remote | AetherMailer",
+    "type": "Remote | AetherIdentity",
     "token": "metrics",
     "urlCallback": "http://localhost:3000/api/trpc/notification.receiveNotification",
     "retentionDays": 7,
@@ -138,7 +138,7 @@ Metrics JSON:
 
 ## Notifications
 
-AetherMailer uses a callback URL to send notifications when metrics exceed configured thresholds. Notifications are sent via POST request in the following format:
+AetherIdentity uses a callback URL to send notifications when metrics exceed configured thresholds. Notifications are sent via POST request in the following format:
 
 Note: Setting a threshold to 0 disables notifications for that metric.
 

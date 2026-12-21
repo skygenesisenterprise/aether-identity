@@ -1,7 +1,7 @@
 /**
  * Container Registry domain model.
  *
- * Aether Mailer integrates with the registry infrastructure the user already runs
+ * Aether Identity integrates with the registry infrastructure the user already runs
  * instead of forcing a specific vendor. A registry is any endpoint capable of
  * serving OCI artifacts — Docker Hub is just one provider — so providers are
  * described by a common contract and a provider that only speaks the OCI
@@ -11,7 +11,7 @@
  * capability/health contract stays identical on both sides.
  */
 /**
- * Provider types Aether Mailer can describe.
+ * Provider types Aether Identity can describe.
  *
  * `generic-oci` is the universal fallback: any OCI-compatible endpoint is
  * reachable through it, so the catalogue never becomes a hardcoded vendor list.

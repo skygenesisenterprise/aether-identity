@@ -156,7 +156,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 					name: data.name,
 					certificateData: data.certificateData,
 					privateKey: privateKey ?? "",
-					serverId: data.serverId === "aether-mailer" ? undefined : data.serverId,
+					serverId: data.serverId === "aether-identity" ? undefined : data.serverId,
 				});
 
 		await promise
@@ -295,20 +295,20 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 										<Select
 											onValueChange={field.onChange}
 											defaultValue={
-												field.value || (!isCloud ? "aether-mailer" : undefined)
+												field.value || (!isCloud ? "aether-identity" : undefined)
 											}
 										>
 											<SelectTrigger>
 												<SelectValue
-													placeholder={!isCloud ? "aether-mailer" : "Select a Server"}
+													placeholder={!isCloud ? "aether-identity" : "Select a Server"}
 												/>
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
 													{!isCloud && (
-														<SelectItem value="aether-mailer">
+														<SelectItem value="aether-identity">
 															<span className="flex items-center gap-2 justify-between w-full">
-																<span>aether-mailer</span>
+																<span>aether-identity</span>
 																<span className="text-muted-foreground text-xs self-center">
 																	Default
 																</span>

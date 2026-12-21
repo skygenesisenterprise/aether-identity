@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
+import { paths } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
 import {
 	type NewTrafficHttpAggregate,
 	type TrafficSource,
@@ -17,17 +17,17 @@ import {
 	trafficSources,
 	type WebProperty,
 	webProperties,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import {
 	aggregateHttpEvents,
 	emptyLatencyHistogram,
 	type HttpAggregateRow,
 	LATENCY_BUCKET_COUNT,
-} from "@aether-mailer/server/utils/traffic/aggregate";
+} from "@aether-identity/server/utils/traffic/aggregate";
 import {
 	type AudienceIngestPayload,
 	normalizeAudienceEvents,
-} from "@aether-mailer/server/utils/traffic/audience";
+} from "@aether-identity/server/utils/traffic/audience";
 import {
 	bucketStartFor,
 	DEFAULT_BUCKET_SECONDS,
@@ -37,7 +37,7 @@ import {
 	parseTraefikAccessLog,
 	resolvePropertyId,
 	type TrafficHttpEvent,
-} from "@aether-mailer/server/utils/traffic/parse";
+} from "@aether-identity/server/utils/traffic/parse";
 import {
 	and,
 	asc,
@@ -474,16 +474,16 @@ export const upsertTrafficSource = async (
 };
 
 /**
- * The four web properties of an SGE instance, declared with the sources Aether Mailer
+ * The four web properties of an SGE instance, declared with the sources Aether Identity
  * knows how to feed. Declaring a property only says "we watch this domain":
  * every source starts in `not-configured`, and the dashboard keeps showing the
  * absence of data until a collector actually receives something.
  */
 export const RECOMMENDED_SGE_PROPERTIES = [
-	{ platform: "website", domain: "aether-mailer.com", name: "Aether Mailer Website" },
-	{ platform: "docs", domain: "docs.aether-mailer.com", name: "Aether Mailer Docs" },
-	{ platform: "app", domain: "app.aether-mailer.com", name: "Aether Mailer Cloud" },
-	{ platform: "api", domain: "api.aether-mailer.com", name: "Aether Mailer API" },
+	{ platform: "website", domain: "aether-identity.com", name: "Aether Identity Website" },
+	{ platform: "docs", domain: "docs.aether-identity.com", name: "Aether Identity Docs" },
+	{ platform: "app", domain: "app.aether-identity.com", name: "Aether Identity" },
+	{ platform: "api", domain: "api.aether-identity.com", name: "Aether Identity API" },
 ] as const;
 
 export const declareRecommendedProperties = async (

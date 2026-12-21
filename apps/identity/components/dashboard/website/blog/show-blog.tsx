@@ -89,7 +89,7 @@ export const ShowBlog = ({ posts, tags, isPending }: ShowBlogProps) => {
 							Blog
 						</CardTitle>
 						<CardDescription>
-							Latest news, updates and articles published on the Aether Mailer website
+							Latest news, updates and articles published on the Aether Identity website
 						</CardDescription>
 						<CardAction>
 							<HandleBlog />

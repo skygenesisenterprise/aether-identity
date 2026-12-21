@@ -142,7 +142,7 @@ const RESOURCE_META: Record<string, { label: string; description: string }> = {
 	destination: {
 		label: "S3 Destinations",
 		description:
-			"Manage S3-compatible backup destinations (AWS, AetherMailer R2, etc.)",
+			"Manage S3-compatible backup destinations (AWS, AetherIdentity R2, etc.)",
 	},
 	notification: {
 		label: "Notifications",
@@ -177,7 +177,7 @@ const RESOURCE_META: Record<string, { label: string; description: string }> = {
 	dnsProvider: {
 		label: "DNS Providers",
 		description:
-			"Manage DNS providers (AetherMailer, AWS Route53) and create, update, or delete their DNS records",
+			"Manage DNS providers (AetherIdentity, AWS Route53) and create, update, or delete their DNS records",
 	},
 	aiProvider: {
 		label: "AI Providers",

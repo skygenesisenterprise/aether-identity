@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path, { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import type { Application } from "@aether-mailer/server/services/application";
-import { findServerById } from "@aether-mailer/server/services/server";
-import { readValidDirectory } from "@aether-mailer/server/wss/utils";
+import { paths } from "@aether-identity/server/constants";
+import type { Application } from "@aether-identity/server/services/application";
+import { findServerById } from "@aether-identity/server/services/server";
+import { readValidDirectory } from "@aether-identity/server/wss/utils";
 import AdmZip from "adm-zip";
 import { Client, type SFTPWrapper } from "ssh2";
 import {

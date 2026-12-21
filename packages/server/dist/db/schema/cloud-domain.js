@@ -7,7 +7,7 @@ import { domains } from "./domain.js";
 import { environments } from "./environment.js";
 import { projects } from "./project.js";
 /**
- * Lifecycle of a Aether Mailer Cloud managed hostname.
+ * Lifecycle of a Aether Identity managed hostname.
  *
  * `released` rows are kept on purpose: the unique hostname index then prevents a
  * later tenant from receiving a hostname that previously served someone else's

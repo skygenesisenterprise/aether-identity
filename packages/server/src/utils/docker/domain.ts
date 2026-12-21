@@ -1,11 +1,11 @@
 import { hostRule,routerTls } from "../tls/strategy";
 import fs, { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
-import { network, patch } from "@aether-mailer/server/db/schema";
-import type { Compose } from "@aether-mailer/server/services/compose";
-import type { Domain } from "@aether-mailer/server/services/domain";
+import { paths } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
+import { network, patch } from "@aether-identity/server/db/schema";
+import type { Compose } from "@aether-identity/server/services/compose";
+import type { Domain } from "@aether-identity/server/services/domain";
 import { eq, inArray } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { parse, stringify } from "yaml";
@@ -383,7 +383,7 @@ export const addDomainToCompose = async (
 				: "traefik.swarm.network";
 		const networkName = compose.isolatedDeployment
 			? compose.suffix || compose.appName
-			: "aether-mailer-network";
+			: "aether-identity-network";
 
 		if (Array.isArray(labels)) {
 			if (!labels.includes("traefik.enable=true")) {
@@ -406,8 +406,8 @@ export const addDomainToCompose = async (
 		}
 
 		if (!compose.isolatedDeployment) {
-			// Add the aether-mailer-network to the service
-			result.services[serviceName].networks = addAetherMailerNetworkToService(
+			// Add the aether-identity-network to the service
+			result.services[serviceName].networks = addAetherIdentityNetworkToService(
 				result.services[serviceName].networks,
 			);
 		}
@@ -447,17 +447,17 @@ export const applyServiceNetworks = async (
 		for (const networkId of config.networkIds) {
 			const match = networks.find((n) => n.networkId === networkId);
 			if (!match) continue;
-			service.networks = addAetherMailerNetworkToService(
+			service.networks = addAetherIdentityNetworkToService(
 				service.networks,
 				match.name,
 			);
 			injectedNetworkNames.add(match.name);
 		}
 
-		if (config.detachAetherMailerNetwork) {
-			removeNetworkFromService(service, "aether-mailer-network");
+		if (config.detachAetherIdentityNetwork) {
+			removeNetworkFromService(service, "aether-identity-network");
 			removeNetworkFromService(service, "default");
-			removeAetherMailerNetworkLabel(service);
+			removeAetherIdentityNetworkLabel(service);
 		}
 	}
 
@@ -476,12 +476,12 @@ export const declareUsedNetworksInRoot = (
 			return false;
 		});
 
-	if (isUsed("aether-mailer-network")) {
-		result.networks = addAetherMailerNetworkToRoot(result.networks);
+	if (isUsed("aether-identity-network")) {
+		result.networks = addAetherIdentityNetworkToRoot(result.networks);
 	}
 	for (const name of injectedNetworkNames) {
 		if (isUsed(name)) {
-			result.networks = addAetherMailerNetworkToRoot(result.networks, name);
+			result.networks = addAetherIdentityNetworkToRoot(result.networks, name);
 		}
 	}
 };
@@ -586,9 +586,9 @@ export const createDomainLabels = (
 	return labels;
 };
 
-export const addAetherMailerNetworkToService = (
+export const addAetherIdentityNetworkToService = (
 	networkService: DefinitionsService["networks"],
-	networkName = "aether-mailer-network",
+	networkName = "aether-identity-network",
 ) => {
 	let networks = networkService;
 	const network = networkName;
@@ -628,13 +628,13 @@ export const removeNetworkFromService = (
 	}
 };
 
-const removeAetherMailerNetworkLabel = (service: DefinitionsService) => {
+const removeAetherIdentityNetworkLabel = (service: DefinitionsService) => {
 	const stripped = (labels: DefinitionsService["labels"]) => {
 		if (Array.isArray(labels)) {
 			return labels.filter(
 				(l) =>
-					l !== "traefik.docker.network=aether-mailer-network" &&
-					l !== "traefik.swarm.network=aether-mailer-network",
+					l !== "traefik.docker.network=aether-identity-network" &&
+					l !== "traefik.swarm.network=aether-identity-network",
 			);
 		}
 		return labels;
@@ -644,9 +644,9 @@ const removeAetherMailerNetworkLabel = (service: DefinitionsService) => {
 		service.deploy.labels = stripped(service.deploy.labels);
 };
 
-export const addAetherMailerNetworkToRoot = (
+export const addAetherIdentityNetworkToRoot = (
 	networkRoot: PropertiesNetworks | undefined,
-	networkName = "aether-mailer-network",
+	networkName = "aether-identity-network",
 ) => {
 	let networks = networkRoot;
 	const network = networkName;

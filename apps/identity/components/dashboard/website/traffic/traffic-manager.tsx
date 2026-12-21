@@ -190,7 +190,7 @@ export const TrafficManager = () => {
 					<ConsoleError
 						message={
 							otherError.message ||
-							"Unable to load the traffic reports from the Aether Mailer API."
+							"Unable to load the traffic reports from the Aether Identity API."
 						}
 						onRetry={refreshAll}
 					/>

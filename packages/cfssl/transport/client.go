@@ -6,15 +6,15 @@ import (
 	"os"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/backoff"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/revoke"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/ca"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/core"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/kp"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/roots"
+	"github.com/skygenesisenterprise/aether-identity/backoff"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/revoke"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/ca"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/core"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/kp"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/roots"
 )
 
 func envOrDefault(key, def string) string {

@@ -41,7 +41,7 @@ export function formatContactDataForHubSpot(contactData, hutk) {
             },
         ],
         context: {
-            pageUri: "https://app.aether-mailer.com/register",
+            pageUri: "https://app.aether-identity.com/register",
             pageName: "Sign Up",
         },
     };

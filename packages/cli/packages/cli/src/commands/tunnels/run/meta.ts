@@ -6,7 +6,7 @@ export default {
 	fullPath: ["tunnels", "run"],
 	category: "action",
 	description:
-		"Run a named AetherMailer Tunnel using the cf-managed aether-mailerd binary.",
+		"Run a named AetherIdentity Tunnel using the cf-managed aether-identityd binary.",
 	usage: "cf tunnels run [tunnel] [options]",
 	arguments: [
 		{
@@ -22,14 +22,14 @@ export default {
 			name: "token",
 			type: "string",
 			required: false,
-			description: "Tunnel token supplied directly to aether-mailerd",
+			description: "Tunnel token supplied directly to aether-identityd",
 		},
 		{
 			name: "log-level",
 			type: "string",
 			required: false,
 			default: "info",
-			description: "aether-mailerd log level",
+			description: "aether-identityd log level",
 			enum: [
 				"trace",
 				"debug",

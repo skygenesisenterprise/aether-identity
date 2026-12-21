@@ -1,174 +1,174 @@
 {
   "access-acct.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations, Identity Providers, and Groups Read"
   },
   "access-acct.revoke": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations, Identity Providers, and Groups Revoke"
   },
   "access-acct.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations, Identity Providers, and Groups Write"
   },
   "access-app.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps Read"
   },
   "access-app.revoke": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps Revoke"
   },
   "access-app.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps Write"
   },
   "access-audit-log.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Audit Logs Read"
   },
   "access-certificate.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Mutual TLS Certificates Read"
   },
   "access-certificate.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Mutual TLS Certificates Write"
   },
   "access-custom-page.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Custom Pages Read"
   },
   "access-custom-page.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Custom Pages Write"
   },
   "access-device-posture.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Device Posture Read"
   },
   "access-device-posture.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Device Posture Write"
   },
   "access-group.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Groups Read"
   },
   "access-group.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Groups Write"
   },
   "access-idp.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Identity Providers Read"
   },
   "access-idp.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Identity Providers Write"
   },
   "access-key.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Keys Read"
   },
   "access-key.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Keys Write"
   },
   "access-org.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations Read"
   },
   "access-org.revoke": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations Revoke"
   },
   "access-org.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Organizations Write"
   },
   "access-policy-test.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Policy Test Read"
   },
   "access-policy-test.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Policy Test Write"
   },
   "access-policy.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Policies Read"
   },
   "access-policy.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Policies Write"
   },
   "access-population.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SCIM Population Read"
   },
   "access-population.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SCIM Population Write"
   },
   "access-saml-certificate.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SAML Certificates Read"
   },
   "access-saml-certificate.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SAML Certificates Write"
   },
   "access-scim-log.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SCIM Logs Read"
   },
   "access-seats.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust: Seats Write"
   },
   "access-service-token.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Service Tokens Read"
   },
   "access-service-token.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Service Tokens Write"
   },
   "access-ssh-auditing.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SSH Auditing Read"
   },
   "access-ssh-auditing.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: SSH Auditing Write"
   },
   "access-tag.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Tags Read"
   },
   "access-tag.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Tags Write"
   },
   "access-users.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Users Read"
   },
   "access-users.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Users Write"
   },
   "access.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Read"
   },
   "access.revoke": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Revoke"
   },
   "access.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Write"
   },
   "account-analytics.read": {
@@ -404,12 +404,12 @@
     "name": "Apps Write"
   },
   "argotunnel.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer Tunnel Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity Tunnel Read"
   },
   "argotunnel.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer Tunnel Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity Tunnel Write"
   },
   "artifacts.read": {
     "category": "Other",
@@ -464,11 +464,11 @@
     "name": "Calls Write"
   },
   "casb.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "CASB Read"
   },
   "casb.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "CASB Write"
   },
   "cf-agents.read": {
@@ -589,11 +589,11 @@
   },
   "cws.read": {
     "name": "Cloud Workload Security Read",
-    "category": "AetherMailer One / Zero Trust"
+    "category": "AetherIdentity One / Zero Trust"
   },
   "cws.write": {
     "name": "Cloud Workload Security Write",
-    "category": "AetherMailer One / Zero Trust"
+    "category": "AetherIdentity One / Zero Trust"
   },
   "d1.metadata_read": {
     "category": "Developer Platform",
@@ -624,11 +624,11 @@
     "name": "DDoS Protection Write"
   },
   "dls.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "DLS: Read"
   },
   "dls.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "DLS: Write"
   },
   "dns-firewall.read": {
@@ -1164,11 +1164,11 @@
     "name": "Allow Request Tracer Read"
   },
   "resource-library.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Resource Library Read"
   },
   "resource-library.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Resource Library Write"
   },
   "resource-sharing.read": {
@@ -1248,83 +1248,83 @@
     "name": "Tag Write"
   },
   "teams-cds-compute-account.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer CDS Compute Account Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity CDS Compute Account Read"
   },
   "teams-cds-compute-account.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer CDS Compute Account Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity CDS Compute Account Write"
   },
-  "teams-connector-aether-mailerd.monitoring": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connector Monitoring: aether-mailerd"
+  "teams-connector-aether-identityd.monitoring": {
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connector Monitoring: aether-identityd"
   },
-  "teams-connector-aether-mailerd.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connector: aether-mailerd Read"
+  "teams-connector-aether-identityd.read": {
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connector: aether-identityd Read"
   },
-  "teams-connector-aether-mailerd.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connector: aether-mailerd Write"
+  "teams-connector-aether-identityd.write": {
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connector: aether-identityd Write"
   },
   "teams-connector-warp.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connector: WARP Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connector: WARP Read"
   },
   "teams-connector-warp.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connector: WARP Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connector: WARP Write"
   },
   "teams-connectors.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connectors Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connectors Read"
   },
   "teams-connectors.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Connectors Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Connectors Write"
   },
   "teams-dex.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer DEX Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity DEX Read"
   },
   "teams-dex.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer DEX Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity DEX Write"
   },
   "teams-networks.read": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Networks Read"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Networks Read"
   },
   "teams-networks.write": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer One Networks Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity One Networks Write"
   },
   "teams-pii.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust: PII Read"
   },
   "teams-resilience.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust Resilience Read"
   },
   "teams-resilience.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust Resilience Write"
   },
   "teams-secure.location": {
-    "category": "AetherMailer One / Zero Trust",
-    "name": "AetherMailer Zero Trust Secure DNS Locations Write"
+    "category": "AetherIdentity One / Zero Trust",
+    "name": "AetherIdentity Zero Trust Secure DNS Locations Write"
   },
   "teams.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust Read"
   },
   "teams.report": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust Report"
   },
   "teams.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Zero Trust Write"
   },
   "transform-rules.read": {
@@ -1504,15 +1504,15 @@
     "name": "Zaraz Admin"
   },
   "zone-access.read": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Read"
   },
   "zone-access.revoke": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Revoke"
   },
   "zone-access.write": {
-    "category": "AetherMailer One / Zero Trust",
+    "category": "AetherIdentity One / Zero Trust",
     "name": "Access: Apps and Policies Write"
   },
   "zone-custom-asset.read": {

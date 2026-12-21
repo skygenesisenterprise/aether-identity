@@ -14,15 +14,15 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/derhelpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/whitelist"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers/derhelpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/whitelist"
 
-	"github.com/skygenesisenterprise/aether-mailer/redoctober/client"
-	"github.com/skygenesisenterprise/aether-mailer/redoctober/core"
+	"github.com/skygenesisenterprise/aether-identity/redoctober/client"
+	"github.com/skygenesisenterprise/aether-identity/redoctober/core"
 	"github.com/jmoiron/sqlx"
 )
 

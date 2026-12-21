@@ -25,7 +25,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the R2 resource.",
+              "description": "AetherIdentity account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -80,7 +80,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.r2.bucket.read"
+            "com.aether-identity.edge.r2.bucket.read"
           ]
         }
       },
@@ -138,7 +138,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the R2 resource.",
+              "description": "AetherIdentity account ID that owns the R2 resource.",
               "type": "string"
             },
             "bucket_name": {
@@ -182,7 +182,7 @@ export const tools: readonly Tool[] = [
       extensions: {
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.r2.bucket.write"
+            "com.aether-identity.edge.r2.bucket.write"
           ]
         }
       },

@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
 )
 
 func TestMLDSABundle(t *testing.T) {

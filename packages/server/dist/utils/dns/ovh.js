@@ -81,7 +81,7 @@ const ovhFetch = async (config, path, init = {}) => {
     return payload;
 };
 // OVH addresses records by their subdomain, relative to the zone and empty for
-// the apex, while Aether Mailer works with fully-qualified names.
+// the apex, while Aether Identity works with fully-qualified names.
 const toSubDomain = (name, zone) => {
     const fqdn = name.replace(/\.$/, "");
     if (fqdn === zone) {

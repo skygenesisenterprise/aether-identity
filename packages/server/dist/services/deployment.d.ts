@@ -50,7 +50,7 @@ export declare const findDeploymentById: (deploymentId: string) => Promise<{
         name: string;
         organizationId: string | null;
         scheduleId: string;
-        scheduleType: "application" | "compose" | "aether-mailer-server" | "server";
+        scheduleType: "application" | "compose" | "aether-identity-server" | "server";
         script: string | null;
         serverId: string | null;
         serviceName: string | null;

@@ -28,7 +28,7 @@ const mockMemberData = (
 let memberToReturn: ReturnType<typeof mockMemberData> =
 	mockMemberData("member");
 
-vi.mock("@aether-mailer/server/db", () => ({
+vi.mock("@aether-identity/server/db", () => ({
 	db: {
 		query: {
 			member: {
@@ -44,9 +44,9 @@ vi.mock("@aether-mailer/server/db", () => ({
 }));
 
 const { resolvePermissions } = await import(
-	"@aether-mailer/server/services/permission"
+	"@aether-identity/server/services/permission"
 );
-const { statements } = await import("@aether-mailer/server/lib/access-control");
+const { statements } = await import("@aether-identity/server/lib/access-control");
 
 const ctx = {
 	user: { id: "user-1" },

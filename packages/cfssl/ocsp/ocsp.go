@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 	"golang.org/x/crypto/ocsp"
 )
 

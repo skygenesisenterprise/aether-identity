@@ -1,4 +1,4 @@
-import type { GameServer } from "@aether-mailer/server/db/schema";
+import type { GameServer } from "@aether-identity/server/db/schema";
 
 export type GameType = GameServer["gameType"];
 export type GameVariant = GameServer["variant"];

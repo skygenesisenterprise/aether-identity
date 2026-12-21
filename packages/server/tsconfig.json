@@ -22,7 +22,7 @@
 		"outDir": "./dist",
 		/* Path Aliases */
 		"paths": {
-			"@aether-mailer/server/*": ["./src/*"]
+			"@aether-identity/server/*": ["./src/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "./src/**/*.ts"],
@@ -30,7 +30,7 @@
 	"exclude": [
 		"tsup.ts",
 		"node_modules",
-		"aether-mailer",
+		"aether-identity",
 		"config",
 		"dist",
 		".next",

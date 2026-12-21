@@ -6,7 +6,7 @@ export default {
 	fullPath: ["workers", "types"],
 	category: "action",
 	description:
-		"Generate TypeScript declarations for a Worker defined in aether-mailer.config.ts.",
+		"Generate TypeScript declarations for a Worker defined in aether-identity.config.ts.",
 	usage: "cf workers types [--include-runtime <boolean>]",
 	arguments: [],
 	options: [
@@ -14,7 +14,7 @@ export default {
 			name: "include-runtime",
 			type: "boolean",
 			required: false,
-			description: "Include AetherMailer Workers runtime types",
+			description: "Include AetherIdentity Workers runtime types",
 			default: true,
 		},
 		{

@@ -24,10 +24,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/ubiquity"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/ubiquity"
 )
 
 // IntermediateStash contains the path to the directory where

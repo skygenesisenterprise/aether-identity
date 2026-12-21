@@ -15,8 +15,8 @@ import {
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_token_get",
-    title: "Get a AetherMailer Tunnel token",
-    description: "Retrieves the token used to run aether-mailerd and associate it with a specific AetherMailer Tunnel. Treat the token as a secret.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token",
+    title: "Get a AetherIdentity Tunnel token",
+    description: "Retrieves the token used to run aether-identityd and associate it with a specific AetherIdentity Tunnel. Treat the token as a secret.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token",
     inputSchema: {
       type: "object",
       properties: {
@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -58,7 +58,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get a AetherMailer Tunnel token"
+      "title": "Get a AetherIdentity Tunnel token"
     },
     [OPERATION]: {
       method: "GET",
@@ -66,9 +66,9 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/token`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {

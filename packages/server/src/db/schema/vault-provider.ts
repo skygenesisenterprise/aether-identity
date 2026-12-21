@@ -233,9 +233,9 @@ export const apiFindOneVaultProvider = z.object({
 });
 
 /**
- * Secrets stored and managed directly by Aether Mailer. Values are encrypted at rest
+ * Secrets stored and managed directly by Aether Identity. Values are encrypted at rest
  * (AES-256-GCM) and resolve like any other vault reference, so a provider can
- * hold both externally-managed and Aether Mailer-managed secrets.
+ * hold both externally-managed and Aether Identity-managed secrets.
  */
 export const vaultSecret = pgTable(
 	"vault_secret",

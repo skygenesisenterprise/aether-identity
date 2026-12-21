@@ -1,63 +1,63 @@
 ---
 title: "Organizations"
-description: "Organizations, members, invitations and the active organization. Generated from the `aether-mailer` command surface."
+description: "Organizations, members, invitations and the active organization. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Organizations, members, invitations and the active organization.
 
-`aether-mailer organization` exposes **11 commands**. They map one-to-one onto the `organization.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity organization` exposes **11 commands**. They map one-to-one onto the `organization.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer organization --help` to list these commands in your terminal, or
-	`aether-mailer organization <command> --help` for a single command.
+	Run `aether-identity organization --help` to list these commands in your terminal, or
+	`aether-identity organization <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer organization active`
+### `aether-identity organization active`
 
 Calls `GET /api/trpc/organization.active`.
 
 ```bash
-aether-mailer organization active [options]
+aether-identity organization active [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization all`
+### `aether-identity organization all`
 
 Calls `GET /api/trpc/organization.all`.
 
 ```bash
-aether-mailer organization all [options]
+aether-identity organization all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization all-invitations`
+### `aether-identity organization all-invitations`
 
 Calls `GET /api/trpc/organization.allInvitations`.
 
 ```bash
-aether-mailer organization all-invitations [options]
+aether-identity organization all-invitations [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization create`
+### `aether-identity organization create`
 
 Calls `POST /api/trpc/organization.create`.
 
 ```bash
-aether-mailer organization create --name <value> [options]
+aether-identity organization create --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -66,12 +66,12 @@ aether-mailer organization create --name <value> [options]
 | `--logo <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization delete`
+### `aether-identity organization delete`
 
 Calls `POST /api/trpc/organization.delete`.
 
 ```bash
-aether-mailer organization delete --organizationId <value> [options]
+aether-identity organization delete --organizationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -79,12 +79,12 @@ aether-mailer organization delete --organizationId <value> [options]
 | `--organizationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization invite-member`
+### `aether-identity organization invite-member`
 
 Calls `POST /api/trpc/organization.inviteMember`.
 
 ```bash
-aether-mailer organization invite-member --email <value> --role <value> [options]
+aether-identity organization invite-member --email <value> --role <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -93,12 +93,12 @@ aether-mailer organization invite-member --email <value> --role <value> [options
 | `--role <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization one`
+### `aether-identity organization one`
 
 Calls `GET /api/trpc/organization.one`.
 
 ```bash
-aether-mailer organization one --organizationId <value> [options]
+aether-identity organization one --organizationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -106,12 +106,12 @@ aether-mailer organization one --organizationId <value> [options]
 | `--organizationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization remove-invitation`
+### `aether-identity organization remove-invitation`
 
 Calls `POST /api/trpc/organization.removeInvitation`.
 
 ```bash
-aether-mailer organization remove-invitation --invitationId <value> [options]
+aether-identity organization remove-invitation --invitationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -119,12 +119,12 @@ aether-mailer organization remove-invitation --invitationId <value> [options]
 | `--invitationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization set-default`
+### `aether-identity organization set-default`
 
 Calls `POST /api/trpc/organization.setDefault`.
 
 ```bash
-aether-mailer organization set-default --organizationId <value> [options]
+aether-identity organization set-default --organizationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -132,12 +132,12 @@ aether-mailer organization set-default --organizationId <value> [options]
 | `--organizationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization update`
+### `aether-identity organization update`
 
 Calls `POST /api/trpc/organization.update`.
 
 ```bash
-aether-mailer organization update --organizationId <value> --name <value> [options]
+aether-identity organization update --organizationId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -148,12 +148,12 @@ aether-mailer organization update --organizationId <value> --name <value> [optio
 | `--defaultRole <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer organization update-member-role`
+### `aether-identity organization update-member-role`
 
 Calls `POST /api/trpc/organization.updateMemberRole`.
 
 ```bash
-aether-mailer organization update-member-role --memberId <value> --role <value> [options]
+aether-identity organization update-member-role --memberId <value> --role <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

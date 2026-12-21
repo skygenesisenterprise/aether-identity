@@ -1,18 +1,18 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateMongo,
 	backups,
 	buildAppName,
 	compose,
 	mongo,
-} from "@aether-mailer/server/db/schema";
-import { generatePassword } from "@aether-mailer/server/templates";
-import { buildMongo } from "@aether-mailer/server/utils/databases/mongo";
+} from "@aether-identity/server/db/schema";
+import { generatePassword } from "@aether-identity/server/templates";
+import { buildMongo } from "@aether-identity/server/utils/databases/mongo";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@aether-mailer/server/utils/docker/utils";
-import { execAsyncRemote } from "@aether-mailer/server/utils/process/execAsync";
+} from "@aether-identity/server/utils/docker/utils";
+import { execAsyncRemote } from "@aether-identity/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

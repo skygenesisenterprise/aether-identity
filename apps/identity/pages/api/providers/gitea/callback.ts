@@ -1,4 +1,4 @@
-import { updateGitea } from "@zenthcloud/server";
+import { updateGitea } from "@aether-identity/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { findGitea, type Gitea, redirectWithError } from "./helper";
 
@@ -15,7 +15,7 @@ const parseState = (state: string): string | null => {
 
 // Helper to fetch access token from Gitea
 const fetchAccessToken = async (gitea: Gitea, code: string) => {
-	// Use internal URL for token exchange when Gitea is on same instance as Zenthcloud
+	// Use internal URL for token exchange when Gitea is on same instance as Aether Identity
 	const baseUrl = gitea.giteaInternalUrl || gitea.giteaUrl;
 	const response = await fetch(`${baseUrl}/login/oauth/access_token`, {
 		method: "POST",

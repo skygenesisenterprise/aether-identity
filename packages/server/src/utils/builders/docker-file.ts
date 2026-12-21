@@ -1,7 +1,7 @@
 import {
 	getEnvironmentVariablesObject,
 	prepareEnvironmentVariablesForShell,
-} from "@aether-mailer/server/utils/docker/utils";
+} from "@aether-identity/server/utils/docker/utils";
 import { quote } from "shell-quote";
 import {
 	getBuildAppDirectory,

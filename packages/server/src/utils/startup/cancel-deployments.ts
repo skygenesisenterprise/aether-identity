@@ -3,7 +3,7 @@ import {
 	compose,
 	deployments,
 	schedules,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "../../db/index";
 
@@ -25,7 +25,7 @@ export const initCancelDeployments = async () => {
 			.filter(
 				(deployment) =>
 					!deployment.scheduleId ||
-					deployment.scheduleType === "aether-mailer-server",
+					deployment.scheduleType === "aether-identity-server",
 			)
 			.map((deployment) => deployment.deploymentId);
 

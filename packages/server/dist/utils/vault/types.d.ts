@@ -6,9 +6,9 @@ import type { VaultProviderConfig } from "../../db/schema/index.js";
 export interface VaultSecretRecord {
     /** Name used in a `${{vault.<provider>.<name>}}` reference. */
     name: string;
-    /** Present for Aether Mailer-managed records, so the Console can edit them. */
+    /** Present for Aether Identity-managed records, so the Console can edit them. */
     id?: string;
-    /** True for secrets stored by Aether Mailer rather than the external provider. */
+    /** True for secrets stored by Aether Identity rather than the external provider. */
     managed?: boolean;
     /** Where the record lives, for providers with several sources. */
     source?: string;

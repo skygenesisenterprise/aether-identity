@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/bundler"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/bundler"
 )
 
 // Broad contains scanners for large swaths of TLS hosts on the internet.

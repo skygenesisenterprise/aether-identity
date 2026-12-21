@@ -1,7 +1,7 @@
 import { CliExit } from "../../../lib/cli-exit.js";
 import { getComplianceRegion } from "../../../lib/context.js";
-import { withAetherMailerDotEnv } from "../../../lib/dotenv.js";
-import { runAetherMailerd } from "../../aether-mailerd.js";
+import { withAetherIdentityDotEnv } from "../../../lib/dotenv.js";
+import { runAetherIdentityd } from "../../aether-identityd.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 
@@ -25,7 +25,7 @@ const command: CommandModule<CommonYargsOptions, AccessSshGenArgs> = {
 			throw new Error("--local is not supported by cf access ssh-gen.");
 		}
 		const args = ["access"];
-		const complianceRegion = await withAetherMailerDotEnv(
+		const complianceRegion = await withAetherIdentityDotEnv(
 			{ mode: argv.mode, local: argv.local },
 			() => getComplianceRegion()
 		);
@@ -33,7 +33,7 @@ const command: CommandModule<CommonYargsOptions, AccessSshGenArgs> = {
 			args.push("--fedramp");
 		}
 		args.push("ssh-gen", "--hostname", argv.hostname);
-		throw new CliExit(await runAetherMailerd(args));
+		throw new CliExit(await runAetherIdentityd(args));
 	},
 };
 

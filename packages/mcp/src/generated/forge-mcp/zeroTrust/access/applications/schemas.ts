@@ -654,7 +654,7 @@ export const access_destinations: JSONObject = {
             "type": "string"
           },
           "uri": {
-            "description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://github.com/skygenesisenterprise/aether-mailer).",
+            "description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://github.com/skygenesisenterprise/aether-identity).",
             "type": "string"
           }
         },
@@ -723,7 +723,7 @@ export const access_destinations: JSONObject = {
             "type": "string"
           },
           "worker_id": {
-            "description": "The ID of the AetherMailer Worker to protect with Access.",
+            "description": "The ID of the AetherIdentity Worker to protect with Access.",
             "type": "string"
           }
         },
@@ -746,7 +746,7 @@ export const access_destinations: JSONObject = {
             "type": "string"
           },
           "worker_id": {
-            "description": "The ID of the AetherMailer Worker whose preview deployments to protect with Access.",
+            "description": "The ID of the AetherIdentity Worker whose preview deployments to protect with Access.",
             "type": "string"
           }
         },
@@ -908,7 +908,7 @@ export const access_end_user_preview_worker_destination: JSONObject = {
       "type": "string"
     },
     "worker_id": {
-      "description": "The ID of the AetherMailer Worker whose previews to secure.",
+      "description": "The ID of the AetherIdentity Worker whose previews to secure.",
       "type": "string"
     }
   },
@@ -1041,7 +1041,7 @@ export const access_end_user_worker_destination: JSONObject = {
       "type": "string"
     },
     "worker_id": {
-      "description": "The ID of the AetherMailer Worker to secure.",
+      "description": "The ID of the AetherIdentity Worker to secure.",
       "type": "string"
     }
   },
@@ -1690,7 +1690,7 @@ export const access_oidc_saas_app: JSONObject = {
       "type": "array"
     },
     "group_filter_regex": {
-      "description": "A regex to filter AetherMailer groups returned in ID token and userinfo endpoint",
+      "description": "A regex to filter AetherIdentity groups returned in ID token and userinfo endpoint",
       "type": "string"
     },
     "hybrid_and_implicit_options": {
@@ -1711,7 +1711,7 @@ export const access_oidc_saas_app: JSONObject = {
       "type": "string"
     },
     "redirect_uris": {
-      "description": "The permitted URL's for AetherMailer to return Authorization codes and Access/ID tokens",
+      "description": "The permitted URL's for AetherIdentity to return Authorization codes and Access/ID tokens",
       "items": {
         "type": "string"
       },
@@ -1765,7 +1765,7 @@ export const access_proxy_endpoint_props: JSONObject = {
     {
       "properties": {
         "domain": {
-          "description": "The proxy endpoint domain in the format: 10 alphanumeric characters followed by .proxy.aether-mailer-gateway.com",
+          "description": "The proxy endpoint domain in the format: 10 alphanumeric characters followed by .proxy.aether-identity-gateway.com",
           "type": "string"
         },
         "name": {
@@ -2471,7 +2471,7 @@ export const access_self_hosted_props: JSONObject = {
       "type": "string"
     },
     "skip_interstitial": {
-      "description": "Enables automatic authentication through aether-mailerd.",
+      "description": "Enables automatic authentication through aether-identityd.",
       "type": "boolean"
     },
     "tags": {

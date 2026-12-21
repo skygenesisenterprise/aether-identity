@@ -1,21 +1,21 @@
-import { getLogLevel, setLogLevel } from "@aether-mailer/cli-shared-helpers";
+import { getLogLevel, setLogLevel } from "@aether-identity/cli-shared-helpers";
 import {
 	apply,
 	cleanupBuiltImages,
 	listDurableObjects,
 	pushBuiltContainerImage,
 	pushImageIfChanged,
-} from "@aether-mailer/containers-shared";
-import { getDockerPath } from "@aether-mailer/workers-utils";
+} from "@aether-identity/containers-shared";
+import { getDockerPath } from "@aether-identity/workers-utils";
 import type {
 	ContainerNormalizedConfig,
 	ImageRef,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import type {
 	ContainerDeployConfig,
 	PreviewOptions,
-} from "@aether-mailer/deploy-helpers";
-import type { Config } from "@aether-mailer/workers-utils";
+} from "@aether-identity/deploy-helpers";
+import type { Config } from "@aether-identity/workers-utils";
 
 export function createPreviewContainerCallbacks(
 	containerDeployConfig: ContainerDeployConfig
@@ -83,7 +83,7 @@ export function createPreviewContainerCallbacks(
 						{
 							imageRef,
 							durable_object_namespace_id: namespaceId,
-							configFileName: "aether-mailer.config.ts",
+							configFileName: "aether-identity.config.ts",
 							observabilityTargetPercentageField: "targetInstancePercentage",
 							observabilityTargetCountField: "targetInstanceCount",
 						},

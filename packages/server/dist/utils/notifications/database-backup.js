@@ -44,10 +44,10 @@ export const sendDatabaseBackupNotifications = async ({ projectName, application
                     date: date.toLocaleString(),
                 })).catch();
                 if (email) {
-                    await sendEmailNotification(email, "Database backup for aether-mailer", template);
+                    await sendEmailNotification(email, "Database backup for aether-identity", template);
                 }
                 if (resend) {
-                    await sendResendNotification(resend, "Database backup for aether-mailer", template);
+                    await sendResendNotification(resend, "Database backup for aether-identity", template);
                 }
             }
             if (discord) {
@@ -106,7 +106,7 @@ export const sendDatabaseBackupNotifications = async ({ projectName, application
                     ],
                     timestamp: date.toISOString(),
                     footer: {
-                        text: "Aether Mailer Database Backup Notification",
+                        text: "Aether Identity Database Backup Notification",
                     },
                 });
             }
@@ -203,7 +203,7 @@ export const sendDatabaseBackupNotifications = async ({ projectName, application
                 await sendMattermostNotification(mattermost, {
                     text: `**${statusEmoji} Database Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${databaseType}\n**Database Name:** ${databaseName}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
                     channel: mattermost.channel,
-                    username: mattermost.username || "Aether Mailer",
+                    username: mattermost.username || "Aether Identity",
                 });
             }
             if (custom) {

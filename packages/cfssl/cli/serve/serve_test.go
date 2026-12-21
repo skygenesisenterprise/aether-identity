@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
 )
 
 func TestServe(t *testing.T) {

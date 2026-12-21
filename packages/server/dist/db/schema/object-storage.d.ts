@@ -1,16 +1,16 @@
 import { z } from "zod";
 /**
- * Every object-storage provider Aether Mailer can talk to.
+ * Every object-storage provider Aether Identity can talk to.
  *
- * Aether Mailer speaks S3, so a "provider" is above all a preset (endpoint, region,
+ * Aether Identity speaks S3, so a "provider" is above all a preset (endpoint, region,
  * path-style, TLS expectations) over the same protocol. Managed object-storage
  * services and self-hosted S3-compatible stores sit behind a single adapter,
  * which is what lets a bucket be attached to backups or, later, to an
  * application without either caring which vendor is behind it.
  */
-export declare const objectStorageProviderTypes: readonly ["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-mailer-internal"];
+export declare const objectStorageProviderTypes: readonly ["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-identity-internal"];
 export type ObjectStorageProviderType = (typeof objectStorageProviderTypes)[number];
-export declare const objectStorageProviderType: import("drizzle-orm/pg-core").PgEnum<["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-mailer-internal"]>;
+export declare const objectStorageProviderType: import("drizzle-orm/pg-core").PgEnum<["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-identity-internal"]>;
 export declare const objectStorageCategories: readonly ["external", "self-hosted", "internal"];
 export type ObjectStorageCategory = (typeof objectStorageCategories)[number];
 export declare const objectStorageCategory: import("drizzle-orm/pg-core").PgEnum<["external", "self-hosted", "internal"]>;
@@ -83,14 +83,14 @@ export declare const objectStorageProvider: import("drizzle-orm/pg-core").PgTabl
             tableName: "object_storage_provider";
             dataType: "string";
             columnType: "PgEnumColumn";
-            data: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-mailer-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
+            data: "aws" | "backblaze" | "ceph" | "cloudflare-r2" | "digitalocean" | "garage" | "idrive" | "linode" | "minio" | "aether-identity-internal" | "ovh" | "rustfs" | "s3-compatible" | "scaleway" | "seaweedfs" | "storj" | "wasabi";
             driverParam: string;
             notNull: true;
             hasDefault: false;
             isPrimaryKey: false;
             isAutoincrement: false;
             hasRuntimeDefault: false;
-            enumValues: ["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-mailer-internal"];
+            enumValues: ["aws", "cloudflare-r2", "scaleway", "wasabi", "digitalocean", "backblaze", "ovh", "linode", "storj", "idrive", "minio", "rustfs", "ceph", "seaweedfs", "garage", "s3-compatible", "aether-identity-internal"];
             baseColumn: never;
             identity: undefined;
             generated: undefined;
@@ -387,7 +387,7 @@ export declare const apiCreateObjectStorageProvider: z.ZodObject<{
         idrive: "idrive";
         linode: "linode";
         minio: "minio";
-        "aether-mailer-internal": "aether-mailer-internal";
+        "aether-identity-internal": "aether-identity-internal";
         ovh: "ovh";
         rustfs: "rustfs";
         "s3-compatible": "s3-compatible";
@@ -425,7 +425,7 @@ export declare const apiUpdateObjectStorageProvider: z.ZodObject<{
         idrive: "idrive";
         linode: "linode";
         minio: "minio";
-        "aether-mailer-internal": "aether-mailer-internal";
+        "aether-identity-internal": "aether-identity-internal";
         ovh: "ovh";
         rustfs: "rustfs";
         "s3-compatible": "s3-compatible";
@@ -470,7 +470,7 @@ export declare const apiTestObjectStorageProvider: z.ZodObject<{
         idrive: "idrive";
         linode: "linode";
         minio: "minio";
-        "aether-mailer-internal": "aether-mailer-internal";
+        "aether-identity-internal": "aether-identity-internal";
         ovh: "ovh";
         rustfs: "rustfs";
         "s3-compatible": "s3-compatible";

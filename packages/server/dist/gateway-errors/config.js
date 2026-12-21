@@ -24,14 +24,14 @@ const readString = (value) => {
     return trimmed ? trimmed : null;
 };
 export const getGatewayErrorPageConfig = (env = process.env) => {
-    const brandName = readString(env.AETHER_MAILER_GATEWAY_BRAND_NAME)?.slice(0, MAX_BRAND_NAME_LENGTH) ?? "Aether Mailer";
-    const locale = readString(env.AETHER_MAILER_GATEWAY_LOCALE);
-    const isCloud = env.IS_CLOUD === "true" || env.AETHER_MAILER_PRODUCT === "cloud";
+    const brandName = readString(env.AETHER_IDENTITY_GATEWAY_BRAND_NAME)?.slice(0, MAX_BRAND_NAME_LENGTH) ?? "Aether Identity";
+    const locale = readString(env.AETHER_IDENTITY_GATEWAY_LOCALE);
+    const isCloud = env.IS_CLOUD === "true" || env.AETHER_IDENTITY_PRODUCT === "cloud";
     return {
-        brandName: brandName || "Aether Mailer",
-        docsUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_DOCS_URL),
-        statusUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_STATUS_URL),
-        supportUrl: safeHttpUrl(env.AETHER_MAILER_GATEWAY_SUPPORT_URL),
+        brandName: brandName || "Aether Identity",
+        docsUrl: safeHttpUrl(env.AETHER_IDENTITY_GATEWAY_DOCS_URL),
+        statusUrl: safeHttpUrl(env.AETHER_IDENTITY_GATEWAY_STATUS_URL),
+        supportUrl: safeHttpUrl(env.AETHER_IDENTITY_GATEWAY_SUPPORT_URL),
         locale: locale && LOCALE_PATTERN.test(locale) ? locale : "en",
         isCloud,
     };

@@ -137,8 +137,8 @@ export const tools: readonly Tool[] = [
               "description": "When true, indicates that Client-Side Security is enabled.",
               "type": "boolean"
             },
-            "use_aether-mailer_reporting_endpoint": {
-              "description": "When true, CSP reports will be sent to https://github.com/skygenesisenterprise/aether-mailer",
+            "use_aether-identity_reporting_endpoint": {
+              "description": "When true, CSP reports will be sent to https://github.com/skygenesisenterprise/aether-identity",
               "type": "boolean"
             },
             "use_connection_url_path": {

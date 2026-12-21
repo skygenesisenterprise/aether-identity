@@ -132,7 +132,7 @@ const probeOidc = async (provider, base) => {
     }
     catch (error) {
         const message = error instanceof Error ? error.message : "The provider is unreachable";
-        return failure(base, "unreachable", `Could not reach the discovery endpoint: ${message}`, "Check that the issuer URL is reachable from the Aether Mailer server.");
+        return failure(base, "unreachable", `Could not reach the discovery endpoint: ${message}`, "Check that the issuer URL is reachable from the Aether Identity server.");
     }
     const latencyMs = Date.now() - startedAt;
     if (!response.ok) {
@@ -268,7 +268,7 @@ const probeSaml = (provider, base) => {
 };
 /**
  * Probes a social provider. Its API is public, so a `connected` status means
- * the source is reachable from the Aether Mailer server and answered with the shape
+ * the source is reachable from the Aether Identity server and answered with the shape
  * the adapter expects; the credentials are exercised by the sign-in round-trip.
  */
 const probeSocial = async (provider, base) => {
@@ -283,7 +283,7 @@ const probeSocial = async (provider, base) => {
     const result = await testSocialConnection(oauth);
     const latencyMs = Date.now() - startedAt;
     if (!result.connected) {
-        return failure(base, classifyIdentityProviderFailure(result.message), result.message, "Verify the client ID and secret, and that the Aether Mailer server can reach the provider.");
+        return failure(base, classifyIdentityProviderFailure(result.message), result.message, "Verify the client ID and secret, and that the Aether Identity server can reach the provider.");
     }
     return {
         ...base,

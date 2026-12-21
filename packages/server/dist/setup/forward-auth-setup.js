@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { betterAuthSecret } from "../lib/auth-secret.js";
 import { getRemoteDocker } from "../utils/servers/remote-docker.js";
-export const FORWARD_AUTH_SERVICE_NAME = "aether-mailer-forward-auth";
+export const FORWARD_AUTH_SERVICE_NAME = "aether-identity-forward-auth";
 const FORWARD_AUTH_IMAGE = "quay.io/oauth2-proxy/oauth2-proxy:v7.6.0";
 export const FORWARD_AUTH_PORT = 4180;
 export const deriveBaseDomain = (authDomain) => {
@@ -61,7 +61,7 @@ export const setupForwardAuth = async (options) => {
                 Image: FORWARD_AUTH_IMAGE,
                 Env: buildForwardAuthEnv(options),
             },
-            Networks: [{ Target: "aether-mailer-network" }],
+            Networks: [{ Target: "aether-identity-network" }],
             Placement: {
                 Constraints: ["node.role==manager"],
             },

@@ -4,7 +4,7 @@ import {
 	mockModifiedDate,
 	mockQueuedDate,
 	mockStartDate,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { afterEach, beforeEach, describe, it, vi } from "vite-plus/test";
 import { mockAccountId, mockApiToken } from "./helpers/mock-account-id";

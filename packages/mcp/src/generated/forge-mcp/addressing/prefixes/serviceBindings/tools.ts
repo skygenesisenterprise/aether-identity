@@ -20,7 +20,7 @@ export const tools: readonly Tool[] = [
   {
     name: "addressing_prefixes_serviceBindings_create",
     title: "Create Service Binding",
-    description: "Creates a new Service Binding, routing traffic to IPs within the given CIDR to a service running on AetherMailer's network.\n**NOTE:** The first Service Binding created for an IP Prefix must exactly match the IP Prefix's CIDR. Subsequent Service Bindings may be created with a more-specific CIDR. Refer to the  [Service Bindings Documentation](https://github.com/skygenesisenterprise/aether-mailer) for compatibility details.\n\nPOST /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings",
+    description: "Creates a new Service Binding, routing traffic to IPs within the given CIDR to a service running on AetherIdentity's network.\n**NOTE:** The first Service Binding created for an IP Prefix must exactly match the IP Prefix's CIDR. Subsequent Service Bindings may be created with a more-specific CIDR. Refer to the  [Service Bindings Documentation](https://github.com/skygenesisenterprise/aether-identity) for compatibility details.\n\nPOST /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings",
     inputSchema: {
       type: "object",
       properties: {
@@ -31,7 +31,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             },
             "prefix_id": {
@@ -134,7 +134,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             },
             "binding_id": {
@@ -210,7 +210,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             },
             "binding_id": {
@@ -307,7 +307,7 @@ export const tools: readonly Tool[] = [
   {
     name: "addressing_prefixes_serviceBindings_list",
     title: "List Service Bindings",
-    description: "List the AetherMailer services this prefix is currently bound to. Traffic sent to an address within an IP prefix will be routed to the AetherMailer service of the most-specific Service Binding matching the address.\n**Example:** binding `192.0.2.0/24` to AetherMailer Magic Transit and `192.0.2.1/32` to the AetherMailer CDN would route traffic for `192.0.2.1` to the CDN, and traffic for all other IPs in the prefix to AetherMailer Magic Transit.\n\nGET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings",
+    description: "List the AetherIdentity services this prefix is currently bound to. Traffic sent to an address within an IP prefix will be routed to the AetherIdentity service of the most-specific Service Binding matching the address.\n**Example:** binding `192.0.2.0/24` to AetherIdentity Magic Transit and `192.0.2.1/32` to the AetherIdentity CDN would route traffic for `192.0.2.1` to the CDN, and traffic for all other IPs in the prefix to AetherIdentity Magic Transit.\n\nGET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings",
     inputSchema: {
       type: "object",
       properties: {
@@ -315,7 +315,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             },
             "prefix_id": {

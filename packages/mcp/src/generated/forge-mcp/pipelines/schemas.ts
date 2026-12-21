@@ -4,14 +4,14 @@
 import type { JSONObject } from "@modelcontextprotocol/server";
 
 /**
- * The schema of `aether-mailer-pipelines_ConnectionSchema`.
+ * The schema of `aether-identity-pipelines_ConnectionSchema`.
  */
-export const aether-mailer$$pipelines_ConnectionSchema: JSONObject = {
+export const aether-identity$$pipelines_ConnectionSchema: JSONObject = {
   "description": "Defines the schema of the events in the data stream.",
   "properties": {
     "fields": {
       "items": {
-        "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
+        "$ref": "#/$defs/aether-identity-pipelines_SourceField"
       },
       "type": "array"
     },
@@ -30,9 +30,9 @@ export const aether-mailer$$pipelines_ConnectionSchema: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_FieldType`.
+ * The schema of `aether-identity-pipelines_FieldType`.
  */
-export const aether-mailer$$pipelines_FieldType: JSONObject = {
+export const aether-identity$$pipelines_FieldType: JSONObject = {
   "oneOf": [
     {
       "properties": {
@@ -135,7 +135,7 @@ export const aether-mailer$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/aether-mailer-pipelines_TimestampField"
+          "$ref": "#/$defs/aether-identity-pipelines_TimestampField"
         },
         {
           "properties": {
@@ -170,7 +170,7 @@ export const aether-mailer$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/aether-mailer-pipelines_StructField"
+          "$ref": "#/$defs/aether-identity-pipelines_StructField"
         },
         {
           "properties": {
@@ -191,7 +191,7 @@ export const aether-mailer$$pipelines_FieldType: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/aether-mailer-pipelines_ListField"
+          "$ref": "#/$defs/aether-identity-pipelines_ListField"
         },
         {
           "properties": {
@@ -213,9 +213,9 @@ export const aether-mailer$$pipelines_FieldType: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_JsonFormat`.
+ * The schema of `aether-identity-pipelines_JsonFormat`.
  */
-export const aether-mailer$$pipelines_JsonFormat: JSONObject = {
+export const aether-identity$$pipelines_JsonFormat: JSONObject = {
   "properties": {
     "decimal_encoding": {
       "enum": [
@@ -240,12 +240,12 @@ export const aether-mailer$$pipelines_JsonFormat: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_ListField`.
+ * The schema of `aether-identity-pipelines_ListField`.
  */
-export const aether-mailer$$pipelines_ListField: JSONObject = {
+export const aether-identity$$pipelines_ListField: JSONObject = {
   "properties": {
     "items": {
-      "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
+      "$ref": "#/$defs/aether-identity-pipelines_SourceField"
     }
   },
   "required": [
@@ -255,9 +255,9 @@ export const aether-mailer$$pipelines_ListField: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_ParquetFormat`.
+ * The schema of `aether-identity-pipelines_ParquetFormat`.
  */
-export const aether-mailer$$pipelines_ParquetFormat: JSONObject = {
+export const aether-identity$$pipelines_ParquetFormat: JSONObject = {
   "properties": {
     "compression": {
       "enum": [
@@ -284,12 +284,12 @@ export const aether-mailer$$pipelines_ParquetFormat: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_SourceField`.
+ * The schema of `aether-identity-pipelines_SourceField`.
  */
-export const aether-mailer$$pipelines_SourceField: JSONObject = {
+export const aether-identity$$pipelines_SourceField: JSONObject = {
   "allOf": [
     {
-      "$ref": "#/$defs/aether-mailer-pipelines_FieldType"
+      "$ref": "#/$defs/aether-identity-pipelines_FieldType"
     },
     {
       "properties": {
@@ -322,13 +322,13 @@ export const aether-mailer$$pipelines_SourceField: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_StructField`.
+ * The schema of `aether-identity-pipelines_StructField`.
  */
-export const aether-mailer$$pipelines_StructField: JSONObject = {
+export const aether-identity$$pipelines_StructField: JSONObject = {
   "properties": {
     "fields": {
       "items": {
-        "$ref": "#/$defs/aether-mailer-pipelines_SourceField"
+        "$ref": "#/$defs/aether-identity-pipelines_SourceField"
       },
       "type": "array"
     },
@@ -350,9 +350,9 @@ export const aether-mailer$$pipelines_StructField: JSONObject = {
 };
 
 /**
- * The schema of `aether-mailer-pipelines_TimestampField`.
+ * The schema of `aether-identity-pipelines_TimestampField`.
  */
-export const aether-mailer$$pipelines_TimestampField: JSONObject = {
+export const aether-identity$$pipelines_TimestampField: JSONObject = {
   "properties": {
     "unit": {
       "enum": [

@@ -21,10 +21,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/crypto/pkcs7"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/derhelpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/crypto/pkcs7"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers/derhelpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 
 	ct "github.com/google/certificate-transparency-go"
 	cttls "github.com/google/certificate-transparency-go/tls"

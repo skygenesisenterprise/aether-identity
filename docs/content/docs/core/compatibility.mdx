@@ -1,27 +1,27 @@
 ---
 title: Compatibility
-description: "What Aether Mailer is compatible with, and the differences that affect migrations and upgrades."
+description: "What Aether Identity is compatible with, and the differences that affect migrations and upgrades."
 ---
 
-**Purpose** — Record the compatibility boundaries that matter when you migrate to Aether Mailer or upgrade it: platforms, versions, and behavioral differences to expect.
+**Purpose** — Record the compatibility boundaries that matter when you migrate to Aether Identity or upgrade it: platforms, versions, and behavioral differences to expect.
 
 ## Platform compatibility
 
-Aether Mailer targets **Linux hosts running Docker**. See [Platform support](/docs/core/reference/platform-support) for the authoritative list of operating systems, Docker versions and architectures. Docker Swarm is required for the service model Aether Mailer uses.
+Aether Identity targets **Linux hosts running Docker**. See [Platform support](/docs/core/reference/platform-support) for the authoritative list of operating systems, Docker versions and architectures. Docker Swarm is required for the service model Aether Identity uses.
 
 ## Edition compatibility
 
 All editions share the deployment engine, API and core features. Differences are in team and enterprise capabilities and in who operates the control plane. See [Editions & scope](/docs/core/differences) and the [feature matrix](/docs/core/reference/feature-matrix).
 
-## Migrating between Aether Mailer installations
+## Migrating between Aether Identity installations
 
-Because configuration lives in Aether Mailer's PostgreSQL database and data lives in volumes and S3 destinations:
+Because configuration lives in Aether Identity's PostgreSQL database and data lives in volumes and S3 destinations:
 
 - **Same-edition moves** work by restoring the database and the relevant volumes/backups.
-- **Self-Hosted → Cloud** keeps your servers and workloads; the control plane moves to Aether Mailer. See [Aether Mailer Cloud](/docs/core/cloud).
+- **Self-Hosted → Cloud** keeps your servers and workloads; the control plane moves to Aether Identity. See [Aether Identity](/docs/core/cloud).
 - **Edition upgrades** (for example adding Enterprise) activate licensed capabilities without changing the deployment engine; see [License keys](/docs/core/enterprise/license-keys).
 
-## Upgrading Aether Mailer
+## Upgrading Aether Identity
 
 Upgrades are done by re-running the installer with `update`. Before upgrading:
 

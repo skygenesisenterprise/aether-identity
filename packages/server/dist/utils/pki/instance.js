@@ -40,7 +40,7 @@ const writePublic = (filePath, contents) => {
 /**
  * Bootstraps a self-hosted instance identity entirely locally: generates the key
  * pair, creates a local trust anchor and signs the instance certificate. No
- * network access is required and no Aether Mailer account is involved.
+ * network access is required and no Aether Identity account is involved.
  */
 export const generateLocalInstanceIdentity = (options) => {
     const files = identityFiles(options.identityDir);
@@ -53,7 +53,7 @@ export const generateLocalInstanceIdentity = (options) => {
     const now = options.now ?? new Date();
     const keyPair = generateInstanceKeyPair(options.keySize ?? DEFAULT_KEY_SIZE);
     const trustAnchor = createRootCertificateAuthority({
-        commonName: "Aether Mailer Local Instance Root CA",
+        commonName: "Aether Identity Local Instance Root CA",
         now,
     });
     const issued = issueInstanceCertificate({
@@ -177,7 +177,7 @@ export const loadInstanceIdentity = (identityDir, options = {}) => {
             code: "identity.certificate_invalid",
             severity: "error",
             message: chain.errors[0] ??
-                "The instance certificate carries no Aether Mailer identity document",
+                "The instance certificate carries no Aether Identity identity document",
             remediation: "Re-bootstrap the instance identity; the certificate cannot be parsed.",
         });
         return {
@@ -261,7 +261,7 @@ export const loadInstanceIdentity = (identityDir, options = {}) => {
         publicKeyFingerprint: chain.info.subjectKeyFingerprint,
     };
 };
-/** Persists a Aether Mailer-signed entitlement token, mode 0600. */
+/** Persists a Aether Identity-signed entitlement token, mode 0600. */
 export const writeEntitlementToken = (identityDir, token) => {
     const files = identityFiles(identityDir);
     fs.mkdirSync(files.directory, { recursive: true, mode: DIRECTORY_MODE });

@@ -184,11 +184,11 @@ export const applications = pgTable("application", {
         onDelete: "set null",
     }),
     networkIds: text("networkIds").array().default([]),
-    detachAetherMailerNetwork: boolean("detachAetherMailerNetwork")
+    detachAetherIdentityNetwork: boolean("detachAetherIdentityNetwork")
         .notNull()
         .default(false),
     // When true the service gets a dedicated overlay network so it is isolated
-    // from other services, while staying on aether-mailer-network for Traefik routing.
+    // from other services, while staying on aether-identity-network for Traefik routing.
     isolatedNetwork: boolean("isolatedNetwork").notNull().default(false),
 });
 export const applicationsRelations = relations(applications, ({ one, many }) => ({
@@ -327,7 +327,7 @@ const createSchema = createInsertSchema(applications, {
     watchPaths: z.array(z.string()).optional().optional(),
     previewLabels: z.array(z.string()).optional(),
     networkIds: z.array(z.string()).optional(),
-    detachAetherMailerNetwork: z.boolean().optional(),
+    detachAetherIdentityNetwork: z.boolean().optional(),
     isolatedNetwork: z.boolean().optional(),
     cleanCache: z.boolean().optional(),
     stopGracePeriodSwarm: z.number().nullable(),

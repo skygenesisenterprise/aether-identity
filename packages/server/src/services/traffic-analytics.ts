@@ -1,4 +1,4 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	type TrafficSource,
 	trafficAudienceAggregates,
@@ -6,11 +6,11 @@ import {
 	trafficAudienceSessions,
 	trafficHttpAggregates,
 	trafficHttpRoutes,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import {
 	LATENCY_BUCKET_COUNT,
 	percentileFromHistogram,
-} from "@aether-mailer/server/utils/traffic/aggregate";
+} from "@aether-identity/server/utils/traffic/aggregate";
 import { and, asc, desc, gte, inArray, lt, type SQL, sql } from "drizzle-orm";
 import {
 	AUDIENCE_BUCKET_SECONDS,

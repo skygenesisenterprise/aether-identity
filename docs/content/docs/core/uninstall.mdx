@@ -1,39 +1,39 @@
 ---
 title: Uninstall
-description: "Learn how to uninstall Aether Mailer on your server"
+description: "Learn how to uninstall Aether Identity on your server"
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Follow these steps to completely remove Aether Mailer and its components from your server.
+Follow these steps to completely remove Aether Identity and its components from your server.
 
 <Steps>
 <Step>
-Remove the docker swarm services created by Aether Mailer:
+Remove the docker swarm services created by Aether Identity:
 
    ```bash
-   docker service remove aether-mailer aether-mailer-traefik aether-mailer-postgres aether-mailer-redis
-   docker container remove -f aether-mailer-traefik
+   docker service remove aether-identity aether-identity-traefik aether-identity-postgres aether-identity-redis
+   docker container remove -f aether-identity-traefik
    ```
  
 </Step>
  
 <Step>
  
-Remove the docker volumes created by Aether Mailer:
+Remove the docker volumes created by Aether Identity:
 
    ```bash
-   docker volume remove -f aether-mailer aether-mailer-postgres aether-mailer-redis
+   docker volume remove -f aether-identity aether-identity-postgres aether-identity-redis
    ```
  
 </Step>
 
 <Step>
  
-Remove the docker network created by Aether Mailer:
+Remove the docker network created by Aether Identity:
 
    ```bash
-   docker network remove -f aether-mailer-network
+   docker network remove -f aether-identity-network
    docker network remove -f ingress
    ```
  
@@ -52,7 +52,7 @@ If you were running a Cluster, then for each worker node, remove all it's servic
 
 <Step>
 
-Make the manager node (where Aether Mailer is installed) leave the swarm (run it on all manager nodes if you had more than one):
+Make the manager node (where Aether Identity is installed) leave the swarm (run it on all manager nodes if you had more than one):
 
    ```bash
    docker swarm leave --force
@@ -75,10 +75,10 @@ Docker cleanup to remove leftovers:
  
 <Step>
 
-Remove the aether-mailer files and directories from your server:
+Remove the aether-identity files and directories from your server:
 
    ```bash
-   sudo rm -rf /etc/aether-mailer
+   sudo rm -rf /etc/aether-identity
    ```
  
 </Step>

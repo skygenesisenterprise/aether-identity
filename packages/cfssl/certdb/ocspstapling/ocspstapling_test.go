@@ -12,16 +12,16 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
 	ct "github.com/google/certificate-transparency-go"
 	"golang.org/x/crypto/ocsp"
 )
 
 func TestStapleSCTList(t *testing.T) {
-	t.Skip("broken relating to https://github.com/skygenesisenterprise/aether-mailer")
+	t.Skip("broken relating to https://github.com/skygenesisenterprise/aether-identity")
 	// issuer is a CA certificate.
 	issuer, issuerPrivKey, err := makeCert(nil)
 	if err != nil {

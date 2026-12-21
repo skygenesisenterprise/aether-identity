@@ -2,11 +2,11 @@ import {
 	configureOpenAPIForContainerPull,
 	initContainersSharedContext,
 	pushCommand,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import {
 	mockConsoleMethods,
 	runInTempDir,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { generateResourceIndexFile } from "../helpers/forge-cli.js";
 import {
@@ -15,7 +15,7 @@ import {
 } from "../helpers/forge-cli.js";
 import { runCf } from "../helpers/run-cf.js";
 
-vi.mock("@aether-mailer/containers-shared", async (importOriginal) => {
+vi.mock("@aether-identity/containers-shared", async (importOriginal) => {
 	const actual = (await importOriginal()) as Record<string, unknown>;
 	return {
 		...actual,
@@ -31,10 +31,10 @@ describe("cf containers push", () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", "test-account-id");
-		vi.stubEnv("AETHER_MAILER_API_BASE_URL", undefined);
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", "test-account-id");
+		vi.stubEnv("AETHER_IDENTITY_API_BASE_URL", undefined);
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", undefined);
 		vi.mocked(pushCommand).mockResolvedValue(undefined);
 	});
 
@@ -51,7 +51,7 @@ describe("cf containers push", () => {
 		expect(configureOpenAPIForContainerPull).toHaveBeenCalledWith(
 			"test-account-id",
 			"test-api-token",
-			"https://github.com/skygenesisenterprise/aether-mailer"
+			"https://github.com/skygenesisenterprise/aether-identity"
 		);
 		expect(pushCommand).toHaveBeenCalledWith(
 			{ TAG: "example/image:tag", pathToDocker: undefined },

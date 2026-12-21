@@ -1,4 +1,4 @@
-import type { onepasswordVaultConfigSchema } from "@aether-mailer/server/db/schema";
+import type { onepasswordVaultConfigSchema } from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

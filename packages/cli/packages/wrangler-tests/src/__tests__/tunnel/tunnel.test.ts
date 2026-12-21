@@ -8,7 +8,7 @@ import { createFetchResult, msw } from "../helpers/msw";
 import { runInTempDir } from "../helpers/run-in-tmp";
 import { runWrangler } from "../helpers/run-wrangler";
 
-interface AetherMailerTunnel {
+interface AetherIdentityTunnel {
 	id: string;
 	name: string;
 	status: string;
@@ -17,7 +17,7 @@ interface AetherMailerTunnel {
 	account_tag: string;
 }
 
-const defaultTunnel: AetherMailerTunnel = {
+const defaultTunnel: AetherIdentityTunnel = {
 	id: "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 	name: "my-tunnel",
 	status: "healthy",
@@ -26,7 +26,7 @@ const defaultTunnel: AetherMailerTunnel = {
 	account_tag: "some-account-id",
 };
 
-const secondTunnel: AetherMailerTunnel = {
+const secondTunnel: AetherIdentityTunnel = {
 	id: "550e8400-e29b-41d4-a716-446655440000",
 	name: "api-tunnel",
 	status: "inactive",
@@ -36,7 +36,7 @@ const secondTunnel: AetherMailerTunnel = {
 };
 
 // The API-backed help and CRUD commands have direct cf equivalents.
-// Wrangler's aether-mailerd process management remains outside cf.
+// Wrangler's aether-identityd process management remains outside cf.
 describe("tunnel help", () => {
 	const std = mockConsoleMethods();
 	runInTempDir();
@@ -83,12 +83,12 @@ describe("tunnel commands", () => {
 			const request = mockTunnelCreate();
 
 			await runWrangler(
-				"tunnels create --name my-new-tunnel --config-source aether-mailer"
+				"tunnels create --name my-new-tunnel --config-source aether-identity"
 			);
 
 			await expect(request).resolves.toEqual({
 				name: "my-new-tunnel",
-				config_src: "aether-mailer",
+				config_src: "aether-identity",
 			});
 			expect(JSON.parse(std.out)).toMatchObject({
 				id: defaultTunnel.id,
@@ -99,7 +99,7 @@ describe("tunnel commands", () => {
 		it("should require a tunnel name", async ({ expect }) => {
 			setIsTTY(false);
 			await expect(
-				runWrangler("tunnels create --config-source aether-mailer")
+				runWrangler("tunnels create --config-source aether-identity")
 			).rejects.toThrow("--name is required");
 		});
 	});
@@ -146,7 +146,7 @@ describe("tunnel commands", () => {
 	describe("tunnel delete", () => {
 		it("should delete tunnel with confirmation", async ({ expect }) => {
 			mockConfirm({
-				text: "This operation permanently deletes a AetherMailer Tunnel. Continue?",
+				text: "This operation permanently deletes a AetherIdentity Tunnel. Continue?",
 				result: true,
 			});
 			const requests = mockTunnelDelete(defaultTunnel.id);
@@ -158,7 +158,7 @@ describe("tunnel commands", () => {
 
 		it("should cancel deletion when not confirmed", async ({ expect }) => {
 			mockConfirm({
-				text: "This operation permanently deletes a AetherMailer Tunnel. Continue?",
+				text: "This operation permanently deletes a AetherIdentity Tunnel. Continue?",
 				result: false,
 			});
 			const requests = mockTunnelDelete(defaultTunnel.id);
@@ -184,7 +184,7 @@ describe("tunnel commands", () => {
 	});
 
 	describe("tunnel quick-start", () => {
-		it.skip("should spawn aether-mailerd with correct args for quick tunnel");
+		it.skip("should spawn aether-identityd with correct args for quick tunnel");
 		it.skip("should require a URL argument");
 	});
 
@@ -242,7 +242,7 @@ function mockTunnelCreate(): Promise<{
 	});
 }
 
-function mockTunnelList(tunnels: AetherMailerTunnel[]) {
+function mockTunnelList(tunnels: AetherIdentityTunnel[]) {
 	msw.use(
 		http.get("*/accounts/:accountId/tunnels", ({ request, params }) => {
 			expect(params.accountId).toBe("some-account-id");
@@ -263,7 +263,7 @@ function mockTunnelList(tunnels: AetherMailerTunnel[]) {
 	);
 }
 
-function mockTunnelGet(tunnel: AetherMailerTunnel) {
+function mockTunnelGet(tunnel: AetherIdentityTunnel) {
 	msw.use(
 		http.get(
 			"*/accounts/:accountId/cfd_tunnel/:tunnelId",

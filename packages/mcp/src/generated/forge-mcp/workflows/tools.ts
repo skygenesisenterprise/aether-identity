@@ -160,8 +160,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.workers.write",
-            "com.aether-mailer.api.workers.read"
+            "com.aether-identity.api.workers.write",
+            "com.aether-identity.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -591,8 +591,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.workers.write",
-            "com.aether-mailer.api.workers.read"
+            "com.aether-identity.api.workers.write",
+            "com.aether-identity.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -1108,8 +1108,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.workers.write",
-            "com.aether-mailer.api.workers.read"
+            "com.aether-identity.api.workers.write",
+            "com.aether-identity.api.workers.read"
           ]
         },
         "x-cfPlanAvailability": {

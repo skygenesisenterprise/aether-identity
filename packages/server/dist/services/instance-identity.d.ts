@@ -1,21 +1,21 @@
-import { type EntitlementPayload, type IdentityDiagnostic, type InstanceIdentity, type AetherMailerCapability, type AetherMailerProduct } from "../utils/pki/types.js";
+import { type EntitlementPayload, type IdentityDiagnostic, type InstanceIdentity, type AetherIdentityCapability, type AetherIdentityProduct } from "../utils/pki/types.js";
 /**
  * Runtime installation identity (issue #75 §1, §5, §6).
  *
- * Assembles the locally stored identity, the verified Aether Mailer entitlement and
+ * Assembles the locally stored identity, the verified Aether Identity entitlement and
  * the centralized capability evaluation into one `Installation` object. Both the
  * runtime and the UI query capabilities through `installation.hasCapability`,
  * so product authorization has a single source of truth.
  */
 export interface Installation {
     /** Effective product, derived from the identity and entitlement. */
-    product: AetherMailerProduct;
-    /** Legacy flavour hint (AETHER_MAILER_FLAVOR / IS_CLOUD), never authoritative. */
-    productHint: AetherMailerProduct;
+    product: AetherIdentityProduct;
+    /** Legacy flavour hint (AETHER_IDENTITY_FLAVOR / IS_CLOUD), never authoritative. */
+    productHint: AetherIdentityProduct;
     /** Effective capabilities after evaluation. */
-    capabilities: AetherMailerCapability[];
+    capabilities: AetherIdentityCapability[];
     /** Product capabilities that were not authorized. */
-    missingCapabilities: AetherMailerCapability[];
+    missingCapabilities: AetherIdentityCapability[];
     identity: InstanceIdentity | null;
     /** Verified entitlement, if one was present and valid. */
     entitlement: EntitlementPayload | null;
@@ -39,14 +39,14 @@ export interface GetInstallationOptions {
 /**
  * Product this instance was launched as (`self`, `cloud` or `console`).
  *
- * Resolved from the launcher (`AETHER_MAILER_PRODUCT`, then `AETHER_MAILER_FLAVOR`, then
+ * Resolved from the launcher (`AETHER_IDENTITY_PRODUCT`, then `AETHER_IDENTITY_FLAVOR`, then
  * `IS_CLOUD`) and used for display decisions such as the UI surface and the
  * product name. It is deliberately distinct from `getInstallation().product`,
  * which is authoritative for *authorization* but can differ: the persisted
  * instance identity is reused while coherent, even when the instance is started
  * under another product.
  */
-export declare const getConfiguredProduct: () => AetherMailerProduct;
+export declare const getConfiguredProduct: () => AetherIdentityProduct;
 /**
  * True only for a managed Cloud deployment.
  *
@@ -73,7 +73,7 @@ export declare const getInstallation: (options?: GetInstallationOptions) => Inst
 export interface InstallationValidation {
     /** False when any diagnostic is an error. */
     healthy: boolean;
-    product: AetherMailerProduct;
+    product: AetherIdentityProduct;
     diagnostics: IdentityDiagnostic[];
 }
 /**
@@ -85,10 +85,10 @@ export interface InstallationValidation {
 export declare const validateInstallation: (options?: GetInstallationOptions) => InstallationValidation;
 export interface InitializeInstallationOptions {
     identityDir?: string;
-    product?: AetherMailerProduct;
+    product?: AetherIdentityProduct;
     instanceId?: string;
     subjectAltNames?: string[];
-    /** Aether Mailer-signed entitlement required for cloud/console. */
+    /** Aether Identity-signed entitlement required for cloud/console. */
     entitlementToken?: string;
     /** Overrides the configured entitlement public key (tests, tooling). */
     entitlementPublicKey?: string;

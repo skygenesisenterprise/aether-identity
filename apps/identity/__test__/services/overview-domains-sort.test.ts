@@ -1,5 +1,5 @@
-import type { OverviewDomain } from "@aether-mailer/server/services/overview";
-import { sortOverviewDomains } from "@aether-mailer/server/services/overview";
+import type { OverviewDomain } from "@aether-identity/server/services/overview";
+import { sortOverviewDomains } from "@aether-identity/server/services/overview";
 import { describe, expect, test } from "vitest";
 
 const makeDomain = (overrides: Partial<OverviewDomain>): OverviewDomain => ({

@@ -1,8 +1,8 @@
 import {
 	configureOpenAPIForContainerPull,
 	OpenAPI,
-} from "@aether-mailer/containers-shared";
-import { getAetherMailerApiBaseUrl } from "@aether-mailer/workers-utils";
+} from "@aether-identity/containers-shared";
+import { getAetherIdentityApiBaseUrl } from "@aether-identity/workers-utils";
 import { getAuthToken } from "#lib/auth-token.js";
 import { getAccountId, getComplianceRegion } from "#lib/context.js";
 import { getDefaultHeaders } from "#lib/request-headers.js";
@@ -15,7 +15,7 @@ export async function configureRegistryAccess() {
 	configureOpenAPIForContainerPull(
 		accountId,
 		token,
-		getAetherMailerApiBaseUrl(complianceConfig)
+		getAetherIdentityApiBaseUrl(complianceConfig)
 	);
 	return { accountId, complianceConfig };
 }

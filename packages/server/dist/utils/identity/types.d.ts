@@ -1,7 +1,7 @@
 /**
  * Identity & Access provider model.
  *
- * Aether Mailer integrates with the identity infrastructure the user already runs
+ * Aether Identity integrates with the identity infrastructure the user already runs
  * instead of forcing a specific vendor. Providers are addressed by protocol
  * (OIDC, SAML 2.0, LDAP, Active Directory) rather than by product, so a new
  * OIDC-compatible vendor needs no dedicated implementation.
@@ -10,7 +10,7 @@
  * capability/health contract stays identical on both sides.
  */
 /**
- * Provider types Aether Mailer can describe.
+ * Provider types Aether Identity can describe.
  *
  * `ldap`, `active-directory`, `oauth2` and `custom` are part of the target
  * architecture (issue #46) and are already surfaced in the capability catalog;

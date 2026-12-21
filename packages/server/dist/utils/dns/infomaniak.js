@@ -36,7 +36,7 @@ const toFqdn = (source, zone) => APEX_SOURCES.has(source) ? zone : `${source}.${
 // of the other apex spellings has to normalize to the same thing before it can
 // be matched.
 const normalizeSource = (source) => APEX_SOURCES.has(source) ? "." : source;
-// TXT targets are stored quoted; keep Aether Mailer's view of them unquoted so that
+// TXT targets are stored quoted; keep Aether Identity's view of them unquoted so that
 // editing a record does not stack a new pair of quotes on every save.
 const unquoteTarget = (target) => {
     if (target.length >= 2 && target.startsWith('"') && target.endsWith('"')) {

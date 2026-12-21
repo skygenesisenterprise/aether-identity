@@ -4,7 +4,7 @@ import { networkInterfaces } from "node:os";
  * Resolves the origins Better Auth accepts.
  *
  * Better Auth only reads its `trustedOrigins` option: it does not consume
- * `BETTER_AUTH_TRUSTED_ORIGINS` by itself, even though Aether Mailer documents and
+ * `BETTER_AUTH_TRUSTED_ORIGINS` by itself, even though Aether Identity documents and
  * exports that variable (see `.env.example` and `docker-compose.yml`). The
  * helpers below parse it and merge it with the origins discovered at runtime so
  * a dashboard reached through `localhost`, a LAN address or a public domain can

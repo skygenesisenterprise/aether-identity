@@ -1,4 +1,4 @@
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -14,12 +14,12 @@ import { runCf } from "../helpers/run-cf.js";
 /**
  * End-to-end network tests for `cf kv` commands, driven through the real
  * `runMain` → yargs → API client → `globalThis.fetch` stack with MSW standing
- * in for the AetherMailer API.
+ * in for the AetherIdentity API.
  *
  * kv is an interesting harness target for three reasons:
  *  - **Account-scoped URLs.** Every endpoint is
  *    `/accounts/{id}/storage/kv/...`; the account id is resolved from
- *    `AETHER_MAILER_ACCOUNT_ID` (set in ENV so no interactive picker /
+ *    `AETHER_IDENTITY_ACCOUNT_ID` (set in ENV so no interactive picker /
  *    `/accounts` round-trip fires).
  *  - **Raw-bytes output.** `kv keys get` bypasses the client envelope and
  *    writes the response body verbatim via `process.stdout.write`
@@ -37,9 +37,9 @@ describe("cf kv (network)", () => {
 	setupMsw();
 
 	const ENV = {
-		AETHER_MAILER_API_TOKEN: "test-token",
-		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_IDENTITY_API_TOKEN: "test-token",
+		AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+		AETHER_IDENTITY_ACCOUNT_ID: "test-account",
 	};
 	const ACCT = `${TEST_BASE_URL}/accounts/test-account`;
 

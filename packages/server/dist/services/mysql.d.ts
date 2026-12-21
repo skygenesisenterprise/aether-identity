@@ -14,7 +14,7 @@ export declare const createMysql: (input: z.infer<typeof apiCreateMySql>) => Pro
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -123,7 +123,7 @@ export declare const findMySqlById: (mysqlId: string) => Promise<{
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -192,7 +192,7 @@ export declare const findMySqlById: (mysqlId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -261,7 +261,7 @@ export declare const updateMySqlById: (mysqlId: string, mysqlData: Partial<MySql
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 } | undefined>;
 export declare const findMySqlByBackupId: (backupId: string) => Promise<{
     mysqlId: string;
@@ -298,7 +298,7 @@ export declare const findMySqlByBackupId: (backupId: string) => Promise<{
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 }>;
 export declare const removeMySqlById: (mysqlId: string) => Promise<{
     appName: string;
@@ -313,7 +313,7 @@ export declare const removeMySqlById: (mysqlId: string) => Promise<{
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -422,7 +422,7 @@ export declare const deployMySql: (mysqlId: string, onData?: (data: any) => void
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -491,7 +491,7 @@ export declare const deployMySql: (mysqlId: string, onData?: (data: any) => void
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

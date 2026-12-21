@@ -1,5 +1,5 @@
 import { parse } from "toml";
-export const TEMPLATES_BASE_URL = "https://templates.aether-mailer.com";
+export const TEMPLATES_BASE_URL = "https://templates.aether-identity.com";
 /**
  * Fetches the list of available templates from meta.json
  */

@@ -180,7 +180,7 @@ const createSchema = createInsertSchema(compose, {
         .array(z.object({
         serviceName: z.string(),
         networkIds: z.array(z.string()),
-        detachAetherMailerNetwork: z.boolean(),
+        detachAetherIdentityNetwork: z.boolean(),
     }))
         .optional(),
 });

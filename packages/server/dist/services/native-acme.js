@@ -12,7 +12,7 @@ import { createCertificate, createCertificateFiles, updateCertificate } from "./
 import { challengeAdapter, challengeTarget, cleanupReceipts } from "./dns-challenge.js";
 import { buildTlsVerificationContext } from "./tls-verification.js";
 import { domainTarget, effectiveEmail, nativeRoutes, traefikOwns } from "./tls-plan.js";
-const directory = () => process.env.AETHER_MAILER_ACME_STAGING === "true" ? acme.directory.letsencrypt.staging : acme.directory.letsencrypt.production;
+const directory = () => process.env.AETHER_IDENTITY_ACME_STAGING === "true" ? acme.directory.letsencrypt.staging : acme.directory.letsencrypt.production;
 const hash = (...fields) => createHash("sha256").update(JSON.stringify(fields)).digest("hex");
 const key = (p) => hash(directory(), p.organizationId, p.serverId, p.hostname);
 export const nativeStatus = (p) => checkpoint(`status:${key(p)}`);

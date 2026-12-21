@@ -10,7 +10,7 @@
                     "key encipherment",
                     "server auth"
                 ],
-                "name_whitelist": "^.*\\.aether-mailer.com$"
+                "name_whitelist": "^.*\\.aether-identity.com$"
             }
         }
     }

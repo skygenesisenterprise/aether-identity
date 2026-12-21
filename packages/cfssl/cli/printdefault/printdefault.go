@@ -3,7 +3,7 @@ package printdefaults
 import (
 	"fmt"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
 )
 
 var printDefaultsUsage = `cfssl print-defaults -- print default configurations that can be used as a template

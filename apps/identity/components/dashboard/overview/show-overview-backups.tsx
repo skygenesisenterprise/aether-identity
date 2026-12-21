@@ -1,5 +1,5 @@
-import type { OverviewBackup } from "@aether-mailer/server/services/overview-shared";
-import { getBackupOverviewIcon } from "@aether-mailer/server/services/overview-shared";
+import type { OverviewBackup } from "@aether-identity/server/services/overview-shared";
+import { getBackupOverviewIcon } from "@aether-identity/server/services/overview-shared";
 import {
 	ArrowUpDown,
 	CircuitBoard,

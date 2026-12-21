@@ -1,5 +1,5 @@
 ---
-"@aether-mailer/server": patch
+"@aether-identity/server": patch
 ---
 
 Defer source cleanup during server-to-server transfers until the target

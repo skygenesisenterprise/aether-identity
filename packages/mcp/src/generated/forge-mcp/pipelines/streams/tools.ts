@@ -3,27 +3,27 @@
 
 import { OPERATION, type Tool, encodePath } from "../../_/tool.js";
 import {
-  aether-mailer$$pipelines_ConnectionSchema,
-  aether-mailer$$pipelines_FieldType,
-  aether-mailer$$pipelines_JsonFormat,
-  aether-mailer$$pipelines_ListField,
-  aether-mailer$$pipelines_ParquetFormat,
-  aether-mailer$$pipelines_SourceField,
-  aether-mailer$$pipelines_StructField,
-  aether-mailer$$pipelines_TimestampField,
+  aether-identity$$pipelines_ConnectionSchema,
+  aether-identity$$pipelines_FieldType,
+  aether-identity$$pipelines_JsonFormat,
+  aether-identity$$pipelines_ListField,
+  aether-identity$$pipelines_ParquetFormat,
+  aether-identity$$pipelines_SourceField,
+  aether-identity$$pipelines_StructField,
+  aether-identity$$pipelines_TimestampField,
 } from "../outputs.js";
 import {
-  aether-mailer$$pipelines_ConnectionSchema as aether-mailer$$pipelines_ConnectionSchema$,
-  aether-mailer$$pipelines_FieldType as aether-mailer$$pipelines_FieldType$,
-  aether-mailer$$pipelines_JsonFormat as aether-mailer$$pipelines_JsonFormat$,
-  aether-mailer$$pipelines_ListField as aether-mailer$$pipelines_ListField$,
-  aether-mailer$$pipelines_ParquetFormat as aether-mailer$$pipelines_ParquetFormat$,
-  aether-mailer$$pipelines_SourceField as aether-mailer$$pipelines_SourceField$,
-  aether-mailer$$pipelines_StructField as aether-mailer$$pipelines_StructField$,
-  aether-mailer$$pipelines_TimestampField as aether-mailer$$pipelines_TimestampField$,
+  aether-identity$$pipelines_ConnectionSchema as aether-identity$$pipelines_ConnectionSchema$,
+  aether-identity$$pipelines_FieldType as aether-identity$$pipelines_FieldType$,
+  aether-identity$$pipelines_JsonFormat as aether-identity$$pipelines_JsonFormat$,
+  aether-identity$$pipelines_ListField as aether-identity$$pipelines_ListField$,
+  aether-identity$$pipelines_ParquetFormat as aether-identity$$pipelines_ParquetFormat$,
+  aether-identity$$pipelines_SourceField as aether-identity$$pipelines_SourceField$,
+  aether-identity$$pipelines_StructField as aether-identity$$pipelines_StructField$,
+  aether-identity$$pipelines_TimestampField as aether-identity$$pipelines_TimestampField$,
 } from "../schemas.js";
-import { aether-mailer$$pipelines_Format } from "./outputs.js";
-import { aether-mailer$$pipelines_Format as aether-mailer$$pipelines_Format$ } from "./schemas.js";
+import { aether-identity$$pipelines_Format } from "./outputs.js";
+import { aether-identity$$pipelines_Format as aether-identity$$pipelines_Format$ } from "./schemas.js";
 
 /**
  * The tools of `pipelines.streams`.
@@ -39,7 +39,7 @@ export const tools: readonly Tool[] = [
         "body": {
           "properties": {
             "format": {
-              "$ref": "#/$defs/aether-mailer-pipelines_Format",
+              "$ref": "#/$defs/aether-identity-pipelines_Format",
               "description": "Defines the data format of the events."
             },
             "http": {
@@ -81,7 +81,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema",
+              "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema",
               "description": "Defines the schema of the events in the data stream."
             },
             "worker_binding": {
@@ -124,15 +124,15 @@ export const tools: readonly Tool[] = [
       ],
       additionalProperties: false,
       $defs: {
-        "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema$,
-        "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType$,
-        "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format$,
-        "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat$,
-        "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField$,
-        "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat$,
-        "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField$,
-        "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField$,
-        "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField$,
+        "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema$,
+        "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType$,
+        "aether-identity-pipelines_Format": aether-identity$$pipelines_Format$,
+        "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat$,
+        "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField$,
+        "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat$,
+        "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField$,
+        "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField$,
+        "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField$,
       },
     },
     outputSchema: {
@@ -147,7 +147,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/aether-mailer-pipelines_Format"
+              "$ref": "#/$defs/aether-identity-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -187,7 +187,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -225,15 +225,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-        "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-        "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-        "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-        "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-        "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-        "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-        "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-        "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+        "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+        "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+        "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+        "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+        "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+        "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+        "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+        "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+        "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -273,7 +273,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_Format"
+                    "$ref": "#/$defs/aether-identity-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -313,7 +313,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -354,15 +354,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-          "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-          "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-          "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-          "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-          "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-          "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-          "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-          "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+          "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+          "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+          "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+          "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+          "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+          "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+          "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+          "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+          "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
         },
       },
     },
@@ -497,7 +497,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/aether-mailer-pipelines_Format"
+              "$ref": "#/$defs/aether-identity-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -537,7 +537,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -575,15 +575,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-        "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-        "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-        "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-        "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-        "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-        "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-        "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-        "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+        "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+        "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+        "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+        "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+        "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+        "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+        "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+        "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+        "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -623,7 +623,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_Format"
+                    "$ref": "#/$defs/aether-identity-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -663,7 +663,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -704,15 +704,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-          "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-          "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-          "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-          "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-          "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-          "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-          "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-          "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+          "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+          "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+          "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+          "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+          "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+          "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+          "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+          "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+          "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
         },
       },
     },
@@ -794,7 +794,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "format": {
-                "$ref": "#/$defs/aether-mailer-pipelines_Format"
+                "$ref": "#/$defs/aether-identity-pipelines_Format"
               },
               "http": {
                 "properties": {
@@ -834,7 +834,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "schema": {
-                "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+                "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
               },
               "version": {
                 "type": "integer"
@@ -898,15 +898,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-        "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-        "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-        "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-        "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-        "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-        "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-        "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-        "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+        "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+        "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+        "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+        "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+        "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+        "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+        "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+        "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+        "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -955,7 +955,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "format": {
-                      "$ref": "#/$defs/aether-mailer-pipelines_Format"
+                      "$ref": "#/$defs/aether-identity-pipelines_Format"
                     },
                     "http": {
                       "properties": {
@@ -995,7 +995,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "schema": {
-                      "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+                      "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
                     },
                     "version": {
                       "type": "integer"
@@ -1062,15 +1062,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-          "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-          "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-          "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-          "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-          "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-          "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-          "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-          "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+          "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+          "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+          "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+          "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+          "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+          "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+          "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+          "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+          "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
         },
       },
     },
@@ -1165,7 +1165,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/aether-mailer-pipelines_Format"
+              "$ref": "#/$defs/aether-identity-pipelines_Format"
             },
             "http": {
               "properties": {
@@ -1205,7 +1205,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
             },
             "version": {
               "type": "integer"
@@ -1243,15 +1243,15 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-        "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-        "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-        "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-        "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-        "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-        "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-        "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-        "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+        "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+        "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+        "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+        "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+        "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+        "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+        "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+        "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+        "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
       },
     },
     annotations: {
@@ -1288,7 +1288,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_Format"
+                    "$ref": "#/$defs/aether-identity-pipelines_Format"
                   },
                   "http": {
                     "properties": {
@@ -1328,7 +1328,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/aether-identity-pipelines_ConnectionSchema"
                   },
                   "version": {
                     "type": "integer"
@@ -1369,15 +1369,15 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "aether-mailer-pipelines_ConnectionSchema": aether-mailer$$pipelines_ConnectionSchema,
-          "aether-mailer-pipelines_FieldType": aether-mailer$$pipelines_FieldType,
-          "aether-mailer-pipelines_Format": aether-mailer$$pipelines_Format,
-          "aether-mailer-pipelines_JsonFormat": aether-mailer$$pipelines_JsonFormat,
-          "aether-mailer-pipelines_ListField": aether-mailer$$pipelines_ListField,
-          "aether-mailer-pipelines_ParquetFormat": aether-mailer$$pipelines_ParquetFormat,
-          "aether-mailer-pipelines_SourceField": aether-mailer$$pipelines_SourceField,
-          "aether-mailer-pipelines_StructField": aether-mailer$$pipelines_StructField,
-          "aether-mailer-pipelines_TimestampField": aether-mailer$$pipelines_TimestampField,
+          "aether-identity-pipelines_ConnectionSchema": aether-identity$$pipelines_ConnectionSchema,
+          "aether-identity-pipelines_FieldType": aether-identity$$pipelines_FieldType,
+          "aether-identity-pipelines_Format": aether-identity$$pipelines_Format,
+          "aether-identity-pipelines_JsonFormat": aether-identity$$pipelines_JsonFormat,
+          "aether-identity-pipelines_ListField": aether-identity$$pipelines_ListField,
+          "aether-identity-pipelines_ParquetFormat": aether-identity$$pipelines_ParquetFormat,
+          "aether-identity-pipelines_SourceField": aether-identity$$pipelines_SourceField,
+          "aether-identity-pipelines_StructField": aether-identity$$pipelines_StructField,
+          "aether-identity-pipelines_TimestampField": aether-identity$$pipelines_TimestampField,
         },
       },
     },

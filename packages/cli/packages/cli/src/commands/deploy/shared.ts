@@ -1,19 +1,19 @@
-import { readBuildOutput } from "@aether-mailer/build-output-utils";
+import { readBuildOutput } from "@aether-identity/build-output-utils";
 import {
 	cleanupBuiltImages,
 	configureOpenAPIForContainerPull,
 	initContainersSharedContext,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import {
 	deploy,
 	versionsUpload,
 	initDeployHelpersContext,
-} from "@aether-mailer/deploy-helpers";
+} from "@aether-identity/deploy-helpers";
 import {
-	getAetherMailerApiBaseUrl,
-	getAetherMailerComplianceRegion,
+	getAetherIdentityApiBaseUrl,
+	getAetherIdentityComplianceRegion,
 	getDockerPath,
-} from "@aether-mailer/workers-utils";
+} from "@aether-identity/workers-utils";
 import { resolveBuildOutputAuth } from "../../lib/build-output-auth.js";
 import {
 	buildOutputWorkerOption,
@@ -30,7 +30,7 @@ import {
 	createDeployProps,
 	createVersionsUploadProps,
 } from "../../lib/deploy-input.js";
-import { withAetherMailerDotEnv } from "../../lib/dotenv.js";
+import { withAetherIdentityDotEnv } from "../../lib/dotenv.js";
 import { log } from "../../lib/ui/log.js";
 import { runBuild } from "../build/index.js";
 import { createContainerDeployConfig } from "./containers.js";
@@ -108,7 +108,7 @@ export async function runUpload(argv: UploadArgs, ctx: UploadCommand) {
 		log.message("");
 	}
 
-	return withAetherMailerDotEnv(argv, () => uploadBuildOutput(argv, ctx));
+	return withAetherIdentityDotEnv(argv, () => uploadBuildOutput(argv, ctx));
 }
 
 async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
@@ -142,7 +142,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 	);
 	const buildResult = assembleBuildResult(worker, parsedWorker.builtConfig);
 
-	const complianceRegion = getAetherMailerComplianceRegion(wranglerConfig);
+	const complianceRegion = getAetherIdentityComplianceRegion(wranglerConfig);
 	const { authToken, accountId } = await resolveBuildOutputAuth({
 		accountId: rootConfig.accountId,
 		complianceRegion,
@@ -161,7 +161,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 		configureOpenAPIForContainerPull(
 			accountId,
 			authToken,
-			getAetherMailerApiBaseUrl(wranglerConfig)
+			getAetherIdentityApiBaseUrl(wranglerConfig)
 		);
 	}
 	const containerDeployConfig = createContainerDeployConfig(
@@ -204,7 +204,7 @@ async function uploadBuildOutput(argv: UploadArgs, ctx: UploadCommand) {
 				workersDevConfigAssignment: (value) => `workersDev: ${value}`,
 				previewUrlsConfigFieldName: "previewUrls",
 				previewUrlsConfigAssignment: (value) => `previewUrls: ${value}`,
-				configFileName: "aether-mailer.config.ts",
+				configFileName: "aether-identity.config.ts",
 				observabilityTargetPercentageField: "targetInstancePercentage",
 				observabilityTargetCountField: "targetInstanceCount",
 				syncWorkersSite: undefined,

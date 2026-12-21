@@ -1,6 +1,6 @@
-import { db } from "@aether-mailer/server/db";
-import type { AuditAction, AuditResourceType } from "@aether-mailer/server/db/schema";
-import { auditLog } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import type { AuditAction, AuditResourceType } from "@aether-identity/server/db/schema";
+import { auditLog } from "@aether-identity/server/db/schema";
 import { and, asc, desc, eq, gte, ilike, lte, or } from "drizzle-orm";
 
 export type { AuditAction, AuditResourceType };

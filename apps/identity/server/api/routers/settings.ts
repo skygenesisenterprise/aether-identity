@@ -17,7 +17,7 @@ import {
 	getConfiguredProduct,
 	getDockerDiskUsage,
 	getLogCleanupStatus,
-	getAetherMailerImageTag,
+	getAetherIdentityImageTag,
 	getRemoteDocker,
 	getServerIpCandidates,
 	getUpdateData,
@@ -27,7 +27,7 @@ import {
 	isExternalJobsEnabled,
 	isManagedCloud,
 	isUpdateInstallable,
-	AETHER_MAILER_IMAGE,
+	AETHER_IDENTITY_IMAGE,
 	normalizeVersion,
 	parseRawConfig,
 	paths,
@@ -56,14 +56,14 @@ import {
 	writeMainConfig,
 	writeTraefikConfigInPath,
 	writeTraefikSetup,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { checkPermission } from "@aether-mailer/server/services/permission";
+} from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
+import { checkPermission } from "@aether-identity/server/services/permission";
 import {
 	isValidIpAddress,
 	sortIpCandidates,
-} from "@aether-mailer/server/utils/ip-address";
-import { generateOpenApiDocument } from "@aether-mailer/trpc-openapi";
+} from "@aether-identity/server/utils/ip-address";
+import { generateOpenApiDocument } from "@aether-identity/trpc-openapi";
 import { TRPCError } from "@trpc/server";
 import { eq, sql } from "drizzle-orm";
 import { scheduledJobs, scheduleJob } from "node-schedule";
@@ -165,11 +165,11 @@ export const settingsRouter = createTRPCRouter({
 		if (IS_CLOUD) {
 			return true;
 		}
-		await reloadDockerResource("aether-mailer", undefined, packageInfo.version);
+		await reloadDockerResource("aether-identity", undefined, packageInfo.version);
 		await audit(ctx, {
 			action: "reload",
 			resourceType: "settings",
-			resourceName: "aether-mailer",
+			resourceName: "aether-identity",
 		});
 		return true;
 	}),
@@ -189,7 +189,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(apiServerSchema)
 		.mutation(async ({ input, ctx }) => {
 			// Run in background so the request returns immediately; avoids proxy timeouts.
-			void reloadDockerResource("aether-mailer-traefik", input?.serverId).catch(
+			void reloadDockerResource("aether-identity-traefik", input?.serverId).catch(
 				(err) => {
 					console.error("reloadTraefik background:", err);
 				},
@@ -197,16 +197,16 @@ export const settingsRouter = createTRPCRouter({
 			await audit(ctx, {
 				action: "reload",
 				resourceType: "settings",
-				resourceName: "aether-mailer-traefik",
+				resourceName: "aether-identity-traefik",
 			});
 			return true;
 		}),
 	toggleDashboard: adminProcedure
 		.input(apiEnableDashboard)
 		.mutation(async ({ input, ctx }) => {
-			const ports = await readPorts("aether-mailer-traefik", input.serverId);
+			const ports = await readPorts("aether-identity-traefik", input.serverId);
 			const env = await readEnvironmentVariables(
-				"aether-mailer-traefik",
+				"aether-identity-traefik",
 				input.serverId,
 			);
 			const preparedEnv = prepareEnvironmentVariables(env);
@@ -389,8 +389,8 @@ export const settingsRouter = createTRPCRouter({
 				updateLetsEncryptEmail(input.letsEncryptEmail);
 			}
 
-			// Register the control-plane hostname in the organization's AetherMailer
-			// Internal DNS so names like `console.aether-mailer.lan` resolve inside the
+			// Register the control-plane hostname in the organization's AetherIdentity
+			// Internal DNS so names like `console.aether-identity.lan` resolve inside the
 			// LAN, the same way application domains do.
 			const organizationId = ctx.session?.activeOrganizationId;
 			const internalDns =
@@ -607,7 +607,7 @@ export const settingsRouter = createTRPCRouter({
 		if (IS_CLOUD) {
 			return true;
 		}
-		const traefikConfig = readConfig("aether-mailer");
+		const traefikConfig = readConfig("aether-identity");
 		return traefikConfig;
 	}),
 	updateWebServerTraefikConfig: adminProcedure
@@ -616,7 +616,7 @@ export const settingsRouter = createTRPCRouter({
 			if (IS_CLOUD) {
 				return true;
 			}
-			writeConfig("aether-mailer", input.traefikConfig);
+			writeConfig("aether-identity", input.traefikConfig);
 			await audit(ctx, {
 				action: "update",
 				resourceType: "settings",
@@ -689,24 +689,24 @@ export const settingsRouter = createTRPCRouter({
 			"update",
 			"--force",
 			"--image",
-			`${AETHER_MAILER_IMAGE}:${data.latestVersion}`,
-			"aether-mailer",
+			`${AETHER_IDENTITY_IMAGE}:${data.latestVersion}`,
+			"aether-identity",
 		]);
 		await audit(ctx, {
 			action: "update",
 			resourceType: "settings",
-			resourceName: "aether-mailer-version",
+			resourceName: "aether-identity-version",
 		});
 
 		return true;
 	}),
 
-	getAetherMailerVersion: protectedProcedure.query(() => {
+	getAetherIdentityVersion: protectedProcedure.query(() => {
 		// The UI shows a clean version (`1.0.1`), not the raw package/tag value.
 		return normalizeVersion(packageInfo.version) ?? packageInfo.version;
 	}),
 	getReleaseTag: protectedProcedure.query(() => {
-		return getAetherMailerImageTag();
+		return getAetherIdentityImageTag();
 	}),
 	readDirectories: protectedProcedure
 		.input(apiServerSchema)
@@ -909,14 +909,14 @@ export const settingsRouter = createTRPCRouter({
 				}
 				try {
 					const container = await docker
-						.getContainer("aether-mailer-traefik")
+						.getContainer("aether-identity-traefik")
 						.inspect();
 					if (container.State?.Running) {
 						status = "running";
 						version = container.Config?.Image ?? null;
 					}
 				} catch {
-					const service = await docker.getService("aether-mailer-traefik").inspect();
+					const service = await docker.getService("aether-identity-traefik").inspect();
 					const replicas = service.Spec?.Mode?.Replicated?.Replicas;
 					const tasks = await docker.listTasks({
 						filters: { service: [service.ID], desiredState: ["running"] },
@@ -1088,8 +1088,8 @@ export const settingsRouter = createTRPCRouter({
 			});
 
 			openApiDocument.info = {
-				title: "AetherMailer API",
-				description: "Endpoints for aether-mailer",
+				title: "AetherIdentity API",
+				description: "Endpoints for aether-identity",
 				version: packageInfo.version,
 			};
 
@@ -1119,7 +1119,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
 			const envVars = await readEnvironmentVariables(
-				"aether-mailer-traefik",
+				"aether-identity-traefik",
 				input?.serverId,
 			);
 			return envVars;
@@ -1129,7 +1129,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(z.object({ env: z.string(), serverId: z.string().optional() }))
 		.mutation(async ({ input, ctx }) => {
 			const envs = prepareEnvironmentVariables(input.env);
-			const ports = await readPorts("aether-mailer-traefik", input?.serverId);
+			const ports = await readPorts("aether-identity-traefik", input?.serverId);
 
 			// Run in background so the request returns immediately; client polls /api/health.
 			void writeTraefikSetup({
@@ -1149,7 +1149,7 @@ export const settingsRouter = createTRPCRouter({
 	haveTraefikDashboardPortEnabled: adminProcedure
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
-			const ports = await readPorts("aether-mailer-traefik", input?.serverId);
+			const ports = await readPorts("aether-identity-traefik", input?.serverId);
 			return ports.some((port) => port.targetPort === 8080);
 		}),
 
@@ -1253,7 +1253,7 @@ export const settingsRouter = createTRPCRouter({
 			if (input.enable) {
 				const config = {
 					accessLog: {
-						filePath: "/etc/aether-mailer/traefik/dynamic/access.log",
+						filePath: "/etc/aether-identity/traefik/dynamic/access.log",
 						format: "json",
 						bufferingSize: 100,
 					},
@@ -1398,7 +1398,7 @@ export const settingsRouter = createTRPCRouter({
 					});
 				}
 				const env = await readEnvironmentVariables(
-					"aether-mailer-traefik",
+					"aether-identity-traefik",
 					input?.serverId,
 				);
 
@@ -1447,7 +1447,7 @@ export const settingsRouter = createTRPCRouter({
 	getTraefikPorts: adminProcedure
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
-			const ports = await readPorts("aether-mailer-traefik", input?.serverId);
+			const ports = await readPorts("aether-identity-traefik", input?.serverId);
 			return ports;
 		}),
 	updateLogCleanup: protectedProcedure
@@ -1478,11 +1478,11 @@ export const settingsRouter = createTRPCRouter({
 		return getLogCleanupStatus();
 	}),
 
-	getAetherMailerCloudIps: adminProcedure.query(async () => {
+	getAetherIdentityCloudIps: adminProcedure.query(async () => {
 		if (!IS_CLOUD) {
 			return [];
 		}
-		const ips = process.env.AETHER_MAILER_CLOUD_IPS?.split(",");
+		const ips = process.env.AETHER_IDENTITY_CLOUD_IPS?.split(",");
 		return ips;
 	}),
 });

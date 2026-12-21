@@ -1,27 +1,27 @@
 ---
 title: "Cluster"
-description: "Add and remove Swarm workers and managers. Generated from the `aether-mailer` command surface."
+description: "Add and remove Swarm workers and managers. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Add and remove Swarm workers and managers.
 
-`aether-mailer cluster` exposes **4 commands**. They map one-to-one onto the `cluster.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity cluster` exposes **4 commands**. They map one-to-one onto the `cluster.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer cluster --help` to list these commands in your terminal, or
-	`aether-mailer cluster <command> --help` for a single command.
+	Run `aether-identity cluster --help` to list these commands in your terminal, or
+	`aether-identity cluster <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer cluster add-manager`
+### `aether-identity cluster add-manager`
 
 Calls `GET /api/trpc/cluster.addManager`.
 
 ```bash
-aether-mailer cluster add-manager [options]
+aether-identity cluster add-manager [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer cluster add-manager [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer cluster add-worker`
+### `aether-identity cluster add-worker`
 
 Calls `GET /api/trpc/cluster.addWorker`.
 
 ```bash
-aether-mailer cluster add-worker [options]
+aether-identity cluster add-worker [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer cluster add-worker [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer cluster get-nodes`
+### `aether-identity cluster get-nodes`
 
 Calls `GET /api/trpc/cluster.getNodes`.
 
 ```bash
-aether-mailer cluster get-nodes [options]
+aether-identity cluster get-nodes [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer cluster get-nodes [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer cluster remove-worker`
+### `aether-identity cluster remove-worker`
 
 Calls `POST /api/trpc/cluster.removeWorker`.
 
 ```bash
-aether-mailer cluster remove-worker --nodeId <value> [options]
+aether-identity cluster remove-worker --nodeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

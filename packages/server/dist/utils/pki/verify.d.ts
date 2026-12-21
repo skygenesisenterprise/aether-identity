@@ -1,7 +1,7 @@
 import forge from "node-forge";
 import { type InstanceCertificateInfo, type InstanceIdentityDocument, type InstanceIdentityStatus } from "./types.js";
 /**
- * Extracts the Aether Mailer identity document from an instance certificate. Throws
+ * Extracts the Aether Identity identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export declare const parseIdentityDocument: (certificate: forge.pki.Certificate) => InstanceIdentityDocument;

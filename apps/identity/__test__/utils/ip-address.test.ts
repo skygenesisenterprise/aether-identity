@@ -4,7 +4,7 @@ import {
 	isLocalIpScope,
 	isValidIpAddress,
 	sortIpCandidates,
-} from "@aether-mailer/server/utils/ip-address";
+} from "@aether-identity/server/utils/ip-address";
 import { describe, expect, it } from "vitest";
 
 describe("isValidIpAddress", () => {
@@ -25,7 +25,7 @@ describe("isValidIpAddress", () => {
 
 	it.each([
 		"",
-		"aether-mailer.example.com",
+		"aether-identity.example.com",
 		"192.168.1.",
 		"999.1.1.1",
 		"localhost",

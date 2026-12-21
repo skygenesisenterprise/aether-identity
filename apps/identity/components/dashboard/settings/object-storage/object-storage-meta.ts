@@ -17,11 +17,11 @@ export const objectStorageCategoryLabels: Record<string, string> = {
 
 export const objectStorageCategoryDescriptions: Record<string, string> = {
 	external:
-		"Managed S3-compatible services such as AWS S3, AetherMailer R2 or Scaleway.",
+		"Managed S3-compatible services such as AWS S3, AetherIdentity R2 or Scaleway.",
 	"self-hosted":
 		"S3-compatible storage you run yourself, like MinIO, RustFS or Ceph.",
 	internal:
-		"aether-mailer's own object storage, with no external dependency or credentials.",
+		"aether-identity's own object storage, with no external dependency or credentials.",
 };
 
 export const objectStorageHealthLabels: Record<string, string> = {
@@ -37,7 +37,7 @@ export const objectStorageHealthLabels: Record<string, string> = {
  */
 export const objectStorageProviderLabels: Record<string, string> = {
 	aws: "Amazon Web Services (S3)",
-	"aether-mailer-r2": "AetherMailer R2",
+	"aether-identity-r2": "AetherIdentity R2",
 	scaleway: "Scaleway Object Storage",
 	wasabi: "Wasabi Object Storage",
 	digitalocean: "DigitalOcean Spaces",
@@ -52,7 +52,7 @@ export const objectStorageProviderLabels: Record<string, string> = {
 	seaweedfs: "SeaweedFS",
 	garage: "Garage",
 	"s3-compatible": "Any S3-compatible endpoint",
-	"aether-mailer-internal": "aether-mailer Internal Storage",
+	"aether-identity-internal": "aether-identity Internal Storage",
 };
 
 export const objectStorageProviderLabel = (providerType: string) =>

@@ -1,14 +1,14 @@
-import { validateRequest } from "@aether-mailer/server/lib/auth";
+import { validateRequest } from "@aether-identity/server/lib/auth";
 import {
 	findOnboardingOrganizationById,
 	findUserOrganizationMembership,
 	readOnboardingStatus,
-} from "@aether-mailer/server/services/onboarding";
+} from "@aether-identity/server/services/onboarding";
 import {
 	CREATE_ACCOUNT_PATH,
 	LOGIN_PATH,
 	resolveWorkspaceAccess,
-} from "@aether-mailer/server/services/onboarding-paths";
+} from "@aether-identity/server/services/onboarding-paths";
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 
 export interface OrganizationPageProps {

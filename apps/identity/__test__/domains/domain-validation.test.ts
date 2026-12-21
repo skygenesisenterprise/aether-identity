@@ -2,7 +2,7 @@ import os from "node:os";
 import {
 	getServerIpCandidates,
 	validateDomain,
-} from "@aether-mailer/server/services/domain";
+} from "@aether-identity/server/services/domain";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -21,19 +21,19 @@ vi.mock("node:dns", () => ({
 	},
 }));
 
-vi.mock("@aether-mailer/server/utils/process/execAsync", () => ({
+vi.mock("@aether-identity/server/utils/process/execAsync", () => ({
 	execAsyncRemote: mocks.execAsyncRemote,
 }));
 
-vi.mock("@aether-mailer/server/services/server", () => ({
+vi.mock("@aether-identity/server/services/server", () => ({
 	findServerById: mocks.findServerById,
 }));
 
-vi.mock("@aether-mailer/server/services/web-server-settings", () => ({
+vi.mock("@aether-identity/server/services/web-server-settings", () => ({
 	getWebServerSettings: mocks.getWebServerSettings,
 }));
 
-vi.mock("@aether-mailer/server/wss/utils", () => ({
+vi.mock("@aether-identity/server/wss/utils", () => ({
 	getPublicIpWithFallback: mocks.getPublicIpWithFallback,
 }));
 
@@ -67,7 +67,7 @@ describe("getServerIpCandidates", () => {
 		);
 	});
 
-	it("includes every address assigned to the local AetherMailer host", async () => {
+	it("includes every address assigned to the local AetherIdentity host", async () => {
 		mocks.getWebServerSettings.mockResolvedValue({
 			serverIp: "10.0.0.10",
 		});
@@ -158,7 +158,7 @@ describe("validateDomain", () => {
 			reason: expect.stringContaining("local DNS"),
 		});
 		await expect(
-			validateDomain("gitlab.aether-mailer.local"),
+			validateDomain("gitlab.aether-identity.local"),
 		).resolves.toMatchObject({
 			isValid: true,
 			skipped: true,

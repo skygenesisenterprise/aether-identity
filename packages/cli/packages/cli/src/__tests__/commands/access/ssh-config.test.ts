@@ -1,20 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
+import { runAetherIdentityd } from "../../../commands/aether-identityd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-identityd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runAetherMailerd: vi.fn(),
+	runAetherIdentityd: vi.fn(),
 }));
 
 describe("cf access ssh-config", () => {
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
-		vi.mocked(runAetherMailerd).mockReset();
-		vi.mocked(runAetherMailerd).mockResolvedValue(0);
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", undefined);
+		vi.mocked(runAetherIdentityd).mockReset();
+		vi.mocked(runAetherIdentityd).mockResolvedValue(0);
 	});
 
-	it("prints an SSH configuration through aether-mailerd", async () => {
+	it("prints an SSH configuration through aether-identityd", async () => {
 		const result = await runCf([
 			"access",
 			"ssh-config",
@@ -23,7 +23,7 @@ describe("cf access ssh-config", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"ssh-config",
 			"--hostname",
@@ -35,7 +35,7 @@ describe("cf access ssh-config", () => {
 		const result = await runCf(["access", "ssh-config", "--short-lived-cert"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"ssh-config",
 			"--short-lived-cert",
@@ -43,18 +43,18 @@ describe("cf access ssh-config", () => {
 	});
 
 	it("rejects FedRAMP before generating an incompatible configuration", async () => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", "fedramp_high");
 
 		await expect(runCf(["access", "ssh-config"])).rejects.toThrow(
-			"cf access ssh-config does not support FedRAMP because aether-mailerd does not include --fedramp in its generated SSH configuration."
+			"cf access ssh-config does not support FedRAMP because aether-identityd does not include --fedramp in its generated SSH configuration."
 		);
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 
-	it("rejects local mode before starting aether-mailerd", async () => {
+	it("rejects local mode before starting aether-identityd", async () => {
 		await expect(runCf(["access", "ssh-config", "--local"])).rejects.toThrow(
 			"--local is not supported by cf access ssh-config."
 		);
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 });

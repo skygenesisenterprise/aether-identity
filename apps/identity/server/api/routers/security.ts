@@ -3,8 +3,8 @@ import {
 	deleteSecurityById,
 	findSecurityById,
 	updateSecurityById,
-} from "@aether-mailer/server";
-import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
+} from "@aether-identity/server";
+import { checkServicePermissionAndAccess } from "@aether-identity/server/services/permission";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";
 import {

@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import type { GameServer } from "@aether-mailer/server/db/schema";
-import type { GameTemplate } from "@aether-mailer/server/game-templates";
+import { paths } from "@aether-identity/server/constants";
+import type { GameServer } from "@aether-identity/server/db/schema";
+import type { GameTemplate } from "@aether-identity/server/game-templates";
 import { quote } from "shell-quote";
 
 export interface GameServerPortMapping {
@@ -74,7 +74,7 @@ export const getGameServerDeployCommand = ({
 		"--restart",
 		"unless-stopped",
 		"--label",
-		`aether-mailer.game-server=${gameServer.gameServerId}`,
+		`aether-identity.game-server=${gameServer.gameServerId}`,
 		"--env-file",
 		envPath,
 		"--volume",

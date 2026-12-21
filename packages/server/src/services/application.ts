@@ -1,38 +1,38 @@
-import { docker } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
+import { docker } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateApplication,
 	applications,
 	buildAppName,
-} from "@aether-mailer/server/db/schema";
-import { getAdvancedStats } from "@aether-mailer/server/monitoring/utils";
+} from "@aether-identity/server/db/schema";
+import { getAdvancedStats } from "@aether-identity/server/monitoring/utils";
 import {
 	getBuildCommand,
 	mechanizeDockerContainer,
-} from "@aether-mailer/server/utils/builders";
-import { sendBuildErrorNotifications } from "@aether-mailer/server/utils/notifications/build-error";
-import { sendBuildSuccessNotifications } from "@aether-mailer/server/utils/notifications/build-success";
+} from "@aether-identity/server/utils/builders";
+import { sendBuildErrorNotifications } from "@aether-identity/server/utils/notifications/build-error";
+import { sendBuildSuccessNotifications } from "@aether-identity/server/utils/notifications/build-success";
 import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
-import { cloneBitbucketRepository } from "@aether-mailer/server/utils/providers/bitbucket";
-import { buildRemoteDocker } from "@aether-mailer/server/utils/providers/docker";
+} from "@aether-identity/server/utils/process/execAsync";
+import { cloneBitbucketRepository } from "@aether-identity/server/utils/providers/bitbucket";
+import { buildRemoteDocker } from "@aether-identity/server/utils/providers/docker";
 import {
 	cloneGitRepository,
 	getGitCommitInfo,
-} from "@aether-mailer/server/utils/providers/git";
-import { cloneGiteaRepository } from "@aether-mailer/server/utils/providers/gitea";
-import { cloneGithubRepository } from "@aether-mailer/server/utils/providers/github";
-import { cloneGitlabRepository } from "@aether-mailer/server/utils/providers/gitlab";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
-import { createTraefikConfig } from "@aether-mailer/server/utils/traefik/application";
+} from "@aether-identity/server/utils/providers/git";
+import { cloneGiteaRepository } from "@aether-identity/server/utils/providers/gitea";
+import { cloneGithubRepository } from "@aether-identity/server/utils/providers/github";
+import { cloneGitlabRepository } from "@aether-identity/server/utils/providers/gitlab";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
+import { createTraefikConfig } from "@aether-identity/server/utils/traefik/application";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
-import { getAetherMailerUrl } from "./admin";
+import { getAetherIdentityUrl } from "./admin";
 import {
 	createDeployment,
 	createDeploymentPreview,
@@ -194,7 +194,7 @@ export const updateApplicationStatus = async (
 };
 
 /**
- * Aether Mailer Cloud: assign and provision the generated *.aether-mailer.app hostname
+ * Aether Identity: assign and provision the generated *.aether-identity.app hostname
  * once a deployment is live. Imported lazily because `cloud-domain` imports
  * this module; the cycle stays safe, and domain provisioning must never turn a
  * successful deployment into a failure (the ledger records the error instead).
@@ -239,7 +239,7 @@ export const deployApplication = async ({
 		serverId: serverId,
 	};
 
-	const buildLink = `${await getAetherMailerUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
+	const buildLink = `${await getAetherIdentityUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
 	const deployment = deploymentId
 		? await findDeploymentById(deploymentId)
 		: await createDeployment({
@@ -358,7 +358,7 @@ export const rebuildApplication = async ({
 }) => {
 	const application = await findApplicationById(applicationId);
 	const serverId = application.buildServerId || application.serverId;
-	const buildLink = `${await getAetherMailerUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
+	const buildLink = `${await getAetherIdentityUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
 
 	const deployment = await createDeployment({
 		applicationId: applicationId,
@@ -477,12 +477,12 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${buildingComment}`,
+			body: `### Aether Identity Preview Deployment\n\n${buildingComment}`,
 		});
 		application.appName = previewDeployment.appName;
-		application.env = `${application.previewEnv}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildArgs = `${application.previewBuildArgs}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildSecrets = `${application.previewBuildSecrets}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.env = `${application.previewEnv}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildArgs = `${application.previewBuildArgs}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildSecrets = `${application.previewBuildSecrets}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
 		application.rollbackActive = false;
 		application.buildRegistry = null;
 		application.rollbackRegistry = null;
@@ -512,7 +512,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${successComment}`,
+			body: `### Aether Identity Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -522,7 +522,7 @@ export const deployPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${comment}`,
+			body: `### Aether Identity Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -594,14 +594,14 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${buildingComment}`,
+			body: `### Aether Identity Preview Deployment\n\n${buildingComment}`,
 		});
 
 		// Set application properties for preview deployment
 		application.appName = previewDeployment.appName;
-		application.env = `${application.previewEnv}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildArgs = `${application.previewBuildArgs}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildSecrets = `${application.previewBuildSecrets}\nAETHER_MAILER_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.env = `${application.previewEnv}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildArgs = `${application.previewBuildArgs}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildSecrets = `${application.previewBuildSecrets}\nAETHER_IDENTITY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
 		application.rollbackActive = false;
 		application.buildRegistry = null;
 		application.rollbackRegistry = null;
@@ -626,7 +626,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${successComment}`,
+			body: `### Aether Identity Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -653,7 +653,7 @@ export const rebuildPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Aether Mailer Preview Deployment\n\n${comment}`,
+			body: `### Aether Identity Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -666,7 +666,7 @@ export const rebuildPreviewApplication = async ({
 };
 
 export const getApplicationStats = async (appName: string) => {
-	if (appName === "aether-mailer") {
+	if (appName === "aether-identity") {
 		return await getAdvancedStats(appName);
 	}
 	const filter = {

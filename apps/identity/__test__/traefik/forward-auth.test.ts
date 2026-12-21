@@ -1,4 +1,4 @@
-import type { ApplicationNested, Domain } from "@aether-mailer/server";
+import type { ApplicationNested, Domain } from "@aether-identity/server";
 import {
 	buildForwardAuthEnv,
 	createRouterConfig,
@@ -6,7 +6,7 @@ import {
 	deriveCookieSecret,
 	forwardAuthCallbackUrl,
 	forwardAuthMiddlewareName,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import { beforeAll, describe, expect, test } from "vitest";
 
 const app = {

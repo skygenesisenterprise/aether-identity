@@ -3,9 +3,9 @@
 
 import { OPERATION, type Tool, encodePath } from "../_/tool.js";
 import {
-  aether-mailer$$pipelines_PipelineEdge,
-  aether-mailer$$pipelines_PipelineGraph,
-  aether-mailer$$pipelines_PipelineNode,
+  aether-identity$$pipelines_PipelineEdge,
+  aether-identity$$pipelines_PipelineGraph,
+  aether-identity$$pipelines_PipelineNode,
 } from "./outputs.js";
 
 /**
@@ -742,7 +742,7 @@ export const tools: readonly Tool[] = [
         "result": {
           "properties": {
             "graph": {
-              "$ref": "#/$defs/aether-mailer-pipelines_PipelineGraph"
+              "$ref": "#/$defs/aether-identity-pipelines_PipelineGraph"
             },
             "tables": {
               "additionalProperties": {
@@ -786,9 +786,9 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "aether-mailer-pipelines_PipelineEdge": aether-mailer$$pipelines_PipelineEdge,
-        "aether-mailer-pipelines_PipelineGraph": aether-mailer$$pipelines_PipelineGraph,
-        "aether-mailer-pipelines_PipelineNode": aether-mailer$$pipelines_PipelineNode,
+        "aether-identity-pipelines_PipelineEdge": aether-identity$$pipelines_PipelineEdge,
+        "aether-identity-pipelines_PipelineGraph": aether-identity$$pipelines_PipelineGraph,
+        "aether-identity-pipelines_PipelineNode": aether-identity$$pipelines_PipelineNode,
       },
     },
     annotations: {
@@ -821,7 +821,7 @@ export const tools: readonly Tool[] = [
               "result": {
                 "properties": {
                   "graph": {
-                    "$ref": "#/$defs/aether-mailer-pipelines_PipelineGraph"
+                    "$ref": "#/$defs/aether-identity-pipelines_PipelineGraph"
                   },
                   "tables": {
                     "additionalProperties": {
@@ -973,9 +973,9 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "aether-mailer-pipelines_PipelineEdge": aether-mailer$$pipelines_PipelineEdge,
-          "aether-mailer-pipelines_PipelineGraph": aether-mailer$$pipelines_PipelineGraph,
-          "aether-mailer-pipelines_PipelineNode": aether-mailer$$pipelines_PipelineNode,
+          "aether-identity-pipelines_PipelineEdge": aether-identity$$pipelines_PipelineEdge,
+          "aether-identity-pipelines_PipelineGraph": aether-identity$$pipelines_PipelineGraph,
+          "aether-identity-pipelines_PipelineNode": aether-identity$$pipelines_PipelineNode,
         },
       },
     },

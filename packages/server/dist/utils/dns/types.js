@@ -65,7 +65,7 @@ export const dnsProviderCategory = {
     coredns: "self-hosted",
     unbound: "self-hosted",
     custom: "managed",
-    "aether-mailer-internal": "internal",
+    "aether-identity-internal": "internal",
 };
 export const DNS_REQUEST_TIMEOUT_MS = 15_000;
 export const dnsFetch = async (url, init = {}) => {

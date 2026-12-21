@@ -4,7 +4,7 @@
  * The Traffic Manager keeps three concerns apart, because they answer different
  * questions and come from different collectors:
  *
- * - **Web properties** (`webProperties`): the domains Aether Mailer watches, grouped
+ * - **Web properties** (`webProperties`): the domains Aether Identity watches, grouped
  *   by the platform (website, docs, app, api, ...) they belong to.
  * - **Collection sources** (`trafficSources`): where the numbers come from. A
  *   property may be observed by a reverse proxy (Traefik access logs) and/or by
@@ -39,7 +39,7 @@ export declare const trafficStatusClass: import("drizzle-orm/pg-core").PgEnum<["
 export declare const trafficDeviceType: import("drizzle-orm/pg-core").PgEnum<["desktop", "mobile", "tablet", "unknown"]>;
 /**
  * A watched domain, attached to a platform label. Several domains may share a
- * platform (`aether-mailer.com`, `www.aether-mailer.com`), and several platforms may live in
+ * platform (`aether-identity.com`, `www.aether-identity.com`), and several platforms may live in
  * the same organization.
  */
 export declare const webProperties: import("drizzle-orm/pg-core").PgTableWithColumns<{

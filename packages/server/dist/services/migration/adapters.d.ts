@@ -17,7 +17,7 @@ export declare function buildInventoryFromDockerMetadata(args: {
 export declare class DokploySourceAdapter implements MigrationSourceAdapter {
     private input?;
     readonly product: "dokploy";
-    readonly direction: "dokploy-to-aether-mailer";
+    readonly direction: "dokploy-to-aether-identity";
     constructor(input?: {
         containers?: DockerMetadataInput[];
         networks?: string[];
@@ -27,9 +27,9 @@ export declare class DokploySourceAdapter implements MigrationSourceAdapter {
     detect(): Promise<DetectedInstallation>;
     inventory(detected: DetectedInstallation): Promise<MigrationInventory>;
 }
-export declare class AetherMailerDestinationAdapter implements MigrationDestinationAdapter {
-    readonly product: "aether-mailer";
-    readonly direction: "dokploy-to-aether-mailer";
+export declare class AetherIdentityDestinationAdapter implements MigrationDestinationAdapter {
+    readonly product: "aether-identity";
+    readonly direction: "dokploy-to-aether-identity";
     capabilities(): CapabilityMatrix;
     verifyDestination(): Promise<{
         ok: boolean;
@@ -38,9 +38,9 @@ export declare class AetherMailerDestinationAdapter implements MigrationDestinat
     preview(inventory: MigrationInventory, compatibility: CompatibilityReport): Promise<MigrationPlan>;
     compatibility(inventory: MigrationInventory): CompatibilityReport;
 }
-export declare class AetherMailerSourceAdapter implements MigrationSourceAdapter {
-    readonly product: "aether-mailer";
-    readonly direction: "aether-mailer-to-dokploy";
+export declare class AetherIdentitySourceAdapter implements MigrationSourceAdapter {
+    readonly product: "aether-identity";
+    readonly direction: "aether-identity-to-dokploy";
     capabilities(): CapabilityMatrix;
     detect(): Promise<DetectedInstallation>;
     inventory(detected: DetectedInstallation): Promise<MigrationInventory>;
@@ -48,7 +48,7 @@ export declare class AetherMailerSourceAdapter implements MigrationSourceAdapter
 export declare class DokployDestinationAdapter implements MigrationDestinationAdapter {
     private targetVersion?;
     readonly product: "dokploy";
-    readonly direction: "aether-mailer-to-dokploy";
+    readonly direction: "aether-identity-to-dokploy";
     constructor(targetVersion?: string | undefined);
     capabilities(): CapabilityMatrix;
     verifyDestination(): Promise<{

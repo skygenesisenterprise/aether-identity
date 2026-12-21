@@ -3,11 +3,11 @@ import {
 	isAllowedObservabilityLabelKey,
 	isFreshSample,
 	toObservabilityLabels,
-} from "@aether-mailer/server/services/observability/types";
+} from "@aether-identity/server/services/observability/types";
 import {
 	ObservabilityBackendError,
 	validateObservabilityBackendUrl,
-} from "@aether-mailer/server/services/observability/backend-validation";
+} from "@aether-identity/server/services/observability/backend-validation";
 
 describe("observability labels", () => {
 	it("maps resource refs to mastered label keys only", () => {
@@ -19,15 +19,15 @@ describe("observability labels", () => {
 				serviceType: "application",
 			}),
 		).toEqual({
-			aetherMailerOrg_id: "org_1",
-			aetherMailerServer_id: "srv_1",
-			aetherMailerService_id: "svc_1",
-			aetherMailerService_type: "application",
+			aetherIdentityOrg_id: "org_1",
+			aetherIdentityServer_id: "srv_1",
+			aetherIdentityService_id: "svc_1",
+			aetherIdentityService_type: "application",
 		});
 	});
 
 	it("rejects secret and unbounded label keys", () => {
-		expect(isAllowedObservabilityLabelKey("aetherMailerServer_id")).toBe(true);
+		expect(isAllowedObservabilityLabelKey("aetherIdentityServer_id")).toBe(true);
 		expect(isAllowedObservabilityLabelKey("token")).toBe(false);
 		expect(isAllowedObservabilityLabelKey("password")).toBe(false);
 		expect(isAllowedObservabilityLabelKey("user_agent")).toBe(false);

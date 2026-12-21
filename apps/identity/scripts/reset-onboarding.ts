@@ -1,6 +1,6 @@
-import { findUserById, updateUser } from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { member, projects, server, user } from "@aether-mailer/server/db/schema";
+import { findUserById, updateUser } from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
+import { member, projects, server, user } from "@aether-identity/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

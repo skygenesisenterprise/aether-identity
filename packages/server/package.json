@@ -1,9 +1,9 @@
 {
-  "name": "@aether-mailer/server",
+  "name": "@aether-identity/server",
   "version": "1.4.5",
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/aether-mailer.git",
+    "url": "https://github.com/skygenesisenterprise/aether-identity.git",
     "directory": "packages/server"
   },
   "main": "./dist/index.js",

@@ -1,4 +1,4 @@
-import { execAsync } from "@aether-mailer/server";
+import { execAsync } from "@aether-identity/server";
 
 /** Returns if the current operating system is Windows Subsystem for Linux (WSL). */
 export const isWSL = async () => {

@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique AetherMailer account ID.",
+              "description": "Unique AetherIdentity account ID.",
               "type": "string"
             },
             "test_id": {
@@ -116,8 +116,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "AetherMailer DEX Write",
-          "AetherMailer DEX Read",
+          "AetherIdentity DEX Write",
+          "AetherIdentity DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

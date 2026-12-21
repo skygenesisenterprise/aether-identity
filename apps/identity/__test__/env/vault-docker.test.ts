@@ -7,7 +7,7 @@ const ping = vi.fn();
 const listSecrets = vi.fn();
 const listConfigs = vi.fn();
 
-vi.mock("@aether-mailer/server/constants", () => ({
+vi.mock("@aether-identity/server/constants", () => ({
 	docker: {
 		ping: (...args: unknown[]) => ping(...args),
 		listSecrets: (...args: unknown[]) => listSecrets(...args),
@@ -15,7 +15,7 @@ vi.mock("@aether-mailer/server/constants", () => ({
 	},
 }));
 
-import { dockerClient } from "@aether-mailer/server/utils/vault/docker";
+import { dockerClient } from "@aether-identity/server/utils/vault/docker";
 
 let mountPath: string;
 
@@ -25,7 +25,7 @@ beforeEach(async () => {
 	ping.mockReset().mockResolvedValue("OK");
 	listSecrets.mockReset().mockResolvedValue([]);
 	listConfigs.mockReset().mockResolvedValue([]);
-	mountPath = await mkdtemp(join(tmpdir(), "aether-mailer-docker-vault-"));
+	mountPath = await mkdtemp(join(tmpdir(), "aether-identity-docker-vault-"));
 });
 
 afterEach(async () => {

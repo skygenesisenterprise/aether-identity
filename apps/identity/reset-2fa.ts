@@ -1,12 +1,12 @@
-import { findOwner } from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+import { findOwner } from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
 import {
 	securityKey,
 	securityKeyBackupCode,
 	securityKeyLoginRequest,
 	twoFactor,
 	user,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

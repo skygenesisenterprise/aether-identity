@@ -1,27 +1,27 @@
 ---
 title: "Gitea"
-description: "Gitea connections, plus branch and repository lookups. Generated from the `aether-mailer` command surface."
+description: "Gitea connections, plus branch and repository lookups. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Gitea connections, plus branch and repository lookups.
 
-`aether-mailer gitea` exposes **8 commands**. They map one-to-one onto the `gitea.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity gitea` exposes **8 commands**. They map one-to-one onto the `gitea.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer gitea --help` to list these commands in your terminal, or
-	`aether-mailer gitea <command> --help` for a single command.
+	Run `aether-identity gitea --help` to list these commands in your terminal, or
+	`aether-identity gitea <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer gitea create`
+### `aether-identity gitea create`
 
 Calls `POST /api/trpc/gitea.create`.
 
 ```bash
-aether-mailer gitea create --giteaUrl <value> --name <value> [options]
+aether-identity gitea create --giteaUrl <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -43,12 +43,12 @@ aether-mailer gitea create --giteaUrl <value> --name <value> [options]
 | `--organizationName <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea get-gitea-branches`
+### `aether-identity gitea get-gitea-branches`
 
 Calls `GET /api/trpc/gitea.getGiteaBranches`.
 
 ```bash
-aether-mailer gitea get-gitea-branches --owner <value> --repositoryName <value> [options]
+aether-identity gitea get-gitea-branches --owner <value> --repositoryName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -58,12 +58,12 @@ aether-mailer gitea get-gitea-branches --owner <value> --repositoryName <value> 
 | `--giteaId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea get-gitea-repositories`
+### `aether-identity gitea get-gitea-repositories`
 
 Calls `GET /api/trpc/gitea.getGiteaRepositories`.
 
 ```bash
-aether-mailer gitea get-gitea-repositories --giteaId <value> [options]
+aether-identity gitea get-gitea-repositories --giteaId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -71,12 +71,12 @@ aether-mailer gitea get-gitea-repositories --giteaId <value> [options]
 | `--giteaId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea get-gitea-url`
+### `aether-identity gitea get-gitea-url`
 
 Calls `GET /api/trpc/gitea.getGiteaUrl`.
 
 ```bash
-aether-mailer gitea get-gitea-url --giteaId <value> [options]
+aether-identity gitea get-gitea-url --giteaId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -84,24 +84,24 @@ aether-mailer gitea get-gitea-url --giteaId <value> [options]
 | `--giteaId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea gitea-providers`
+### `aether-identity gitea gitea-providers`
 
 Calls `GET /api/trpc/gitea.giteaProviders`.
 
 ```bash
-aether-mailer gitea gitea-providers [options]
+aether-identity gitea gitea-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea one`
+### `aether-identity gitea one`
 
 Calls `GET /api/trpc/gitea.one`.
 
 ```bash
-aether-mailer gitea one --giteaId <value> [options]
+aether-identity gitea one --giteaId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -109,12 +109,12 @@ aether-mailer gitea one --giteaId <value> [options]
 | `--giteaId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea test-connection`
+### `aether-identity gitea test-connection`
 
 Calls `POST /api/trpc/gitea.testConnection`.
 
 ```bash
-aether-mailer gitea test-connection [options]
+aether-identity gitea test-connection [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -123,12 +123,12 @@ aether-mailer gitea test-connection [options]
 | `--organizationName <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer gitea update`
+### `aether-identity gitea update`
 
 Calls `POST /api/trpc/gitea.update`.
 
 ```bash
-aether-mailer gitea update --giteaId <value> --giteaUrl <value> --gitProviderId <value> --name <value> [options]
+aether-identity gitea update --giteaId <value> --giteaUrl <value> --gitProviderId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

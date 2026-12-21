@@ -1,6 +1,6 @@
-# Aether Mailer Documentation (New)
+# Aether Identity Documentation (New)
 
-This is a fresh Fumadocs project with the complete Aether Mailer documentation migrated from the old docs project.
+This is a fresh Fumadocs project with the complete Aether Identity documentation migrated from the old docs project.
 
 ## Features
 

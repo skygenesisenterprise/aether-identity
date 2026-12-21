@@ -22,7 +22,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("notification-email", {
 			type: "string",
 			description:
-				'The email address to send health status notifications to. This field is now deprecated in favor of AetherMailer Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted.',
+				'The email address to send health status notifications to. This field is now deprecated in favor of AetherIdentity Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted.',
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -55,7 +55,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf user load-balancers pools edit pools pools",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

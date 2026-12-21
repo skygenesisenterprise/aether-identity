@@ -1,43 +1,43 @@
 #!/bin/bash
 # ---------------------------------------------------------------------------
-# Aether Mailer Linux installer — Dokploy-style guided flow, Aether Mailer topology.
+# Aether Identity Linux installer — Dokploy-style guided flow, Aether Identity topology.
 #
 # The presentation layer (steps, log file, spinners, clean `curl | sh` output)
-# follows the upstream Dokploy installer. The runtime contract stays Aether Mailer's:
-#   aether-mailer-postgres  PostgreSQL 16-alpine, private overlay network
-#   aether-mailer-redis     Redis 7-alpine, private overlay network
-#   aether-mailer-traefik   Edge proxy (80, 443 and the 8080 dashboard)
-#   aether-mailer           client role, host port ${AETHER_MAILER_PORT:-3000}
-#   aether-mailer-api       api role, host port ${AETHER_MAILER_API_PORT:-4000} and DNS 53
+# follows the upstream Dokploy installer. The runtime contract stays Aether Identity's:
+#   aether-identity-postgres  PostgreSQL 16-alpine, private overlay network
+#   aether-identity-redis     Redis 7-alpine, private overlay network
+#   aether-identity-traefik   Edge proxy (80, 443 and the 8080 dashboard)
+#   aether-identity           client role, host port ${AETHER_IDENTITY_PORT:-3000}
+#   aether-identity-api       api role, host port ${AETHER_IDENTITY_API_PORT:-4000} and DNS 53
 #
-# Both application roles run the SAME image; AETHER_MAILER_ROLE selects api/client.
+# Both application roles run the SAME image; AETHER_IDENTITY_ROLE selects api/client.
 # docker-compose.yml is the source of truth this script mirrors, and `update`
 # is the explicit path that preserves data.
 #
 # This file doubles as a library: entrypoint.sh sources it with
-# AETHER_MAILER_SOURCE_ONLY=1 and calls bootstrap_identity(). Keep the identity
+# AETHER_IDENTITY_SOURCE_ONLY=1 and calls bootstrap_identity(). Keep the identity
 # helpers independent from the installer state below. The body stays POSIX sh
-# so `curl -fsSL https://aether-mailer.com/install.sh | sh` works on Debian/Ubuntu.
+# so `curl -fsSL https://aether-identity.com/install.sh | sh` works on Debian/Ubuntu.
 # ---------------------------------------------------------------------------
 
 # Toolchain versions.
 DOCKER_VERSION="28.5.2"
-TRAEFIK_IMAGE="${AETHER_MAILER_TRAEFIK_IMAGE:-traefik:v${TRAEFIK_VERSION:-3.6.25}}"
-AETHER_MAILER_IMAGE="${AETHER_MAILER_IMAGE:-${AETHER_MAILER_REGISTRY:-ghcr.io/skygenesisenterprise}/aether-mailer}"
+TRAEFIK_IMAGE="${AETHER_IDENTITY_TRAEFIK_IMAGE:-traefik:v${TRAEFIK_VERSION:-3.6.25}}"
+AETHER_IDENTITY_IMAGE="${AETHER_IDENTITY_IMAGE:-${AETHER_IDENTITY_REGISTRY:-ghcr.io/skygenesisenterprise}/aether-identity}"
 # Support images used by the Swarm services. Declared here so every image can
 # be pulled BEFORE any service or container is created.
-POSTGRES_IMAGE="${AETHER_MAILER_POSTGRES_IMAGE:-postgres:16-alpine}"
-REDIS_IMAGE="${AETHER_MAILER_REDIS_IMAGE:-redis:7-alpine}"
+POSTGRES_IMAGE="${AETHER_IDENTITY_POSTGRES_IMAGE:-postgres:16-alpine}"
+REDIS_IMAGE="${AETHER_IDENTITY_REDIS_IMAGE:-redis:7-alpine}"
 
 # Host ports, kept in sync with docker-compose.yml.
-AETHER_MAILER_APP_PORT="${AETHER_MAILER_PORT:-3000}"
-AETHER_MAILER_API_PORT_VALUE="${AETHER_MAILER_API_PORT:-4000}"
+AETHER_IDENTITY_APP_PORT="${AETHER_IDENTITY_PORT:-3000}"
+AETHER_IDENTITY_API_PORT_VALUE="${AETHER_IDENTITY_API_PORT:-4000}"
 # The API publishes its internal DNS listener on this host port (container
 # port 53). Debian/Ubuntu hosts commonly run systemd-resolved's stub listener
 # on 127.0.0.53:53; resolve_dns_host_port() detects that conflict and switches
-# to AETHER_MAILER_DNS_FALLBACK_PORT before the preflight check.
-AETHER_MAILER_DNS_HOST_PORT="${AETHER_MAILER_DNS_HOST_PORT:-53}"
-AETHER_MAILER_DNS_FALLBACK_PORT="${AETHER_MAILER_DNS_FALLBACK_PORT:-5353}"
+# to AETHER_IDENTITY_DNS_FALLBACK_PORT before the preflight check.
+AETHER_IDENTITY_DNS_HOST_PORT="${AETHER_IDENTITY_DNS_HOST_PORT:-53}"
+AETHER_IDENTITY_DNS_FALLBACK_PORT="${AETHER_IDENTITY_DNS_FALLBACK_PORT:-5353}"
 TRAEFIK_HTTP_PORT="${TRAEFIK_HTTP_PORT:-80}"
 TRAEFIK_HTTPS_PORT="${TRAEFIK_HTTPS_PORT:-443}"
 TRAEFIK_DASHBOARD_PORT="${TRAEFIK_DASHBOARD_PORT:-8080}"
@@ -45,21 +45,21 @@ TRAEFIK_DASHBOARD_PORT="${TRAEFIK_DASHBOARD_PORT:-8080}"
 
 # Installation modes. `--self` (default) is free and autonomous: a local trust
 # anchor and instance identity are generated on this host. `--cloud` and
-# `--console` require a Aether Mailer-signed entitlement and fail closed without a
+# `--console` require a Aether Identity-signed entitlement and fail closed without a
 # verifiable one. A local flag is not a security boundary.
-# Resolution: AETHER_MAILER_PRODUCT > AETHER_MAILER_FLAVOR > IS_CLOUD > self.
-AETHER_MAILER_VERSION="${AETHER_MAILER_VERSION:-}"
-AETHER_MAILER_PRODUCT="${AETHER_MAILER_PRODUCT:-}"
-if [ -z "$AETHER_MAILER_PRODUCT" ]; then
-    case "${AETHER_MAILER_FLAVOR:-}" in
-        self | selfhosted) AETHER_MAILER_PRODUCT="self" ;;
-        cloud) AETHER_MAILER_PRODUCT="cloud" ;;
-        console) AETHER_MAILER_PRODUCT="console" ;;
+# Resolution: AETHER_IDENTITY_PRODUCT > AETHER_IDENTITY_FLAVOR > IS_CLOUD > self.
+AETHER_IDENTITY_VERSION="${AETHER_IDENTITY_VERSION:-}"
+AETHER_IDENTITY_PRODUCT="${AETHER_IDENTITY_PRODUCT:-}"
+if [ -z "$AETHER_IDENTITY_PRODUCT" ]; then
+    case "${AETHER_IDENTITY_FLAVOR:-}" in
+        self | selfhosted) AETHER_IDENTITY_PRODUCT="self" ;;
+        cloud) AETHER_IDENTITY_PRODUCT="cloud" ;;
+        console) AETHER_IDENTITY_PRODUCT="console" ;;
         *)
             if [ "${IS_CLOUD:-false}" = "true" ]; then
-                AETHER_MAILER_PRODUCT="cloud"
+                AETHER_IDENTITY_PRODUCT="cloud"
             else
-                AETHER_MAILER_PRODUCT="self"
+                AETHER_IDENTITY_PRODUCT="self"
             fi
             ;;
     esac
@@ -69,12 +69,12 @@ FORCE_IDENTITY=0
 ACTION="install"
 # Tri-state: "" = migrate automatically when Dokploy is detected,
 # "1" = --migrate, "-1" = --fresh (never touch Dokploy).
-MIGRATION_REQUESTED="${AETHER_MAILER_MIGRATION:-}"
-DRY_RUN="${AETHER_MAILER_DRY_RUN:-0}"
-ASSUME_YES="${AETHER_MAILER_ASSUME_YES:-0}"
-OUTPUT_JSON="${AETHER_MAILER_OUTPUT_JSON:-0}"
-REINSTALL="${AETHER_MAILER_REINSTALL:-0}"
-SWARM_OWNED_BY_AETHER_MAILER=0
+MIGRATION_REQUESTED="${AETHER_IDENTITY_MIGRATION:-}"
+DRY_RUN="${AETHER_IDENTITY_DRY_RUN:-0}"
+ASSUME_YES="${AETHER_IDENTITY_ASSUME_YES:-0}"
+OUTPUT_JSON="${AETHER_IDENTITY_OUTPUT_JSON:-0}"
+REINSTALL="${AETHER_IDENTITY_REINSTALL:-0}"
+SWARM_OWNED_BY_AETHER_IDENTITY=0
 
 case "$REINSTALL" in
     1 | true | yes | reinstall | clean | reset) REINSTALL=1 ;;
@@ -86,14 +86,14 @@ case "$MIGRATION_REQUESTED" in
     *) MIGRATION_REQUESTED="" ;;
 esac
 
-# AETHER_MAILER_SOURCE_ONLY=1 turns this script into a library: no argument parsing,
+# AETHER_IDENTITY_SOURCE_ONLY=1 turns this script into a library: no argument parsing,
 # no log file, no mutation. The container entrypoint uses that mode.
-if [ "${AETHER_MAILER_SOURCE_ONLY:-0}" != "1" ]; then
+if [ "${AETHER_IDENTITY_SOURCE_ONLY:-0}" != "1" ]; then
     while [ $# -gt 0 ]; do
         case "$1" in
-            --self) AETHER_MAILER_PRODUCT="self" ;;
-            --cloud) AETHER_MAILER_PRODUCT="cloud" ;;
-            --console) AETHER_MAILER_PRODUCT="console" ;;
+            --self) AETHER_IDENTITY_PRODUCT="self" ;;
+            --cloud) AETHER_IDENTITY_PRODUCT="cloud" ;;
+            --console) AETHER_IDENTITY_PRODUCT="console" ;;
             --force-identity) FORCE_IDENTITY=1 ;;
             --migrate | --migration) MIGRATION_REQUESTED="1" ;;
             --fresh | --no-migration) MIGRATION_REQUESTED="-1" ;;
@@ -104,9 +104,9 @@ if [ "${AETHER_MAILER_SOURCE_ONLY:-0}" != "1" ]; then
                     echo "Error: --version requires a release tag (e.g. v1.2.2)." >&2
                     exit 1
                 }
-                AETHER_MAILER_VERSION="$1"
+                AETHER_IDENTITY_VERSION="$1"
                 ;;
-            --version=*) AETHER_MAILER_VERSION="${1#*=}" ;;
+            --version=*) AETHER_IDENTITY_VERSION="${1#*=}" ;;
             --reinstall | --clean | --reset) REINSTALL=1 ;;
             -y | --yes) ASSUME_YES=1 ;;
             --json) OUTPUT_JSON=1 ;;
@@ -116,27 +116,27 @@ if [ "${AETHER_MAILER_SOURCE_ONLY:-0}" != "1" ]; then
 Usage: install.sh [--self|--cloud|--console] [--force-identity] [options] [update]
 
 Installation options:
-  --self|--cloud|--console   Select the Aether Mailer product to install.
+  --self|--cloud|--console   Select the Aether Identity product to install.
   --version TAG              Install a specific image tag (default: latest, as in
                              docker-compose.yml).
   --force-identity           Regenerate the local instance identity and PKI.
-  --reinstall                Purge previous Aether Mailer resources and install from
+  --reinstall                Purge previous Aether Identity resources and install from
                              scratch (aliases: --clean, --reset).
 
 Topology (mirrors docker-compose.yml, deployed with Docker Swarm):
-  aether-mailer-postgres           PostgreSQL 16-alpine, private network, named volume.
-  aether-mailer-redis              Redis 7-alpine, private network, named volume.
-  aether-mailer-traefik            Edge proxy, host ports 80/443 and dashboard 8080.
-  aether-mailer                    Client role (PORT=3000), published on 3000.
-  aether-mailer-api                API role (PORT=4000), published on 4000 and DNS 53.
-  Both application roles use the SAME image; AETHER_MAILER_ROLE selects the role.
+  aether-identity-postgres           PostgreSQL 16-alpine, private network, named volume.
+  aether-identity-redis              Redis 7-alpine, private network, named volume.
+  aether-identity-traefik            Edge proxy, host ports 80/443 and dashboard 8080.
+  aether-identity                    Client role (PORT=3000), published on 3000.
+  aether-identity-api                API role (PORT=4000), published on 4000 and DNS 53.
+  Both application roles use the SAME image; AETHER_IDENTITY_ROLE selects the role.
 
 Platforms:
   This script is the Linux installer (native Linux or WSL).
   Windows Server 2022/2025/2026 uses the standalone install.ps1 instead.
 
 Migration options:
-  --migrate                  Perform the Dokploy -> Aether Mailer migration (the default
+  --migrate                  Perform the Dokploy -> Aether Identity migration (the default
                              whenever Dokploy is detected).
   --fresh                    Force a fresh installation even if Dokploy is present;
                              Dokploy is never modified.
@@ -146,27 +146,27 @@ Migration options:
   --json                     Emit the detection result as JSON and exit.
 
 Environment:
-  AETHER_MAILER_MIGRATION          Same as --migrate (1) or --fresh (0).
-  AETHER_MAILER_VERSION            Image tag to install/update (default: latest).
-  AETHER_MAILER_PORT               Client host port (default 3000).
-  AETHER_MAILER_API_PORT           API host port (default 4000).
-  AETHER_MAILER_DNS_HOST_PORT      DNS host port (default 53). When systemd-resolved's
+  AETHER_IDENTITY_MIGRATION          Same as --migrate (1) or --fresh (0).
+  AETHER_IDENTITY_VERSION            Image tag to install/update (default: latest).
+  AETHER_IDENTITY_PORT               Client host port (default 3000).
+  AETHER_IDENTITY_API_PORT           API host port (default 4000).
+  AETHER_IDENTITY_DNS_HOST_PORT      DNS host port (default 53). When systemd-resolved's
                              stub listener holds it, the installer switches to
-                             AETHER_MAILER_DNS_FALLBACK_PORT automatically.
-  AETHER_MAILER_DNS_FALLBACK_PORT  Alternative DNS host port (default 5353).
+                             AETHER_IDENTITY_DNS_FALLBACK_PORT automatically.
+  AETHER_IDENTITY_DNS_FALLBACK_PORT  Alternative DNS host port (default 5353).
   TRAEFIK_HTTP_PORT          Traefik HTTP host port (default 80).
   TRAEFIK_HTTPS_PORT         Traefik HTTPS host port (default 443).
   TRAEFIK_DASHBOARD_PORT     Traefik dashboard host port (default 8080).
-  AETHER_MAILER_API_READY_TIMEOUT  API migration/startup wait (default 300s).
-  AETHER_MAILER_CONFIG_MODE        Permissions for the config dir (default 700; 750 when
-                             AETHER_MAILER_CONFIG_GROUP is set).
-  AETHER_MAILER_CONFIG_GROUP       Group granted access to the config dir (optional).
-  AETHER_MAILER_DOKPLOY_AUTH_SECRET  Dokploy's BETTER_AUTH_SECRET, to supply it explicitly
+  AETHER_IDENTITY_API_READY_TIMEOUT  API migration/startup wait (default 300s).
+  AETHER_IDENTITY_CONFIG_MODE        Permissions for the config dir (default 700; 750 when
+                             AETHER_IDENTITY_CONFIG_GROUP is set).
+  AETHER_IDENTITY_CONFIG_GROUP       Group granted access to the config dir (optional).
+  AETHER_IDENTITY_DOKPLOY_AUTH_SECRET  Dokploy's BETTER_AUTH_SECRET, to supply it explicitly
                              when it cannot be read from the running container.
 
 Safety:
   An active Docker Swarm that this installer did not create is never left or
-  modified. Resources created by a previous Aether Mailer install are purged
+  modified. Resources created by a previous Aether Identity install are purged
   automatically before a fresh install; use 'update' to preserve data.
 USAGE
                 exit 0
@@ -179,10 +179,10 @@ USAGE
     done
 fi
 
-case "$AETHER_MAILER_PRODUCT" in
+case "$AETHER_IDENTITY_PRODUCT" in
     self | cloud | console) ;;
     *)
-        echo "Error: unknown product '$AETHER_MAILER_PRODUCT' (expected self, cloud or console)" >&2
+        echo "Error: unknown product '$AETHER_IDENTITY_PRODUCT' (expected self, cloud or console)" >&2
         exit 1
         ;;
 esac
@@ -190,21 +190,21 @@ esac
 # Cloud and Console share the cloud runtime behaviour, so keep IS_CLOUD in sync
 # with the product. Exported so the value also reaches the app when install.sh is
 # sourced by the container entrypoint.
-if [ "$AETHER_MAILER_PRODUCT" != "self" ]; then
+if [ "$AETHER_IDENTITY_PRODUCT" != "self" ]; then
     export IS_CLOUD=true
 fi
 
-AETHER_MAILER_CONFIG_DIR="${AETHER_MAILER_CONFIG_PATH:-/etc/aether-mailer}"
-INSTANCE_IDENTITY_DIR="$AETHER_MAILER_CONFIG_DIR/identity"
-INSTANCE_VALIDITY_DAYS="${AETHER_MAILER_INSTANCE_VALIDITY_DAYS:-825}"
-CA_VALIDITY_DAYS="${AETHER_MAILER_CA_VALIDITY_DAYS:-3650}"
+AETHER_IDENTITY_CONFIG_DIR="${AETHER_IDENTITY_CONFIG_PATH:-/etc/aether-identity}"
+INSTANCE_IDENTITY_DIR="$AETHER_IDENTITY_CONFIG_DIR/identity"
+INSTANCE_VALIDITY_DAYS="${AETHER_IDENTITY_INSTANCE_VALIDITY_DAYS:-825}"
+CA_VALIDITY_DAYS="${AETHER_IDENTITY_CA_VALIDITY_DAYS:-3650}"
 
 # The config directory holds private keys: 0700 root-owned by default, 0750
-# with AETHER_MAILER_CONFIG_GROUP, never world-readable.
-AETHER_MAILER_CONFIG_GROUP="${AETHER_MAILER_CONFIG_GROUP:-}"
-if [ -n "${AETHER_MAILER_CONFIG_MODE:-}" ]; then
-    CONFIG_DIR_MODE="$AETHER_MAILER_CONFIG_MODE"
-elif [ -n "$AETHER_MAILER_CONFIG_GROUP" ]; then
+# with AETHER_IDENTITY_CONFIG_GROUP, never world-readable.
+AETHER_IDENTITY_CONFIG_GROUP="${AETHER_IDENTITY_CONFIG_GROUP:-}"
+if [ -n "${AETHER_IDENTITY_CONFIG_MODE:-}" ]; then
+    CONFIG_DIR_MODE="$AETHER_IDENTITY_CONFIG_MODE"
+elif [ -n "$AETHER_IDENTITY_CONFIG_GROUP" ]; then
     CONFIG_DIR_MODE="750"
 else
     CONFIG_DIR_MODE="700"
@@ -218,31 +218,31 @@ POSTGRES_PASSWORD=""
 REDIS_PASSWORD=""
 REDIS_URL_VALUE=""
 AUTH_SECRET=""
-AETHER_MAILER_API_READY_TIMEOUT="${AETHER_MAILER_API_READY_TIMEOUT:-300}"
-AETHER_MAILER_INSTALLED=0
+AETHER_IDENTITY_API_READY_TIMEOUT="${AETHER_IDENTITY_API_READY_TIMEOUT:-300}"
+AETHER_IDENTITY_INSTALLED=0
 SWARM_STATE=""
 
 # Edition signals stay aligned with docker-compose.yml. Console keeps cloud
 # runtime behaviour but remains a distinct product value.
-case "$AETHER_MAILER_PRODUCT" in
+case "$AETHER_IDENTITY_PRODUCT" in
     self)
-        AETHER_MAILER_FLAVOR="selfhosted"
+        AETHER_IDENTITY_FLAVOR="selfhosted"
         export IS_CLOUD=false
         ;;
     cloud)
-        AETHER_MAILER_FLAVOR="cloud"
+        AETHER_IDENTITY_FLAVOR="cloud"
         export IS_CLOUD=true
         ;;
     console)
-        AETHER_MAILER_FLAVOR="console"
+        AETHER_IDENTITY_FLAVOR="console"
         export IS_CLOUD=true
         ;;
 esac
-export AETHER_MAILER_PRODUCT AETHER_MAILER_FLAVOR
+export AETHER_IDENTITY_PRODUCT AETHER_IDENTITY_FLAVOR
 
 # Released copies are pinned by .github/workflows/docker-publish.yml. The
 # canonical script defaults to `latest`, exactly like docker-compose.yml.
-# __AETHER_MAILER_RELEASE_PIN__
+# __AETHER_IDENTITY_RELEASE_PIN__
 
 # ---------------------------------------------------------------------------
 # Guided output (from the upstream Dokploy installer).
@@ -298,9 +298,9 @@ RUN_START=$(date +%s)
 setup_log() {
     [ "$PRETTY" = 1 ] || return 0
     if [ -d /var/log ] && [ -w /var/log ]; then
-        LOG_FILE=/var/log/aether-mailer-install.log
+        LOG_FILE=/var/log/aether-identity-install.log
     else
-        LOG_FILE=$(mktemp /tmp/aether-mailer-install.XXXXXX 2>/dev/null) || LOG_FILE=""
+        LOG_FILE=$(mktemp /tmp/aether-identity-install.XXXXXX 2>/dev/null) || LOG_FILE=""
     fi
     if [ -z "$LOG_FILE" ] || ! touch "$LOG_FILE" 2>/dev/null; then
         LOG_FILE=""
@@ -493,7 +493,7 @@ with_log_stderr() {
 
 print_header() {
     [ "$PRETTY" = 1 ] || return 0
-    printf '\n  %sAether Mailer%s %s\n' "$BOLD" "$NC" "$1"
+    printf '\n  %sAether Identity%s %s\n' "$BOLD" "$NC" "$1"
     printf '  %sFull output: %s%s\n\n' "$DIM" "$LOG_FILE" "$NC"
 }
 
@@ -515,7 +515,7 @@ docker_version() {
 resolve_version() {
     VERSION_TAG=$(with_log_stderr detect_version)
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
-    if [ -n "${AETHER_MAILER_VERSION:-}" ]; then
+    if [ -n "${AETHER_IDENTITY_VERSION:-}" ]; then
         ok "$VERSION_TAG"
     elif [ "$VERSION_TAG" = "latest" ]; then
         warn "latest (docker-compose.yml default)"
@@ -603,15 +603,15 @@ base64url_decode() {
     printf '%s' "$data" | base64 -d
 }
 
-# Verifies the compact token `aether-mailer-entitlement-v1.<payload>.<signature>`
-# against Aether Mailer's public key with openssl. Enables offline verification.
+# Verifies the compact token `aether-identity-entitlement-v1.<payload>.<signature>`
+# against Aether Identity's public key with openssl. Enables offline verification.
 verify_entitlement_token() {
     local token="$1"
-    local public_key="${AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE:-$INSTANCE_IDENTITY_DIR/entitlement-ca.pub}"
+    local public_key="${AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE:-$INSTANCE_IDENTITY_DIR/entitlement-ca.pub}"
 
     if [ ! -f "$public_key" ]; then
-        echo "Error: Aether Mailer entitlement public key not found at $public_key" >&2
-        echo "Set AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE to the Aether Mailer signing public key." >&2
+        echo "Error: Aether Identity entitlement public key not found at $public_key" >&2
+        echo "Set AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE to the Aether Identity signing public key." >&2
         return 1
     fi
 
@@ -620,7 +620,7 @@ verify_entitlement_token() {
     local payload="${rest%%.*}"
     local signature="${rest#*.}"
 
-    if [ "$prefix" != "aether-mailer-entitlement-v1" ]; then
+    if [ "$prefix" != "aether-identity-entitlement-v1" ]; then
         echo "Error: unknown entitlement token version '$prefix'" >&2
         return 1
     fi
@@ -652,7 +652,7 @@ verify_entitlement_token() {
 }
 
 # Bootstraps the local instance identity: key pair, local trust anchor and a
-# signed instance certificate. No network access and no Aether Mailer account needed.
+# signed instance certificate. No network access and no Aether Identity account needed.
 bootstrap_instance_identity() {
     local dir="$INSTANCE_IDENTITY_DIR"
 
@@ -697,7 +697,7 @@ bootstrap_instance_identity() {
         chmod 600 "$dir/ca.key"
 
         openssl req -x509 -new -key "$dir/ca.key" -sha256 -days "$CA_VALIDITY_DAYS" \
-            -subj "/O=Aether Mailer/CN=Aether Mailer Local Instance Root CA" \
+            -subj "/O=Aether Identity/CN=Aether Identity Local Instance Root CA" \
             -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
             -addext "keyUsage=critical,keyCertSign,cRLSign" \
             -out "$dir/ca.crt" >/dev/null 2>&1 || {
@@ -707,7 +707,7 @@ bootstrap_instance_identity() {
         chmod 644 "$dir/ca.crt"
 
         openssl req -new -key "$dir/instance.key" \
-            -subj "/O=Aether Mailer/CN=aether-mailer-instance-$instance_id" \
+            -subj "/O=Aether Identity/CN=aether-identity-instance-$instance_id" \
             -out "$dir/instance.csr" >/dev/null 2>&1
 
         local extfile
@@ -742,24 +742,24 @@ EXT
 {
   "version": 1,
   "instanceId": "$instance_id",
-  "product": "$AETHER_MAILER_PRODUCT",
-  "capabilities": $(capabilities_for_product "$AETHER_MAILER_PRODUCT"),
+  "product": "$AETHER_IDENTITY_PRODUCT",
+  "capabilities": $(capabilities_for_product "$AETHER_IDENTITY_PRODUCT"),
   "subjectKeyFingerprint": "$key_fingerprint",
   "createdAt": "$created_at"
 }
 JSON
         chmod 644 "$dir/identity.json"
-        echo "Instance identity created for product '$AETHER_MAILER_PRODUCT' at $dir"
+        echo "Instance identity created for product '$AETHER_IDENTITY_PRODUCT' at $dir"
     fi
 }
 
 # Development-only escape hatch: lets a protected product (cloud/console) run
-# without a Aether Mailer-signed entitlement on a local dev machine. It is never a
+# without a Aether Identity-signed entitlement on a local dev machine. It is never a
 # production downgrade: the check is ignored whenever NODE_ENV=production, so a
 # leaked environment variable cannot unlock a real host. Opt in explicitly with
-# AETHER_MAILER_ALLOW_UNLICENSED_DEV=1; the dev Compose service sets it automatically.
+# AETHER_IDENTITY_ALLOW_UNLICENSED_DEV=1; the dev Compose service sets it automatically.
 allow_unlicensed_dev() {
-    case "${AETHER_MAILER_ALLOW_UNLICENSED_DEV:-}" in
+    case "${AETHER_IDENTITY_ALLOW_UNLICENSED_DEV:-}" in
         1 | true | yes) ;;
         *) return 1 ;;
     esac
@@ -770,19 +770,19 @@ allow_unlicensed_dev() {
 # Persists and verifies the signed entitlement required by protected products.
 bootstrap_entitlement() {
     if allow_unlicensed_dev; then
-        echo "Warning: running product '$AETHER_MAILER_PRODUCT' without a signed entitlement (development only)." >&2
+        echo "Warning: running product '$AETHER_IDENTITY_PRODUCT' without a signed entitlement (development only)." >&2
         return 0
     fi
 
-    local token="${AETHER_MAILER_ENTITLEMENT:-}"
+    local token="${AETHER_IDENTITY_ENTITLEMENT:-}"
 
-    if [ -z "$token" ] && [ -n "${AETHER_MAILER_ENTITLEMENT_FILE:-}" ]; then
-        token="$(cat "$AETHER_MAILER_ENTITLEMENT_FILE" 2>/dev/null)"
+    if [ -z "$token" ] && [ -n "${AETHER_IDENTITY_ENTITLEMENT_FILE:-}" ]; then
+        token="$(cat "$AETHER_IDENTITY_ENTITLEMENT_FILE" 2>/dev/null)"
     fi
 
     if [ -z "$token" ]; then
-        echo "Error: product '$AETHER_MAILER_PRODUCT' requires a signed entitlement." >&2
-        echo "Provide AETHER_MAILER_ENTITLEMENT (token) or AETHER_MAILER_ENTITLEMENT_FILE." >&2
+        echo "Error: product '$AETHER_IDENTITY_PRODUCT' requires a signed entitlement." >&2
+        echo "Provide AETHER_IDENTITY_ENTITLEMENT (token) or AETHER_IDENTITY_ENTITLEMENT_FILE." >&2
         exit 1
     fi
 
@@ -793,12 +793,12 @@ bootstrap_entitlement() {
 
     printf '%s\n' "$token" > "$INSTANCE_IDENTITY_DIR/entitlement.token"
     chmod 600 "$INSTANCE_IDENTITY_DIR/entitlement.token"
-    echo "Entitlement verified for product '$AETHER_MAILER_PRODUCT'"
+    echo "Entitlement verified for product '$AETHER_IDENTITY_PRODUCT'"
 }
 
 bootstrap_identity() {
     bootstrap_instance_identity
-    if [ "$AETHER_MAILER_PRODUCT" != "self" ]; then
+    if [ "$AETHER_IDENTITY_PRODUCT" != "self" ]; then
         bootstrap_entitlement
     fi
 }
@@ -859,18 +859,18 @@ json_escape() {
 }
 
 # `id|name|image|labels` for every Docker container that looks like Dokploy.
-# Aether Mailer's own containers are explicitly excluded to avoid self-detection.
+# Aether Identity's own containers are explicitly excluded to avoid self-detection.
 dokploy_containers() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker ps -a --format '{{.ID}}|{{.Names}}|{{.Image}}|{{.Labels}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer'
+        | grep -i 'dokploy' | grep -vi 'aether-identity'
 }
 
 # `name|image` for Dokploy Swarm services, if a Swarm is active.
 dokploy_services() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker service ls --format '{{.Name}}|{{.Image}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer'
+        | grep -i 'dokploy' | grep -vi 'aether-identity'
 }
 
 detect_dokploy_version() {
@@ -947,11 +947,11 @@ detect_dokploy() {
     fi
 
     networks="$($SUDO_CMD docker network ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer' | head -n1)"
+        | grep -i 'dokploy' | grep -vi 'aether-identity' | head -n1)"
     [ -n "$networks" ] && dokploy_evidence_add "Docker network '$networks'"
 
     volumes="$($SUDO_CMD docker volume ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer' | head -n1)"
+        | grep -i 'dokploy' | grep -vi 'aether-identity' | head -n1)"
     [ -n "$volumes" ] && dokploy_evidence_add "Docker volume '$volumes'"
 
     for path in /etc/dokploy /etc/dokploy/traefik/dynamic \
@@ -974,11 +974,11 @@ detect_dokploy() {
     fi
 }
 
-# Names of Docker networks that can be attributed to Dokploy (never Aether Mailer's).
+# Names of Docker networks that can be attributed to Dokploy (never Aether Identity's).
 dokploy_networks() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker network ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer'
+        | grep -i 'dokploy' | grep -vi 'aether-identity'
 }
 
 # Returns 0 only when a container is *known* to belong to Dokploy. Provenance is
@@ -988,7 +988,7 @@ dokploy_networks() {
 container_is_dokploy_attributed() {
     local networks="$1" labels="$2"
     if printf '%s' "$networks" | tr ',' '\n' \
-        | grep -i 'dokploy' | grep -qvi 'aether-mailer'; then
+        | grep -i 'dokploy' | grep -qvi 'aether-identity'; then
         return 0
     fi
     if printf '%s' "$labels" | tr ',' '\n' | grep -qi 'com\.dokploy'; then
@@ -997,10 +997,10 @@ container_is_dokploy_attributed() {
     return 1
 }
 
-# Whether a container name belongs to Aether Mailer's own infra and must be ignored.
-is_aether_mailer_infra_name() {
+# Whether a container name belongs to Aether Identity's own infra and must be ignored.
+is_aether_identity_infra_name() {
     case "$1" in
-        aether-mailer*|aether-mailer-*) return 0 ;;
+        aether-identity*|aether-identity-*) return 0 ;;
         *) return 1 ;;
     esac
 }
@@ -1011,7 +1011,7 @@ dokploy_collect_domains() {
     local name networks labels
     $SUDO_CMD docker ps -a --format '{{.Names}}|{{.Networks}}|{{.Labels}}' 2>/dev/null \
         | while IFS='|' read -r name networks labels; do
-            is_aether_mailer_infra_name "$name" && continue
+            is_aether_identity_infra_name "$name" && continue
             container_is_dokploy_attributed "$networks" "$labels" || continue
             printf '%s' "$labels" | tr ',' '\n'
         done \
@@ -1046,7 +1046,7 @@ dokploy_inventory() {
     # Running containers: classified by provenance.
     while IFS='|' read -r name networks labels image; do
         [ -n "$name" ] || continue
-        is_aether_mailer_infra_name "$name" && continue
+        is_aether_identity_infra_name "$name" && continue
         case "$name" in
             *traefik*) continue ;;
         esac
@@ -1062,7 +1062,7 @@ EOF
     # Stopped attributed containers cannot be reconstructed faithfully.
     while IFS='|' read -r name networks labels image; do
         [ -n "$name" ] || continue
-        is_aether_mailer_infra_name "$name" && continue
+        is_aether_identity_infra_name "$name" && continue
         case "$name" in
             *traefik*) continue ;;
         esac
@@ -1082,10 +1082,10 @@ EOF
     DOKPLOY_DOMAIN_COUNT="$(dokploy_collect_domains | grep -c .)"
     DOKPLOY_REGISTRY_COUNT="$($SUDO_CMD docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null \
         | grep -iE 'registry|harbor|nexus|artifactory' \
-        | grep -vi 'aether-mailer' | grep -c .)"
+        | grep -vi 'aether-identity' | grep -c .)"
     DOKPLOY_GIT_PROVIDER_COUNT=0
     DOKPLOY_VOLUME_COUNT="$($SUDO_CMD docker volume ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'aether-mailer' | grep -c .)"
+        | grep -i 'dokploy' | grep -vi 'aether-identity' | grep -c .)"
     DOKPLOY_NETWORK_COUNT="$(dokploy_networks | grep -c .)"
 }
 
@@ -1095,7 +1095,7 @@ dokploy_attributed_projects() {
     local name networks labels project
     $SUDO_CMD docker ps -a --format '{{.Names}}|{{.Networks}}|{{.Labels}}' 2>/dev/null \
         | while IFS='|' read -r name networks labels; do
-            is_aether_mailer_infra_name "$name" && continue
+            is_aether_identity_infra_name "$name" && continue
             container_is_dokploy_attributed "$networks" "$labels" || continue
             project="$(printf '%s' "$labels" | tr ',' '\n' \
                 | grep -oE 'com\.docker\.compose\.project=[^,]+' \
@@ -1164,9 +1164,9 @@ JSON
     "manual": $((DOKPLOY_GIT_PROVIDER_COUNT + DOKPLOY_REGISTRY_COUNT + DOKPLOY_DOMAIN_COUNT + DOKPLOY_STOPPED_COUNT))
   },
   "engine": {
-    "name": "aether-mailer-migration-engine",
+    "name": "aether-identity-migration-engine",
     "version": "1",
-    "direction": "dokploy-to-aether-mailer"
+    "direction": "dokploy-to-aether-identity"
   },
   "compatibility": {
     "automatic": $DOKPLOY_APPLICATION_COUNT,
@@ -1196,14 +1196,14 @@ show_dokploy_detected() {
     echo "Detection confidence: ${DOKPLOY_CONFIDENCE}"
     [ -n "$DOKPLOY_EVIDENCE" ] && echo "Evidence: $DOKPLOY_EVIDENCE"
     echo ""
-    echo "Aether Mailer uses a common migration engine (same contracts for installer,"
+    echo "Aether Identity uses a common migration engine (same contracts for installer,"
     echo "CLI, API and Web UI): detection → read-only inventory → compatibility"
     echo "report → reviewable plan → explicit plan validation → destination"
     echo "preparation → configuration recreation → separate data transfer →"
     echo "health and routing checks → explicit cutover confirmation → final report."
     echo ""
     echo "No internal Dokploy database is imported directly. Configuration is"
-    echo "recreated via native Aether Mailer concepts; data transfer and traffic"
+    echo "recreated via native Aether Identity concepts; data transfer and traffic"
     echo "cutover are separate steps with their own validations. No zero-downtime"
     echo "is promised; the Dokploy source stays available until you confirm the end."
     echo ""
@@ -1251,7 +1251,7 @@ print_dokploy_report() {
     echo "  - to-verify: $((DOKPLOY_UNATTRIBUTED_COUNT + DOKPLOY_STOPPED_COUNT)) resource(s) with insufficient evidence"
     echo ""
     echo "Plan preview (reviewable before any mutation):"
-    echo "  - configuration: recreate projects/environments/applications/networks/domains via native Aether Mailer APIs"
+    echo "  - configuration: recreate projects/environments/applications/networks/domains via native Aether Identity APIs"
     echo "  - data (separate): database dump + restore with validation; volume copy with checks"
     echo "  - cutover (separate): health + routing checks, then explicit cutover confirmation"
     echo ""
@@ -1274,11 +1274,11 @@ print_dokploy_report() {
     echo "No changes have been made to Dokploy."
 }
 
-# Persists the read-only assessment under the Aether Mailer config directory. This
+# Persists the read-only assessment under the Aether Identity config directory. This
 # never touches the Dokploy installation itself.
 write_migration_report() {
     local dir file
-    dir="$AETHER_MAILER_CONFIG_DIR/migration"
+    dir="$AETHER_IDENTITY_CONFIG_DIR/migration"
     if mkdir -p "$dir" 2>/dev/null; then
         chmod "$CONFIG_DIR_MODE" "$dir" 2>/dev/null || true
         file="$dir/dokploy-$(date -u +%Y%m%dT%H%M%SZ).json"
@@ -1307,7 +1307,7 @@ check_system_preflight() {
     elif is_windows_host; then
         echo "✗ Native Windows (this is the Linux installer; use install.ps1)"
     else
-        echo "✗ Linux/WSL (Aether Mailer requires Linux or WSL2 on Windows Server)"
+        echo "✗ Linux/WSL (Aether Identity requires Linux or WSL2 on Windows Server)"
     fi
 
     if command -v docker >/dev/null 2>&1; then
@@ -1345,16 +1345,16 @@ run_migration_assessment() {
     fi
     echo ""
     echo "Read-only assessment complete. Nothing has been migrated yet."
-    echo "The Aether Mailer migration engine will use this inventory to build a"
+    echo "The Aether Identity migration engine will use this inventory to build a"
     echo "reviewable plan before any production-impacting operation."
 }
 
-# The Compose file uses `${AETHER_MAILER_VERSION:-latest}` and publishes a single
+# The Compose file uses `${AETHER_IDENTITY_VERSION:-latest}` and publishes a single
 # platform image, so default to `latest` too. A GitHub release lookup is not a
 # reliable substitute: the tag it reports can differ from the image actually
 # published under `latest`. An explicit tag still pins the deployment.
 detect_version() {
-    local version="${AETHER_MAILER_VERSION:-latest}"
+    local version="${AETHER_IDENTITY_VERSION:-latest}"
     case "$version" in
         *-app | *-cloud) version="${version%-*}" ;;
     esac
@@ -1363,16 +1363,16 @@ detect_version() {
 
 # Maps a release tag to the single image reference used by docker-compose.yml.
 # Legacy `-app`/`-cloud` suffixes are stripped: both editions and both runtime
-# roles now come from the same bare `aether-mailer` image. POSIX-safe for `curl | sh`.
+# roles now come from the same bare `aether-identity` image. POSIX-safe for `curl | sh`.
 resolve_docker_image() {
     local tag="$1"
-    case "$AETHER_MAILER_IMAGE" in
-        *@sha256:*) printf '%s\n' "$AETHER_MAILER_IMAGE"; return ;;
+    case "$AETHER_IDENTITY_IMAGE" in
+        *@sha256:*) printf '%s\n' "$AETHER_IDENTITY_IMAGE"; return ;;
     esac
     case "$tag" in
         *-app | *-cloud) tag="${tag%-*}" ;;
     esac
-    printf '%s:%s' "$AETHER_MAILER_IMAGE" "$tag"
+    printf '%s:%s' "$AETHER_IDENTITY_IMAGE" "$tag"
 }
 
 # Function to detect if running in Proxmox LXC container
@@ -1437,13 +1437,13 @@ Error: this is the Linux installer and does not run natively on Windows.
 On Windows Server 2022/2025/2026, use the standalone PowerShell installer
 (install.ps1) in an elevated PowerShell:
 
-  irm https://aether-mailer.com/install.ps1 | iex
+  irm https://aether-identity.com/install.ps1 | iex
 
 or, from a checkout of this repository:
 
   powershell -ExecutionPolicy Bypass -File .\install.ps1
 
-install.ps1 provisions WSL2 with a Linux Docker engine and installs Aether Mailer
+install.ps1 provisions WSL2 with a Linux Docker engine and installs Aether Identity
 there. No change was made to this host.
 EOF
     exit 1
@@ -1451,7 +1451,7 @@ EOF
 
 
 # ---------------------------------------------------------------------------
-# Host state detection: Docker Swarm and existing Aether Mailer.
+# Host state detection: Docker Swarm and existing Aether Identity.
 #
 # These functions are strictly read-only. The installer must know what already
 # exists before it decides whether it is allowed to mutate the host.
@@ -1481,22 +1481,22 @@ detect_swarm_state() {
     esac
 }
 
-# Sets AETHER_MAILER_INSTALLED=1 when any service or container of the mirrored
+# Sets AETHER_IDENTITY_INSTALLED=1 when any service or container of the mirrored
 # five-service topology is found. The old single-service install is detected
 # too, so it can be purged instead of colliding with the new API/client roles.
-AETHER_MAILER_INSTALLED=0
-detect_aether_mailer_installation() {
-    AETHER_MAILER_INSTALLED=0
+AETHER_IDENTITY_INSTALLED=0
+detect_aether_identity_installation() {
+    AETHER_IDENTITY_INSTALLED=0
     command -v docker >/dev/null 2>&1 || return 0
     local names
     names="$($SUDO_CMD docker service ls --format '{{.Name}}' 2>/dev/null)"
-    if printf '%s\n' "$names" | grep -qE '^(aether-mailer|aether-mailer-api|aether-mailer-postgres|aether-mailer-redis)$'; then
-        AETHER_MAILER_INSTALLED=1
+    if printf '%s\n' "$names" | grep -qE '^(aether-identity|aether-identity-api|aether-identity-postgres|aether-identity-redis)$'; then
+        AETHER_IDENTITY_INSTALLED=1
         return 0
     fi
     names="$($SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null)"
-    if printf '%s\n' "$names" | grep -qE '^aether-mailer([.-]|$)'; then
-        AETHER_MAILER_INSTALLED=1
+    if printf '%s\n' "$names" | grep -qE '^aether-identity([.-]|$)'; then
+        AETHER_IDENTITY_INSTALLED=1
         return 0
     fi
     return 0
@@ -1505,51 +1505,51 @@ detect_aether_mailer_installation() {
 # Read-only inventory of every resource this installer may have created. A
 # partially failed install can leave only some of them, so detection never
 # relies on a single service name.
-aether-mailer_docker_leftovers() {
+aether-identity_docker_leftovers() {
     local name containers
     command -v docker >/dev/null 2>&1 || return 0
-    for name in aether-mailer aether-mailer-api aether-mailer-postgres aether-mailer-redis; do
+    for name in aether-identity aether-identity-api aether-identity-postgres aether-identity-redis; do
         if $SUDO_CMD docker service inspect "$name" >/dev/null 2>&1; then
             echo "Swarm service '$name'"
         fi
     done
     containers="$($SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null \
-        | grep -E '^aether-mailer([.-]|$)' || true)"
+        | grep -E '^aether-identity([.-]|$)' || true)"
     if [ -n "$containers" ]; then
         printf '%s\n' "$containers" | while IFS= read -r name; do
             echo "Container '$name'"
         done
     fi
-    for name in aether-mailer_postgres_password aether-mailer_redis_password aether-mailer_auth_secret; do
+    for name in aether-identity_postgres_password aether-identity_redis_password aether-identity_auth_secret; do
         if $SUDO_CMD docker secret inspect "$name" >/dev/null 2>&1; then
             echo "Docker secret '$name'"
         fi
     done
-    for name in aether-mailer aether-mailer-postgres aether-mailer-redis; do
+    for name in aether-identity aether-identity-postgres aether-identity-redis; do
         if $SUDO_CMD docker volume inspect "$name" >/dev/null 2>&1; then
             echo "Docker volume '$name'"
         fi
     done
-    if $SUDO_CMD docker network inspect aether-mailer-network >/dev/null 2>&1; then
-        echo "Overlay network 'aether-mailer-network'"
+    if $SUDO_CMD docker network inspect aether-identity-network >/dev/null 2>&1; then
+        echo "Overlay network 'aether-identity-network'"
     fi
     return 0
 }
 
-aether-mailer_leftovers() {
-    aether-mailer_docker_leftovers
-    [ -e "$AETHER_MAILER_CONFIG_DIR" ] && echo "Config directory '$AETHER_MAILER_CONFIG_DIR'"
+aether-identity_leftovers() {
+    aether-identity_docker_leftovers
+    [ -e "$AETHER_IDENTITY_CONFIG_DIR" ] && echo "Config directory '$AETHER_IDENTITY_CONFIG_DIR'"
     return 0
 }
 
 # Destructive by design: a fresh install replaces the previous topology rather
-# than trying an unsafe in-place schema migration. Only Aether Mailer-owned resources
+# than trying an unsafe in-place schema migration. Only Aether Identity-owned resources
 # are removed; other Swarm services, containers and the cluster stay untouched.
-purge_aether_mailer() {
+purge_aether_identity() {
     require_elevation
 
     local leftovers name containers waited=0 busy=0 had_stack=0
-    leftovers="$(aether-mailer_leftovers)"
+    leftovers="$(aether-identity_leftovers)"
     if [ -z "$leftovers" ]; then
         return 0
     fi
@@ -1557,30 +1557,30 @@ purge_aether_mailer() {
     # Shared configuration is only discarded when a real Swarm installation is
     # being replaced. A leftover config directory alone (for example an identity
     # created by the container entrypoint) must survive a fresh host install.
-    for name in aether-mailer aether-mailer-api aether-mailer-postgres aether-mailer-redis; do
+    for name in aether-identity aether-identity-api aether-identity-postgres aether-identity-redis; do
         if $SUDO_CMD docker service inspect "$name" >/dev/null 2>&1; then
             had_stack=1
         fi
     done
     containers="$($SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null \
-        | grep -E '^aether-mailer([.-]|$)' || true)"
+        | grep -E '^aether-identity([.-]|$)' || true)"
     [ -n "$containers" ] && had_stack=1
 
-    echo "An existing Aether Mailer installation was detected; purging it before installation:"
+    echo "An existing Aether Identity installation was detected; purging it before installation:"
     printf '%s\n' "$leftovers" | sed 's/^/  - /'
-    echo "This permanently deletes the Aether Mailer database volume, secrets, instance"
+    echo "This permanently deletes the Aether Identity database volume, secrets, instance"
     echo "identity and Traefik config. Use 'update' instead to preserve data."
     echo ""
 
-    echo "Removing Aether Mailer Swarm services..."
-    for name in aether-mailer aether-mailer-api aether-mailer-postgres aether-mailer-redis; do
+    echo "Removing Aether Identity Swarm services..."
+    for name in aether-identity aether-identity-api aether-identity-postgres aether-identity-redis; do
         if $SUDO_CMD docker service inspect "$name" >/dev/null 2>&1; then
             $SUDO_CMD docker service rm "$name" >/dev/null 2>&1 \
                 || echo "Warning: could not remove service '$name'." >&2
         fi
     done
 
-    echo "Removing Aether Mailer containers..."
+    echo "Removing Aether Identity containers..."
     if [ -n "$containers" ]; then
         printf '%s\n' "$containers" | while IFS= read -r name; do
             [ -n "$name" ] || continue
@@ -1590,14 +1590,14 @@ purge_aether_mailer() {
     fi
 
     if [ "$had_stack" = "1" ] || [ "$REINSTALL" = "1" ]; then
-        echo "Removing Aether Mailer secrets and volumes..."
-        for name in aether-mailer_postgres_password aether-mailer_redis_password aether-mailer_auth_secret; do
+        echo "Removing Aether Identity secrets and volumes..."
+        for name in aether-identity_postgres_password aether-identity_redis_password aether-identity_auth_secret; do
             if $SUDO_CMD docker secret inspect "$name" >/dev/null 2>&1; then
                 $SUDO_CMD docker secret rm "$name" >/dev/null 2>&1 \
                     || echo "Warning: could not remove secret '$name'." >&2
             fi
         done
-        for name in aether-mailer aether-mailer-postgres aether-mailer-redis; do
+        for name in aether-identity aether-identity-postgres aether-identity-redis; do
             if $SUDO_CMD docker volume inspect "$name" >/dev/null 2>&1; then
                 $SUDO_CMD docker volume rm "$name" >/dev/null 2>&1 \
                     || echo "Warning: could not remove volume '$name'." >&2
@@ -1606,20 +1606,20 @@ purge_aether_mailer() {
     fi
 
     if [ "$had_stack" = "1" ] || [ "$REINSTALL" = "1" ]; then
-        if $SUDO_CMD docker network inspect aether-mailer-network >/dev/null 2>&1; then
-            if $SUDO_CMD docker network rm aether-mailer-network >/dev/null 2>&1; then
-                echo "Removed network 'aether-mailer-network'."
+        if $SUDO_CMD docker network inspect aether-identity-network >/dev/null 2>&1; then
+            if $SUDO_CMD docker network rm aether-identity-network >/dev/null 2>&1; then
+                echo "Removed network 'aether-identity-network'."
             else
-                echo "Warning: could not remove 'aether-mailer-network' (still in use); reusing it." >&2
+                echo "Warning: could not remove 'aether-identity-network' (still in use); reusing it." >&2
             fi
         fi
 
-        if [ -e "$AETHER_MAILER_CONFIG_DIR" ]; then
-            $SUDO_CMD rm -rf -- "$AETHER_MAILER_CONFIG_DIR" || {
-                echo "Error: could not remove $AETHER_MAILER_CONFIG_DIR." >&2
+        if [ -e "$AETHER_IDENTITY_CONFIG_DIR" ]; then
+            $SUDO_CMD rm -rf -- "$AETHER_IDENTITY_CONFIG_DIR" || {
+                echo "Error: could not remove $AETHER_IDENTITY_CONFIG_DIR." >&2
                 exit 1
             }
-            echo "Removed config directory $AETHER_MAILER_CONFIG_DIR"
+            echo "Removed config directory $AETHER_IDENTITY_CONFIG_DIR"
         fi
     else
         echo "Reusing the existing config directory and overlay network."
@@ -1630,20 +1630,20 @@ purge_aether_mailer() {
     waited=0
     while [ "$waited" -lt 30 ]; do
         busy=0
-        for name in aether-mailer aether-mailer-api aether-mailer-postgres aether-mailer-redis; do
+        for name in aether-identity aether-identity-api aether-identity-postgres aether-identity-redis; do
             if $SUDO_CMD docker service inspect "$name" >/dev/null 2>&1; then
                 busy=1
             fi
         done
         containers="$($SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null \
-            | grep -E '^aether-mailer([.-]|$)' || true)"
+            | grep -E '^aether-identity([.-]|$)' || true)"
         [ -n "$containers" ] && busy=1
         [ "$busy" = "0" ] && break
         sleep 2
         waited=$((waited + 2))
     done
     if [ "$busy" = "1" ]; then
-        echo "Error: Aether Mailer services/containers are still present after the purge." >&2
+        echo "Error: Aether Identity services/containers are still present after the purge." >&2
         exit 1
     fi
 
@@ -1672,12 +1672,12 @@ port_is_listening() {
     '
 }
 
-# True when an existing Aether Mailer container is publishing `port` on the host.
-port_published_by_aether_mailer() {
+# True when an existing Aether Identity container is publishing `port` on the host.
+port_published_by_aether_identity() {
     local port="$1"
     command -v docker >/dev/null 2>&1 || return 1
     $SUDO_CMD docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null \
-        | grep -E '^aether-mailer' \
+        | grep -E '^aether-identity' \
         | grep -qE "(:${port}->|:${port}/)"
 }
 
@@ -1692,7 +1692,7 @@ dokploy_container_port_publishers() {
     $SUDO_CMD docker ps --format '{{.Names}}|{{.Image}}|{{.Ports}}' 2>/dev/null \
         | while IFS='|' read -r name image ports; do
             [ -n "$name" ] || continue
-            is_aether_mailer_infra_name "$name" && continue
+            is_aether_identity_infra_name "$name" && continue
             printf '%s' "$ports" | grep -qE "(^|[^0-9])${port}->" || continue
             printf '%s|%s' "$name" "$image" | grep -qi 'dokploy' && printf '%s\n' "$name"
         done
@@ -1706,7 +1706,7 @@ dokploy_service_port_publishers() {
     $SUDO_CMD docker service ls --format '{{.Name}}|{{.Ports}}' 2>/dev/null \
         | while IFS='|' read -r name ports; do
             [ -n "$name" ] || continue
-            is_aether_mailer_infra_name "$name" && continue
+            is_aether_identity_infra_name "$name" && continue
             printf '%s' "$ports" | grep -qE "(^|[^0-9])${port}->" || continue
             printf '%s' "$name" | grep -qi 'dokploy' && printf '%s\n' "$name"
         done
@@ -1719,14 +1719,14 @@ port_published_by_dokploy() {
     return 1
 }
 
-# Reclaims the ports Aether Mailer needs from Dokploy's own management containers and
+# Reclaims the ports Aether Identity needs from Dokploy's own management containers and
 # services. A reverse proxy or panel installed under a non-standard name is
 # still recognised from its name/image and removed. Deployed applications are
 # never targeted: they are neither named nor imaged after Dokploy.
 reclaim_dokploy_ports() {
     command -v docker >/dev/null 2>&1 || return 0
     local port name service
-    for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_MAILER_APP_PORT" "$AETHER_MAILER_API_PORT_VALUE"; do
+    for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_IDENTITY_APP_PORT" "$AETHER_IDENTITY_API_PORT_VALUE"; do
         port_is_listening "$port" || continue
         while IFS= read -r service; do
             [ -n "$service" ] || continue
@@ -1753,8 +1753,8 @@ wait_for_required_ports_free() {
     port_check_available || return 0
     while [ "$waited" -lt "$timeout" ]; do
         busy=0
-        for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_MAILER_APP_PORT" "$AETHER_MAILER_API_PORT_VALUE" "$AETHER_MAILER_DNS_HOST_PORT" "$TRAEFIK_DASHBOARD_PORT"; do
-            if port_is_listening "$port" && ! port_published_by_aether_mailer "$port"; then
+        for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_IDENTITY_APP_PORT" "$AETHER_IDENTITY_API_PORT_VALUE" "$AETHER_IDENTITY_DNS_HOST_PORT" "$TRAEFIK_DASHBOARD_PORT"; do
+            if port_is_listening "$port" && ! port_published_by_aether_identity "$port"; then
                 busy=1
             fi
         done
@@ -1808,37 +1808,37 @@ systemd_resolved_stub_on_port() {
 # reporting anything useful. Mutates only the shell variable, never the host.
 resolve_dns_host_port() {
     port_check_available || return 0
-    port_is_listening "$AETHER_MAILER_DNS_HOST_PORT" || return 0
-    systemd_resolved_stub_on_port "$AETHER_MAILER_DNS_HOST_PORT" || return 0
+    port_is_listening "$AETHER_IDENTITY_DNS_HOST_PORT" || return 0
+    systemd_resolved_stub_on_port "$AETHER_IDENTITY_DNS_HOST_PORT" || return 0
 
     local fallback="" candidate
     # Prefer the configured fallback, then a few known-free alternatives. Check
     # both TCP and UDP so an mDNS resolver on 5353/udp is not selected.
-    for candidate in "$AETHER_MAILER_DNS_FALLBACK_PORT" 5353 5354 5300 5355; do
+    for candidate in "$AETHER_IDENTITY_DNS_FALLBACK_PORT" 5353 5354 5300 5355; do
         [ -n "$candidate" ] || continue
-        [ "$candidate" = "$AETHER_MAILER_DNS_HOST_PORT" ] && continue
+        [ "$candidate" = "$AETHER_IDENTITY_DNS_HOST_PORT" ] && continue
         if ! port_is_listening "$candidate" && ! port_is_listening_udp "$candidate"; then
             fallback="$candidate"
             break
         fi
     done
     if [ -z "$fallback" ]; then
-        fail "systemd-resolved occupies DNS port $AETHER_MAILER_DNS_HOST_PORT and no fallback port is free" \
-            "Set AETHER_MAILER_DNS_HOST_PORT to a free port and re-run." \
+        fail "systemd-resolved occupies DNS port $AETHER_IDENTITY_DNS_HOST_PORT and no fallback port is free" \
+            "Set AETHER_IDENTITY_DNS_HOST_PORT to a free port and re-run." \
             "The stub listener can also be disabled with 'resolvectl dns-stub disable'."
     fi
 
-    notice "Port $AETHER_MAILER_DNS_HOST_PORT is held by systemd-resolved's DNS stub." \
-        "Publishing the Aether Mailer DNS listener on host port $fallback instead." \
-        "The container still listens on 53; set AETHER_MAILER_DNS_HOST_PORT explicitly to override."
-    AETHER_MAILER_DNS_HOST_PORT="$fallback"
+    notice "Port $AETHER_IDENTITY_DNS_HOST_PORT is held by systemd-resolved's DNS stub." \
+        "Publishing the Aether Identity DNS listener on host port $fallback instead." \
+        "The container still listens on 53; set AETHER_IDENTITY_DNS_HOST_PORT explicitly to override."
+    AETHER_IDENTITY_DNS_HOST_PORT="$fallback"
 }
 
 # Snapshot task IDs before a mutating deployment operation. Used to ignore
 # historical failed tasks from previous releases/attempts.
 service_task_snapshot() {
     local svc="$1"
-    if [ "$svc" = aether-mailer-api ] && ! service_exists "$svc"; then return 0; fi
+    if [ "$svc" = aether-identity-api ] && ! service_exists "$svc"; then return 0; fi
     $SUDO_CMD docker service ps "$svc" -q --no-trunc
 }
 
@@ -2011,31 +2011,31 @@ report_service_task_failure() {
     printf '%s\n' "$failure" >&2
     case "$failure" in
         *"address already in use"*)
-            echo "A required host port is occupied; check $AETHER_MAILER_DNS_HOST_PORT" >&2
+            echo "A required host port is occupied; check $AETHER_IDENTITY_DNS_HOST_PORT" >&2
             echo "(on Debian/Ubuntu, systemd-resolved often holds port 53)." >&2
             ;;
     esac
 }
 
-# Fails closed if a port required by Aether Mailer is taken by a *third party*. A port
-# already served by this host's own Aether Mailer installation is allowed (reinstall /
+# Fails closed if a port required by Aether Identity is taken by a *third party*. A port
+# already served by this host's own Aether Identity installation is allowed (reinstall /
 # update path). During a Dokploy migration (`$1` = 1), a port still held by a
 # Dokploy management container/service is treated as reclaimable instead of
-# fatal, because Aether Mailer is replacing it. Third-party services are never stopped.
+# fatal, because Aether Identity is replacing it. Third-party services are never stopped.
 assert_required_ports() {
     local reclaim_dokploy="${1:-0}"
     if ! port_check_available; then
         echo "Warning: 'ss' is not available; skipping the listening-port check." >&2
-        echo "Ensure ports $TRAEFIK_HTTP_PORT, $TRAEFIK_HTTPS_PORT, $AETHER_MAILER_APP_PORT," >&2
-        echo "$AETHER_MAILER_API_PORT_VALUE, $AETHER_MAILER_DNS_HOST_PORT and $TRAEFIK_DASHBOARD_PORT are free before continuing." >&2
+        echo "Ensure ports $TRAEFIK_HTTP_PORT, $TRAEFIK_HTTPS_PORT, $AETHER_IDENTITY_APP_PORT," >&2
+        echo "$AETHER_IDENTITY_API_PORT_VALUE, $AETHER_IDENTITY_DNS_HOST_PORT and $TRAEFIK_DASHBOARD_PORT are free before continuing." >&2
         return 0
     fi
 
     local port
-    for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_MAILER_APP_PORT" "$AETHER_MAILER_API_PORT_VALUE" "$AETHER_MAILER_DNS_HOST_PORT" "$TRAEFIK_DASHBOARD_PORT"; do
+    for port in "$TRAEFIK_HTTP_PORT" "$TRAEFIK_HTTPS_PORT" "$AETHER_IDENTITY_APP_PORT" "$AETHER_IDENTITY_API_PORT_VALUE" "$AETHER_IDENTITY_DNS_HOST_PORT" "$TRAEFIK_DASHBOARD_PORT"; do
         if port_is_listening "$port"; then
-            if port_published_by_aether_mailer "$port"; then
-                echo "Port $port is served by the existing Aether Mailer installation (reusing it)."
+            if port_published_by_aether_identity "$port"; then
+                echo "Port $port is served by the existing Aether Identity installation (reusing it)."
                 continue
             fi
             if [ "$reclaim_dokploy" = "1" ] && port_published_by_dokploy "$port"; then
@@ -2043,11 +2043,11 @@ assert_required_ports() {
                 continue
             fi
             echo "Error: port $port is already in use by another service." >&2
-            echo "Aether Mailer requires ports $TRAEFIK_HTTP_PORT, $TRAEFIK_HTTPS_PORT," >&2
-            echo "$AETHER_MAILER_APP_PORT, $AETHER_MAILER_API_PORT_VALUE, $AETHER_MAILER_DNS_HOST_PORT" >&2
+            echo "Aether Identity requires ports $TRAEFIK_HTTP_PORT, $TRAEFIK_HTTPS_PORT," >&2
+            echo "$AETHER_IDENTITY_APP_PORT, $AETHER_IDENTITY_API_PORT_VALUE, $AETHER_IDENTITY_DNS_HOST_PORT" >&2
             echo "and $TRAEFIK_DASHBOARD_PORT to be available." >&2
-            if [ "$port" = "$AETHER_MAILER_DNS_HOST_PORT" ]; then
-                echo "If this is systemd-resolved's stub listener, set AETHER_MAILER_DNS_HOST_PORT" >&2
+            if [ "$port" = "$AETHER_IDENTITY_DNS_HOST_PORT" ]; then
+                echo "If this is systemd-resolved's stub listener, set AETHER_IDENTITY_DNS_HOST_PORT" >&2
                 echo "to a free port (or disable the stub with 'resolvectl dns-stub disable')." >&2
             fi
             echo "Stop the service using port $port and re-run the installer." >&2
@@ -2057,22 +2057,22 @@ assert_required_ports() {
 }
 
 # Refuses to continue when the host runs a Docker Swarm this installer did not
-# create. A Swarm previously used by Aether Mailer is allowed after its resources have
+# create. A Swarm previously used by Aether Identity is allowed after its resources have
 # been purged; the installer never runs `docker swarm leave` automatically.
 assert_swarm_safe_to_install() {
     SWARM_STATE="$(detect_swarm_state)"
     case "$SWARM_STATE" in
         active-manager|active-worker|active-unknown)
-            if [ "$AETHER_MAILER_INSTALLED" = "1" ] || [ "$SWARM_OWNED_BY_AETHER_MAILER" = "1" ]; then
+            if [ "$AETHER_IDENTITY_INSTALLED" = "1" ] || [ "$SWARM_OWNED_BY_AETHER_IDENTITY" = "1" ]; then
                 return 0
             fi
             echo "Error: an active Docker Swarm was detected on this host, and it was" >&2
-            echo "not created by Aether Mailer. This installer refuses to leave or modify it." >&2
+            echo "not created by Aether Identity. This installer refuses to leave or modify it." >&2
             echo "" >&2
-            echo "If you really intend to replace it with a fresh Aether Mailer install, run:" >&2
+            echo "If you really intend to replace it with a fresh Aether Identity install, run:" >&2
             echo "  docker swarm leave --force" >&2
             echo "then re-run the installer. Otherwise, keep the cluster and install" >&2
-            echo "Aether Mailer on a separate host." >&2
+            echo "Aether Identity on a separate host." >&2
             exit 1
             ;;
         *)
@@ -2113,36 +2113,36 @@ generate_random_password() {
 # Creates (or reuses) the private config directory with least-privilege modes.
 # Existing unrelated data is never removed; only permissions are tightened.
 ensure_config_dir() {
-    if [ -e "$AETHER_MAILER_CONFIG_DIR" ] && [ ! -d "$AETHER_MAILER_CONFIG_DIR" ]; then
-        echo "Error: $AETHER_MAILER_CONFIG_DIR exists but is not a directory." >&2
+    if [ -e "$AETHER_IDENTITY_CONFIG_DIR" ] && [ ! -d "$AETHER_IDENTITY_CONFIG_DIR" ]; then
+        echo "Error: $AETHER_IDENTITY_CONFIG_DIR exists but is not a directory." >&2
         exit 1
     fi
-    $SUDO_CMD mkdir -p "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null || {
-        echo "Error: cannot create the config directory $AETHER_MAILER_CONFIG_DIR." >&2
+    $SUDO_CMD mkdir -p "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null || {
+        echo "Error: cannot create the config directory $AETHER_IDENTITY_CONFIG_DIR." >&2
         exit 1
     }
 
     if [ -z "$SUDO_CMD" ]; then
         # Running as root: keep the config root-owned.
-        chown root:root "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null || true
+        chown root:root "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null || true
     else
         # Running as a non-root user with sudo: hand the config directory to the
-        # invoking user so later steps and the Aether Mailer service can manage it.
-        $SUDO_CMD chown -R "$CURRENT_USER" "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null || true
+        # invoking user so later steps and the Aether Identity service can manage it.
+        $SUDO_CMD chown -R "$CURRENT_USER" "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null || true
     fi
-    if [ -n "$AETHER_MAILER_CONFIG_GROUP" ]; then
-        if $SUDO_CMD chgrp "$AETHER_MAILER_CONFIG_GROUP" "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null; then
+    if [ -n "$AETHER_IDENTITY_CONFIG_GROUP" ]; then
+        if $SUDO_CMD chgrp "$AETHER_IDENTITY_CONFIG_GROUP" "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null; then
             :
         else
-            echo "Warning: group '$AETHER_MAILER_CONFIG_GROUP' not found; keeping the default group." >&2
+            echo "Warning: group '$AETHER_IDENTITY_CONFIG_GROUP' not found; keeping the default group." >&2
         fi
     fi
 
-    $SUDO_CMD chmod "$CONFIG_DIR_MODE" "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null || {
-        echo "Error: cannot set permissions on $AETHER_MAILER_CONFIG_DIR." >&2
+    $SUDO_CMD chmod "$CONFIG_DIR_MODE" "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null || {
+        echo "Error: cannot set permissions on $AETHER_IDENTITY_CONFIG_DIR." >&2
         exit 1
     }
-    echo "Config directory ready: $AETHER_MAILER_CONFIG_DIR (mode $CONFIG_DIR_MODE)"
+    echo "Config directory ready: $AETHER_IDENTITY_CONFIG_DIR (mode $CONFIG_DIR_MODE)"
 }
 
 # True when the existing instance identity is complete and coherent: the
@@ -2170,22 +2170,22 @@ instance_identity_is_coherent() {
 # Idempotent network creation: reuse a compatible overlay, refuse to delete or
 # replace any other network that happens to share the name.
 ensure_network() {
-    if $SUDO_CMD docker network inspect aether-mailer-network >/dev/null 2>&1; then
+    if $SUDO_CMD docker network inspect aether-identity-network >/dev/null 2>&1; then
         local driver
-        driver="$($SUDO_CMD docker network inspect aether-mailer-network --format '{{.Driver}}' 2>/dev/null)"
+        driver="$($SUDO_CMD docker network inspect aether-identity-network --format '{{.Driver}}' 2>/dev/null)"
         if [ "$driver" = "overlay" ]; then
-            echo "Reusing the existing 'aether-mailer-network' overlay network."
+            echo "Reusing the existing 'aether-identity-network' overlay network."
             return 0
         fi
-        echo "Error: a network named 'aether-mailer-network' already exists with driver '$driver'." >&2
+        echo "Error: a network named 'aether-identity-network' already exists with driver '$driver'." >&2
         echo "Refusing to delete it. Handle that network deliberately, then re-run." >&2
         exit 1
     fi
-    $SUDO_CMD docker network create --driver overlay --attachable aether-mailer-network >/dev/null 2>&1 || {
-        echo "Error: failed to create the 'aether-mailer-network' overlay network." >&2
+    $SUDO_CMD docker network create --driver overlay --attachable aether-identity-network >/dev/null 2>&1 || {
+        echo "Error: failed to create the 'aether-identity-network' overlay network." >&2
         exit 1
     }
-    echo "Created overlay network 'aether-mailer-network'."
+    echo "Created overlay network 'aether-identity-network'."
 }
 
 # Idempotent secret creation. RNG value is generated before the call so a
@@ -2281,18 +2281,18 @@ wait_for_postgres_ready() {
     local timeout="${1:-90}" waited=0 cid running
     while [ "$waited" -lt "$timeout" ]; do
         cid="$($SUDO_CMD docker ps -q \
-            --filter 'label=com.docker.swarm.service.name=aether-mailer-postgres' 2>/dev/null | head -n 1)"
+            --filter 'label=com.docker.swarm.service.name=aether-identity-postgres' 2>/dev/null | head -n 1)"
         if [ -z "$cid" ]; then
             cid="$($SUDO_CMD docker ps --format '{{.ID}}|{{.Names}}' 2>/dev/null \
-                | awk -F'|' '$2 ~ /^aether-mailer-postgres/ {print $1; exit}')"
+                | awk -F'|' '$2 ~ /^aether-identity-postgres/ {print $1; exit}')"
         fi
         if [ -n "$cid" ]; then
-            if $SUDO_CMD docker exec "$cid" pg_isready -U aether-mailer -d aether-mailer >/dev/null 2>&1; then
+            if $SUDO_CMD docker exec "$cid" pg_isready -U aether-identity -d aether-identity >/dev/null 2>&1; then
                 echo "Postgres is ready."
                 return 0
             fi
         elif [ "$waited" -ge 2 ]; then
-            running="$($SUDO_CMD docker service ps aether-mailer-postgres \
+            running="$($SUDO_CMD docker service ps aether-identity-postgres \
                 --filter desired-state=running \
                 --format '{{.CurrentState}}' 2>/dev/null | grep -c '^Running')"
             if [ "${running:-0}" -ge 1 ] 2>/dev/null; then
@@ -2304,7 +2304,7 @@ wait_for_postgres_ready() {
         waited=$((waited + 2))
     done
     echo "Error: Postgres did not accept connections within ${timeout}s." >&2
-    $SUDO_CMD docker service logs aether-mailer-postgres --tail 20 >&2 2>/dev/null || true
+    $SUDO_CMD docker service logs aether-identity-postgres --tail 20 >&2 2>/dev/null || true
     return 1
 }
 
@@ -2312,10 +2312,10 @@ wait_for_redis_ready() {
     local timeout="${1:-60}" waited=0 task running
     while [ "$waited" -lt "$timeout" ]; do
         task="$($SUDO_CMD docker ps -q \
-            --filter 'label=com.docker.swarm.service.name=aether-mailer-redis' 2>/dev/null | head -n 1)"
+            --filter 'label=com.docker.swarm.service.name=aether-identity-redis' 2>/dev/null | head -n 1)"
         if [ -z "$task" ]; then
             task="$($SUDO_CMD docker ps --format '{{.ID}}|{{.Names}}' 2>/dev/null \
-                | awk -F'|' '$2 ~ /^aether-mailer-redis/ {print $1; exit}')"
+                | awk -F'|' '$2 ~ /^aether-identity-redis/ {print $1; exit}')"
         fi
         if [ -n "$task" ]; then
             if $SUDO_CMD docker exec "$task" sh -c \
@@ -2325,7 +2325,7 @@ wait_for_redis_ready() {
                 return 0
             fi
         elif [ "$waited" -ge 2 ]; then
-            running="$($SUDO_CMD docker service ps aether-mailer-redis \
+            running="$($SUDO_CMD docker service ps aether-identity-redis \
                 --filter desired-state=running \
                 --format '{{.CurrentState}}' 2>/dev/null | grep -c '^Running')"
             if [ "${running:-0}" -ge 1 ] 2>/dev/null; then
@@ -2337,25 +2337,25 @@ wait_for_redis_ready() {
         waited=$((waited + 2))
     done
     echo "Error: Redis did not answer PING within ${timeout}s." >&2
-    $SUDO_CMD docker service logs aether-mailer-redis --tail 20 >&2 2>/dev/null || true
+    $SUDO_CMD docker service logs aether-identity-redis --tail 20 >&2 2>/dev/null || true
     return 1
 }
 
 wait_for_api_ready() {
     local timeout="${1:-300}" snapshot_file="${2:-}" waited=0 task tasks running ready failure desired
-    echo "Waiting for 'aether-mailer-api' to finish migrations and start (up to ${timeout}s)..."
+    echo "Waiting for 'aether-identity-api' to finish migrations and start (up to ${timeout}s)..."
     while [ "$waited" -lt "$timeout" ]; do
         tasks="$($SUDO_CMD docker ps -q \
-            --filter 'label=com.docker.swarm.service.name=aether-mailer-api' 2>/dev/null)"
-        running="$(service_running_count aether-mailer-api)"
-        desired="$($SUDO_CMD docker service inspect aether-mailer-api --format '{{.Spec.Mode.Replicated.Replicas}}' 2>/dev/null)"
+            --filter 'label=com.docker.swarm.service.name=aether-identity-api' 2>/dev/null)"
+        running="$(service_running_count aether-identity-api)"
+        desired="$($SUDO_CMD docker service inspect aether-identity-api --format '{{.Spec.Mode.Replicated.Replicas}}' 2>/dev/null)"
 
         # Fail fast on a task stuck in a restart loop (e.g. a busy host port).
-        # Otherwise this waiter would burn AETHER_MAILER_API_READY_TIMEOUT (300s by
+        # Otherwise this waiter would burn AETHER_IDENTITY_API_READY_TIMEOUT (300s by
         # default) before reporting the real cause.
-        failure="$(service_task_failure aether-mailer-api "$snapshot_file")"
+        failure="$(service_task_failure aether-identity-api "$snapshot_file")"
         if [ -n "$failure" ]; then
-            report_service_task_failure aether-mailer-api "$failure"
+            report_service_task_failure aether-identity-api "$failure"
             return 2
         fi
 
@@ -2372,7 +2372,7 @@ wait_for_api_ready() {
                 fi
             done
         elif [ "${running:-0}" -gt 0 ]; then
-            if [ "$(curl -sS --max-time 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:${AETHER_MAILER_API_PORT_VALUE}/api/health")" = 200 ]; then
+            if [ "$(curl -sS --max-time 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:${AETHER_IDENTITY_API_PORT_VALUE}/api/health")" = 200 ]; then
                 ready=1
             fi
         fi
@@ -2408,8 +2408,8 @@ assert_docker_ready() {
 ensure_traefik_container() {
     local image="$TRAEFIK_IMAGE"
 
-    if $SUDO_CMD docker inspect aether-mailer-traefik >/dev/null 2>&1; then
-        echo "Container 'aether-mailer-traefik' already exists; leaving it untouched."
+    if $SUDO_CMD docker inspect aether-identity-traefik >/dev/null 2>&1; then
+        echo "Container 'aether-identity-traefik' already exists; leaving it untouched."
         return 0
     fi
 
@@ -2424,11 +2424,11 @@ ensure_traefik_container() {
     fi
 
     if ! $SUDO_CMD docker run -d \
-        --name aether-mailer-traefik \
+        --name aether-identity-traefik \
         --restart always \
-        --network aether-mailer-network \
-        -v "$AETHER_MAILER_CONFIG_DIR/traefik/traefik.yml:/etc/traefik/traefik.yml" \
-        -v "$AETHER_MAILER_CONFIG_DIR/traefik/dynamic:/etc/aether-mailer/traefik/dynamic" \
+        --network aether-identity-network \
+        -v "$AETHER_IDENTITY_CONFIG_DIR/traefik/traefik.yml:/etc/traefik/traefik.yml" \
+        -v "$AETHER_IDENTITY_CONFIG_DIR/traefik/dynamic:/etc/aether-identity/traefik/dynamic" \
         -v /var/run/docker.sock:/var/run/docker.sock:ro \
         -p "$TRAEFIK_HTTP_PORT":80/tcp \
         -p "$TRAEFIK_HTTPS_PORT":443/tcp \
@@ -2436,7 +2436,7 @@ ensure_traefik_container() {
         -p "$TRAEFIK_DASHBOARD_PORT":8080/tcp \
         "$image" >/dev/null 2>&1; then
         echo "Error: failed to start the Traefik container with $image." >&2
-        echo "Inspect with: docker logs aether-mailer-traefik" >&2
+        echo "Inspect with: docker logs aether-identity-traefik" >&2
         exit 1
     fi
     echo "Started Traefik container ($image)."
@@ -2446,164 +2446,164 @@ ensure_traefik_container() {
 # Shared service creation
 # ---------------------------------------------------------------------------
 
-create_aether_mailer_postgres_service() {
+create_aether_identity_postgres_service() {
     local endpoint_mode="$1"
-    if service_exists aether-mailer-postgres; then
-        echo "Service 'aether-mailer-postgres' already exists; leaving it untouched."
+    if service_exists aether-identity-postgres; then
+        echo "Service 'aether-identity-postgres' already exists; leaving it untouched."
         return 0
     fi
     $SUDO_CMD docker service create \
-        --name aether-mailer-postgres \
+        --name aether-identity-postgres \
         --constraint 'node.role==manager' \
-        --network aether-mailer-network \
-        --env POSTGRES_USER=aether-mailer \
-        --env POSTGRES_DB=aether-mailer \
-        --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
+        --network aether-identity-network \
+        --env POSTGRES_USER=aether-identity \
+        --env POSTGRES_DB=aether-identity \
+        --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
         --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-        --mount type=volume,source=aether-mailer-postgres,target=/var/lib/postgresql/data \
+        --mount type=volume,source=aether-identity-postgres,target=/var/lib/postgresql/data \
         $endpoint_mode \
         postgres:16-alpine >/dev/null || {
-        echo "Error: failed to create the 'aether-mailer-postgres' service." >&2
+        echo "Error: failed to create the 'aether-identity-postgres' service." >&2
         exit 1
     }
-    echo "Created service 'aether-mailer-postgres'."
+    echo "Created service 'aether-identity-postgres'."
 }
 
 # Cache/queue service from the canonical Compose topology. Internal only: the
-# API reaches it as `aether-mailer-redis` on aether-mailer-network; no host port is exposed.
-create_aether_mailer_redis_service() {
+# API reaches it as `aether-identity-redis` on aether-identity-network; no host port is exposed.
+create_aether_identity_redis_service() {
     local endpoint_mode="$1"
-    if service_exists aether-mailer-redis; then
-        echo "Service 'aether-mailer-redis' already exists; leaving it untouched."
+    if service_exists aether-identity-redis; then
+        echo "Service 'aether-identity-redis' already exists; leaving it untouched."
         return 0
     fi
     $SUDO_CMD docker service create \
-        --name aether-mailer-redis \
+        --name aether-identity-redis \
         --constraint 'node.role==manager' \
-        --network aether-mailer-network \
-        --secret source=aether-mailer_redis_password,target=/run/secrets/redis_password \
+        --network aether-identity-network \
+        --secret source=aether-identity_redis_password,target=/run/secrets/redis_password \
         --env REDIS_PASSWORD_FILE=/run/secrets/redis_password \
-        --mount type=volume,source=aether-mailer-redis,target=/data \
+        --mount type=volume,source=aether-identity-redis,target=/data \
         $endpoint_mode \
         redis:7-alpine \
         sh -c 'exec redis-server --appendonly yes --appendfsync everysec --requirepass "$(cat /run/secrets/redis_password)"' >/dev/null || {
-        echo "Error: failed to create the 'aether-mailer-redis' service." >&2
+        echo "Error: failed to create the 'aether-identity-redis' service." >&2
         exit 1
     }
-    echo "Created service 'aether-mailer-redis'."
+    echo "Created service 'aether-identity-redis'."
 }
 
-# Both roles run the SAME image: AETHER_MAILER_ROLE selects api/client at runtime, and
+# Both roles run the SAME image: AETHER_IDENTITY_ROLE selects api/client at runtime, and
 # the edition is passed as environment to both (console keeps cloud behaviour).
-aether-mailer_product_env() {
+aether-identity_product_env() {
     local entitlement_env=""
-    if [ "$AETHER_MAILER_PRODUCT" != "self" ]; then
-        entitlement_env=" -e AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/aether-mailer/identity/entitlement-ca.pub"
+    if [ "$AETHER_IDENTITY_PRODUCT" != "self" ]; then
+        entitlement_env=" -e AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/aether-identity/identity/entitlement-ca.pub"
     fi
-    printf -- '-e AETHER_MAILER_PRODUCT=%s -e AETHER_MAILER_FLAVOR=%s -e IS_CLOUD=%s%s' \
-        "$AETHER_MAILER_PRODUCT" "$AETHER_MAILER_FLAVOR" "$IS_CLOUD" "$entitlement_env"
+    printf -- '-e AETHER_IDENTITY_PRODUCT=%s -e AETHER_IDENTITY_FLAVOR=%s -e IS_CLOUD=%s%s' \
+        "$AETHER_IDENTITY_PRODUCT" "$AETHER_IDENTITY_FLAVOR" "$IS_CLOUD" "$entitlement_env"
 }
 
 # API role: the only service with host integrations, database/Redis credentials,
 # migrations and the internal DNS listener. It mirrors the Compose `api` service.
-create_aether_mailer_api_service() {
+create_aether_identity_api_service() {
     local endpoint_mode="$1" product_env="$2" release_tag_env="$3" image="$4"
-    if service_exists aether-mailer-api; then
-        echo "Service 'aether-mailer-api' already exists; leaving it untouched."
+    if service_exists aether-identity-api; then
+        echo "Service 'aether-identity-api' already exists; leaving it untouched."
         return 0
     fi
-    echo "Creating service 'aether-mailer-api'..."
+    echo "Creating service 'aether-identity-api'..."
     $SUDO_CMD docker service create \
-        --name aether-mailer-api \
+        --name aether-identity-api \
         --replicas 1 \
-        --network aether-mailer-network \
+        --network aether-identity-network \
         --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-        --mount type=bind,source="$AETHER_MAILER_CONFIG_DIR",target=/etc/aether-mailer \
-        --mount type=volume,source=aether-mailer,target=/root/.docker \
-        --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
-        --secret source=aether-mailer_auth_secret,target=/run/secrets/aether-mailer_auth_secret \
-        --secret source=aether-mailer_redis_password,target=/run/secrets/redis_password \
-        --publish "published=$AETHER_MAILER_API_PORT_VALUE,target=4000,mode=host" \
-        --publish "published=$AETHER_MAILER_DNS_HOST_PORT,target=53,protocol=udp,mode=host" \
-        --publish "published=$AETHER_MAILER_DNS_HOST_PORT,target=53,protocol=tcp,mode=host" \
+        --mount type=bind,source="$AETHER_IDENTITY_CONFIG_DIR",target=/etc/aether-identity \
+        --mount type=volume,source=aether-identity,target=/root/.docker \
+        --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
+        --secret source=aether-identity_auth_secret,target=/run/secrets/aether-identity_auth_secret \
+        --secret source=aether-identity_redis_password,target=/run/secrets/redis_password \
+        --publish "published=$AETHER_IDENTITY_API_PORT_VALUE,target=4000,mode=host" \
+        --publish "published=$AETHER_IDENTITY_DNS_HOST_PORT,target=53,protocol=udp,mode=host" \
+        --publish "published=$AETHER_IDENTITY_DNS_HOST_PORT,target=53,protocol=tcp,mode=host" \
         --update-parallelism 1 \
         --update-order stop-first \
         --constraint 'node.role == manager' \
         $endpoint_mode \
         $release_tag_env \
         $product_env \
-        -e AETHER_MAILER_ROLE=api \
-        -e AETHER_MAILER_MODE=production \
+        -e AETHER_IDENTITY_ROLE=api \
+        -e AETHER_IDENTITY_MODE=production \
         -e PORT=4000 \
         -e HOST=0.0.0.0 \
-        -e AETHER_MAILER_RUN_MIGRATIONS=1 \
-        -e AETHER_MAILER_TEMPLATES_DIR=/app/templates/blueprints \
-        -e "AETHER_MAILER_PUBLIC_DNS=${AETHER_MAILER_PUBLIC_DNS:-}" \
-        -e "AETHER_MAILER_PRIVATE_DNS=${AETHER_MAILER_PRIVATE_DNS:-}" \
-        -e "AETHER_MAILER_DNS_UPSTREAM=${AETHER_MAILER_DNS_UPSTREAM:-1.1.1.1,8.8.8.8}" \
-        -e "AETHER_MAILER_ACME_STAGING=${AETHER_MAILER_ACME_STAGING:-}" \
-        -e "AETHER_MAILER_HTTP01=${AETHER_MAILER_HTTP01:-}" \
-        -e "AETHER_MAILER_DNS01_HOSTS=${AETHER_MAILER_DNS01_HOSTS:-}" \
-        -e "AETHER_MAILER_INGRESS_ADDRESSES=${AETHER_MAILER_INGRESS_ADDRESSES:-}" \
-        -e "AETHER_MAILER_LOCAL_INGRESS_ADDRESSES=${AETHER_MAILER_LOCAL_INGRESS_ADDRESSES:-}" \
-        -e "AETHER_MAILER_CUSTOM_CA_PEM=${AETHER_MAILER_CUSTOM_CA_PEM:-}" \
-        -e "AETHER_MAILER_TLS_VERIFY_INTERVAL_MS=${AETHER_MAILER_TLS_VERIFY_INTERVAL_MS:-}" \
-        -e "AETHER_MAILER_TLS_DEGRADED_RETRY_MS=${AETHER_MAILER_TLS_DEGRADED_RETRY_MS:-}" \
-        -e "AETHER_MAILER_TRAEFIK_CONVERGE_MS=${AETHER_MAILER_TRAEFIK_CONVERGE_MS:-}" \
+        -e AETHER_IDENTITY_RUN_MIGRATIONS=1 \
+        -e AETHER_IDENTITY_TEMPLATES_DIR=/app/templates/blueprints \
+        -e "AETHER_IDENTITY_PUBLIC_DNS=${AETHER_IDENTITY_PUBLIC_DNS:-}" \
+        -e "AETHER_IDENTITY_PRIVATE_DNS=${AETHER_IDENTITY_PRIVATE_DNS:-}" \
+        -e "AETHER_IDENTITY_DNS_UPSTREAM=${AETHER_IDENTITY_DNS_UPSTREAM:-1.1.1.1,8.8.8.8}" \
+        -e "AETHER_IDENTITY_ACME_STAGING=${AETHER_IDENTITY_ACME_STAGING:-}" \
+        -e "AETHER_IDENTITY_HTTP01=${AETHER_IDENTITY_HTTP01:-}" \
+        -e "AETHER_IDENTITY_DNS01_HOSTS=${AETHER_IDENTITY_DNS01_HOSTS:-}" \
+        -e "AETHER_IDENTITY_INGRESS_ADDRESSES=${AETHER_IDENTITY_INGRESS_ADDRESSES:-}" \
+        -e "AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES=${AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES:-}" \
+        -e "AETHER_IDENTITY_CUSTOM_CA_PEM=${AETHER_IDENTITY_CUSTOM_CA_PEM:-}" \
+        -e "AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS=${AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS:-}" \
+        -e "AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS=${AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS:-}" \
+        -e "AETHER_IDENTITY_TRAEFIK_CONVERGE_MS=${AETHER_IDENTITY_TRAEFIK_CONVERGE_MS:-}" \
         -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-        -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-mailer_auth_secret \
+        -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-identity_auth_secret \
         -e "REDIS_URL=$REDIS_URL_VALUE" \
         "$image" >/dev/null || {
-        echo "Error: failed to create the 'aether-mailer-api' service." >&2
+        echo "Error: failed to create the 'aether-identity-api' service." >&2
         exit 1
     }
-    echo "Created service 'aether-mailer-api'."
+    echo "Created service 'aether-identity-api'."
 }
 
 # Client role: no Docker socket, no migrations. It proxies /api/* to the API role
 # through the reachable host address and publishes the dashboard port from
 # docker-compose.yml.
-create_aether_mailer_client_service() {
+create_aether_identity_client_service() {
     local endpoint_mode="$1" product_env="$2" release_tag_env="$3" image="$4" api_internal_url="$5"
-    if service_exists aether-mailer; then
-        echo "Service 'aether-mailer' already exists; leaving it untouched."
+    if service_exists aether-identity; then
+        echo "Service 'aether-identity' already exists; leaving it untouched."
         return 0
     fi
-    echo "Creating service 'aether-mailer' (client)..."
+    echo "Creating service 'aether-identity' (client)..."
     $SUDO_CMD docker service create \
-        --name aether-mailer \
+        --name aether-identity \
         --replicas 1 \
-        --network aether-mailer-network \
-        --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
-        --secret source=aether-mailer_auth_secret,target=/run/secrets/aether-mailer_auth_secret \
-        --secret source=aether-mailer_redis_password,target=/run/secrets/redis_password \
-        --mount type=bind,source="$AETHER_MAILER_CONFIG_DIR/api-routes-manifest.json",target=/app/.next/routes-manifest.json \
-        --publish "published=$AETHER_MAILER_APP_PORT,target=3000,mode=host" \
+        --network aether-identity-network \
+        --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
+        --secret source=aether-identity_auth_secret,target=/run/secrets/aether-identity_auth_secret \
+        --secret source=aether-identity_redis_password,target=/run/secrets/redis_password \
+        --mount type=bind,source="$AETHER_IDENTITY_CONFIG_DIR/api-routes-manifest.json",target=/app/.next/routes-manifest.json \
+        --publish "published=$AETHER_IDENTITY_APP_PORT,target=3000,mode=host" \
         --update-parallelism 1 \
         --update-order stop-first \
         --constraint 'node.role == manager' \
         $endpoint_mode \
         $release_tag_env \
         $product_env \
-        -e AETHER_MAILER_ROLE=client \
-        -e AETHER_MAILER_MODE=production \
+        -e AETHER_IDENTITY_ROLE=client \
+        -e AETHER_IDENTITY_MODE=production \
         -e PORT=3000 \
         -e HOST=0.0.0.0 \
         -e "API_INTERNAL_URL=$api_internal_url" \
         -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-        -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-mailer_auth_secret \
+        -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-identity_auth_secret \
         -e "REDIS_URL=$REDIS_URL_VALUE" \
         "$image" >/dev/null || {
-        echo "Error: failed to create the 'aether-mailer' (client) service." >&2
+        echo "Error: failed to create the 'aether-identity' (client) service." >&2
         exit 1
     }
-    echo "Created service 'aether-mailer' (client)."
+    echo "Created service 'aether-identity' (client)."
 }
 
 # Guards the port contract against image defaults and silent env drift.
-verify_aether_mailer_service_ports() {
+verify_aether_identity_service_ports() {
     local endpoint_mode="${1:-}" svc port env_list ports task probe_path waited=0
-    for svc in "aether-mailer:$AETHER_MAILER_APP_PORT" "aether-mailer-api:4000"; do
+    for svc in "aether-identity:$AETHER_IDENTITY_APP_PORT" "aether-identity-api:4000"; do
         port="${svc##*:}"
         svc="${svc%%:*}"
         env_list="$($SUDO_CMD docker service inspect "$svc" \
@@ -2643,7 +2643,7 @@ verify_aether_mailer_service_ports() {
             task="$($SUDO_CMD docker ps -q --filter "name=$svc" 2>/dev/null | head -n 1)"
         fi
         probe_path="/"
-        [ "$svc" = "aether-mailer-api" ] && probe_path="/api/health"
+        [ "$svc" = "aether-identity-api" ] && probe_path="/api/health"
         if [ -n "$task" ]; then
             waited=0
             while [ "$waited" -lt 60 ]; do
@@ -2659,7 +2659,7 @@ verify_aether_mailer_service_ports() {
             fi
         fi
     done
-    echo "Port contract verified: client=$AETHER_MAILER_APP_PORT, API=4000."
+    echo "Port contract verified: client=$AETHER_IDENTITY_APP_PORT, API=4000."
     return 0
 }
 
@@ -2695,11 +2695,11 @@ pull_one_image() {
 # The application image is by far the largest (~5GB). Pull it explicitly before
 # any Swarm service exists so the slow download is visible and a registry
 # failure aborts before anything is deployed.
-pull_aether_mailer_image() {
+pull_aether_identity_image() {
     local force="${1:-0}"
 
     if [ -z "$DOCKER_IMAGE" ]; then
-        echo "Error: no Aether Mailer image was resolved." >&2
+        echo "Error: no Aether Identity image was resolved." >&2
         return 1
     fi
     if [ "$force" != "1" ] &&
@@ -2729,8 +2729,8 @@ start_platform_services() {
 
     # Contract: pull everything first, deploy only afterwards. Traefik is
     # included here because it is started right after the Swarm services.
-    step_relabel "Pulling the Aether Mailer image (first run can take several minutes)"
-    if ! pull_aether_mailer_image; then
+    step_relabel "Pulling the Aether Identity image (first run can take several minutes)"
+    if ! pull_aether_identity_image; then
         echo "Error: could not pull $DOCKER_IMAGE from the registry." >&2
         echo "No service was created; check registry connectivity and re-run." >&2
         return 1
@@ -2743,16 +2743,16 @@ start_platform_services() {
     fi
     step_relabel "Starting PostgreSQL, Redis, API and client"
 
-    create_aether_mailer_postgres_service "$endpoint_mode"
-    create_aether_mailer_redis_service "$endpoint_mode"
+    create_aether_identity_postgres_service "$endpoint_mode"
+    create_aether_identity_redis_service "$endpoint_mode"
     wait_for_postgres_ready 90 || return 1
     wait_for_redis_ready 60 || return 1
 
-    create_aether_mailer_api_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE"
-    if ! wait_for_api_ready "$AETHER_MAILER_API_READY_TIMEOUT"; then
+    create_aether_identity_api_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE"
+    if ! wait_for_api_ready "$AETHER_IDENTITY_API_READY_TIMEOUT"; then
         echo "Error: the API did not become ready after migrations." >&2
-        $SUDO_CMD docker service ps aether-mailer-api --no-trunc >&2 2>/dev/null || true
-        $SUDO_CMD docker service logs aether-mailer-api --tail 100 >&2 2>/dev/null || true
+        $SUDO_CMD docker service ps aether-identity-api --no-trunc >&2 2>/dev/null || true
+        $SUDO_CMD docker service logs aether-identity-api --tail 100 >&2 2>/dev/null || true
         return 1
     fi
     api_internal_url="$(api_internal_url_value)"
@@ -2761,20 +2761,20 @@ start_platform_services() {
         echo "Error: could not prepare the client API rewrite manifest." >&2
         return 1
     fi
-    create_aether_mailer_client_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE" "$api_internal_url"
+    create_aether_identity_client_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE" "$api_internal_url"
 
-    echo "Waiting for the 'aether-mailer-api' and 'aether-mailer' services to converge (up to 180s)..."
+    echo "Waiting for the 'aether-identity-api' and 'aether-identity' services to converge (up to 180s)..."
     rc=0
-    wait_for_services_convergence 180 "aether-mailer-api aether-mailer" "" "$DOCKER_IMAGE" || rc=$?
+    wait_for_services_convergence 180 "aether-identity-api aether-identity" "" "$DOCKER_IMAGE" || rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "Error: the API and/or client service did not converge (code $rc)." >&2
-        $SUDO_CMD docker service ps aether-mailer-api --no-trunc >&2 2>/dev/null || true
-        $SUDO_CMD docker service ps aether-mailer --no-trunc >&2 2>/dev/null || true
-        echo "Diagnose with: docker service ps aether-mailer-api / docker service ps aether-mailer" >&2
+        $SUDO_CMD docker service ps aether-identity-api --no-trunc >&2 2>/dev/null || true
+        $SUDO_CMD docker service ps aether-identity --no-trunc >&2 2>/dev/null || true
+        echo "Diagnose with: docker service ps aether-identity-api / docker service ps aether-identity" >&2
         return "$rc"
     fi
-    echo "Services 'aether-mailer-api' and 'aether-mailer' converged."
-    verify_aether_mailer_service_ports "$endpoint_mode"
+    echo "Services 'aether-identity-api' and 'aether-identity' converged."
+    verify_aether_identity_service_ports "$endpoint_mode"
 }
 
 # Creates the Compose-mirrored credentials. Swarm secrets replace the .env file:
@@ -2782,11 +2782,11 @@ start_platform_services() {
 prepare_secrets() {
     POSTGRES_PASSWORD="$(generate_random_password)"
     REDIS_PASSWORD="$(generate_random_password)"
-    REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-mailer-redis:6379"
-    ensure_secret aether-mailer_postgres_password "$POSTGRES_PASSWORD"
-    ensure_secret aether-mailer_redis_password "$REDIS_PASSWORD"
+    REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-identity-redis:6379"
+    ensure_secret aether-identity_postgres_password "$POSTGRES_PASSWORD"
+    ensure_secret aether-identity_redis_password "$REDIS_PASSWORD"
     AUTH_SECRET="$(openssl rand -hex 32)"
-    ensure_secret aether-mailer_auth_secret "$AUTH_SECRET"
+    ensure_secret aether-identity_auth_secret "$AUTH_SECRET"
     echo "Secure database credentials, Redis password and auth secret stored as Docker Secrets."
 }
 
@@ -2795,21 +2795,21 @@ prepare_secrets() {
 prepare_secrets_keep_auth() {
     POSTGRES_PASSWORD="$(generate_random_password)"
     REDIS_PASSWORD="$(generate_random_password)"
-    REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-mailer-redis:6379"
-    ensure_secret aether-mailer_postgres_password "$POSTGRES_PASSWORD"
-    ensure_secret aether-mailer_redis_password "$REDIS_PASSWORD"
+    REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-identity-redis:6379"
+    ensure_secret aether-identity_postgres_password "$POSTGRES_PASSWORD"
+    ensure_secret aether-identity_redis_password "$REDIS_PASSWORD"
     if [ -n "${DOKPLOY_AUTH_SECRET:-}" ]; then
         echo "Reusing the Dokploy auth secret so imported encrypted values stay readable."
         AUTH_SECRET="$DOKPLOY_AUTH_SECRET"
     else
         AUTH_SECRET="$(openssl rand -hex 32)"
     fi
-    ensure_secret aether-mailer_auth_secret "$AUTH_SECRET"
+    ensure_secret aether-identity_auth_secret "$AUTH_SECRET"
     echo "Secure database credentials, Redis password and auth secret stored as Docker Secrets."
 }
 
 # ---------------------------------------------------------------------------
-# Dokploy → Aether Mailer migration via the common migration engine contracts.
+# Dokploy → Aether Identity migration via the common migration engine contracts.
 #
 # The installer is a thin client of the engine (same lifecycle as CLI/API/Web):
 # detection → read-only inventory → compatibility report → reviewable plan →
@@ -2818,11 +2818,11 @@ prepare_secrets_keep_auth() {
 #
 # Hard rules (no exceptions):
 #   - inspection is read-only; dry-run never mutates;
-#   - no direct internal database copy (pg_dump restore into Aether Mailer Postgres
+#   - no direct internal database copy (pg_dump restore into Aether Identity Postgres
 #     is forbidden); data moves via dump + validated restore as a separate step;
 #   - no source deletion, volume deletion, DNS change or traffic cutover
 #     without explicit confirmation;
-#   - no silent overwrite of existing Aether Mailer resources;
+#   - no silent overwrite of existing Aether Identity resources;
 #   - secrets never appear in logs, reports, CLI output or errors;
 #   - configuration, data transfer and cutover are validated separately;
 #   - the source stays available until explicit end-of-migration confirmation.
@@ -2836,7 +2836,7 @@ MIGRATION_ENGINE_VERSION="1"
 audit_migration_event() {
     local event="$1"
     local detail="${2:-}"
-    local audit_dir="$AETHER_MAILER_CONFIG_DIR/migration"
+    local audit_dir="$AETHER_IDENTITY_CONFIG_DIR/migration"
     mkdir -p "$audit_dir" 2>/dev/null || return 0
     printf '%s migration=%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$event" "$detail" >> "$audit_dir/audit.log" 2>/dev/null || true
 }
@@ -2874,13 +2874,13 @@ write_migration_plan() {
     [ -n "$dir" ] || return 0
     cat > "$dir/migration-plan.json" 2>/dev/null <<PLAN
 {
-  "engine": {"name": "aether-mailer-migration-engine", "version": "$MIGRATION_ENGINE_VERSION", "direction": "dokploy-to-aether-mailer"},
+  "engine": {"name": "aether-identity-migration-engine", "version": "$MIGRATION_ENGINE_VERSION", "direction": "dokploy-to-aether-identity"},
   "lifecycle": ["detected", "inventoried", "compatibility-reported", "planned", "plan-validated", "destination-prepared", "imported", "health-validated", "cutover-confirmed", "completed"],
   "configuration": ["create-project", "create-environment", "create-application", "recreate-network", "add-domain"],
   "data": ["restore-database-from-dump (validated, separate)", "copy-volume (validated, separate)"],
   "cutover": ["verify-health-and-routing", "confirm-cutover-explicitly"],
   "confirmationsRequired": ["plan-validated", "destination-prepared", "cutover-confirmed"],
-  "notes": "Recreate via native Aether Mailer concepts. Direct internal DB copy is not supported. Secrets are re-entered. Source preserved until explicit completion."
+  "notes": "Recreate via native Aether Identity concepts. Direct internal DB copy is not supported. Secrets are re-entered. Source preserved until explicit completion."
 }
 PLAN
     chmod "$CONFIG_FILE_MODE" "$dir/migration-plan.json" 2>/dev/null || true
@@ -2931,7 +2931,7 @@ format_ip_for_url() {
 api_internal_url_value() {
     local host="${ADVERTISE_ADDR:-$(get_private_ip)}"
     [ -n "$host" ] || host="$(get_ip)"
-    printf 'http://%s:%s' "$(format_ip_for_url "$host")" "$AETHER_MAILER_API_PORT_VALUE"
+    printf 'http://%s:%s' "$(format_ip_for_url "$host")" "$AETHER_IDENTITY_API_PORT_VALUE"
 }
 
 # The published image bakes the client `/api/*` rewrite at build time with the
@@ -2941,7 +2941,7 @@ api_internal_url_value() {
 # image applies API_INTERNAL_URL itself, the mounted file stays identical.
 write_api_routes_manifest() {
     local api_url="$1"
-    local dest="$AETHER_MAILER_CONFIG_DIR/api-routes-manifest.json"
+    local dest="$AETHER_IDENTITY_CONFIG_DIR/api-routes-manifest.json"
     local tmp="${dest}.tmp"
 
     if ! $SUDO_CMD docker run --rm --entrypoint cat "$DOCKER_IMAGE" \
@@ -2949,7 +2949,7 @@ write_api_routes_manifest() {
         echo "Error: could not read the client routes manifest from $DOCKER_IMAGE." >&2
         return 1
     fi
-    sed "s#http://api:4000#${api_url}#g; s#http://aether-mailer-api:4000#${api_url}#g" \
+    sed "s#http://api:4000#${api_url}#g; s#http://aether-identity-api:4000#${api_url}#g" \
         "$dest" > "$tmp" || return 1
     mv "$tmp" "$dest" || return 1
     chmod 0644 "$dest" 2>/dev/null || true
@@ -2957,22 +2957,22 @@ write_api_routes_manifest() {
 }
 
 ensure_api_routes_mount() {
-    local source="$AETHER_MAILER_CONFIG_DIR/api-routes-manifest.json"
-    if $SUDO_CMD docker service inspect aether-mailer \
+    local source="$AETHER_IDENTITY_CONFIG_DIR/api-routes-manifest.json"
+    if $SUDO_CMD docker service inspect aether-identity \
         --format '{{json .Spec.TaskTemplate.ContainerSpec.Mounts}}' 2>/dev/null \
         | grep -q '/app/.next/routes-manifest.json'; then
         return 0
     fi
-    echo "Mounting the corrected client API target into the 'aether-mailer' service..."
+    echo "Mounting the corrected client API target into the 'aether-identity' service..."
     $SUDO_CMD docker service update \
         --mount-add "type=bind,source=${source},target=/app/.next/routes-manifest.json" \
-        aether-mailer >/dev/null 2>&1 || return 1
+        aether-identity >/dev/null 2>&1 || return 1
     return 0
 }
 
 # Initializes a single-node Docker Swarm on this host. Shared by the fresh
 # install path and the migration path: a host running the Compose-based Dokploy
-# has no Swarm yet, and Aether Mailer cannot schedule its services without one.
+# has no Swarm yet, and Aether Identity cannot schedule its services without one.
 initialize_swarm() {
     local advertise_addr="${ADVERTISE_ADDR:-$(get_private_ip)}"
     if [ -z "$advertise_addr" ]; then
@@ -3070,10 +3070,10 @@ resolve_dokploy_auth_secret() {
     DOKPLOY_AUTH_SECRET_READY=0
     DOKPLOY_AUTH_SECRET=""
 
-    if [ -n "${AETHER_MAILER_DOKPLOY_AUTH_SECRET:-}" ]; then
-        DOKPLOY_AUTH_SECRET="$AETHER_MAILER_DOKPLOY_AUTH_SECRET"
+    if [ -n "${AETHER_IDENTITY_DOKPLOY_AUTH_SECRET:-}" ]; then
+        DOKPLOY_AUTH_SECRET="$AETHER_IDENTITY_DOKPLOY_AUTH_SECRET"
         DOKPLOY_AUTH_SECRET_READY=1
-        echo "Using the Dokploy auth secret provided via AETHER_MAILER_DOKPLOY_AUTH_SECRET."
+        echo "Using the Dokploy auth secret provided via AETHER_IDENTITY_DOKPLOY_AUTH_SECRET."
         return 0
     fi
 
@@ -3097,7 +3097,7 @@ secret would make environment variables, registry and git credentials
 unreadable, and deployments would silently run with an empty environment.
 
 Provide the secret explicitly and re-run the migration:
-  AETHER_MAILER_DOKPLOY_AUTH_SECRET=<value> sh install.sh --migrate
+  AETHER_IDENTITY_DOKPLOY_AUTH_SECRET=<value> sh install.sh --migrate
 
 The value is Dokploy's BETTER_AUTH_SECRET (or its dokploy_auth_secret).
 No change was made to the Dokploy installation.
@@ -3114,7 +3114,7 @@ EOF
 dokploy_detect_runtime() {
     DOKPLOY_MIGRATABLE=0
     DOKPLOY_MISSING=""
-    DOKPLOY_CONFIG_SOURCE="${AETHER_MAILER_DOKPLOY_CONFIG_PATH:-/etc/dokploy}"
+    DOKPLOY_CONFIG_SOURCE="${AETHER_IDENTITY_DOKPLOY_CONFIG_PATH:-/etc/dokploy}"
     DOKPLOY_DB_NAME="dokploy"
     DOKPLOY_DB_USER="dokploy"
     DOKPLOY_NETWORK_NAME="$(dokploy_networks | head -n1)"
@@ -3143,7 +3143,7 @@ dokploy_detect_runtime() {
 
 backup_dokploy() {
     BACKUP_TS="$(date -u +%Y%m%dT%H%M%SZ)"
-    BACKUP_DIR="$AETHER_MAILER_CONFIG_DIR/backups/dokploy-$BACKUP_TS"
+    BACKUP_DIR="$AETHER_IDENTITY_CONFIG_DIR/backups/dokploy-$BACKUP_TS"
     mkdir -p "$BACKUP_DIR" 2>/dev/null || {
         echo "Error: cannot create the backup directory $BACKUP_DIR." >&2
         exit 1
@@ -3181,33 +3181,33 @@ backup_dokploy() {
 }
 
 copy_dokploy_config() {
-    if [ "$AETHER_MAILER_CONFIG_DIR" = "$DOKPLOY_CONFIG_SOURCE" ]; then
+    if [ "$AETHER_IDENTITY_CONFIG_DIR" = "$DOKPLOY_CONFIG_SOURCE" ]; then
         echo "Using the Dokploy config directory in place."
         return 0
     fi
-    echo "Adopting the Dokploy configuration into $AETHER_MAILER_CONFIG_DIR..."
-    $SUDO_CMD cp -a "$DOKPLOY_CONFIG_SOURCE/." "$AETHER_MAILER_CONFIG_DIR/" 2>/dev/null || {
-        echo "Error: could not copy $DOKPLOY_CONFIG_SOURCE into $AETHER_MAILER_CONFIG_DIR." >&2
+    echo "Adopting the Dokploy configuration into $AETHER_IDENTITY_CONFIG_DIR..."
+    $SUDO_CMD cp -a "$DOKPLOY_CONFIG_SOURCE/." "$AETHER_IDENTITY_CONFIG_DIR/" 2>/dev/null || {
+        echo "Error: could not copy $DOKPLOY_CONFIG_SOURCE into $AETHER_IDENTITY_CONFIG_DIR." >&2
         exit 1
     }
     # `cp -a` under sudo preserves the (root) ownership; hand the adopted files
     # to the invoking user so normalization can rewrite and re-permission them.
-    $SUDO_CMD chown -R "$CURRENT_USER" "$AETHER_MAILER_CONFIG_DIR" 2>/dev/null || true
+    $SUDO_CMD chown -R "$CURRENT_USER" "$AETHER_IDENTITY_CONFIG_DIR" 2>/dev/null || true
 }
 
-# The Aether Mailer application always reads its data from /etc/aether-mailer inside the
+# The Aether Identity application always reads its data from /etc/aether-identity inside the
 # container (the config directory is bind-mounted there). Dokploy's own Traefik
 # static config references /etc/dokploy, so the adopted copy is rewritten or the
 # imported routes and ACME certificates would point at a path that does not
-# exist in the Aether Mailer container.
+# exist in the Aether Identity container.
 normalize_dokploy_config() {
-    local dir="$AETHER_MAILER_CONFIG_DIR"
+    local dir="$AETHER_IDENTITY_CONFIG_DIR"
     local file
 
     # Every adopted *text* config file may embed absolute Dokploy paths (the
     # Traefik static config, dynamic provider files, compose definitions, ...).
     # Rewrite them all, not just traefik.yml, so nothing points at /etc/dokploy
-    # which does not exist inside the Aether Mailer container. `grep -I` skips binary
+    # which does not exist inside the Aether Identity container. `grep -I` skips binary
     # files and the backup directory is excluded so the pristine Dokploy state
     # (database.sql, config.tar.gz) can still be restored verbatim.
     if command -v grep >/dev/null 2>&1; then
@@ -3216,9 +3216,9 @@ normalize_dokploy_config() {
             case "$file" in
                 "$dir"/backups/*) continue ;;
             esac
-            if sed "s#/etc/dokploy#/etc/aether-mailer#g" "$file" > "$file.tmp" 2>/dev/null \
+            if sed "s#/etc/dokploy#/etc/aether-identity#g" "$file" > "$file.tmp" 2>/dev/null \
                 && mv "$file.tmp" "$file"; then
-                echo "Pointing the adopted config at /etc/aether-mailer: $file"
+                echo "Pointing the adopted config at /etc/aether-identity: $file"
             else
                 rm -f "$file.tmp"
                 echo "Warning: could not normalize $file." >&2
@@ -3262,25 +3262,25 @@ stop_dokploy_infrastructure() {
 }
 
 # DEPRECATED/FORBIDDEN by the common migration engine: direct internal database
-# copy from Dokploy Postgres into Aether Mailer Postgres is not supported (different
+# copy from Dokploy Postgres into Aether Identity Postgres is not supported (different
 # models, unsafe ownership/ACL rewrite, silent corruption risk). The backup dump
 # in $BACKUP_DIR/database.sql is kept for rollback only. Data moves afterwards
 # via an explicit, validated dump-and-restore as a SEPARATE data-transfer step
-# through native Aether Mailer concepts. These helpers fail closed if called.
+# through native Aether Identity concepts. These helpers fail closed if called.
 prepare_dokploy_dump() {
     echo "Error: direct Dokploy dump preparation is forbidden by the migration engine." >&2
-    echo "Use the reviewable plan ($BACKUP_DIR/migration-plan.json) and recreate via native Aether Mailer concepts." >&2
+    echo "Use the reviewable plan ($BACKUP_DIR/migration-plan.json) and recreate via native Aether Identity concepts." >&2
     return 1
 }
 
 restore_dokploy_database() {
     echo "Error: direct Dokploy database restore is forbidden by the migration engine." >&2
-    echo "Aether Mailer starts on a fresh database; transfer data separately with validation." >&2
+    echo "Aether Identity starts on a fresh database; transfer data separately with validation." >&2
     return 1
 }
 
 restore_dokploy_database_legacy() {
-    echo "Restoring the Dokploy database into Aether Mailer's Postgres..."
+    echo "Restoring the Dokploy database into Aether Identity's Postgres..."
     local import_dump
     import_dump="$(prepare_dokploy_dump)"
     local psql_image="postgres:16"
@@ -3295,37 +3295,37 @@ restore_dokploy_database_legacy() {
     # psql diagnostic can be surfaced.
     # shellcheck disable=SC2086
     local restore_log="$BACKUP_DIR/restore.log"
-    if ! $SUDO_CMD docker run --rm -i --network aether-mailer-network \
+    if ! $SUDO_CMD docker run --rm -i --network aether-identity-network \
         --env "PGPASSWORD=$POSTGRES_PASSWORD" \
         "$psql_image" \
-        psql -v ON_ERROR_STOP=1 -h aether-mailer-postgres -U aether-mailer -d aether-mailer \
+        psql -v ON_ERROR_STOP=1 -h aether-identity-postgres -U aether-identity -d aether-identity \
         < "$import_dump" > "$restore_log" 2>&1; then
         echo "Error: failed to restore the Dokploy database." >&2
         tail -n 20 "$restore_log" >&2 2>/dev/null || true
         echo "The backup is preserved at $BACKUP_DIR/database.sql." >&2
         exit 1
     fi
-    echo "Database imported. Aether Mailer applies the remaining schema migrations on boot."
+    echo "Database imported. Aether Identity applies the remaining schema migrations on boot."
 }
 
 connect_dokploy_network() {
     [ -n "$DOKPLOY_NETWORK_NAME" ] || return 0
     echo "Joining $DOKPLOY_NETWORK_NAME so existing applications keep their routing..."
     local svc
-    for svc in aether-mailer aether-mailer-api aether-mailer-postgres aether-mailer-redis; do
+    for svc in aether-identity aether-identity-api aether-identity-postgres aether-identity-redis; do
         if service_exists "$svc"; then
             $SUDO_CMD docker service update --network-add "$DOKPLOY_NETWORK_NAME" "$svc" >/dev/null 2>&1 \
                 || echo "Warning: could not attach '$svc' to $DOKPLOY_NETWORK_NAME." >&2
         fi
     done
-    if $SUDO_CMD docker inspect aether-mailer-traefik >/dev/null 2>&1; then
-        $SUDO_CMD docker network connect "$DOKPLOY_NETWORK_NAME" aether-mailer-traefik >/dev/null 2>&1 \
-            || echo "Warning: could not attach 'aether-mailer-traefik' to $DOKPLOY_NETWORK_NAME." >&2
+    if $SUDO_CMD docker inspect aether-identity-traefik >/dev/null 2>&1; then
+        $SUDO_CMD docker network connect "$DOKPLOY_NETWORK_NAME" aether-identity-traefik >/dev/null 2>&1 \
+            || echo "Warning: could not attach 'aether-identity-traefik' to $DOKPLOY_NETWORK_NAME." >&2
     fi
 }
 
 # ---------------------------------------------------------------------------
-# Dokploy -> Aether Mailer migration via the common migration engine contracts.
+# Dokploy -> Aether Identity migration via the common migration engine contracts.
 #
 # Same lifecycle as the CLI/API/Web: detection -> read-only inventory ->
 # compatibility report -> reviewable plan -> explicit plan validation ->
@@ -3342,11 +3342,11 @@ migrate_dokploy() {
     require_elevation
     assert_docker_ready
 
-    detect_aether_mailer_installation
-    if [ "$AETHER_MAILER_INSTALLED" = "1" ]; then
-        fail "an existing Aether Mailer installation was detected on this host" \
+    detect_aether_identity_installation
+    if [ "$AETHER_IDENTITY_INSTALLED" = "1" ]; then
+        fail "an existing Aether Identity installation was detected on this host" \
             "A migration would overwrite its data; update it instead:" \
-            "  curl -fsSL https://aether-mailer.com/install.sh | sh -s -- update"
+            "  curl -fsSL https://aether-identity.com/install.sh | sh -s -- update"
     fi
 
     dokploy_detect_runtime
@@ -3359,7 +3359,7 @@ EOF
         cat >&2 <<'EOF'
 
 No change was made to this host. Re-run with --fresh only if you really intend
-to discard Dokploy and install Aether Mailer from scratch.
+to discard Dokploy and install Aether Identity from scratch.
 EOF
         exit 1
     fi
@@ -3368,11 +3368,11 @@ EOF
         active-manager | active-unknown) : ;;
         active-worker)
             fail "this host is a Docker Swarm worker node" \
-                "Aether Mailer schedules its services on a manager node." \
+                "Aether Identity schedules its services on a manager node." \
                 "Run the migration on the Dokploy manager node, or promote this node first."
             ;;
         *)
-            echo "No active Docker Swarm detected; initializing one for Aether Mailer..."
+            echo "No active Docker Swarm detected; initializing one for Aether Identity..."
             initialize_swarm
             ;;
     esac
@@ -3382,14 +3382,14 @@ EOF
     ok "source: Dokploy ${DOKPLOY_VERSION:-unknown} ($(installation_type_label "$DOKPLOY_INSTALLATION_TYPE"))"
 
     step "Starting the migration engine"
-    echo "Starting the Dokploy -> Aether Mailer migration (engine v$MIGRATION_ENGINE_VERSION)"
+    echo "Starting the Dokploy -> Aether Identity migration (engine v$MIGRATION_ENGINE_VERSION)"
     echo "Source config: ${DOKPLOY_CONFIG_SOURCE}; source database container: ${DOKPLOY_POSTGRES_CONTAINER}"
     echo "Phases: detected -> inventoried -> compatibility-reported -> planned ->"
     echo "  plan-validated -> destination-prepared -> imported -> health-validated ->"
     echo "  cutover-confirmed -> completed."
     echo "Configuration, data transfer and traffic cutover are separate steps."
     echo "No direct internal database copy; no zero-downtime is promised."
-    audit_migration_event "migration-started" "direction=dokploy-to-aether-mailer version=${DOKPLOY_VERSION:-unknown}"
+    audit_migration_event "migration-started" "direction=dokploy-to-aether-identity version=${DOKPLOY_VERSION:-unknown}"
     ok "engine v$MIGRATION_ENGINE_VERSION"
 
     step "Backing up Dokploy"
@@ -3427,24 +3427,24 @@ EOF
         echo "continuing because they belong to the Dokploy installation being replaced." >&2
     fi
     assert_required_ports 1
-    ok "ports $TRAEFIK_HTTP_PORT/$TRAEFIK_HTTPS_PORT/$AETHER_MAILER_APP_PORT/$AETHER_MAILER_API_PORT_VALUE ready"
+    ok "ports $TRAEFIK_HTTP_PORT/$TRAEFIK_HTTPS_PORT/$AETHER_IDENTITY_APP_PORT/$AETHER_IDENTITY_API_PORT_VALUE ready"
 
     step "Creating the overlay network"
     ensure_network
-    ok "aether-mailer-network"
+    ok "aether-identity-network"
 
     step "Generating credentials"
     prepare_secrets_keep_auth
-    # Engine rule: no direct internal database copy. Aether Mailer starts fresh; data
+    # Engine rule: no direct internal database copy. Aether Identity starts fresh; data
     # is transferred later via a separate, validated dump-and-restore step.
     audit_migration_event "destination-prepared" "postgres=fresh no-direct-copy"
     ok "stored as Docker secrets"
 
-    step "Starting the Aether Mailer services"
+    step "Starting the Aether Identity services"
     VERSION_TAG="$(detect_version)"
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
-    echo "Installing Aether Mailer version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
-    product_env="$(aether-mailer_product_env)"
+    echo "Installing Aether Identity version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    product_env="$(aether-identity_product_env)"
     release_tag_env="-e RELEASE_TAG=$VERSION_TAG"
     endpoint_mode=""
     if is_proxmox_lxc; then
@@ -3452,7 +3452,7 @@ EOF
             "Adding --endpoint-mode dnsrr to Docker services for LXC compatibility."
         endpoint_mode="--endpoint-mode dnsrr"
     fi
-    echo "Aether Mailer Postgres started fresh (no direct Dokploy database import)."
+    echo "Aether Identity Postgres started fresh (no direct Dokploy database import)."
     echo "Data transfer is a separate, validated step after configuration."
     start_platform_services "$endpoint_mode" "$product_env" "$release_tag_env" || exit 1
     ok "$VERSION_TAG"
@@ -3471,31 +3471,31 @@ EOF
     if [ "$PRETTY" = 1 ]; then
         total=$(fmt_duration $(($(date +%s) - RUN_START)))
         printf '\n'
-        printf '  %s%s Migration complete — Aether Mailer destination ready%s  %stook %s%s\n\n' \
+        printf '  %s%s Migration complete — Aether Identity destination ready%s  %stook %s%s\n\n' \
             "$GREEN$BOLD" "$SYM_OK" "$NC" "$DIM" "$total" "$NC"
-        printf '    Open the dashboard   %s%s%s\n' "$BOLD$BLUE" "http://${formatted_addr:-<your-server-ip>}:${AETHER_MAILER_APP_PORT}" "$NC"
+        printf '    Open the dashboard   %s%s%s\n' "$BOLD$BLUE" "http://${formatted_addr:-<your-server-ip>}:${AETHER_IDENTITY_APP_PORT}" "$NC"
         if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
-            printf '    On the same network  %s%s%s\n' "$BLUE" "http://${private_ip}:${AETHER_MAILER_APP_PORT}" "$NC"
+            printf '    On the same network  %s%s%s\n' "$BLUE" "http://${private_ip}:${AETHER_IDENTITY_APP_PORT}" "$NC"
         fi
         printf '\n'
         printf '    %sFull output: %s%s\n\n' "$DIM" "$LOG_FILE" "$NC"
     else
         echo ""
-        printf "Migration complete! Aether Mailer is installed and the service is running.\n"
-        printf "Please go to http://${formatted_addr}:${AETHER_MAILER_APP_PORT}\n"
+        printf "Migration complete! Aether Identity is installed and the service is running.\n"
+        printf "Please go to http://${formatted_addr}:${AETHER_IDENTITY_APP_PORT}\n"
         if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
-            printf "If you are on the same local network, use http://${private_ip}:${AETHER_MAILER_APP_PORT}\n"
+            printf "If you are on the same local network, use http://${private_ip}:${AETHER_IDENTITY_APP_PORT}\n"
         fi
         printf "\n"
     fi
 
     echo "What was done (configuration only):"
-    echo "  - Fresh Aether Mailer installed; Traefik routing files preserved for reference."
+    echo "  - Fresh Aether Identity installed; Traefik routing files preserved for reference."
     echo "  - Existing applications remain reachable through the '$DOKPLOY_NETWORK_NAME'"
-    echo "    overlay network until you redeploy them onto 'aether-mailer-network'."
+    echo "    overlay network until you redeploy them onto 'aether-identity-network'."
     echo ""
     echo "What remains SEPARATE (do not cut over yet):"
-    echo "  1. Recreate projects/apps/compose/databases via native Aether Mailer concepts."
+    echo "  1. Recreate projects/apps/compose/databases via native Aether Identity concepts."
     echo "  2. Transfer data explicitly (database dump + validated restore; volume copy)."
     echo "  3. Re-enter secrets/registries/git providers; let certificates re-issue."
     echo "  4. Verify health + routing, then confirm cutover explicitly."
@@ -3521,14 +3521,14 @@ install_docker_latest() {
     curl -sSL https://get.docker.com | sh
 }
 
-install_aether_mailer() {
+install_aether_identity() {
     setup_log install
     print_header "installer"
     STEP_TOTAL=10
 
-    step "Resolving Aether Mailer version"
+    step "Resolving Aether Identity version"
     resolve_version
-    [ "$PRETTY" = 1 ] || echo "Installing Aether Mailer version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    [ "$PRETTY" = 1 ] || echo "Installing Aether Identity version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
 
     step "Checking system requirements"
     check_system_preflight
@@ -3570,18 +3570,18 @@ install_aether_mailer() {
     ok "docker daemon and openssl available"
 
     step "Preparing an existing installation"
-    detect_aether_mailer_installation
-    docker_leftovers="$(aether-mailer_docker_leftovers)"
-    if [ "$AETHER_MAILER_INSTALLED" = "1" ] || [ -n "$docker_leftovers" ] || [ "$REINSTALL" = "1" ]; then
+    detect_aether_identity_installation
+    docker_leftovers="$(aether-identity_docker_leftovers)"
+    if [ "$AETHER_IDENTITY_INSTALLED" = "1" ] || [ -n "$docker_leftovers" ] || [ "$REINSTALL" = "1" ]; then
         case "$(detect_swarm_state)" in
             active-manager | active-worker | active-unknown)
-                [ -n "$docker_leftovers" ] && SWARM_OWNED_BY_AETHER_MAILER=1
+                [ -n "$docker_leftovers" ] && SWARM_OWNED_BY_AETHER_IDENTITY=1
                 ;;
         esac
-        purge_aether_mailer
-        detect_aether_mailer_installation
-        [ "$AETHER_MAILER_INSTALLED" != "1" ] ||
-            fail "the previous Aether Mailer installation could not be fully removed"
+        purge_aether_identity
+        detect_aether_identity_installation
+        [ "$AETHER_IDENTITY_INSTALLED" != "1" ] ||
+            fail "the previous Aether Identity installation could not be fully removed"
         wait_for_required_ports_free 30 || true
     fi
     assert_swarm_safe_to_install
@@ -3607,7 +3607,7 @@ install_aether_mailer() {
     step "Creating the overlay network and config directory"
     ensure_network
     ensure_config_dir
-    ok "aether-mailer-network + $AETHER_MAILER_CONFIG_DIR"
+    ok "aether-identity-network + $AETHER_IDENTITY_CONFIG_DIR"
 
     step "Generating credentials and instance identity"
     bootstrap_identity
@@ -3615,14 +3615,14 @@ install_aether_mailer() {
     ok "instance identity and Docker secrets ready"
 
     step "Starting PostgreSQL, Redis, API and client"
-    product_env="$(aether-mailer_product_env)"
+    product_env="$(aether-identity_product_env)"
     release_tag_env="-e RELEASE_TAG=$VERSION_TAG"
     start_platform_services "$endpoint_mode" "$product_env" "$release_tag_env" || exit 1
-    ok "aether-mailer-postgres, aether-mailer-redis, aether-mailer-api, aether-mailer"
+    ok "aether-identity-postgres, aether-identity-redis, aether-identity-api, aether-identity"
 
     step "Starting Traefik"
     ensure_traefik_container
-    ok "aether-mailer-traefik ($TRAEFIK_IMAGE)"
+    ok "aether-identity-traefik ($TRAEFIK_IMAGE)"
 
 
     public_ip="${ADVERTISE_ADDR:-$(get_ip)}"
@@ -3633,17 +3633,17 @@ install_aether_mailer() {
         total=$(fmt_duration $(($(date +%s) - RUN_START)))
         printf '\n'
         if [ "$WARNINGS" -eq 0 ]; then
-            printf '  %s%s Aether Mailer is installed and the service is running%s  %s%s, took %s%s\n' \
+            printf '  %s%s Aether Identity is installed and the service is running%s  %s%s, took %s%s\n' \
                 "$GREEN$BOLD" "$SYM_OK" "$NC" "$DIM" "$VERSION_TAG" "$total" "$NC"
         else
-            printf '  %s%s Aether Mailer is installed, with %d warning(s)%s  %s%s, took %s%s\n' \
+            printf '  %s%s Aether Identity is installed, with %d warning(s)%s  %s%s, took %s%s\n' \
                 "$YELLOW$BOLD" "$SYM_WARN" "$WARNINGS" "$NC" "$DIM" "$VERSION_TAG" "$total" "$NC"
         fi
         printf '\n'
         printf '    Open the dashboard   %s%s%s\n' "$BOLD$BLUE" \
-            "http://${formatted_addr:-<your-server-ip>}:${AETHER_MAILER_APP_PORT}" "$NC"
+            "http://${formatted_addr:-<your-server-ip>}:${AETHER_IDENTITY_APP_PORT}" "$NC"
         if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
-            printf '    On the same network  %s%s%s\n' "$BLUE" "http://${private_ip}:${AETHER_MAILER_APP_PORT}" "$NC"
+            printf '    On the same network  %s%s%s\n' "$BLUE" "http://${private_ip}:${AETHER_IDENTITY_APP_PORT}" "$NC"
         fi
         printf '\n'
         if [ "$WARNINGS" -gt 0 ]; then
@@ -3654,10 +3654,10 @@ install_aether_mailer() {
         printf '\n'
     else
         echo ""
-        printf "Congratulations, Aether Mailer is installed and the service is running!\n"
-        printf "Please go to http://${formatted_addr}:${AETHER_MAILER_APP_PORT}\n"
+        printf "Congratulations, Aether Identity is installed and the service is running!\n"
+        printf "Please go to http://${formatted_addr}:${AETHER_IDENTITY_APP_PORT}\n"
         if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
-            printf "If you are on the same local network, use http://${private_ip}:${AETHER_MAILER_APP_PORT}\n"
+            printf "If you are on the same local network, use http://${private_ip}:${AETHER_IDENTITY_APP_PORT}\n"
         fi
         printf "\n"
     fi
@@ -3666,30 +3666,30 @@ install_aether_mailer() {
 # In-place update of an existing install. No data is deleted: an older
 # single-service topology is upgraded to the Compose-mirrored services and both
 # application roles are refreshed from the same image.
-update_aether_mailer() {
+update_aether_identity() {
     local failure_code=1
     setup_log update
     print_header "updater"
     STEP_TOTAL=5
 
-    step "Resolving Aether Mailer version"
+    step "Resolving Aether Identity version"
     require_elevation
     assert_docker_ready
     ensure_config_dir
-    detect_aether_mailer_installation
-    if [ "$AETHER_MAILER_INSTALLED" != "1" ] || ! service_exists aether-mailer; then
-        fail "no supported Aether Mailer Swarm installation was found on this host" \
+    detect_aether_identity_installation
+    if [ "$AETHER_IDENTITY_INSTALLED" != "1" ] || ! service_exists aether-identity; then
+        fail "no supported Aether Identity Swarm installation was found on this host" \
             "Run the installer without 'update' to install it first."
     fi
     VERSION_TAG="$(detect_version)"
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
-    echo "Preparing to update Aether Mailer to version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    echo "Preparing to update Aether Identity to version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
     echo "Existing service configuration, secrets, volumes and mounts are preserved."
     ok "$VERSION_TAG"
 
     step "Pulling $DOCKER_IMAGE"
     # Force the refresh: `latest` may already exist locally but be outdated.
-    if ! pull_aether_mailer_image 1; then
+    if ! pull_aether_identity_image 1; then
         fail "could not pull ${DOCKER_IMAGE}" \
             "Nothing was changed; the running version is untouched." \
             "Check the version tag and registry connectivity, then retry."
@@ -3704,10 +3704,10 @@ update_aether_mailer() {
     ok "image available locally"
 
     step "Preparing the Compose-mirrored topology"
-    product_env="$(aether-mailer_product_env)"
+    product_env="$(aether-identity_product_env)"
     release_tag_env="-e RELEASE_TAG=$VERSION_TAG"
     endpoint_mode=""
-    if $SUDO_CMD docker service inspect aether-mailer \
+    if $SUDO_CMD docker service inspect aether-identity \
         --format '{{json .Spec.EndpointSpec.Mode}}' 2>/dev/null | grep -q DNSRR; then
         endpoint_mode="--endpoint-mode dnsrr"
     fi
@@ -3718,56 +3718,56 @@ update_aether_mailer() {
             "Nothing was changed; the running version is untouched." \
             "Check that $DOCKER_IMAGE is available locally, then retry."
     fi
-    update_snapshot_dir="$(mktemp -d "${TMPDIR:-/tmp}/aether-mailer-update.XXXXXX")" || fail "cannot create task snapshot directory"
+    update_snapshot_dir="$(mktemp -d "${TMPDIR:-/tmp}/aether-identity-update.XXXXXX")" || fail "cannot create task snapshot directory"
     cleanup_update_snapshot(){ [ -n "${update_snapshot_dir:-}" ] && rm -rf "$update_snapshot_dir"; }
     trap 'cleanup_update_snapshot; on_exit' EXIT
-    service_task_snapshot_dir "$update_snapshot_dir" aether-mailer-api aether-mailer || fail "cannot snapshot Swarm tasks"
+    service_task_snapshot_dir "$update_snapshot_dir" aether-identity-api aether-identity || fail "cannot snapshot Swarm tasks"
     if ! ensure_api_routes_mount; then
         fail "could not attach the corrected client API manifest" \
-            "Check 'docker service inspect aether-mailer' and retry."
+            "Check 'docker service inspect aether-identity' and retry."
     fi
 
-    if ! $SUDO_CMD docker secret inspect aether-mailer_redis_password >/dev/null 2>&1; then
+    if ! $SUDO_CMD docker secret inspect aether-identity_redis_password >/dev/null 2>&1; then
         REDIS_PASSWORD="$(generate_random_password)"
-        ensure_secret aether-mailer_redis_password "$REDIS_PASSWORD"
-        REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-mailer-redis:6379"
+        ensure_secret aether-identity_redis_password "$REDIS_PASSWORD"
+        REDIS_URL_VALUE="redis://:${REDIS_PASSWORD}@aether-identity-redis:6379"
     else
-        REDIS_URL_VALUE="$($SUDO_CMD docker service inspect aether-mailer \
+        REDIS_URL_VALUE="$($SUDO_CMD docker service inspect aether-identity \
             --format '{{range .Spec.TaskTemplate.ContainerSpec.Env}}{{println .}}{{end}}' 2>/dev/null \
             | sed -n 's/^REDIS_URL=//p' | head -n 1)"
     fi
-    if ! service_exists aether-mailer-postgres; then
-        if ! $SUDO_CMD docker secret inspect aether-mailer_postgres_password >/dev/null 2>&1; then
-            ensure_secret aether-mailer_postgres_password "$(generate_random_password)"
+    if ! service_exists aether-identity-postgres; then
+        if ! $SUDO_CMD docker secret inspect aether-identity_postgres_password >/dev/null 2>&1; then
+            ensure_secret aether-identity_postgres_password "$(generate_random_password)"
         fi
-        create_aether_mailer_postgres_service "$endpoint_mode"
+        create_aether_identity_postgres_service "$endpoint_mode"
     fi
-    if ! service_exists aether-mailer-redis; then
-        create_aether_mailer_redis_service "$endpoint_mode"
+    if ! service_exists aether-identity-redis; then
+        create_aether_identity_redis_service "$endpoint_mode"
     fi
     if [ -z "$REDIS_URL_VALUE" ]; then
         # Swarm secrets are write-only through the API: recover the password
         # from a running task so both roles receive the same REDIS_URL.
         redis_task="$($SUDO_CMD docker ps -q \
-            --filter 'label=com.docker.swarm.service.name=aether-mailer-redis' 2>/dev/null | head -n 1)"
+            --filter 'label=com.docker.swarm.service.name=aether-identity-redis' 2>/dev/null | head -n 1)"
         if [ -n "$redis_task" ]; then
             redis_password="$($SUDO_CMD docker exec "$redis_task" cat /run/secrets/redis_password 2>/dev/null \
                 | tr -d '\n\r')"
             [ -n "$redis_password" ] &&
-                REDIS_URL_VALUE="redis://:${redis_password}@aether-mailer-redis:6379"
+                REDIS_URL_VALUE="redis://:${redis_password}@aether-identity-redis:6379"
         fi
     fi
 
-    if ! service_exists aether-mailer-api; then
-        echo "Creating the 'aether-mailer-api' role (same image, AETHER_MAILER_ROLE=api)..."
+    if ! service_exists aether-identity-api; then
+        echo "Creating the 'aether-identity-api' role (same image, AETHER_IDENTITY_ROLE=api)..."
         if [ -z "$REDIS_URL_VALUE" ]; then
-            REDIS_URL_VALUE="redis://:$(generate_random_password)@aether-mailer-redis:6379"
+            REDIS_URL_VALUE="redis://:$(generate_random_password)@aether-identity-redis:6379"
         fi
-        create_aether_mailer_api_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE"
+        create_aether_identity_api_service "$endpoint_mode" "$product_env" "$release_tag_env" "$DOCKER_IMAGE"
         $SUDO_CMD docker service update \
-            --env-add AETHER_MAILER_ROLE=client \
+            --env-add AETHER_IDENTITY_ROLE=client \
             --env-add "API_INTERNAL_URL=$api_internal_url" \
-            aether-mailer >/dev/null 2>&1 || true
+            aether-identity >/dev/null 2>&1 || true
     else
         wait_for_postgres_ready 90 || exit 1
         wait_for_redis_ready 60 || exit 1
@@ -3775,23 +3775,23 @@ update_aether_mailer() {
 
     # Reassert role ports: older installs inherited PORT=4000 for both roles.
     $SUDO_CMD docker service update --env-add PORT=4000 --env-add HOST=0.0.0.0 \
-        --env-add AETHER_MAILER_MODE=production aether-mailer-api >/dev/null 2>&1 || true
+        --env-add AETHER_IDENTITY_MODE=production aether-identity-api >/dev/null 2>&1 || true
     $SUDO_CMD docker service update --env-add PORT=3000 --env-add HOST=0.0.0.0 \
-        --env-add AETHER_MAILER_MODE=production aether-mailer >/dev/null 2>&1 || true
+        --env-add AETHER_IDENTITY_MODE=production aether-identity >/dev/null 2>&1 || true
     # Reassert the host-reachable API target on existing client services too.
     $SUDO_CMD docker service update \
-        --env-add "API_INTERNAL_URL=$api_internal_url" aether-mailer >/dev/null 2>&1 || true
+        --env-add "API_INTERNAL_URL=$api_internal_url" aether-identity >/dev/null 2>&1 || true
     # Propagate adaptive DNS / ACME settings only when the operator supplied
     # them. Empty values are never reasserted so an admin-tuned service spec
     # survives upgrades.
-    for dns_env_name in AETHER_MAILER_PUBLIC_DNS AETHER_MAILER_PRIVATE_DNS AETHER_MAILER_DNS_UPSTREAM \
-        AETHER_MAILER_ACME_STAGING AETHER_MAILER_HTTP01 AETHER_MAILER_DNS01_HOSTS \
-        AETHER_MAILER_INGRESS_ADDRESSES AETHER_MAILER_LOCAL_INGRESS_ADDRESSES AETHER_MAILER_CUSTOM_CA_PEM \
-        AETHER_MAILER_TLS_VERIFY_INTERVAL_MS AETHER_MAILER_TLS_DEGRADED_RETRY_MS AETHER_MAILER_TRAEFIK_CONVERGE_MS; do
+    for dns_env_name in AETHER_IDENTITY_PUBLIC_DNS AETHER_IDENTITY_PRIVATE_DNS AETHER_IDENTITY_DNS_UPSTREAM \
+        AETHER_IDENTITY_ACME_STAGING AETHER_IDENTITY_HTTP01 AETHER_IDENTITY_DNS01_HOSTS \
+        AETHER_IDENTITY_INGRESS_ADDRESSES AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES AETHER_IDENTITY_CUSTOM_CA_PEM \
+        AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS AETHER_IDENTITY_TRAEFIK_CONVERGE_MS; do
         eval "dns_env_value=\${$dns_env_name-}"
         [ -n "$dns_env_value" ] || continue
         $SUDO_CMD docker service update --env-add "$dns_env_name=$dns_env_value" \
-            aether-mailer-api >/dev/null 2>&1 || true
+            aether-identity-api >/dev/null 2>&1 || true
     done
     ok "roles and secrets ready"
 
@@ -3813,7 +3813,7 @@ update_aether_mailer() {
     esac
     redis_env_arg=""
     [ -n "$REDIS_URL_VALUE" ] && redis_env_arg="--env-add=REDIS_URL=$REDIS_URL_VALUE"
-    for svc in aether-mailer-api aether-mailer; do
+    for svc in aether-identity-api aether-identity; do
         if ! $SUDO_CMD docker service update \
             --image "$expected_image_ref" \
             --env-add "RELEASE_TAG=$VERSION_TAG" \
@@ -3825,33 +3825,33 @@ update_aether_mailer() {
                 "Recover with: docker service rollback $svc"
         fi
     done
-    ok "aether-mailer-api and aether-mailer updated"
+    ok "aether-identity-api and aether-identity updated"
 
     step "Waiting for convergence"
-    echo "Waiting for the 'aether-mailer-api' and 'aether-mailer' services to converge (up to 180s)..."
+    echo "Waiting for the 'aether-identity-api' and 'aether-identity' services to converge (up to 180s)..."
     rc=0
-    wait_for_services_convergence 180 "aether-mailer-api aether-mailer" "$update_snapshot_dir" "$expected_image_ref" || rc=$?
+    wait_for_services_convergence 180 "aether-identity-api aether-identity" "$update_snapshot_dir" "$expected_image_ref" || rc=$?
     if [ "$rc" -ne 0 ]; then
-        $SUDO_CMD docker service ps aether-mailer-api --no-trunc >&2 2>/dev/null || true
-        $SUDO_CMD docker service ps aether-mailer --no-trunc >&2 2>/dev/null || true
+        $SUDO_CMD docker service ps aether-identity-api --no-trunc >&2 2>/dev/null || true
+        $SUDO_CMD docker service ps aether-identity --no-trunc >&2 2>/dev/null || true
         rm -rf "$update_snapshot_dir"
         trap on_exit EXIT
         failure_code="$rc"
         case "$rc" in
             2) fail "a service task created by this update failed" \
-                "Recovery: docker service rollback aether-mailer-api / docker service rollback aether-mailer" ;;
+                "Recovery: docker service rollback aether-identity-api / docker service rollback aether-identity" ;;
             3) fail "a service update rolled back or paused during convergence" \
-                "Recovery: docker service rollback aether-mailer-api / docker service rollback aether-mailer" ;;
+                "Recovery: docker service rollback aether-identity-api / docker service rollback aether-identity" ;;
             4) fail "services converged but are not running the expected image ($expected_image_ref)" \
-                "Check 'docker service inspect aether-mailer-api --pretty' and 'docker service inspect aether-mailer --pretty'" ;;
+                "Check 'docker service inspect aether-identity-api --pretty' and 'docker service inspect aether-identity --pretty'" ;;
             *) fail "the update did not converge to a running state within 180s" \
-                "Recovery: docker service rollback aether-mailer-api / docker service rollback aether-mailer" \
+                "Recovery: docker service rollback aether-identity-api / docker service rollback aether-identity" \
                 "Note: an image rollback does not undo database schema migrations;" \
                 "check the release notes if the new version changed the schema." ;;
         esac
     fi
     rc=0
-    wait_for_api_ready "$AETHER_MAILER_API_READY_TIMEOUT" "$update_snapshot_dir/aether-mailer-api.ids" || rc=$?
+    wait_for_api_ready "$AETHER_IDENTITY_API_READY_TIMEOUT" "$update_snapshot_dir/aether-identity-api.ids" || rc=$?
     if [ "$rc" -ne 0 ]; then
         rm -rf "$update_snapshot_dir"
         trap on_exit EXIT
@@ -3859,22 +3859,22 @@ update_aether_mailer() {
     fi
     rm -rf "$update_snapshot_dir"
     trap on_exit EXIT
-    verify_aether_mailer_service_ports "$endpoint_mode" || exit 1
+    verify_aether_identity_service_ports "$endpoint_mode" || exit 1
     ok "services converged"
 
     if [ "$PRETTY" = 1 ]; then
         total=$(fmt_duration $(($(date +%s) - RUN_START)))
         printf '\n'
         if [ "$WARNINGS" -eq 0 ]; then
-            printf '  %s%s Aether Mailer has been updated to %s%s  %stook %s%s\n\n' \
+            printf '  %s%s Aether Identity has been updated to %s%s  %stook %s%s\n\n' \
                 "$GREEN$BOLD" "$SYM_OK" "$VERSION_TAG" "$NC" "$DIM" "$total" "$NC"
         else
-            printf '  %s%s Aether Mailer has been updated to %s, with %d warning(s)%s\n\n' \
+            printf '  %s%s Aether Identity has been updated to %s, with %d warning(s)%s\n\n' \
                 "$YELLOW$BOLD" "$SYM_WARN" "$VERSION_TAG" "$WARNINGS" "$NC"
         fi
         printf '    %sFull output: %s%s\n\n' "$DIM" "$LOG_FILE" "$NC"
     else
-        echo "Aether Mailer has been updated to version: ${VERSION_TAG}"
+        echo "Aether Identity has been updated to version: ${VERSION_TAG}"
     fi
 }
 
@@ -3897,7 +3897,7 @@ main() {
     fi
 
     if [ "$ACTION" = "update" ]; then
-        update_aether_mailer
+        update_aether_identity
         exit 0
     fi
 
@@ -3939,10 +3939,10 @@ main() {
         fi
     fi
 
-    install_aether_mailer
+    install_aether_identity
 }
 
-# When sourced (AETHER_MAILER_SOURCE_ONLY=1) only the definitions above are used.
-if [ "${AETHER_MAILER_SOURCE_ONLY:-0}" != "1" ]; then
+# When sourced (AETHER_IDENTITY_SOURCE_ONLY=1) only the definitions above are used.
+if [ "${AETHER_IDENTITY_SOURCE_ONLY:-0}" != "1" ]; then
     main
 fi

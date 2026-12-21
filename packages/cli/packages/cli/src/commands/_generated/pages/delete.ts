@@ -21,7 +21,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 pages delete <project-name>\n\nPermanently delete a AetherMailer Pages project and its deployments."
+			"$0 pages delete <project-name>\n\nPermanently delete a AetherIdentity Pages project and its deployments."
 		)
 		.positional("project-name", {
 			type: "string",
@@ -46,7 +46,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "delete <project-name>",
-	describe: "Delete a AetherMailer Pages project",
+	describe: "Delete a AetherIdentity Pages project",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -64,7 +64,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf pages delete",
 						method: "DELETE",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/pages/projects/${argv["project-name"] == null ? "<project-name>" : encodeURIComponent(String(argv["project-name"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${__cfDryRunAccountId ?? "<account-id>"}/pages/projects/${argv["project-name"] == null ? "<project-name>" : encodeURIComponent(String(argv["project-name"]))}`,
 						pathParams: { "project-name": String(argv["project-name"] ?? "") },
 						bodyKind: "none",
 					});

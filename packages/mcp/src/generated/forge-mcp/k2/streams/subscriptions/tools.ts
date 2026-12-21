@@ -2,11 +2,11 @@
 /* eslint-disable */
 
 import { OPERATION, type Tool, encodePath } from "../../../_/tool.js";
-import { aether-mailer$$k2_workers$$k2$$messages } from "../outputs.js";
+import { aether-identity$$k2_workers$$k2$$messages } from "../outputs.js";
 import {
-  aether-mailer$$k2_K2ConsumerLag,
-  aether-mailer$$k2_K2MonitoredSubscription,
-  aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
+  aether-identity$$k2_K2ConsumerLag,
+  aether-identity$$k2_K2MonitoredSubscription,
+  aether-identity$$k2_K2MonitoredSubscriptionListResponse,
 } from "./outputs.js";
 
 /**
@@ -45,12 +45,12 @@ export const tools: readonly Tool[] = [
       additionalProperties: false,
     },
     outputSchema: {
-      "$ref": "#/$defs/aether-mailer-k2_K2MonitoredSubscriptionListResponse",
+      "$ref": "#/$defs/aether-identity-k2_K2MonitoredSubscriptionListResponse",
       $defs: {
-        "aether-mailer-k2_K2ConsumerLag": aether-mailer$$k2_K2ConsumerLag,
-        "aether-mailer-k2_K2MonitoredSubscription": aether-mailer$$k2_K2MonitoredSubscription,
-        "aether-mailer-k2_K2MonitoredSubscriptionListResponse": aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
-        "aether-mailer-k2_workers-k2-messages": aether-mailer$$k2_workers$$k2$$messages,
+        "aether-identity-k2_K2ConsumerLag": aether-identity$$k2_K2ConsumerLag,
+        "aether-identity-k2_K2MonitoredSubscription": aether-identity$$k2_K2MonitoredSubscription,
+        "aether-identity-k2_K2MonitoredSubscriptionListResponse": aether-identity$$k2_K2MonitoredSubscriptionListResponse,
+        "aether-identity-k2_workers-k2-messages": aether-identity$$k2_workers$$k2$$messages,
       },
     },
     annotations: {
@@ -75,16 +75,16 @@ export const tools: readonly Tool[] = [
       responses: {
         schemas: {
           "200": {
-            "$ref": "#/$defs/aether-mailer-k2_K2MonitoredSubscriptionListResponse"
+            "$ref": "#/$defs/aether-identity-k2_K2MonitoredSubscriptionListResponse"
           },
           "4XX": null,
           "5XX": null
         },
         $defs: {
-          "aether-mailer-k2_K2ConsumerLag": aether-mailer$$k2_K2ConsumerLag,
-          "aether-mailer-k2_K2MonitoredSubscription": aether-mailer$$k2_K2MonitoredSubscription,
-          "aether-mailer-k2_K2MonitoredSubscriptionListResponse": aether-mailer$$k2_K2MonitoredSubscriptionListResponse,
-          "aether-mailer-k2_workers-k2-messages": aether-mailer$$k2_workers$$k2$$messages,
+          "aether-identity-k2_K2ConsumerLag": aether-identity$$k2_K2ConsumerLag,
+          "aether-identity-k2_K2MonitoredSubscription": aether-identity$$k2_K2MonitoredSubscription,
+          "aether-identity-k2_K2MonitoredSubscriptionListResponse": aether-identity$$k2_K2MonitoredSubscriptionListResponse,
+          "aether-identity-k2_workers-k2-messages": aether-identity$$k2_workers$$k2$$messages,
         },
       },
     },

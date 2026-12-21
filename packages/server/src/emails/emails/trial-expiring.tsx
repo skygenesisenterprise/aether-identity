@@ -30,13 +30,13 @@ export const TrialExpiringEmail = ({
 	planName = "Hobby",
 	daysRemaining = 3,
 	endsOn = "2024-01-01",
-	billingUrl = "https://app.aether-mailer.com/dashboard/settings/billing",
+	billingUrl = "https://app.aether-identity.com/dashboard/settings/billing",
 }: TemplateProps) => {
 	const dayLabel = daysRemaining === 1 ? "day" : "days";
 	const previewText =
 		daysRemaining === 1
-			? "Your Aether Mailer trial ends tomorrow"
-			: `Your Aether Mailer trial ends in ${daysRemaining} ${dayLabel}`;
+			? "Your Aether Identity trial ends tomorrow"
+			: `Your Aether Identity trial ends in ${daysRemaining} ${dayLabel}`;
 
 	return (
 		<Html>
@@ -47,10 +47,10 @@ export const TrialExpiringEmail = ({
 					<Container className="my-[40px] mx-auto max-w-[520px]">
 						<Section className="bg-[#09090b] rounded-t-xl px-[40px] py-[32px] text-center">
 							<Img
-								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/web/apps/docs/public/logo-aether-mailer-blackpng.png"
+								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-identity/refs/heads/master/web/apps/docs/public/logo-aether-identity-blackpng.png"
 								width="190"
 								height="120"
-								alt="Aether Mailer"
+								alt="Aether Identity"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -115,10 +115,10 @@ export const TrialExpiringEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://aether-mailer.com"
+									href="https://aether-identity.com"
 									className="text-[#71717a] underline"
 								>
-									Aether Mailer Cloud
+									Aether Identity
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}

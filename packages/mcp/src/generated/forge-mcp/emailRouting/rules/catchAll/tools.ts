@@ -85,7 +85,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.zone.email.routing.rule.read"
+            "com.aether-identity.api.account.zone.email.routing.rule.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -183,7 +183,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.zone.email.routing.rule.update"
+            "com.aether-identity.api.account.zone.email.routing.rule.update"
           ]
         },
         "x-cfPlanAvailability": {

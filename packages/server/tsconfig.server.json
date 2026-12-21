@@ -12,7 +12,7 @@
 		"rootDir": "./src",
 		"jsx": "react-jsx",
 		"paths": {
-			"@aether-mailer/server/*": ["./src/*"]
+			"@aether-identity/server/*": ["./src/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "./src/**/*"],

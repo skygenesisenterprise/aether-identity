@@ -1,11 +1,11 @@
 import { routerTls,type TlsPlan } from "../tls/strategy";
-import { db } from "@aether-mailer/server/db";
-import { forwardAuthSettings } from "@aether-mailer/server/db/schema";
-import type { Domain } from "@aether-mailer/server/services/domain";
+import { db } from "@aether-identity/server/db";
+import { forwardAuthSettings } from "@aether-identity/server/db/schema";
+import type { Domain } from "@aether-identity/server/services/domain";
 import {
 	FORWARD_AUTH_PORT,
 	FORWARD_AUTH_SERVICE_NAME,
-} from "@aether-mailer/server/setup/forward-auth-setup";
+} from "@aether-identity/server/setup/forward-auth-setup";
 import { eq, isNull } from "drizzle-orm";
 import type { ApplicationNested } from "../builders";
 import {

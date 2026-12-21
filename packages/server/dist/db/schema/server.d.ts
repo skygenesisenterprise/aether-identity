@@ -267,7 +267,7 @@ export declare const server: import("drizzle-orm/pg-core").PgTableWithColumns<{
             columnType: "PgJsonb";
             data: {
                 server: {
-                    type: "Aether Mailer" | "Remote";
+                    type: "Aether Identity" | "Remote";
                     refreshRate: number;
                     port: number;
                     token: string;
@@ -300,7 +300,7 @@ export declare const server: import("drizzle-orm/pg-core").PgTableWithColumns<{
         }, {}, {
             $type: {
                 server: {
-                    type: "Aether Mailer" | "Remote";
+                    type: "Aether Identity" | "Remote";
                     refreshRate: number;
                     port: number;
                     token: string;

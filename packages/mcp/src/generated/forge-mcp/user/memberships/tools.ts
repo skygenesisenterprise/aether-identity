@@ -197,7 +197,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.user.membership.read"
+            "com.aether-identity.api.user.membership.read"
           ]
         },
         "x-cfPlanAvailability": {

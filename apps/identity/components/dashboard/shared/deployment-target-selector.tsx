@@ -112,7 +112,7 @@ export const DeploymentTargetSelector = ({
 				<CardTitle className="text-xl">Deployment Target</CardTitle>
 				<CardDescription>
 					Select the connected deployment server that runs this workload. The
-					Aether Mailer instance stays the control plane; the target runs containers,
+					Aether Identity instance stays the control plane; the target runs containers,
 					volumes and networking. Build-only servers cannot run workloads.
 				</CardDescription>
 			</CardHeader>
@@ -146,7 +146,7 @@ export const DeploymentTargetSelector = ({
 									<SelectGroup>
 										{effectiveAllowLocal && (
 													<SelectItem value="local">
-														Aether Mailer instance (local Docker)
+														Aether Identity instance (local Docker)
 													</SelectItem>
 												)}
 												{(servers ?? []).map((server) => (

@@ -42,7 +42,7 @@ describe("dry-run redaction", () => {
 		const output = {
 			command: "cf workers secrets update",
 			method: "PUT",
-			url: "https://github.com/skygenesisenterprise/aether-mailer",
+			url: "https://github.com/skygenesisenterprise/aether-identity",
 			pathParams: {},
 			body: { text: "hunter2-secret", type: "secret_text" },
 		};

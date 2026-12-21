@@ -40,7 +40,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID (32-character hexadecimal string)",
+              "description": "AetherIdentity account ID (32-character hexadecimal string)",
               "type": "string"
             }
           },
@@ -119,7 +119,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID (32-character hexadecimal string)",
+              "description": "AetherIdentity account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "domain_acl_id": {
@@ -196,7 +196,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID (32-character hexadecimal string)",
+              "description": "AetherIdentity account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "domain_acl_id": {
@@ -275,7 +275,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID (32-character hexadecimal string)",
+              "description": "AetherIdentity account ID (32-character hexadecimal string)",
               "type": "string"
             }
           },
@@ -404,7 +404,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID (32-character hexadecimal string)",
+              "description": "AetherIdentity account ID (32-character hexadecimal string)",
               "type": "string"
             },
             "domain_acl_id": {

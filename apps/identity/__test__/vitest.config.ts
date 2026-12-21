@@ -31,7 +31,7 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			"@aether-mailer/server": path.resolve(
+			"@aether-identity/server": path.resolve(
 				__dirname,
 				"../../../packages/server/src",
 			),

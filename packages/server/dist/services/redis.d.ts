@@ -11,7 +11,7 @@ export declare const createRedis: (input: z.infer<typeof apiCreateRedis>) => Pro
     createdAt: string;
     databasePassword: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -45,7 +45,7 @@ export declare const findRedisById: (redisId: string) => Promise<{
     createdAt: string;
     databasePassword: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -114,7 +114,7 @@ export declare const findRedisById: (redisId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -180,7 +180,7 @@ export declare const updateRedisById: (redisId: string, redisData: Partial<Redis
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 } | undefined>;
 export declare const removeRedisById: (redisId: string) => Promise<{
     appName: string;
@@ -192,7 +192,7 @@ export declare const removeRedisById: (redisId: string) => Promise<{
     createdAt: string;
     databasePassword: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -226,7 +226,7 @@ export declare const deployRedis: (redisId: string, onData?: (data: any) => void
     createdAt: string;
     databasePassword: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -295,7 +295,7 @@ export declare const deployRedis: (redisId: string, onData?: (data: any) => void
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

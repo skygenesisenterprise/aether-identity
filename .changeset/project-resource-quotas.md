@@ -1,6 +1,6 @@
 ---
-"@aether-mailer/server": minor
-"@aether-mailer/app": minor
+"@aether-identity/server": minor
+"@aether-identity/app": minor
 ---
 
 Add logical CPU/memory quotas per project. Service limit updates, quota

@@ -14,8 +14,8 @@
  * - secrets never appear in logs, reports, CLI output or errors;
  * - every significant operation is auditable without sensitive data.
  */
-export type MigrationDirection = "dokploy-to-aether-mailer" | "aether-mailer-to-dokploy";
-export type InstallationProduct = "dokploy" | "aether-mailer" | "unknown";
+export type MigrationDirection = "dokploy-to-aether-identity" | "aether-identity-to-dokploy";
+export type InstallationProduct = "dokploy" | "aether-identity" | "unknown";
 export type InstallationType = "swarm" | "compose" | "docker" | "unknown";
 export type DetectionConfidence = "low" | "medium" | "high";
 export interface DetectedInstallation {

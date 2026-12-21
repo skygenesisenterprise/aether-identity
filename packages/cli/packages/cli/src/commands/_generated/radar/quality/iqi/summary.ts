@@ -108,7 +108,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar quality iqi summary",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

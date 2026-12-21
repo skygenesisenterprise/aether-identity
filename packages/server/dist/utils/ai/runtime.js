@@ -200,7 +200,7 @@ const isPrivateHostname = (hostname) => {
         isPrivateIpv6(value));
 };
 /**
- * Validate an endpoint before Aether Mailer stores it or sends a request.
+ * Validate an endpoint before Aether Identity stores it or sends a request.
  *
  * Self-hosted installations legitimately target private networks and local
  * Ollama instances, so private ranges are allowed by default. Cloud must pass

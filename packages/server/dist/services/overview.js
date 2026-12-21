@@ -266,7 +266,7 @@ function pickVolumeBackupOwner(volumeBackup) {
     ]);
     return found ? ownerFrom(...found) : null;
 }
-// Ownerless backups (e.g. the Aether Mailer host's own database) are visible to everyone.
+// Ownerless backups (e.g. the Aether Identity host's own database) are visible to everyone.
 function ownerAccessCondition(ownerColumns, accessedServices) {
     if (accessedServices === null)
         return undefined;
@@ -425,7 +425,7 @@ export const getAllBackupsForOrganization = async (orgId, accessedServices, perm
                 databaseType: deployment.backup.databaseType,
                 serviceType: null,
                 backupType: deployment.backup.backupType,
-                serviceName: owner?.name ?? "Aether Mailer Server",
+                serviceName: owner?.name ?? "Aether Identity Server",
                 serviceOwnerId: owner?.id ?? null,
                 serviceOwnerType: owner?.type ?? "web-server",
                 serverId: owner?.serverId ?? null,

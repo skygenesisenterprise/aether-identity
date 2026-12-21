@@ -128,7 +128,7 @@ export declare const rollbacks: import("drizzle-orm/pg-core").PgTableWithColumns
                 customGitSSHKeyId: string | null;
                 customGitUrl: string | null;
                 description: string | null;
-                detachAetherMailerNetwork: boolean;
+                detachAetherIdentityNetwork: boolean;
                 dockerBuildStage: string | null;
                 dockerContextPath: string | null;
                 dockerImage: string | null;
@@ -250,7 +250,7 @@ export declare const rollbacks: import("drizzle-orm/pg-core").PgTableWithColumns
                 customGitSSHKeyId: string | null;
                 customGitUrl: string | null;
                 description: string | null;
-                detachAetherMailerNetwork: boolean;
+                detachAetherIdentityNetwork: boolean;
                 dockerBuildStage: string | null;
                 dockerContextPath: string | null;
                 dockerImage: string | null;

@@ -8,7 +8,7 @@ import {
 	StarIcon,
 	UserIcon,
 } from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkButton } from "@aether-mailer/react";
+import { Button, DropdownMenu, LinkButton } from "@aether-identity/react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
@@ -26,7 +26,7 @@ export interface PanelHeaderUser {
 }
 
 /** Public support entry point, shared with the rest of the product. */
-export const SUPPORT_URL = "https://aether-mailer.com/community";
+export const SUPPORT_URL = "https://aether-identity.com/community";
 
 /**
  * Quiet text action of the top bar. The header carries secondary,
@@ -40,7 +40,7 @@ const ACTION_CLASSES =
 /**
  * Top bar of the panel, spanning the workspace column.
  *
- * It is built from the same `@aether-mailer/react` primitives as the rest of the
+ * It is built from the same `@aether-identity/react` primitives as the rest of the
  * shell — `Button`, `LinkButton` and `DropdownMenu` — so focus rings, disabled
  * states, tooltips and tokens are the design system's, not local styling.
  *

@@ -128,7 +128,7 @@ export const ShowAiProviders = () => {
 							</CardTitle>
 							<CardDescription>
 								Connect cloud, self-hosted or internal AI endpoints so
-								Aether Mailer&apos;s AI features can use them without being tied to
+								Aether Identity&apos;s AI features can use them without being tied to
 								one vendor.
 							</CardDescription>
 						</CardHeader>

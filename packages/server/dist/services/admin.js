@@ -87,9 +87,9 @@ export const removeUserById = async (userId) => {
         .returning()
         .then((res) => res[0]);
 };
-export const getAetherMailerUrl = async () => {
+export const getAetherIdentityUrl = async () => {
     if (IS_CLOUD) {
-        return "https://app.aether-mailer.com";
+        return "https://app.aether-identity.com";
     }
     const settings = await getWebServerSettings();
     if (settings?.host) {
@@ -97,7 +97,7 @@ export const getAetherMailerUrl = async () => {
         return `${protocol}://${settings?.host}`;
     }
     // Dashboard/frontend is served on port 3000 by default; do not depend on the API process PORT.
-    const port = process.env.AETHER_MAILER_DASHBOARD_PORT || "3000";
+    const port = process.env.AETHER_IDENTITY_DASHBOARD_PORT || "3000";
     return `http://${settings?.serverIp}:${port}`;
 };
 const TRUSTED_ORIGINS_CACHE_TTL_MS = 30 * 60_000;

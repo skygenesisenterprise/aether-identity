@@ -5,12 +5,12 @@ import type { ApplicationNested } from "../utils/builders/index.js";
  * Dedicated per-service network used when `isolatedNetwork` is on. The prefix
  * keeps it out of the way of user networks and the reserved ones.
  */
-export declare const ISOLATED_NETWORK_PREFIX = "aether-mailer-iso";
+export declare const ISOLATED_NETWORK_PREFIX = "aether-identity-iso";
 export declare const isolatedNetworkName: (appName: string) => string;
 /**
  * Makes sure a service's dedicated overlay network exists, creating it if
  * needed. Idempotent, so it is safe to call on every deploy. The service stays
- * attached to aether-mailer-network as well, which is how Traefik keeps serving its
+ * attached to aether-identity-network as well, which is how Traefik keeps serving its
  * domains while it is otherwise isolated.
  */
 export declare const ensureIsolatedNetwork: (appName: string, serverId?: string | null) => Promise<string>;

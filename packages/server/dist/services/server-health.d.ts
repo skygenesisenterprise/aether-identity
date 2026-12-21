@@ -31,7 +31,7 @@ export interface ServerHealthResult {
     dockerNetworks: {
         count: number;
         addressPools: unknown | null;
-        /** Per-network IP utilization, including reserved networks like aether-mailer-network */
+        /** Per-network IP utilization, including reserved networks like aether-identity-network */
         usage: NetworkIpUsage[];
         /** Set when `usage` couldn't be read, so the UI can tell that apart from "no networks" */
         usageError?: string;

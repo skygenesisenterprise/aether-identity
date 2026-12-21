@@ -33,7 +33,7 @@ export const refreshGiteaToken = async (giteaProviderId) => {
             return giteaProvider.accessToken;
         }
         // Token is expired or about to expire, refresh it
-        // Use internal URL when Gitea is on same instance as Aether Mailer
+        // Use internal URL when Gitea is on same instance as Aether Identity
         const baseUrl = giteaProvider.giteaInternalUrl || giteaProvider.giteaUrl;
         const tokenEndpoint = `${baseUrl}/login/oauth/access_token`;
         const params = new URLSearchParams({

@@ -1,4 +1,4 @@
-import { dbUrl } from "@aether-mailer/server/db";
+import { dbUrl } from "@aether-identity/server/db";
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({

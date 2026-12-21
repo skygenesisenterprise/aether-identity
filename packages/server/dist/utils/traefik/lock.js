@@ -58,7 +58,7 @@ const acquireLocal = async (key, timeoutMs) => {
         entry.waiters.push(waiter);
     });
 };
-const redisKey = (options) => `aether-mailer:traefik:${options.serverId ?? "local"}:${options.resource}`;
+const redisKey = (options) => `aether-identity:traefik:${options.serverId ?? "local"}:${options.resource}`;
 const acquireRedis = async (key, token, ttlMs, timeoutMs) => {
     const redis = getRedis();
     if (!redis)

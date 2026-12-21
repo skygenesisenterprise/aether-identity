@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Readable } from "node:stream";
-import { docker, paths } from "@aether-mailer/server/constants";
-import type { Compose } from "@aether-mailer/server/services/compose";
+import { docker, paths } from "@aether-identity/server/constants";
+import type { Compose } from "@aether-identity/server/services/compose";
 import type { ContainerInfo, ResourceRequirements } from "dockerode";
 import { parse } from "dotenv";
 import { quote } from "shell-quote";
@@ -150,7 +150,7 @@ export const getContainerByName = (name: string): Promise<ContainerInfo> => {
 /**
  * Docker commands sent using this method are held in a hold when Docker is busy.
  *
- * https://github.com/skygenesisenterprise/aether-mailer/pull/3064
+ * https://github.com/skygenesisenterprise/aether-identity/pull/3064
  */
 export const dockerSafeExec = (exec: string) => `
 CHECK_INTERVAL=10
@@ -447,7 +447,7 @@ export const getBuildCache = async (
 /**
  * Volume cleanup should always be performed manually by the user. The reason is that during automatic cleanup, a volume may be deleted due to a stopped container, which is a dangerous situation.
  *
- * https://github.com/skygenesisenterprise/aether-mailer/pull/3267
+ * https://github.com/skygenesisenterprise/aether-identity/pull/3267
  */
 const excludedCleanupAllCommands: (keyof typeof cleanupCommands)[] = [
 	"volumes",
@@ -1076,20 +1076,20 @@ export const waitForSwarmServiceConvergence = async (
 };
 
 export const checkPostgresHealth = async (): Promise<ServiceHealthStatus> => {
-	const serviceCheck = await checkSwarmServiceRunning("aether-mailer-postgres");
+	const serviceCheck = await checkSwarmServiceRunning("aether-identity-postgres");
 	if (serviceCheck.status === "unhealthy") {
 		return serviceCheck;
 	}
 
 	// Verify PostgreSQL actually accepts connections
-	const containerId = await getSwarmServiceContainerId("aether-mailer-postgres");
+	const containerId = await getSwarmServiceContainerId("aether-identity-postgres");
 	if (!containerId) {
 		return { status: "unhealthy", message: "Could not find running container" };
 	}
 
 	try {
 		const exec = await docker.getContainer(containerId).exec({
-			Cmd: ["pg_isready", "-U", "aether-mailer"],
+			Cmd: ["pg_isready", "-U", "aether-identity"],
 			AttachStdout: true,
 			AttachStderr: true,
 		});
@@ -1124,7 +1124,7 @@ export const checkPostgresHealth = async (): Promise<ServiceHealthStatus> => {
 export const checkTraefikHealth = async (): Promise<ServiceHealthStatus> => {
 	// Traefik can run as a standalone container or a swarm service
 	try {
-		const container = docker.getContainer("aether-mailer-traefik");
+		const container = docker.getContainer("aether-identity-traefik");
 		const info = await container.inspect();
 		if (!info.State.Running) {
 			return {
@@ -1135,6 +1135,6 @@ export const checkTraefikHealth = async (): Promise<ServiceHealthStatus> => {
 		return { status: "healthy" };
 	} catch {
 		// Not a standalone container, check as swarm service
-		return checkSwarmServiceRunning("aether-mailer-traefik");
+		return checkSwarmServiceRunning("aether-identity-traefik");
 	}
 };

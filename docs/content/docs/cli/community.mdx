@@ -1,27 +1,27 @@
 ---
 title: "Community"
-description: "Community sources, repositories, releases and the health report of the instance's community presence. Generated from the `aether-mailer` command surface."
+description: "Community sources, repositories, releases and the health report of the instance's community presence. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Community sources, repositories, releases and the health report of the instance's community presence.
 
-`aether-mailer community` exposes **14 commands**. They map one-to-one onto the `community.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity community` exposes **14 commands**. They map one-to-one onto the `community.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer community --help` to list these commands in your terminal, or
-	`aether-mailer community <command> --help` for a single command.
+	Run `aether-identity community --help` to list these commands in your terminal, or
+	`aether-identity community <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer community activity`
+### `aether-identity community activity`
 
 Calls `GET /api/trpc/community.activity`.
 
 ```bash
-aether-mailer community activity [options]
+aether-identity community activity [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -35,12 +35,12 @@ aether-mailer community activity [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community attention`
+### `aether-identity community attention`
 
 Calls `GET /api/trpc/community.attention`.
 
 ```bash
-aether-mailer community attention [options]
+aether-identity community attention [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -49,12 +49,12 @@ aether-mailer community attention [options]
 | `--limit <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community available-repositories`
+### `aether-identity community available-repositories`
 
 Calls `GET /api/trpc/community.availableRepositories`.
 
 ```bash
-aether-mailer community available-repositories --sourceId <value> [options]
+aether-identity community available-repositories --sourceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -62,12 +62,12 @@ aether-mailer community available-repositories --sourceId <value> [options]
 | `--sourceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community create-source`
+### `aether-identity community create-source`
 
 Calls `POST /api/trpc/community.createSource`.
 
 ```bash
-aether-mailer community create-source --gitProviderId <value> --owner <value> [options]
+aether-identity community create-source --gitProviderId <value> --owner <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -76,12 +76,12 @@ aether-mailer community create-source --gitProviderId <value> --owner <value> [o
 | `--owner <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community health`
+### `aether-identity community health`
 
 Calls `GET /api/trpc/community.health`.
 
 ```bash
-aether-mailer community health [options]
+aether-identity community health [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -89,12 +89,12 @@ aether-mailer community health [options]
 | `--repositoryIds <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community overview`
+### `aether-identity community overview`
 
 Calls `GET /api/trpc/community.overview`.
 
 ```bash
-aether-mailer community overview [options]
+aether-identity community overview [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -105,12 +105,12 @@ aether-mailer community overview [options]
 | `--repositoryIds <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community releases`
+### `aether-identity community releases`
 
 Calls `GET /api/trpc/community.releases`.
 
 ```bash
-aether-mailer community releases [options]
+aether-identity community releases [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -119,12 +119,12 @@ aether-mailer community releases [options]
 | `--limit <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community remove-source`
+### `aether-identity community remove-source`
 
 Calls `POST /api/trpc/community.removeSource`.
 
 ```bash
-aether-mailer community remove-source --sourceId <value> [options]
+aether-identity community remove-source --sourceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -132,12 +132,12 @@ aether-mailer community remove-source --sourceId <value> [options]
 | `--sourceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community repositories`
+### `aether-identity community repositories`
 
 Calls `GET /api/trpc/community.repositories`.
 
 ```bash
-aether-mailer community repositories [options]
+aether-identity community repositories [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -146,24 +146,24 @@ aether-mailer community repositories [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community sources`
+### `aether-identity community sources`
 
 Calls `GET /api/trpc/community.sources`.
 
 ```bash
-aether-mailer community sources [options]
+aether-identity community sources [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community sync-now`
+### `aether-identity community sync-now`
 
 Calls `POST /api/trpc/community.syncNow`.
 
 ```bash
-aether-mailer community sync-now --sourceId <value> [options]
+aether-identity community sync-now --sourceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -172,12 +172,12 @@ aether-mailer community sync-now --sourceId <value> [options]
 | `--repositoryId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community track-repository`
+### `aether-identity community track-repository`
 
 Calls `POST /api/trpc/community.trackRepository`.
 
 ```bash
-aether-mailer community track-repository --sourceId <value> --fullName <value> [options]
+aether-identity community track-repository --sourceId <value> --fullName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -186,12 +186,12 @@ aether-mailer community track-repository --sourceId <value> --fullName <value> [
 | `--fullName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community untrack-repository`
+### `aether-identity community untrack-repository`
 
 Calls `POST /api/trpc/community.untrackRepository`.
 
 ```bash
-aether-mailer community untrack-repository --repositoryId <value> [options]
+aether-identity community untrack-repository --repositoryId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -199,12 +199,12 @@ aether-mailer community untrack-repository --repositoryId <value> [options]
 | `--repositoryId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer community update-source`
+### `aether-identity community update-source`
 
 Calls `POST /api/trpc/community.updateSource`.
 
 ```bash
-aether-mailer community update-source --sourceId <value> [options]
+aether-identity community update-source --sourceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

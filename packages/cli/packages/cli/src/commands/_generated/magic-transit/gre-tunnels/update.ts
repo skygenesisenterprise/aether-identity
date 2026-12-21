@@ -40,10 +40,10 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			description:
 				"True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected.",
 		})
-		.option("aether-mailer-gre-endpoint", {
+		.option("aether-identity-gre-endpoint", {
 			type: "string",
 			description:
-				"The IP address assigned to the AetherMailer side of the GRE tunnel.",
+				"The IP address assigned to the AetherIdentity side of the GRE tunnel.",
 		})
 		.option("customer-gre-endpoint", {
 			type: "string",
@@ -84,7 +84,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("health-check-direction", {
 			type: "string",
 			description:
-				"The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherMailer via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.",
+				"The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherIdentity via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.",
 			choices: ["unidirectional", "bidirectional"],
 		})
 		.coerce("health-check-direction", (value) =>
@@ -158,7 +158,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf magic-transit gre-tunnels update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/magic/gre_tunnels/${argv["gre-tunnel-id"] == null ? "<gre-tunnel-id>" : encodeURIComponent(String(argv["gre-tunnel-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${__cfDryRunAccountId ?? "<account-id>"}/magic/gre_tunnels/${argv["gre-tunnel-id"] == null ? "<gre-tunnel-id>" : encodeURIComponent(String(argv["gre-tunnel-id"]))}`,
 						pathParams: {
 							"gre-tunnel-id": String(argv["gre-tunnel-id"] ?? ""),
 						},
@@ -168,9 +168,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 								? parseBody(argv.body)
 								: compactBody({
 										automatic_return_routing: argv["automatic-return-routing"],
-										aether-mailer_gre_endpoint: resolveFileToken(
-											argv["aether-mailer-gre-endpoint"] as string | undefined,
-											"aether-mailer-gre-endpoint",
+										aether-identity_gre_endpoint: resolveFileToken(
+											argv["aether-identity-gre-endpoint"] as string | undefined,
+											"aether-identity-gre-endpoint",
 											"text"
 										),
 										customer_gre_endpoint: resolveFileToken(
@@ -241,10 +241,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatOutput(result, { successLabel: `Updated` });
 					return;
 				}
-				if (argv["aether-mailer-gre-endpoint"] === undefined) {
-					argv["aether-mailer-gre-endpoint"] = await promptForRequiredField(
-						"aether-mailer-gre-endpoint",
-						"The IP address assigned to the AetherMailer side of the GRE tunnel."
+				if (argv["aether-identity-gre-endpoint"] === undefined) {
+					argv["aether-identity-gre-endpoint"] = await promptForRequiredField(
+						"aether-identity-gre-endpoint",
+						"The IP address assigned to the AetherIdentity side of the GRE tunnel."
 					);
 				}
 				if (argv["customer-gre-endpoint"] === undefined) {
@@ -274,13 +274,13 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						["automatic_return_routing"],
 						argv["automatic-return-routing"]
 					);
-				if (argv["aether-mailer-gre-endpoint"] !== undefined)
+				if (argv["aether-identity-gre-endpoint"] !== undefined)
 					setNestedValue(
 						bodyData,
-						["aether-mailer_gre_endpoint"],
+						["aether-identity_gre_endpoint"],
 						resolveFileToken(
-							argv["aether-mailer-gre-endpoint"] as string | undefined,
-							"aether-mailer-gre-endpoint",
+							argv["aether-identity-gre-endpoint"] as string | undefined,
+							"aether-identity-gre-endpoint",
 							"text"
 						)
 					);

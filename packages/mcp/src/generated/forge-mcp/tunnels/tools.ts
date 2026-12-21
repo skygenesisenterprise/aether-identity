@@ -26,18 +26,18 @@ import {
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_create",
-    title: "Create a AetherMailer Tunnel",
-    description: "Creates a remotely or locally managed AetherMailer Tunnel in an account. After creation, retrieve its token and run aether-mailerd to establish the connector connection.\n\nPOST /accounts/{account_id}/cfd_tunnel",
+    title: "Create a AetherIdentity Tunnel",
+    description: "Creates a remotely or locally managed AetherIdentity Tunnel in an account. After creation, retrieve its token and run aether-identityd to establish the connector connection.\n\nPOST /accounts/{account_id}/cfd_tunnel",
     inputSchema: {
       type: "object",
       properties: {
         "body": {
           "properties": {
             "config_src": {
-              "description": "Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `aether-mailer`, manage the tunnel on the Zero Trust dashboard.",
+              "description": "Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `aether-identity`, manage the tunnel on the Zero Trust dashboard.",
               "enum": [
                 "local",
-                "aether-mailer"
+                "aether-identity"
               ],
               "type": "string"
             },
@@ -59,7 +59,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             }
           },
@@ -92,7 +92,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": false,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Create a AetherMailer Tunnel"
+      "title": "Create a AetherIdentity Tunnel"
     },
     [OPERATION]: {
       method: "POST",
@@ -101,9 +101,9 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {
@@ -137,8 +137,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "tunnels_delete",
-    title: "Delete a AetherMailer Tunnel",
-    description: "Permanently deletes a AetherMailer Tunnel from an account. The tunnel must have no active connections.\n\nConfirm with the user before calling this tool. This operation permanently deletes a AetherMailer Tunnel.\n\nDELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
+    title: "Delete a AetherIdentity Tunnel",
+    description: "Permanently deletes a AetherIdentity Tunnel from an account. The tunnel must have no active connections.\n\nConfirm with the user before calling this tool. This operation permanently deletes a AetherIdentity Tunnel.\n\nDELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
     inputSchema: {
       type: "object",
       properties: {
@@ -146,7 +146,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -184,7 +184,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Delete a AetherMailer Tunnel"
+      "title": "Delete a AetherIdentity Tunnel"
     },
     [OPERATION]: {
       method: "DELETE",
@@ -192,9 +192,9 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {
@@ -228,8 +228,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "tunnels_edit",
-    title: "Update a AetherMailer Tunnel",
-    description: "Updates the name or secret of an existing AetherMailer Tunnel.\n\nPATCH /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
+    title: "Update a AetherIdentity Tunnel",
+    description: "Updates the name or secret of an existing AetherIdentity Tunnel.\n\nPATCH /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
     inputSchema: {
       type: "object",
       properties: {
@@ -250,7 +250,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -289,7 +289,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": false,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Update a AetherMailer Tunnel"
+      "title": "Update a AetherIdentity Tunnel"
     },
     [OPERATION]: {
       method: "PATCH",
@@ -298,9 +298,9 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {
@@ -334,8 +334,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "tunnels_get",
-    title: "Get a AetherMailer Tunnel",
-    description: "Fetches a single AetherMailer Tunnel.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
+    title: "Get a AetherIdentity Tunnel",
+    description: "Fetches a single AetherIdentity Tunnel.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}",
     inputSchema: {
       type: "object",
       properties: {
@@ -343,7 +343,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -381,7 +381,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get a AetherMailer Tunnel"
+      "title": "Get a AetherIdentity Tunnel"
     },
     [OPERATION]: {
       method: "GET",
@@ -389,12 +389,12 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connectors Read",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer One Connector: aether-mailerd Read",
-          "AetherMailer Tunnel Write",
-          "AetherMailer Tunnel Read"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connectors Read",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity One Connector: aether-identityd Read",
+          "AetherIdentity Tunnel Write",
+          "AetherIdentity Tunnel Read"
         ]
       },
       responses: {
@@ -437,7 +437,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             }
           },
@@ -477,7 +477,7 @@ export const tools: readonly Tool[] = [
               "type": "number"
             },
             "status": {
-              "description": "The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the AetherMailer Edge).",
+              "description": "The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the AetherIdentity Edge).",
               "enum": [
                 "inactive",
                 "degraded",
@@ -557,12 +557,12 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connectors Read",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer One Connector: aether-mailerd Read",
-          "AetherMailer Tunnel Write",
-          "AetherMailer Tunnel Read"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connectors Read",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity One Connector: aether-identityd Read",
+          "AetherIdentity Tunnel Write",
+          "AetherIdentity Tunnel Read"
         ]
       },
       responses: {

@@ -433,7 +433,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.aig"
+            "com.aether-identity.api.account.aig"
           ]
         },
         "x-cfPlanAvailability": {
@@ -952,7 +952,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.aig"
+            "com.aether-identity.api.account.aig"
           ]
         },
         "x-cfPlanAvailability": {

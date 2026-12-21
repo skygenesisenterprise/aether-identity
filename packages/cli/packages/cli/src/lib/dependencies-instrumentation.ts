@@ -1,8 +1,8 @@
-import { UserError } from "@aether-mailer/workers-utils";
-import type { ContainerlessConfig } from "@aether-mailer/deploy-helpers";
+import { UserError } from "@aether-identity/workers-utils";
+import type { ContainerlessConfig } from "@aether-identity/deploy-helpers";
 
 export const DEPENDENCIES_INSTRUMENTATION_ENV_VAR =
-	"AETHER_MAILER_DEPENDENCIES_INSTRUMENTATION";
+	"AETHER_IDENTITY_DEPENDENCIES_INSTRUMENTATION";
 
 export function applyDependenciesInstrumentationEnv(
 	config: ContainerlessConfig

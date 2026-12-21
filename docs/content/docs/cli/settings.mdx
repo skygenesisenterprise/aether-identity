@@ -1,27 +1,27 @@
 ---
 title: "Settings"
-description: "Instance-wide settings: Traefik, Docker cleanup, monitoring, GPUs, updates and SSH. Generated from the `aether-mailer` command surface."
+description: "Instance-wide settings: Traefik, Docker cleanup, monitoring, GPUs, updates and SSH. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Instance-wide settings: Traefik, Docker cleanup, monitoring, GPUs, updates and SSH.
 
-`aether-mailer settings` exposes **57 commands**. They map one-to-one onto the `settings.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity settings` exposes **57 commands**. They map one-to-one onto the `settings.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer settings --help` to list these commands in your terminal, or
-	`aether-mailer settings <command> --help` for a single command.
+	Run `aether-identity settings --help` to list these commands in your terminal, or
+	`aether-identity settings <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer settings assign-domain-server`
+### `aether-identity settings assign-domain-server`
 
 Calls `POST /api/trpc/settings.assignDomainServer`.
 
 ```bash
-aether-mailer settings assign-domain-server --host <value> [options]
+aether-identity settings assign-domain-server --host <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -34,12 +34,12 @@ aether-mailer settings assign-domain-server --host <value> [options]
 | `--no-https` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings check-gpustatus`
+### `aether-identity settings check-gpustatus`
 
 Calls `GET /api/trpc/settings.checkGPUStatus`.
 
 ```bash
-aether-mailer settings check-gpustatus [options]
+aether-identity settings check-gpustatus [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -47,24 +47,24 @@ aether-mailer settings check-gpustatus [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings check-infrastructure-health`
+### `aether-identity settings check-infrastructure-health`
 
 Calls `GET /api/trpc/settings.checkInfrastructureHealth`.
 
 ```bash
-aether-mailer settings check-infrastructure-health [options]
+aether-identity settings check-infrastructure-health [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-all`
+### `aether-identity settings clean-all`
 
 Calls `POST /api/trpc/settings.cleanAll`.
 
 ```bash
-aether-mailer settings clean-all [options]
+aether-identity settings clean-all [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -72,24 +72,24 @@ aether-mailer settings clean-all [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-all-deployment-queue`
+### `aether-identity settings clean-all-deployment-queue`
 
 Calls `POST /api/trpc/settings.cleanAllDeploymentQueue`.
 
 ```bash
-aether-mailer settings clean-all-deployment-queue [options]
+aether-identity settings clean-all-deployment-queue [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-docker-builder`
+### `aether-identity settings clean-docker-builder`
 
 Calls `POST /api/trpc/settings.cleanDockerBuilder`.
 
 ```bash
-aether-mailer settings clean-docker-builder [options]
+aether-identity settings clean-docker-builder [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -97,12 +97,12 @@ aether-mailer settings clean-docker-builder [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-docker-prune`
+### `aether-identity settings clean-docker-prune`
 
 Calls `POST /api/trpc/settings.cleanDockerPrune`.
 
 ```bash
-aether-mailer settings clean-docker-prune [options]
+aether-identity settings clean-docker-prune [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -110,36 +110,36 @@ aether-mailer settings clean-docker-prune [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-monitoring`
+### `aether-identity settings clean-monitoring`
 
 Calls `POST /api/trpc/settings.cleanMonitoring`.
 
 ```bash
-aether-mailer settings clean-monitoring [options]
+aether-identity settings clean-monitoring [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-sshprivate-key`
+### `aether-identity settings clean-sshprivate-key`
 
 Calls `POST /api/trpc/settings.cleanSSHPrivateKey`.
 
 ```bash
-aether-mailer settings clean-sshprivate-key [options]
+aether-identity settings clean-sshprivate-key [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-stopped-containers`
+### `aether-identity settings clean-stopped-containers`
 
 Calls `POST /api/trpc/settings.cleanStoppedContainers`.
 
 ```bash
-aether-mailer settings clean-stopped-containers [options]
+aether-identity settings clean-stopped-containers [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -147,12 +147,12 @@ aether-mailer settings clean-stopped-containers [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-unused-images`
+### `aether-identity settings clean-unused-images`
 
 Calls `POST /api/trpc/settings.cleanUnusedImages`.
 
 ```bash
-aether-mailer settings clean-unused-images [options]
+aether-identity settings clean-unused-images [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -160,12 +160,12 @@ aether-mailer settings clean-unused-images [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings clean-unused-volumes`
+### `aether-identity settings clean-unused-volumes`
 
 Calls `POST /api/trpc/settings.cleanUnusedVolumes`.
 
 ```bash
-aether-mailer settings clean-unused-volumes [options]
+aether-identity settings clean-unused-volumes [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -173,120 +173,120 @@ aether-mailer settings clean-unused-volumes [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-control-plane-runtime`
+### `aether-identity settings get-control-plane-runtime`
 
 Calls `GET /api/trpc/settings.getControlPlaneRuntime`.
 
 ```bash
-aether-mailer settings get-control-plane-runtime [options]
+aether-identity settings get-control-plane-runtime [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-docker-disk-usage`
+### `aether-identity settings get-docker-disk-usage`
 
 Calls `GET /api/trpc/settings.getDockerDiskUsage`.
 
 ```bash
-aether-mailer settings get-docker-disk-usage [options]
+aether-identity settings get-docker-disk-usage [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-ip`
+### `aether-identity settings get-ip`
 
 Calls `GET /api/trpc/settings.getIp`.
 
 ```bash
-aether-mailer settings get-ip [options]
+aether-identity settings get-ip [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-log-cleanup-status`
+### `aether-identity settings get-log-cleanup-status`
 
 Calls `GET /api/trpc/settings.getLogCleanupStatus`.
 
 ```bash
-aether-mailer settings get-log-cleanup-status [options]
+aether-identity settings get-log-cleanup-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-aether-mailer-cloud-ips`
+### `aether-identity settings get-aether-identity-ips`
 
-Calls `GET /api/trpc/settings.getAetherMailerCloudIps`.
+Calls `GET /api/trpc/settings.getAetherIdentityCloudIps`.
 
 ```bash
-aether-mailer settings get-aether-mailer-cloud-ips [options]
+aether-identity settings get-aether-identity-ips [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-aether-mailer-version`
+### `aether-identity settings get-aether-identity-version`
 
-Calls `GET /api/trpc/settings.getAetherMailerVersion`.
+Calls `GET /api/trpc/settings.getAetherIdentityVersion`.
 
 ```bash
-aether-mailer settings get-aether-mailer-version [options]
+aether-identity settings get-aether-identity-version [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-open-api-document`
+### `aether-identity settings get-open-api-document`
 
 Calls `GET /api/trpc/settings.getOpenApiDocument`.
 
 ```bash
-aether-mailer settings get-open-api-document [options]
+aether-identity settings get-open-api-document [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-product`
+### `aether-identity settings get-product`
 
 Calls `GET /api/trpc/settings.getProduct`.
 
 ```bash
-aether-mailer settings get-product [options]
+aether-identity settings get-product [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-release-tag`
+### `aether-identity settings get-release-tag`
 
 Calls `GET /api/trpc/settings.getReleaseTag`.
 
 ```bash
-aether-mailer settings get-release-tag [options]
+aether-identity settings get-release-tag [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-traefik-overview`
+### `aether-identity settings get-traefik-overview`
 
 Calls `GET /api/trpc/settings.getTraefikOverview`.
 
 ```bash
-aether-mailer settings get-traefik-overview [options]
+aether-identity settings get-traefik-overview [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -294,12 +294,12 @@ aether-mailer settings get-traefik-overview [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-traefik-ports`
+### `aether-identity settings get-traefik-ports`
 
 Calls `GET /api/trpc/settings.getTraefikPorts`.
 
 ```bash
-aether-mailer settings get-traefik-ports [options]
+aether-identity settings get-traefik-ports [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -307,72 +307,72 @@ aether-mailer settings get-traefik-ports [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-update-data`
+### `aether-identity settings get-update-data`
 
 Calls `POST /api/trpc/settings.getUpdateData`.
 
 ```bash
-aether-mailer settings get-update-data [options]
+aether-identity settings get-update-data [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-update-status`
+### `aether-identity settings get-update-status`
 
 Calls `GET /api/trpc/settings.getUpdateStatus`.
 
 ```bash
-aether-mailer settings get-update-status [options]
+aether-identity settings get-update-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-web-server-ip-candidates`
+### `aether-identity settings get-web-server-ip-candidates`
 
 Calls `GET /api/trpc/settings.getWebServerIpCandidates`.
 
 ```bash
-aether-mailer settings get-web-server-ip-candidates [options]
+aether-identity settings get-web-server-ip-candidates [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings get-web-server-settings`
+### `aether-identity settings get-web-server-settings`
 
 Calls `GET /api/trpc/settings.getWebServerSettings`.
 
 ```bash
-aether-mailer settings get-web-server-settings [options]
+aether-identity settings get-web-server-settings [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings have-activate-requests`
+### `aether-identity settings have-activate-requests`
 
 Calls `GET /api/trpc/settings.haveActivateRequests`.
 
 ```bash
-aether-mailer settings have-activate-requests [options]
+aether-identity settings have-activate-requests [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings have-traefik-dashboard-port-enabled`
+### `aether-identity settings have-traefik-dashboard-port-enabled`
 
 Calls `GET /api/trpc/settings.haveTraefikDashboardPortEnabled`.
 
 ```bash
-aether-mailer settings have-traefik-dashboard-port-enabled [options]
+aether-identity settings have-traefik-dashboard-port-enabled [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -380,48 +380,48 @@ aether-mailer settings have-traefik-dashboard-port-enabled [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings health`
+### `aether-identity settings health`
 
 Calls `GET /api/trpc/settings.health`.
 
 ```bash
-aether-mailer settings health [options]
+aether-identity settings health [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings is-cloud`
+### `aether-identity settings is-cloud`
 
 Calls `GET /api/trpc/settings.isCloud`.
 
 ```bash
-aether-mailer settings is-cloud [options]
+aether-identity settings is-cloud [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings is-user-subscribed`
+### `aether-identity settings is-user-subscribed`
 
 Calls `GET /api/trpc/settings.isUserSubscribed`.
 
 ```bash
-aether-mailer settings is-user-subscribed [options]
+aether-identity settings is-user-subscribed [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-directories`
+### `aether-identity settings read-directories`
 
 Calls `GET /api/trpc/settings.readDirectories`.
 
 ```bash
-aether-mailer settings read-directories [options]
+aether-identity settings read-directories [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -429,36 +429,36 @@ aether-mailer settings read-directories [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-middleware-traefik-config`
+### `aether-identity settings read-middleware-traefik-config`
 
 Calls `GET /api/trpc/settings.readMiddlewareTraefikConfig`.
 
 ```bash
-aether-mailer settings read-middleware-traefik-config [options]
+aether-identity settings read-middleware-traefik-config [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-traefik-config`
+### `aether-identity settings read-traefik-config`
 
 Calls `GET /api/trpc/settings.readTraefikConfig`.
 
 ```bash
-aether-mailer settings read-traefik-config [options]
+aether-identity settings read-traefik-config [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-traefik-env`
+### `aether-identity settings read-traefik-env`
 
 Calls `GET /api/trpc/settings.readTraefikEnv`.
 
 ```bash
-aether-mailer settings read-traefik-env [options]
+aether-identity settings read-traefik-env [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -466,12 +466,12 @@ aether-mailer settings read-traefik-env [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-traefik-file`
+### `aether-identity settings read-traefik-file`
 
 Calls `GET /api/trpc/settings.readTraefikFile`.
 
 ```bash
-aether-mailer settings read-traefik-file --path <value> [options]
+aether-identity settings read-traefik-file --path <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -480,36 +480,36 @@ aether-mailer settings read-traefik-file --path <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings read-web-server-traefik-config`
+### `aether-identity settings read-web-server-traefik-config`
 
 Calls `GET /api/trpc/settings.readWebServerTraefikConfig`.
 
 ```bash
-aether-mailer settings read-web-server-traefik-config [options]
+aether-identity settings read-web-server-traefik-config [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings reload-server`
+### `aether-identity settings reload-server`
 
 Calls `POST /api/trpc/settings.reloadServer`.
 
 ```bash
-aether-mailer settings reload-server [options]
+aether-identity settings reload-server [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings reload-traefik`
+### `aether-identity settings reload-traefik`
 
 Calls `POST /api/trpc/settings.reloadTraefik`.
 
 ```bash
-aether-mailer settings reload-traefik [options]
+aether-identity settings reload-traefik [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -517,12 +517,12 @@ aether-mailer settings reload-traefik [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings save-sshprivate-key`
+### `aether-identity settings save-sshprivate-key`
 
 Calls `POST /api/trpc/settings.saveSSHPrivateKey`.
 
 ```bash
-aether-mailer settings save-sshprivate-key --sshPrivateKey <value> [options]
+aether-identity settings save-sshprivate-key --sshPrivateKey <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -530,12 +530,12 @@ aether-mailer settings save-sshprivate-key --sshPrivateKey <value> [options]
 | `--sshPrivateKey <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings setup-gpu`
+### `aether-identity settings setup-gpu`
 
 Calls `POST /api/trpc/settings.setupGPU`.
 
 ```bash
-aether-mailer settings setup-gpu [options]
+aether-identity settings setup-gpu [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -543,12 +543,12 @@ aether-mailer settings setup-gpu [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings toggle-dashboard`
+### `aether-identity settings toggle-dashboard`
 
 Calls `POST /api/trpc/settings.toggleDashboard`.
 
 ```bash
-aether-mailer settings toggle-dashboard [options]
+aether-identity settings toggle-dashboard [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -558,12 +558,12 @@ aether-mailer settings toggle-dashboard [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings toggle-requests`
+### `aether-identity settings toggle-requests`
 
 Calls `POST /api/trpc/settings.toggleRequests`.
 
 ```bash
-aether-mailer settings toggle-requests --enable [options]
+aether-identity settings toggle-requests --enable [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -571,12 +571,12 @@ aether-mailer settings toggle-requests --enable [options]
 | `--enable [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-builds-concurrency`
+### `aether-identity settings update-builds-concurrency`
 
 Calls `POST /api/trpc/settings.updateBuildsConcurrency`.
 
 ```bash
-aether-mailer settings update-builds-concurrency --buildsConcurrency <value> [options]
+aether-identity settings update-builds-concurrency --buildsConcurrency <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -584,12 +584,12 @@ aether-mailer settings update-builds-concurrency --buildsConcurrency <value> [op
 | `--buildsConcurrency <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-docker-cleanup`
+### `aether-identity settings update-docker-cleanup`
 
 Calls `POST /api/trpc/settings.updateDockerCleanup`.
 
 ```bash
-aether-mailer settings update-docker-cleanup --enableDockerCleanup [options]
+aether-identity settings update-docker-cleanup --enableDockerCleanup [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -598,12 +598,12 @@ aether-mailer settings update-docker-cleanup --enableDockerCleanup [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-enforce-sso`
+### `aether-identity settings update-enforce-sso`
 
 Calls `POST /api/trpc/settings.updateEnforceSSO`.
 
 ```bash
-aether-mailer settings update-enforce-sso --enforceSSO [options]
+aether-identity settings update-enforce-sso --enforceSSO [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -611,12 +611,12 @@ aether-mailer settings update-enforce-sso --enforceSSO [options]
 | `--enforceSSO [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-log-cleanup`
+### `aether-identity settings update-log-cleanup`
 
 Calls `POST /api/trpc/settings.updateLogCleanup`.
 
 ```bash
-aether-mailer settings update-log-cleanup --cronExpression <value> [options]
+aether-identity settings update-log-cleanup --cronExpression <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -624,12 +624,12 @@ aether-mailer settings update-log-cleanup --cronExpression <value> [options]
 | `--cronExpression <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-middleware-traefik-config`
+### `aether-identity settings update-middleware-traefik-config`
 
 Calls `POST /api/trpc/settings.updateMiddlewareTraefikConfig`.
 
 ```bash
-aether-mailer settings update-middleware-traefik-config --traefikConfig <value> [options]
+aether-identity settings update-middleware-traefik-config --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -637,12 +637,12 @@ aether-mailer settings update-middleware-traefik-config --traefikConfig <value> 
 | `--traefikConfig <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-remote-servers-only`
+### `aether-identity settings update-remote-servers-only`
 
 Calls `POST /api/trpc/settings.updateRemoteServersOnly`.
 
 ```bash
-aether-mailer settings update-remote-servers-only --remoteServersOnly [options]
+aether-identity settings update-remote-servers-only --remoteServersOnly [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -650,24 +650,24 @@ aether-mailer settings update-remote-servers-only --remoteServersOnly [options]
 | `--remoteServersOnly [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-server`
+### `aether-identity settings update-server`
 
 Calls `POST /api/trpc/settings.updateServer`.
 
 ```bash
-aether-mailer settings update-server [options]
+aether-identity settings update-server [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-server-ip`
+### `aether-identity settings update-server-ip`
 
 Calls `POST /api/trpc/settings.updateServerIp`.
 
 ```bash
-aether-mailer settings update-server-ip --serverIp <value> [options]
+aether-identity settings update-server-ip --serverIp <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -675,12 +675,12 @@ aether-mailer settings update-server-ip --serverIp <value> [options]
 | `--serverIp <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-traefik-config`
+### `aether-identity settings update-traefik-config`
 
 Calls `POST /api/trpc/settings.updateTraefikConfig`.
 
 ```bash
-aether-mailer settings update-traefik-config --traefikConfig <value> [options]
+aether-identity settings update-traefik-config --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -688,12 +688,12 @@ aether-mailer settings update-traefik-config --traefikConfig <value> [options]
 | `--traefikConfig <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-traefik-file`
+### `aether-identity settings update-traefik-file`
 
 Calls `POST /api/trpc/settings.updateTraefikFile`.
 
 ```bash
-aether-mailer settings update-traefik-file --path <value> --traefikConfig <value> [options]
+aether-identity settings update-traefik-file --path <value> --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -703,12 +703,12 @@ aether-mailer settings update-traefik-file --path <value> --traefikConfig <value
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-traefik-ports`
+### `aether-identity settings update-traefik-ports`
 
 Calls `POST /api/trpc/settings.updateTraefikPorts`.
 
 ```bash
-aether-mailer settings update-traefik-ports --additionalPorts <json> [options]
+aether-identity settings update-traefik-ports --additionalPorts <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -717,12 +717,12 @@ aether-mailer settings update-traefik-ports --additionalPorts <json> [options]
 | `--additionalPorts <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings update-web-server-traefik-config`
+### `aether-identity settings update-web-server-traefik-config`
 
 Calls `POST /api/trpc/settings.updateWebServerTraefikConfig`.
 
 ```bash
-aether-mailer settings update-web-server-traefik-config --traefikConfig <value> [options]
+aether-identity settings update-web-server-traefik-config --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -730,12 +730,12 @@ aether-mailer settings update-web-server-traefik-config --traefikConfig <value> 
 | `--traefikConfig <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer settings write-traefik-env`
+### `aether-identity settings write-traefik-env`
 
 Calls `POST /api/trpc/settings.writeTraefikEnv`.
 
 ```bash
-aether-mailer settings write-traefik-env --env <value> [options]
+aether-identity settings write-traefik-env --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

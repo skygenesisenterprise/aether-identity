@@ -5,7 +5,7 @@ export default {
 	name: "tail",
 	fullPath: ["tunnels", "tail"],
 	category: "action",
-	description: "Stream logs from a remote aether-mailerd instance.",
+	description: "Stream logs from a remote aether-identityd instance.",
 	usage: "cf tunnels tail [tunnel-id] [options]",
 	arguments: [
 		{
@@ -21,14 +21,14 @@ export default {
 			name: "connector-id",
 			type: "string",
 			required: false,
-			description: "Target a specific aether-mailerd connector",
+			description: "Target a specific aether-identityd connector",
 		},
 		{
 			name: "event",
 			type: "string",
 			required: false,
 			description: "Filter by event type; may be repeated",
-			enum: ["aether-mailerd", "http", "tcp", "udp"],
+			enum: ["aether-identityd", "http", "tcp", "udp"],
 		},
 		{
 			name: "level",

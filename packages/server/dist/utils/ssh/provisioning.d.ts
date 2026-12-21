@@ -1,6 +1,6 @@
 import { type SshConnectOptions, type SshHostKeyOptions, type SshSession, type SshHostKeyFingerprint } from "./client.js";
 /** Comment appended to the generated key so it can be recognized later. */
-export declare const MANAGED_KEY_COMMENT = "aether-mailer";
+export declare const MANAGED_KEY_COMMENT = "aether-identity";
 export type SshPrivilegeMode = "root" | "sudo" | "none";
 export interface SshPrivilege {
     mode: SshPrivilegeMode;
@@ -24,7 +24,7 @@ export interface SshPasswordTarget {
 export declare const buildPrivilegeProbeCommand: () => string;
 /** Parses the output of {@link buildPrivilegeProbeCommand}. */
 export declare const parsePrivilegeProbe: (output: string) => SshPrivilege;
-/** Resolves how (and where) Aether Mailer's key should be installed. */
+/** Resolves how (and where) Aether Identity's key should be installed. */
 export declare const detectSshPrivilege: (session: SshSession) => Promise<SshPrivilege>;
 /**
  * Builds an idempotent command that appends `publicKey` to the account's

@@ -1,4 +1,4 @@
-import type { ServiceType } from "@aether-mailer/server/db/schema";
+import type { ServiceType } from "@aether-identity/server/db/schema";
 import {
 	Check,
 	ChevronDown,

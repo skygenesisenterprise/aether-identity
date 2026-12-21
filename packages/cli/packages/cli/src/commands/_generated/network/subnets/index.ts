@@ -1,4 +1,4 @@
-import $aether-mailersource from "./aether-mailer-source/index.js";
+import $aether-identitysource from "./aether-identity-source/index.js";
 import $initialresolvedip from "./initial-resolved-ip/index.js";
 import $list from "./list.js";
 import $warp from "./warp/index.js";
@@ -16,7 +16,7 @@ const command: CommandModule<CommonYargsOptions> = {
 	builder: (yargs) => {
 		return yargs
 			.command($list)
-			.command($aether-mailersource)
+			.command($aether-identitysource)
 			.command($initialresolvedip)
 			.command($warp)
 			.demandCommand(1, "Please specify a subcommand");

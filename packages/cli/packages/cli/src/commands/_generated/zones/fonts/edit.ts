@@ -18,7 +18,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 zones fonts edit\n\nEnhance your website's font delivery with AetherMailer Fonts. Deliver Google Hosted fonts from your own domain, boost performance, and enhance user privacy. Refer to the AetherMailer Fonts documentation for more information."
+			"$0 zones fonts edit\n\nEnhance your website's font delivery with AetherIdentity Fonts. Deliver Google Hosted fonts from your own domain, boost performance, and enhance user privacy. Refer to the AetherIdentity Fonts documentation for more information."
 		)
 		.option("value", {
 			type: "string",
@@ -41,7 +41,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "edit",
-	describe: "Change AetherMailer Fonts setting",
+	describe: "Change AetherIdentity Fonts setting",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -57,7 +57,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zones fonts edit",
 						method: "PATCH",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/fonts`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${argv.zone ?? argv.zoneId ?? "<zone>"}/settings/fonts`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

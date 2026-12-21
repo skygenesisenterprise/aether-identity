@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { ApplicationNested } from "@aether-mailer/server";
-import { paths } from "@aether-mailer/server/constants";
-import { execAsync } from "@aether-mailer/server/utils/process/execAsync";
+import type { ApplicationNested } from "@aether-identity/server";
+import { paths } from "@aether-identity/server/constants";
+import { execAsync } from "@aether-identity/server/utils/process/execAsync";
 import { format } from "date-fns";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const REAL_TEST_TIMEOUT = 180000; // 3 minutes
 
 // Mock ONLY database and notifications
-vi.mock("@aether-mailer/server/db", () => {
+vi.mock("@aether-identity/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain: any = {
 			set: vi.fn(() => chain),
@@ -45,10 +45,10 @@ vi.mock("@aether-mailer/server/db", () => {
 	};
 });
 
-vi.mock("@aether-mailer/server/services/application", async () => {
+vi.mock("@aether-identity/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@aether-mailer/server/services/application")
-	>("@aether-mailer/server/services/application");
+		typeof import("@aether-identity/server/services/application")
+	>("@aether-identity/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -56,25 +56,25 @@ vi.mock("@aether-mailer/server/services/application", async () => {
 	};
 });
 
-vi.mock("@aether-mailer/server/services/admin", () => ({
-	getAetherMailerUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
+vi.mock("@aether-identity/server/services/admin", () => ({
+	getAetherIdentityUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
 }));
 
-vi.mock("@aether-mailer/server/services/deployment", () => ({
+vi.mock("@aether-identity/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/server/utils/notifications/build-success", () => ({
+vi.mock("@aether-identity/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/server/utils/notifications/build-error", () => ({
+vi.mock("@aether-identity/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/server/services/rollbacks", () => ({
+vi.mock("@aether-identity/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
@@ -84,11 +84,11 @@ vi.mock("@aether-mailer/server/services/rollbacks", () => ({
 // - getBuildCommand
 // - mechanizeDockerContainer (requires Docker Swarm)
 
-import { db } from "@aether-mailer/server/db";
-import * as adminService from "@aether-mailer/server/services/admin";
-import * as applicationService from "@aether-mailer/server/services/application";
-import { deployApplication } from "@aether-mailer/server/services/application";
-import * as deploymentService from "@aether-mailer/server/services/deployment";
+import { db } from "@aether-identity/server/db";
+import * as adminService from "@aether-identity/server/services/admin";
+import * as applicationService from "@aether-identity/server/services/application";
+import { deployApplication } from "@aether-identity/server/services/application";
+import * as deploymentService from "@aether-identity/server/services/deployment";
 
 const createMockApplication = (
 	overrides: Partial<ApplicationNested> = {},
@@ -98,7 +98,7 @@ const createMockApplication = (
 		name: "Real Test App",
 		appName: `real-test-${Date.now()}`,
 		sourceType: "git" as const,
-		customGitUrl: "https://github.com/skygenesisenterprise/aether-mailer.git",
+		customGitUrl: "https://github.com/skygenesisenterprise/aether-identity.git",
 		customGitBranch: "main",
 		customGitSSHKeyId: null,
 		customGitBuildPath: "/astro",
@@ -192,7 +192,7 @@ describe(
 			vi.mocked(applicationService.findApplicationById).mockResolvedValue(
 				mockApp as any,
 			);
-			vi.mocked(adminService.getAetherMailerUrl).mockResolvedValue(
+			vi.mocked(adminService.getAetherIdentityUrl).mockResolvedValue(
 				"http://localhost:3000",
 			);
 			vi.mocked(deploymentService.createDeployment).mockResolvedValue(

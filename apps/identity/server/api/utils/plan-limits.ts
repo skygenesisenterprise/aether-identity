@@ -1,13 +1,13 @@
 import { TRPCError } from "@trpc/server";
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	environments,
 	member,
 	organization,
 	schedules,
 	user,
-} from "@aether-mailer/server/db/schema";
-import { organizationLimitMessage } from "@aether-mailer/server/services/onboarding-paths";
+} from "@aether-identity/server/db/schema";
+import { organizationLimitMessage } from "@aether-identity/server/services/onboarding-paths";
 import { eq } from "drizzle-orm";
 import { getCurrentPlan, getCurrentPlanForUser } from "@/server/utils/billing";
 

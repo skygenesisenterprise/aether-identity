@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
 )
 
 const (
@@ -195,7 +195,7 @@ func TestCreateCertificateChain(t *testing.T) {
 	countryGrabBag := []string{"USA", "China", "England", "Vanuatu"}
 	stateGrabBag := []string{"California", "Texas", "Alaska", "London"}
 	localityGrabBag := []string{"San Francisco", "Houston", "London", "Oslo"}
-	orgGrabBag := []string{"Internet Widgets, LLC", "AetherMailer, Inc."}
+	orgGrabBag := []string{"Internet Widgets, LLC", "AetherIdentity, Inc."}
 	orgUnitGrabBag := []string{"Certificate Authority", "Systems Engineering"}
 
 	requests := make([]csr.CertificateRequest, N)

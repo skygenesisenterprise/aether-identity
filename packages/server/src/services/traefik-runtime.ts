@@ -43,7 +43,7 @@ export async function verifyTraefikTls(params: {
 		expectedFingerprint: params.expectedFingerprint,
 		verificationContext: params.verificationContext,
 		allowUntrustedChain:
-			params.allowUntrustedChain ?? process.env.AETHER_MAILER_ACME_STAGING === "true",
+			params.allowUntrustedChain ?? process.env.AETHER_IDENTITY_ACME_STAGING === "true",
 	});
 }
 
@@ -229,7 +229,7 @@ export async function failedHttpAuthorization(
 	serverId: string | null,
 ) {
 	const command =
-		"(docker logs --since 1h --tail 200 aether-mailer-traefik 2>&1 || docker service logs --since 1h --tail 200 aether-mailer-traefik 2>&1) | tail -c 131072";
+		"(docker logs --since 1h --tail 200 aether-identity-traefik 2>&1 || docker service logs --since 1h --tail 200 aether-identity-traefik 2>&1) | tail -c 131072";
 	try {
 		const { stdout } = serverId
 			? await execAsyncRemote(serverId, command)
@@ -692,7 +692,7 @@ export const getTraefikRuntimeOverview = async (
 	let status: TraefikRuntimeState = "unavailable";
 	let version: string | null = null;
 	let message: string | null = null;
-	let containerName = "aether-mailer-traefik";
+	let containerName = "aether-identity-traefik";
 
 	const { config: staticConfig, parseError } = await getStaticConfig(serverId);
 	const configParseErrors = parseError ? 1 : 0;
@@ -708,7 +708,7 @@ export const getTraefikRuntimeOverview = async (
 	try {
 		const docker = await getRemoteDocker(serverId);
 		try {
-			const container = await docker.getContainer("aether-mailer-traefik").inspect();
+			const container = await docker.getContainer("aether-identity-traefik").inspect();
 			if (container.State?.Running) {
 				status = "running";
 				version = (container.Config?.Image as string | undefined) ?? null;
@@ -718,7 +718,7 @@ export const getTraefikRuntimeOverview = async (
 			}
 		} catch {
 			try {
-				const service = await docker.getService("aether-mailer-traefik").inspect();
+				const service = await docker.getService("aether-identity-traefik").inspect();
 				const tasks = await docker.listTasks({
 					filters: { service: [service.ID], desiredState: ["running"] },
 				});

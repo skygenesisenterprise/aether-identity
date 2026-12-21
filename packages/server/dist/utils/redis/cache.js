@@ -11,7 +11,7 @@ import { getRedis } from "./index.js";
  */
 export const createRedisTtlCache = ({ namespace, ttlMs, now, }) => {
     const local = createTtlCache({ ttlMs, now });
-    const redisKey = (key) => `aether-mailer:cache:${namespace}:${key}`;
+    const redisKey = (key) => `aether-identity:cache:${namespace}:${key}`;
     return {
         has(key) {
             return local.has(key);

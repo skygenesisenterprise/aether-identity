@@ -1,4 +1,4 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	applications,
 	backups,
@@ -18,7 +18,7 @@ import {
 	redis,
 	server as serverTable,
 	volumeBackups,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { and, desc, eq, inArray, isNull, max, or } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import type {
@@ -392,7 +392,7 @@ function pickVolumeBackupOwner(volumeBackup: {
 	return found ? ownerFrom(...found) : null;
 }
 
-// Ownerless backups (e.g. the Aether Mailer host's own database) are visible to everyone.
+// Ownerless backups (e.g. the Aether Identity host's own database) are visible to everyone.
 function ownerAccessCondition(
 	ownerColumns: AnyPgColumn[],
 	accessedServices: string[] | null,
@@ -600,7 +600,7 @@ export const getAllBackupsForOrganization = async (
 				databaseType: deployment.backup.databaseType,
 				serviceType: null,
 				backupType: deployment.backup.backupType,
-				serviceName: owner?.name ?? "Aether Mailer Server",
+				serviceName: owner?.name ?? "Aether Identity Server",
 				serviceOwnerId: owner?.id ?? null,
 				serviceOwnerType: owner?.type ?? "web-server",
 				serverId: owner?.serverId ?? null,

@@ -6,7 +6,7 @@ export default [
 		name: "build",
 		fullPath: ["build"],
 		category: "action",
-		description: "Build a project for AetherMailer",
+		description: "Build a project for AetherIdentity",
 		usage: "cf build [options]",
 		arguments: [],
 		options: [

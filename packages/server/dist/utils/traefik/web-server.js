@@ -6,48 +6,48 @@ import { hostRule, routerTls } from "../tls/strategy.js";
 import { applyTraefikConfig, loadOrCreateConfig } from "./application.js";
 import { withTraefikLock } from "./lock.js";
 export const updateServerTraefik = async (settings, newHost) => {
-    await withTraefikLock({ resource: "file:aether-mailer" }, async () => {
+    await withTraefikLock({ resource: "file:aether-identity" }, async () => {
         if (!newHost)
             return;
         const config = dashboardConfig(settings, newHost);
-        await applyTraefikConfig(config, "aether-mailer", { requireRuntime: true });
+        await applyTraefikConfig(config, "aether-identity", { requireRuntime: true });
     });
 };
 export const dashboardConfig = (settings, newHost) => {
     const { https } = settings || {};
-    const appName = "aether-mailer";
+    const appName = "aether-identity";
     const config = loadOrCreateConfig(appName);
     config.http = config.http || { routers: {}, services: {} };
     config.http.routers = config.http.routers || {};
     config.http.services = config.http.services || {};
     const routers = config.http.routers;
-    const service = "aether-mailer-service-app";
+    const service = "aether-identity-service-app";
     const rule = hostRule(newHost);
-    const http = routers["aether-mailer-router-app"];
+    const http = routers["aether-identity-router-app"];
     const redirect = (name) => /^redirect-to-https(@file)?$/.test(name);
     const middlewares = (http?.middlewares ?? []).filter((name, index, list) => !redirect(name) || (https && index === list.findIndex(redirect)));
     if (https && !middlewares.some(redirect))
         middlewares.push("redirect-to-https");
-    routers["aether-mailer-router-app"] = {
+    routers["aether-identity-router-app"] = {
         ...http,
         service,
         rule,
         middlewares,
         entryPoints: ["web"],
     };
-    delete routers["aether-mailer-router-app"].tls;
-    // Compose aliases the client as aether-mailer; Swarm uses the service name.
+    delete routers["aether-identity-router-app"].tls;
+    // Compose aliases the client as aether-identity; Swarm uses the service name.
     config.http.services[service] ??= {
         loadBalancer: {
-            servers: [{ url: "http://aether-mailer:3000" }],
+            servers: [{ url: "http://aether-identity:3000" }],
             passHostHeader: true,
         },
     };
     if (https) {
-        const secure = routers["aether-mailer-router-app-secure"];
+        const secure = routers["aether-identity-router-app-secure"];
         const tls = { ...secure?.tls };
         delete tls.certResolver;
-        routers["aether-mailer-router-app-secure"] = {
+        routers["aether-identity-router-app-secure"] = {
             ...secure,
             rule,
             service,
@@ -56,7 +56,7 @@ export const dashboardConfig = (settings, newHost) => {
         };
     }
     else {
-        delete routers["aether-mailer-router-app-secure"];
+        delete routers["aether-identity-router-app-secure"];
     }
     return config;
 };

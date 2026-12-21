@@ -89,9 +89,9 @@ export const access_centrify: JSONObject = {
 };
 
 /**
- * The schema of `access_aether-mailer` in responses.
+ * The schema of `access_aether-identity` in responses.
  */
-export const access_aether-mailer: JSONObject = {
+export const access_aether-identity: JSONObject = {
   "allOf": [
     {
       "$ref": "#/$defs/access_identity-provider"
@@ -111,7 +111,7 @@ export const access_aether-mailer: JSONObject = {
         },
         "type": {
           "enum": [
-            "aether-mailer"
+            "aether-identity"
           ],
           "type": "string"
         }
@@ -368,7 +368,7 @@ export const access_identity$$provider: JSONObject = {
         "onelogin",
         "pingone",
         "yandex",
-        "aether-mailer",
+        "aether-identity",
         "passkeys"
       ],
       "type": "string"
@@ -433,7 +433,7 @@ export const access_identity$$providers: JSONObject = {
       "$ref": "#/$defs/access_onetimepin"
     },
     {
-      "$ref": "#/$defs/access_aether-mailer"
+      "$ref": "#/$defs/access_aether-identity"
     },
     {
       "$ref": "#/$defs/access_passkeys"
@@ -736,7 +736,7 @@ export const access_response_collection: JSONObject = {
                 "$ref": "#/$defs/access_onetimepin"
               },
               {
-                "$ref": "#/$defs/access_aether-mailer"
+                "$ref": "#/$defs/access_aether-identity"
               },
               {
                 "$ref": "#/$defs/access_passkeys"

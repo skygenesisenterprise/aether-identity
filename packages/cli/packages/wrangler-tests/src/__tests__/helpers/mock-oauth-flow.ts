@@ -100,7 +100,7 @@ export const mockOAuthFlow = () => {
 
 	const mockGrantAccessToken = ({
 		respondWith,
-		domain = "dash.aether-mailer.com",
+		domain = "dash.aether-identity.com",
 	}: {
 		respondWith: MockTokenResponse;
 		domain?: string;
@@ -127,13 +127,13 @@ export const mockOAuthFlow = () => {
 
 	function mockDomainUsesAccess({
 		usesAccess,
-		domain = "dash.aether-mailer.com",
+		domain = "dash.aether-identity.com",
 	}: {
 		usesAccess: boolean;
 		domain?: string;
 	}) {
-		// If the domain relies upon AetherMailer Access, then a request to the domain
-		// will result in a redirect to the `aether-maileraccess.com` domain.
+		// If the domain relies upon AetherIdentity Access, then a request to the domain
+		// will result in a redirect to the `aether-identityaccess.com` domain.
 		msw.use(
 			http.get(
 				`https://${domain}/`,
@@ -144,7 +144,7 @@ export const mockOAuthFlow = () => {
 					};
 					if (usesAccess) {
 						status = 302;
-						headers = { location: "aether-maileraccess.com" };
+						headers = { location: "aether-identityaccess.com" };
 					}
 					return HttpResponse.json(null, { status: status, headers });
 				},
@@ -164,7 +164,7 @@ export const mockOAuthFlow = () => {
 
 export function mockExchangeRefreshTokenForAccessToken({
 	respondWith,
-	domain = "dash.aether-mailer.com",
+	domain = "dash.aether-identity.com",
 }: {
 	respondWith: "refreshSuccess" | "refreshError" | "badResponse";
 	domain?: string;

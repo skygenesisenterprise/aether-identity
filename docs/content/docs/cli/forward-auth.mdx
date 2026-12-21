@@ -1,27 +1,27 @@
 ---
 title: "Forward auth"
-description: "Deploy an authentication proxy in front of applications and manage its domains. Generated from the `aether-mailer` command surface."
+description: "Deploy an authentication proxy in front of applications and manage its domains. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Deploy an authentication proxy in front of applications and manage its domains.
 
-`aether-mailer forward-auth` exposes **10 commands**. They map one-to-one onto the `forward-auth.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity forward-auth` exposes **10 commands**. They map one-to-one onto the `forward-auth.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer forward-auth --help` to list these commands in your terminal, or
-	`aether-mailer forward-auth <command> --help` for a single command.
+	Run `aether-identity forward-auth --help` to list these commands in your terminal, or
+	`aether-identity forward-auth <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer forward-auth deploy-on-server`
+### `aether-identity forward-auth deploy-on-server`
 
 Calls `POST /api/trpc/forwardAuth.deployOnServer`.
 
 ```bash
-aether-mailer forward-auth deploy-on-server --serverId <value> --providerId <value> [options]
+aether-identity forward-auth deploy-on-server --serverId <value> --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -30,12 +30,12 @@ aether-mailer forward-auth deploy-on-server --serverId <value> --providerId <val
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth disable`
+### `aether-identity forward-auth disable`
 
 Calls `POST /api/trpc/forwardAuth.disable`.
 
 ```bash
-aether-mailer forward-auth disable --domainId <value> [options]
+aether-identity forward-auth disable --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -43,12 +43,12 @@ aether-mailer forward-auth disable --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth enable`
+### `aether-identity forward-auth enable`
 
 Calls `POST /api/trpc/forwardAuth.enable`.
 
 ```bash
-aether-mailer forward-auth enable --domainId <value> [options]
+aether-identity forward-auth enable --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -56,12 +56,12 @@ aether-mailer forward-auth enable --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth get-auth-domain`
+### `aether-identity forward-auth get-auth-domain`
 
 Calls `GET /api/trpc/forwardAuth.getAuthDomain`.
 
 ```bash
-aether-mailer forward-auth get-auth-domain --serverId <value> [options]
+aether-identity forward-auth get-auth-domain --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -69,24 +69,24 @@ aether-mailer forward-auth get-auth-domain --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth list-providers`
+### `aether-identity forward-auth list-providers`
 
 Calls `GET /api/trpc/forwardAuth.listProviders`.
 
 ```bash
-aether-mailer forward-auth list-providers [options]
+aether-identity forward-auth list-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth remove-auth-domain`
+### `aether-identity forward-auth remove-auth-domain`
 
 Calls `POST /api/trpc/forwardAuth.removeAuthDomain`.
 
 ```bash
-aether-mailer forward-auth remove-auth-domain --serverId <value> [options]
+aether-identity forward-auth remove-auth-domain --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -94,12 +94,12 @@ aether-mailer forward-auth remove-auth-domain --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth remove-on-server`
+### `aether-identity forward-auth remove-on-server`
 
 Calls `POST /api/trpc/forwardAuth.removeOnServer`.
 
 ```bash
-aether-mailer forward-auth remove-on-server --serverId <value> [options]
+aether-identity forward-auth remove-on-server --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -107,24 +107,24 @@ aether-mailer forward-auth remove-on-server --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth server-status`
+### `aether-identity forward-auth server-status`
 
 Calls `GET /api/trpc/forwardAuth.serverStatus`.
 
 ```bash
-aether-mailer forward-auth server-status [options]
+aether-identity forward-auth server-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth set-auth-domain`
+### `aether-identity forward-auth set-auth-domain`
 
 Calls `POST /api/trpc/forwardAuth.setAuthDomain`.
 
 ```bash
-aether-mailer forward-auth set-auth-domain --serverId <value> --authDomain <value> [options]
+aether-identity forward-auth set-auth-domain --serverId <value> --authDomain <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -137,12 +137,12 @@ aether-mailer forward-auth set-auth-domain --serverId <value> --authDomain <valu
 | `--customCertResolver <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth status`
+### `aether-identity forward-auth status`
 
 Calls `GET /api/trpc/forwardAuth.status`.
 
 ```bash
-aether-mailer forward-auth status --domainId <value> [options]
+aether-identity forward-auth status --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

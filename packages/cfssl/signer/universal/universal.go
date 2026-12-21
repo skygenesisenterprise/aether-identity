@@ -5,13 +5,13 @@ import (
 	"crypto/x509"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/remote"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/remote"
 )
 
 // Signer represents a universal signer which is both local and remote

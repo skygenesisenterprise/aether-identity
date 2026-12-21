@@ -7,13 +7,13 @@
  * rewritten. This script re-encrypts every existing row in place.
  *
  * Usage:
- *   npx tsx apps/aether-mailer/scripts/encrypt-certificate-keys.ts [--dry-run]
+ *   npx tsx apps/identity/scripts/encrypt-certificate-keys.ts [--dry-run]
  *
  * Safe to run more than once: values already prefixed with `enc:v1:` are skipped.
  */
-import { db } from "@aether-mailer/server/db";
-import { certificates } from "@aether-mailer/server/db/schema";
-import { isEncrypted } from "@aether-mailer/server/lib/encryption";
+import { db } from "@aether-identity/server/db";
+import { certificates } from "@aether-identity/server/db/schema";
+import { isEncrypted } from "@aether-identity/server/lib/encryption";
 import { eq } from "drizzle-orm";
 
 const DRY_RUN = process.argv.includes("--dry-run");

@@ -1,5 +1,5 @@
-import type { AuditResourceType } from "@aether-mailer/server/db/schema";
-import { ProjectQuotaExceededError } from "@aether-mailer/server/services/project-quota";
+import type { AuditResourceType } from "@aether-identity/server/db/schema";
+import { ProjectQuotaExceededError } from "@aether-identity/server/services/project-quota";
 import { audit } from "./audit";
 
 interface QuotaAuditCtx {

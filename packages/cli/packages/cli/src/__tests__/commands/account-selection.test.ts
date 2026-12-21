@@ -1,5 +1,5 @@
 import { format } from "node:util";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -94,9 +94,9 @@ describe("account selection", () => {
 
 	function run(...flags: string[]) {
 		return runCf(["pages", "list", ...flags], {
-			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-			AETHER_MAILER_API_TOKEN: "test-token",
-			AETHER_MAILER_ACCOUNT_ID: undefined,
+			AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+			AETHER_IDENTITY_API_TOKEN: "test-token",
+			AETHER_IDENTITY_ACCOUNT_ID: undefined,
 		});
 	}
 
@@ -108,7 +108,7 @@ describe("account selection", () => {
 			◇  Select an account
 			│  Acme Corp
 			│
-			●  To make this the project's default account, create aether-mailer.config.ts:
+			●  To make this the project's default account, create aether-identity.config.ts:
 
 			   import { defineConfig } from "cf/config";
 

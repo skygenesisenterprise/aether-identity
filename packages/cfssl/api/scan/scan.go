@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/scan"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/scan"
 )
 
 // scanHandler is an HTTP handler that accepts GET parameters for host (required)

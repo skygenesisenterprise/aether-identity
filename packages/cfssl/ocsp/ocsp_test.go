@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
 
 	"golang.org/x/crypto/ocsp"
 )

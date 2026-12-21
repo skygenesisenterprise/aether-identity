@@ -1,11 +1,11 @@
-import { getOAuthApi } from '@aether-mailer/workers-oauth-provider'
+import { getOAuthApi } from '@aether-identity/workers-oauth-provider'
 import { z } from 'zod'
 import { UnsubscribeParams } from './ans-bridge'
 
 export interface EventEnvironment {
   OAUTH_KV: KVNamespace
   MCP_COOKIE_ENCRYPTION_KEY: string
-  AETHER_MAILER_API_BASE: string
+  AETHER_IDENTITY_API_BASE: string
   MCP_RESOURCE: string
 }
 
@@ -95,7 +95,7 @@ export async function openDeliverySecret(
  * A live subscription's routing and expiry, in OAUTH_KV. It holds no secret
  * and no credential. Its absence stops delivery: it expires with the
  * subscription, and unsubscribe deletes it. Subscribe and unsubscribe change
- * it only after AetherMailer accepts their change to the policy.
+ * it only after AetherIdentity accepts their change to the policy.
  */
 const SubscriptionRecord = z.object({
   id: SubscriptionIdSchema,

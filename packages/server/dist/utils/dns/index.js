@@ -45,7 +45,7 @@ const clients = {
     coredns: corednsClient,
     unbound: unboundClient,
     custom: customClient,
-    "aether-mailer-internal": internalDnsClient,
+    "aether-identity-internal": internalDnsClient,
 };
 export const getDnsClient = (providerType) => clients[providerType];
 /**
@@ -85,7 +85,7 @@ const capabilityMatrix = {
     coredns: { ...selfHostedCapabilities },
     unbound: { ...selfHostedCapabilities },
     custom: { ...managedCapabilities },
-    "aether-mailer-internal": {
+    "aether-identity-internal": {
         ...fullDnsCapabilities,
         // Internal DNS cannot satisfy a public ACME challenge, but the
         // abstraction still supports DNS-01 for private/internal issuers.

@@ -96,27 +96,27 @@ export interface UpsertTrafficSourceInput {
 }
 export declare const upsertTrafficSource: (input: UpsertTrafficSourceInput) => Promise<TrafficSource>;
 /**
- * The four web properties of an SGE instance, declared with the sources Aether Mailer
+ * The four web properties of an SGE instance, declared with the sources Aether Identity
  * knows how to feed. Declaring a property only says "we watch this domain":
  * every source starts in `not-configured`, and the dashboard keeps showing the
  * absence of data until a collector actually receives something.
  */
 export declare const RECOMMENDED_SGE_PROPERTIES: readonly [{
     readonly platform: "website";
-    readonly domain: "aether-mailer.com";
-    readonly name: "Aether Mailer Website";
+    readonly domain: "aether-identity.com";
+    readonly name: "Aether Identity Website";
 }, {
     readonly platform: "docs";
-    readonly domain: "docs.aether-mailer.com";
-    readonly name: "Aether Mailer Docs";
+    readonly domain: "docs.aether-identity.com";
+    readonly name: "Aether Identity Docs";
 }, {
     readonly platform: "app";
-    readonly domain: "app.aether-mailer.com";
-    readonly name: "Aether Mailer Cloud";
+    readonly domain: "app.aether-identity.com";
+    readonly name: "Aether Identity";
 }, {
     readonly platform: "api";
-    readonly domain: "api.aether-mailer.com";
-    readonly name: "Aether Mailer API";
+    readonly domain: "api.aether-identity.com";
+    readonly name: "Aether Identity API";
 }];
 export declare const declareRecommendedProperties: (organizationId: string) => Promise<{
     created: number;

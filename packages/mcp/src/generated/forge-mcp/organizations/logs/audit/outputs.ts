@@ -20,7 +20,7 @@ export const aaa_audit$$logs$$v2$$org: JSONObject = {
           "properties": {
             "type": {
               "enum": [
-                "aether-mailer_admin",
+                "aether-identity_admin",
                 "system",
                 "user"
               ],

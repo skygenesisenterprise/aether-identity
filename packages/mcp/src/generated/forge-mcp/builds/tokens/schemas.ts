@@ -14,14 +14,14 @@ export const builds_CreateBuildTokenRequest: JSONObject = {
     "build_token_secret": {
       "type": "string"
     },
-    "aether-mailer_token_id": {
+    "aether-identity_token_id": {
       "type": "string"
     }
   },
   "required": [
     "build_token_name",
     "build_token_secret",
-    "aether-mailer_token_id"
+    "aether-identity_token_id"
   ],
   "type": "object"
 };

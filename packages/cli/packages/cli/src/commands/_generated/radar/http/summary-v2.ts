@@ -80,7 +80,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			array: true,
 			description:
-				"Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-mailer).",
+				"Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-identity).",
 		})
 		.option("content-type", {
 			type: "string",
@@ -176,7 +176,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar http summary-v2",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${argv["dimension"] == null ? "<dimension>" : encodeURIComponent(String(argv["dimension"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${argv["dimension"] == null ? "<dimension>" : encodeURIComponent(String(argv["dimension"]))}`,
 						pathParams: { dimension: String(argv["dimension"] ?? "") },
 						query: queryParams,
 						bodyKind: "none",

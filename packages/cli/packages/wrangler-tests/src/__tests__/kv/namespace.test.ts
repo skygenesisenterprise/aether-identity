@@ -328,13 +328,13 @@ describe("kv", () => {
 
 					Global flags
 					  -q, --quiet       Suppress non-essential output     [boolean] [default: false]
-					  -z, --zone        Zone ID or domain name (overrides AETHER_MAILER_ZONE_ID)
+					  -z, --zone        Zone ID or domain name (overrides AETHER_IDENTITY_ZONE_ID)
 					                                                                        [string]
 					      --profile     Use a specific auth profile                         [string]
 					  -m, --mode        Mode used to evaluate project configuration         [string]
 					      --local       Use local resource simulations    [boolean] [default: false]
 					      --persist-to  Directory holding local persisted state (default:
-					                    .aether-mailer/state next to aether-mailer.config.ts)     [string]
+					                    .aether-identity/state next to aether-identity.config.ts)     [string]
 					  -h, --help        Show help                                          [boolean]
 					  -v, --version     Show version number                                [boolean]
 

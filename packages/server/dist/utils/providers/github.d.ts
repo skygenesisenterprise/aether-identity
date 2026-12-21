@@ -14,7 +14,7 @@ export declare const parseGithubBaseUrl: (githubUrl?: string | null) => {
 export declare const normalizeGithubUrl: (githubUrl?: string | null) => string;
 export declare const deriveGithubApiUrl: (githubUrl?: string | null) => string;
 /**
- * True for a connection of the official public Aether Mailer App.
+ * True for a connection of the official public Aether Identity App.
  *
  * Such a connection holds a GitHub *user* access token obtained with the
  * device flow. It never holds the App private key or client secret, and it
@@ -590,7 +590,7 @@ export declare const getGithubBranches: (input: z.infer<typeof apiFindGithubBran
  * GitHub implementation of the normalized provider contract.
  *
  * Two credential modes share this adapter: a custom App installation token,
- * and — for the official Aether Mailer App — a user token from the device flow. Each
+ * and — for the official Aether Identity App — a user token from the device flow. Each
  * branch differs only where the credential differs (identity, repository list,
  * clone token); branches, tags, commits and permissions reuse the same calls.
  */

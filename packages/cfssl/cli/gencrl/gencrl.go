@@ -2,8 +2,8 @@
 package gencrl
 
 import (
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/crl"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/crl"
 	"strings"
 )
 

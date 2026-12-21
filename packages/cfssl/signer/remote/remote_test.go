@@ -12,14 +12,14 @@ import (
 	"testing"
 	"time"
 
-	apiinfo "github.com/skygenesisenterprise/aether-mailer/cfssl/api/info"
-	apisign "github.com/skygenesisenterprise/aether-mailer/cfssl/api/signhandler"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers/testsuite"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
+	apiinfo "github.com/skygenesisenterprise/aether-identity/cfssl/api/info"
+	apisign "github.com/skygenesisenterprise/aether-identity/cfssl/api/signhandler"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers/testsuite"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/local"
 )
 
 const (
@@ -183,7 +183,7 @@ func remoteTLSSign(t *testing.T, isMutual bool) {
 func verifyRemoteSign(t *testing.T, remoteConfig *config.Config) {
 	s := newRemoteSigner(t, remoteConfig.Signing)
 
-	hosts := []string{"aether-mailer.com"}
+	hosts := []string{"aether-identity.com"}
 	for _, test := range testsuite.CSRTests {
 		csr, err := os.ReadFile(test.File)
 		if err != nil {
@@ -221,7 +221,7 @@ func TestRemoteSignBadServerAndOverride(t *testing.T) {
 	remoteConfig := testsuite.NewConfig(t, []byte(validMinimalRemoteConfig))
 	s := newRemoteSigner(t, remoteConfig.Signing)
 
-	hosts := []string{"aether-mailer.com"}
+	hosts := []string{"aether-identity.com"}
 	csr, err := os.ReadFile("../local/testdata/rsa2048.csr")
 	if err != nil {
 		t.Fatal("CSR loading error:", err)

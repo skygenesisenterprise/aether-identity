@@ -100,7 +100,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("precedence", {
 			type: "number",
 			description:
-				"Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](https://github.com/skygenesisenterprise/aether-mailer) to manage precedence via Terraform.",
+				"Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](https://github.com/skygenesisenterprise/aether-identity) to manage precedence via Terraform.",
 		})
 		.option("rule-settings-add-headers", {
 			type: "string",
@@ -393,10 +393,10 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			description:
 				"Specify the internal DNS view identifier to pass to the internal DNS service.",
 		})
-		.option("rule-settings-resolve-dns-through-aether-mailer", {
+		.option("rule-settings-resolve-dns-through-aether-identity", {
 			type: "boolean",
 			description:
-				"Enable to send queries that match the policy to AetherMailer's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
+				"Enable to send queries that match the policy to AetherIdentity's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
 		})
 		.option("rule-settings-set-headers", {
 			type: "string",
@@ -561,7 +561,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						"rule-settings-redirect-include-context",
 						"rule-settings-redirect-preserve-path-and-query",
 						"rule-settings-resolve-dns-internally-fallback",
-						"rule-settings-resolve-dns-through-aether-mailer",
+						"rule-settings-resolve-dns-through-aether-identity",
 						"rule-settings-untrusted-cert-action",
 						"dry-run",
 					],
@@ -574,7 +574,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust gateway rules update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/gateway/rules/${argv["rule-id"] == null ? "<rule-id>" : encodeURIComponent(String(argv["rule-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${__cfDryRunAccountId ?? "<account-id>"}/gateway/rules/${argv["rule-id"] == null ? "<rule-id>" : encodeURIComponent(String(argv["rule-id"]))}`,
 						pathParams: { "rule-id": String(argv["rule-id"] ?? "") },
 						bodyKind: "json",
 						body:
@@ -810,8 +810,8 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 														"text"
 													),
 												},
-												resolve_dns_through_aether-mailer:
-													argv["rule-settings-resolve-dns-through-aether-mailer"],
+												resolve_dns_through_aether-identity:
+													argv["rule-settings-resolve-dns-through-aether-identity"],
 												set_headers: parseJsonMap(
 													argv["rule-settings-set-headers"],
 													"rule-settings-set-headers"
@@ -1123,8 +1123,8 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 									"text"
 								),
 							},
-							resolve_dns_through_aether-mailer:
-								argv["rule-settings-resolve-dns-through-aether-mailer"],
+							resolve_dns_through_aether-identity:
+								argv["rule-settings-resolve-dns-through-aether-identity"],
 							set_headers: parseJsonMap(
 								argv["rule-settings-set-headers"],
 								"rule-settings-set-headers"

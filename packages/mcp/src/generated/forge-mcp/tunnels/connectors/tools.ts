@@ -18,8 +18,8 @@ import { tunnel_tunnel_client_response } from "./outputs.js";
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_connectors_get",
-    title: "Get AetherMailer Tunnel connector",
-    description: "Retrieves a connector and its connection details for a AetherMailer Tunnel, including its aether-mailerd version, architecture, and connected AetherMailer locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connectors/{connector_id}",
+    title: "Get AetherIdentity Tunnel connector",
+    description: "Retrieves a connector and its connection details for a AetherIdentity Tunnel, including its aether-identityd version, architecture, and connected AetherIdentity locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connectors/{connector_id}",
     inputSchema: {
       type: "object",
       properties: {
@@ -27,11 +27,11 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "connector_id": {
-              "description": "UUID of the AetherMailer Tunnel connector.",
+              "description": "UUID of the AetherIdentity Tunnel connector.",
               "format": "uuid",
               "type": "string"
             },
@@ -71,7 +71,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get AetherMailer Tunnel connector"
+      "title": "Get AetherIdentity Tunnel connector"
     },
     [OPERATION]: {
       method: "GET",
@@ -79,12 +79,12 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/connectors/${"connector_id"}`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connectors Read",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer One Connector: aether-mailerd Read",
-          "AetherMailer Tunnel Write",
-          "AetherMailer Tunnel Read"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connectors Read",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity One Connector: aether-identityd Read",
+          "AetherIdentity Tunnel Write",
+          "AetherIdentity Tunnel Read"
         ]
       },
       responses: {

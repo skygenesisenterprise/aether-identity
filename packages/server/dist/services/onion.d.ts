@@ -13,7 +13,7 @@ import type { z } from "zod";
  * never published on a host port.
  *
  * Managed Onion Services stay opt-in on hosted Cloud: `IS_CLOUD` refuses them
- * unless the operator deliberately sets `AETHER_MAILER_ALLOW_CLOUD_ONION_SERVICES`.
+ * unless the operator deliberately sets `AETHER_IDENTITY_ALLOW_CLOUD_ONION_SERVICES`.
  */
 export type OnionService = typeof onionServices.$inferSelect;
 export type OnionServiceWithCompose = Awaited<ReturnType<typeof findOnionServiceById>>;
@@ -26,7 +26,7 @@ export type OnionCompose = OnionServiceWithCompose["compose"];
 export declare const assertManagedOnionServicesEnabled: () => void;
 /**
  * Service names of a Compose project. Raw projects keep their file in the
- * database; every other source is read from disk (or over SSH) because Aether Mailer
+ * database; every other source is read from disk (or over SSH) because Aether Identity
  * never parses the file it deployed from memory.
  */
 export declare const listComposeServiceNames: (compose: OnionCompose) => Promise<string[]>;
@@ -94,7 +94,7 @@ export declare const findOnionServiceById: (onionServiceId: string) => Promise<{
         serviceNetworks: {
             serviceName: string;
             networkIds: string[];
-            detachAetherMailerNetwork: boolean;
+            detachAetherIdentityNetwork: boolean;
         }[] | null;
         sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
         suffix: string;

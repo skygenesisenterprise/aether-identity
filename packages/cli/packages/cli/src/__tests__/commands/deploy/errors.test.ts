@@ -2,7 +2,7 @@ import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../../helpers/mock-deploy-context.js";
@@ -28,8 +28,8 @@ describe("cf deploy — error handling", () => {
 	mockConsoleMethods();
 
 	beforeEach(async () => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", ACCOUNT_ID);
 		mockDefaultHandlers();
 		await seedBuildDelegate();
 	});
@@ -52,10 +52,10 @@ describe("cf deploy — error handling", () => {
 		mockWorkerUpload();
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json":
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -89,10 +89,10 @@ describe("cf deploy — error handling", () => {
 		);
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json":
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 

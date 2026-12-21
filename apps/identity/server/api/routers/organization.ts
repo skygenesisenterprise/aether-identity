@@ -1,7 +1,7 @@
 import { TRPCError } from "@trpc/server";
-import { db } from "@aether-mailer/server/db";
-import { IS_CLOUD, sendInvitationEmail } from "@aether-mailer/server/index";
-import { insertAuditLog } from "@aether-mailer/server/services/proprietary/audit-log";
+import { db } from "@aether-identity/server/db";
+import { IS_CLOUD, sendInvitationEmail } from "@aether-identity/server/index";
+import { insertAuditLog } from "@aether-identity/server/services/proprietary/audit-log";
 import { and, desc, eq, exists } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
@@ -400,7 +400,7 @@ export const organizationRouter = createTRPCRouter({
 				const host =
 					process.env.NODE_ENV === "development"
 						? "http://localhost:3000"
-						: "https://dash.aether-mailer.com";
+						: "https://dash.aether-identity.com";
 				const inviteLink = `${host}/invitation?token=${created.id}`;
 
 				const org = await db.query.organization.findFirst({

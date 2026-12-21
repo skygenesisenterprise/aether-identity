@@ -5,10 +5,10 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certinfo"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certinfo"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 )
 
 // Handler accepts requests for either remote or uploaded

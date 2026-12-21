@@ -7,14 +7,14 @@ import type { JSONObject } from "@modelcontextprotocol/server";
  * The schema of `cc_ImageRegistryCredentialsConfiguration`.
  */
 export const cc_ImageRegistryCredentialsConfiguration: JSONObject = {
-  "description": "Specifies the configuration for the image registry credential to create. AetherMailer requires both fields for managed registries. For external registries, AetherMailer ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime.",
+  "description": "Specifies the configuration for the image registry credential to create. AetherIdentity requires both fields for managed registries. For external registries, AetherIdentity ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime.",
   "properties": {
     "expiration_minutes": {
-      "description": "The number of minutes AetherMailer managed registry credentials stay valid. Required for managed registries and must remain positive. AetherMailer ignores this value for external registries.",
+      "description": "The number of minutes AetherIdentity managed registry credentials stay valid. Required for managed registries and must remain positive. AetherIdentity ignores this value for external registries.",
       "type": "integer"
     },
     "permissions": {
-      "description": "The permissions for AetherMailer managed registry credentials. Required for managed registries. AetherMailer ignores this value for external registries.",
+      "description": "The permissions for AetherIdentity managed registry credentials. Required for managed registries. AetherIdentity ignores this value for external registries.",
       "items": {
         "description": "Specifies what permissions the credentials carry.",
         "enum": [

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { getGlobalConfigPath } from "@aether-mailer/workers-utils";
-import { seed } from "@aether-mailer/workers-utils/test-helpers";
+import { getGlobalConfigPath } from "@aether-identity/workers-utils";
+import { seed } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { describe, it } from "vite-plus/test";
 import { mockApiToken } from "../helpers/mock-account-id";
@@ -21,7 +21,7 @@ import { runInTempDir } from "../helpers/run-in-tmp";
 import { runWrangler } from "../helpers/run-wrangler";
 
 // cf deploys Build Output rather than bundling an entrypoint, so these cases
-// seed `.aether-mailer/output` and run `cf deploy --prebuilt`. cf spells
+// seed `.aether-identity/output` and run `cf deploy --prebuilt`. cf spells
 // Wrangler's `--temporary` flag `--temporary-account`, accepts it (and
 // `--event-code`) globally except on `auth whoami`, and writes temporary-account
 // notices to stderr so stdout stays reserved for command output.
@@ -122,7 +122,7 @@ describe("deploy", () => {
 			await expect(
 				runWrangler("deploy --prebuilt --temporary-account")
 			).rejects.toThrow(
-				/You must accept AetherMailer's Terms of Service .* to use --temporary-account\./
+				/You must accept AetherIdentity's Terms of Service .* to use --temporary-account\./
 			);
 
 			expect(creationRequests).toHaveLength(0);
@@ -137,10 +137,10 @@ describe("deploy", () => {
 
 			await expect(
 				runWrangler("deploy --prebuilt --temporary-account", {
-					AETHER_MAILER_API_TOKEN: "cached-api-token",
+					AETHER_IDENTITY_API_TOKEN: "cached-api-token",
 				})
 			).rejects.toThrow(
-				/You're already authenticated with AetherMailer, so `--temporary-account` can't be used\./
+				/You're already authenticated with AetherIdentity, so `--temporary-account` can't be used\./
 			);
 
 			expect(creationRequests).toHaveLength(0);
@@ -180,8 +180,8 @@ describe("deploy", () => {
 				expect(creationRequests).toHaveLength(1);
 				expect(creationRequests[0]?.contentType).toBe("application/json");
 				expect(creationRequests[0]?.body).toEqual({
-					termsOfService: "https://github.com/skygenesisenterprise/aether-mailer",
-					privacyPolicy: "https://github.com/skygenesisenterprise/aether-mailer",
+					termsOfService: "https://github.com/skygenesisenterprise/aether-identity",
+					privacyPolicy: "https://github.com/skygenesisenterprise/aether-identity",
 					acceptTermsOfService: "yes",
 					challengeToken: "challenge-token",
 					solution: { checkpoints: expect.any(String) },
@@ -213,7 +213,7 @@ describe("deploy", () => {
 						apiToken: "preview-account-token",
 					},
 					claim: {
-						url: "https://github.com/skygenesisenterprise/aether-mailer",
+						url: "https://github.com/skygenesisenterprise/aether-identity",
 					},
 				});
 			});
@@ -236,7 +236,7 @@ describe("deploy", () => {
 				await expect(
 					runWrangler("deploy --prebuilt --temporary-account")
 				).rejects.toThrow(
-					/You're already authenticated with AetherMailer, so `--temporary-account` can't be used\./
+					/You're already authenticated with AetherIdentity, so `--temporary-account` can't be used\./
 				);
 
 				expect(creationRequests).toHaveLength(0);
@@ -259,12 +259,12 @@ describe("deploy", () => {
 				).resolves.toBeUndefined();
 
 				expect(creationRequests.map(({ url }) => new URL(url).host)).toEqual([
-					"api.staging.aether-mailer.com",
+					"api.staging.aether-identity.com",
 				]);
 				expectPreviewAccountRequests(expect, deployRequests);
 				expect(
 					deployRequests.every(
-						({ url }) => new URL(url).host === "api.staging.aether-mailer.com"
+						({ url }) => new URL(url).host === "api.staging.aether-identity.com"
 					)
 				).toBe(true);
 				expect(std.err).toContain("Temporary account ready:");
@@ -319,7 +319,7 @@ describe("deploy", () => {
 				).toMatchObject({
 					account: { id: "preview-account-id" },
 					claim: {
-						url: "https://github.com/skygenesisenterprise/aether-mailer",
+						url: "https://github.com/skygenesisenterprise/aether-identity",
 					},
 				});
 			});
@@ -384,11 +384,11 @@ describe("deploy", () => {
 
 async function seedBuildOutput(accountId?: string): Promise<void> {
 	await seed({
-		".aether-mailer/output/v0/config.json": JSON.stringify({
+		".aether-identity/output/v0/config.json": JSON.stringify({
 			buildContext: { isPreview: false },
 			accountId,
 		}),
-		".aether-mailer/output/v0/workers/default/worker.config.json": JSON.stringify({
+		".aether-identity/output/v0/workers/default/worker.config.json": JSON.stringify({
 			name: "test-name",
 			compatibilityDate: "2025-01-01",
 			manifest: {
@@ -397,7 +397,7 @@ async function seedBuildOutput(accountId?: string): Promise<void> {
 				modules: { "index.js": { type: "esm" } },
 			},
 		}),
-		".aether-mailer/output/v0/workers/default/bundle/index.js":
+		".aether-identity/output/v0/workers/default/bundle/index.js":
 			"export default { fetch() { return new Response('ok'); } }",
 	});
 }
@@ -405,7 +405,7 @@ async function seedBuildOutput(accountId?: string): Promise<void> {
 function writeOAuthCredentials(credentials: Record<string, string>): void {
 	const authFile = join(
 		getGlobalConfigPath({
-			appName: "aether-mailer",
+			appName: "aether-identity",
 			leadingDot: false,
 			useLegacyHomeDir: false,
 		}),

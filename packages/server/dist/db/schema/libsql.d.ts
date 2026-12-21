@@ -594,8 +594,8 @@ export declare const libsql: import("drizzle-orm/pg-core").PgTableWithColumns<{
             }, {}, {}, import("drizzle-orm").ColumnBuilderExtraConfig>;
             size: undefined;
         }>;
-        detachAetherMailerNetwork: import("drizzle-orm/pg-core").PgColumn<{
-            name: "detachAetherMailerNetwork";
+        detachAetherIdentityNetwork: import("drizzle-orm/pg-core").PgColumn<{
+            name: "detachAetherIdentityNetwork";
             tableName: "libsql";
             dataType: "boolean";
             columnType: "PgBoolean";
@@ -732,7 +732,7 @@ export declare const apiUpdateLibsql: z.ZodObject<{
     databasePassword: z.ZodOptional<z.ZodString>;
     databaseUser: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;
-    detachAetherMailerNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    detachAetherIdentityNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerImage: z.ZodOptional<z.ZodDefault<z.ZodString>>;
     enableNamespaces: z.ZodOptional<z.ZodOptional<z.ZodDefault<z.ZodBoolean>>>;
     endpointSpecSwarm: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNullable<z.ZodObject<{

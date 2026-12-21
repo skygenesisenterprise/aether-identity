@@ -5,7 +5,7 @@ import { getLLMText, source } from "@/lib/source";
 // no-op change for the standalone server.
 export const dynamic = "force-static";
 
-const baseUrl = "https://docs.aether-mailer.com";
+const baseUrl = "https://docs.aether-identity.com";
 
 export async function GET() {
 	const pages = source

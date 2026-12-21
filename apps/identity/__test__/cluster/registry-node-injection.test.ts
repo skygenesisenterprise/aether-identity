@@ -1,10 +1,10 @@
 import { execSync } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
-import { getRegistryTag } from "@aether-mailer/server/utils/cluster/upload";
+import { getRegistryTag } from "@aether-identity/server/utils/cluster/upload";
 import { parse, quote } from "shell-quote";
 import { describe, expect, it } from "vitest";
 
-const MARK = `/tmp/aetherMailerRegnode_pwned_${process.pid}`;
+const MARK = `/tmp/aetherIdentityRegnode_pwned_${process.pid}`;
 
 const runsSafely = (command: string) => {
 	if (existsSync(MARK)) rmSync(MARK);

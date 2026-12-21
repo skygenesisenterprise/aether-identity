@@ -131,7 +131,7 @@ export declare const getUserByToken: (token: string) => Promise<{
     status: string;
 }>;
 export declare const removeUserById: (userId: string) => Promise<void>;
-export declare const getAetherMailerUrl: () => Promise<string>;
+export declare const getAetherIdentityUrl: () => Promise<string>;
 export declare const invalidateTrustedOriginsCache: () => void;
 export declare const getTrustedOrigins: () => Promise<string[]>;
 export declare const getTrustedProviders: () => Promise<string[]>;

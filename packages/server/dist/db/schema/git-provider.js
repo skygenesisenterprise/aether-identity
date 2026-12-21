@@ -39,7 +39,7 @@ export const gitProvider = pgTable("git_provider", {
         .notNull()
         .default(false),
     /**
-     * Visible to every Aether Mailer organization on this instance.
+     * Visible to every Aether Identity organization on this instance.
      *
      * One Git App installation can then serve all the organizations without a
      * second install; access is still limited to this instance.

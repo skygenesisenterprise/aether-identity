@@ -5,7 +5,7 @@ export default {
 	name: "diag",
 	fullPath: ["tunnels", "diag"],
 	category: "action",
-	description: "Create a diagnostic report from a local aether-mailerd instance.",
+	description: "Create a diagnostic report from a local aether-identityd instance.",
 	usage: "cf tunnels diag [options]",
 	arguments: [],
 	options: [
@@ -13,7 +13,7 @@ export default {
 			name: "metrics",
 			type: "string",
 			required: false,
-			description: "Metrics server address for the aether-mailerd instance",
+			description: "Metrics server address for the aether-identityd instance",
 		},
 		{
 			name: "diag-container-id",

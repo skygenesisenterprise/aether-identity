@@ -1,8 +1,8 @@
 /**
  * Minimal authoritative-forwarding DNS server. Names that fall inside a
- * Aether Mailer Internal DNS zone (`dns_zone` rows owned by a `aether-mailer-internal`
+ * Aether Identity Internal DNS zone (`dns_zone` rows owned by a `aether-identity-internal`
  * provider) are answered from `dns_record`; every other name is forwarded to
- * the configured upstream resolvers. That is what makes `gitlab.aether-mailer.lan`
+ * the configured upstream resolvers. That is what makes `gitlab.aether-identity.lan`
  * resolve for LAN clients while the rest of DNS keeps working.
  */
 declare const TYPE_CODES: Record<string, number>;
@@ -16,7 +16,7 @@ export interface InternalDnsServerOptions {
 /**
  * Starts the UDP and TCP listeners. Binding is best-effort: an unavailable
  * port (for example 53 in a container without the capability) is logged and
- * never crashes the main Aether Mailer server.
+ * never crashes the main Aether Identity server.
  */
 export declare const startInternalDnsServer: (options?: InternalDnsServerOptions) => void;
 export { TYPE_CODES, TYPE_NAMES };

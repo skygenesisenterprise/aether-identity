@@ -18,7 +18,7 @@ export const rulesets_UrlNormalization: JSONObject = {
     },
     "type": {
       "enum": [
-        "aether-mailer",
+        "aether-identity",
         "rfc3986"
       ],
       "type": "string"

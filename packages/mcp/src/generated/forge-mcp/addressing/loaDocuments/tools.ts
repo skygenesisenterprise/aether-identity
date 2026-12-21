@@ -42,7 +42,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             }
           },
@@ -119,7 +119,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             },
             "loa_document_id": {
@@ -188,7 +188,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifier of a AetherMailer account.",
+              "description": "Identifier of a AetherIdentity account.",
               "type": "string"
             }
           },

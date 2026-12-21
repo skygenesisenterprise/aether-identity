@@ -1,5 +1,5 @@
 {
-  "name": "@aether-mailer/trpc-openapi",
+  "name": "@aether-identity/trpc-openapi",
   "version": "1.0.0",
   "description": "tRPC OpenAPI",
   "author": "Sky Genesis Enterprise",
@@ -10,13 +10,13 @@
     "openapi",
     "swagger"
   ],
-  "homepage": "https://github.com/skygenesisenterprise/aether-mailer/tree/master/packages/trpc-openapi",
+  "homepage": "https://github.com/skygenesisenterprise/aether-identity/tree/master/packages/trpc-openapi",
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/aether-mailer.git",
+    "url": "https://github.com/skygenesisenterprise/aether-identity.git",
     "directory": "packages/trpc-openapi"
   },
-  "bugs": "https://github.com/skygenesisenterprise/aether-mailer/issues",
+  "bugs": "https://github.com/skygenesisenterprise/aether-identity/issues",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.mjs",
   "typings": "dist/cjs/index.d.ts",

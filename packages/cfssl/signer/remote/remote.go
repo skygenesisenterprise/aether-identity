@@ -6,13 +6,13 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/client"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/client"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
 )
 
 // A Signer represents a CFSSL instance running as signing server.

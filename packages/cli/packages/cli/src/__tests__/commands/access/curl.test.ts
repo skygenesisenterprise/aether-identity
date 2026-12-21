@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
+import { runAetherIdentityd } from "../../../commands/aether-identityd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
 const telemetryEvents = vi.hoisted(
 	() => [] as Array<{ name: string; properties: Record<string, unknown> }>
 );
 
-vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-identityd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runAetherMailerd: vi.fn(),
+	runAetherIdentityd: vi.fn(),
 }));
 
 vi.mock("../../../lib/telemetry/dispatcher.js", () => ({
@@ -22,14 +22,14 @@ vi.mock("../../../lib/telemetry/dispatcher.js", () => ({
 
 describe("cf access curl", () => {
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
-		vi.mocked(runAetherMailerd).mockReset();
-		vi.mocked(runAetherMailerd).mockResolvedValue(0);
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", undefined);
+		vi.mocked(runAetherIdentityd).mockReset();
+		vi.mocked(runAetherIdentityd).mockResolvedValue(0);
 		telemetryEvents.length = 0;
 	});
 
 	it.each(["--allow-request", "-ar"])(
-		"places %s before the application URL for aether-mailerd",
+		"places %s before the application URL for aether-identityd",
 		async (allowRequest) => {
 			const result = await runCf([
 				"access",
@@ -39,7 +39,7 @@ describe("cf access curl", () => {
 			]);
 
 			expect(result.exitCode).toBe(0);
-			expect(runAetherMailerd).toHaveBeenCalledWith([
+			expect(runAetherIdentityd).toHaveBeenCalledWith([
 				"access",
 				"curl",
 				"--allow-request",
@@ -49,7 +49,7 @@ describe("cf access curl", () => {
 	);
 
 	it("uses the FedRAMP Access flow for FedRAMP projects", async () => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf([
 			"access",
@@ -58,7 +58,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"curl",
@@ -78,7 +78,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"curl",
 			"https://app.example.com/path",
@@ -131,7 +131,7 @@ describe("cf access curl", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"curl",
 			"https://app.example.com/path",
@@ -140,10 +140,10 @@ describe("cf access curl", () => {
 		]);
 	});
 
-	it("rejects local mode before starting aether-mailerd", async () => {
+	it("rejects local mode before starting aether-identityd", async () => {
 		await expect(
 			runCf(["access", "curl", "https://app.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access curl.");
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 });

@@ -10,18 +10,18 @@ const RESERVED_NETWORKS = [
     "none",
     "ingress",
     "docker_gwbridge",
-    "aether-mailer-network",
+    "aether-identity-network",
 ];
 /**
  * Dedicated per-service network used when `isolatedNetwork` is on. The prefix
  * keeps it out of the way of user networks and the reserved ones.
  */
-export const ISOLATED_NETWORK_PREFIX = "aether-mailer-iso";
+export const ISOLATED_NETWORK_PREFIX = "aether-identity-iso";
 export const isolatedNetworkName = (appName) => `${ISOLATED_NETWORK_PREFIX}-${appName}`;
 /**
  * Makes sure a service's dedicated overlay network exists, creating it if
  * needed. Idempotent, so it is safe to call on every deploy. The service stays
- * attached to aether-mailer-network as well, which is how Traefik keeps serving its
+ * attached to aether-identity-network as well, which is how Traefik keeps serving its
  * domains while it is otherwise isolated.
  */
 export const ensureIsolatedNetwork = async (appName, serverId) => {
@@ -328,19 +328,19 @@ export const resolveServiceNetworks = async (application) => {
     if (application.networkSwarm) {
         return application.networkSwarm;
     }
-    const { networkIds, detachAetherMailerNetwork } = application;
+    const { networkIds, detachAetherIdentityNetwork } = application;
     const rows = networkIds && networkIds.length > 0
         ? await db.query.network.findMany({
             where: and(inArray(network.networkId, networkIds), eq(network.driver, "overlay")),
             columns: { name: true },
         })
         : [];
-    const networks = detachAetherMailerNetwork ? [] : ["aether-mailer-network"];
+    const networks = detachAetherIdentityNetwork ? [] : ["aether-identity-network"];
     for (const row of rows) {
         networks.push(row.name);
     }
     // A service with an isolated network keeps its own dedicated overlay so it
-    // is separated from the rest, while aether-mailer-network keeps Traefik routing
+    // is separated from the rest, while aether-identity-network keeps Traefik routing
     // its domains. Databases have no such flag, so this is a no-op for them.
     if (application.isolatedNetwork && application.appName) {
         const name = await ensureIsolatedNetwork(application.appName, application.serverId ?? null);

@@ -1,18 +1,18 @@
 import { CliExit } from "../../../lib/cli-exit.js";
-import { AETHER_MAILERD_LOG_LEVELS, runAetherMailerd } from "../../aether-mailerd.js";
+import { AETHER_IDENTITYD_LOG_LEVELS, runAetherIdentityd } from "../../aether-identityd.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 
 interface TunnelQuickStartArgs extends CommonYargsOptions {
 	url: string;
 	"allowed-mail"?: string[];
-	"log-level": (typeof AETHER_MAILERD_LOG_LEVELS)[number];
+	"log-level": (typeof AETHER_IDENTITYD_LOG_LEVELS)[number];
 }
 
 const command: CommandModule<CommonYargsOptions, TunnelQuickStartArgs> = {
 	command: "quick-start <url>",
 	describe:
-		"Expose a local URL with a temporary tryaether-mailer.com tunnel. The tunnel remains active until cf exits.",
+		"Expose a local URL with a temporary tryaether-identity.com tunnel. The tunnel remains active until cf exits.",
 	builder: (yargs: Argv<CommonYargsOptions>): Argv<TunnelQuickStartArgs> =>
 		yargs
 			.positional("url", {
@@ -25,13 +25,13 @@ const command: CommandModule<CommonYargsOptions, TunnelQuickStartArgs> = {
 				array: true,
 				nargs: 1,
 				description:
-					"Require email authentication (aether-mailerd 2026.9.2 or later). Accepts an exact address or domain wildcard such as user@example.com or *@example.org. May be repeated or comma-separated.",
+					"Require email authentication (aether-identityd 2026.9.2 or later). Accepts an exact address or domain wildcard such as user@example.com or *@example.org. May be repeated or comma-separated.",
 			})
 			.option("log-level", {
 				type: "string",
-				choices: AETHER_MAILERD_LOG_LEVELS,
+				choices: AETHER_IDENTITYD_LOG_LEVELS,
 				default: "info" as const,
-				description: "aether-mailerd log level",
+				description: "aether-identityd log level",
 			}) as Argv<TunnelQuickStartArgs>,
 	handler: async (
 		argv: ArgumentsCamelCase<TunnelQuickStartArgs>
@@ -40,7 +40,7 @@ const command: CommandModule<CommonYargsOptions, TunnelQuickStartArgs> = {
 			throw new Error("--local is not supported by cf tunnels quick-start.");
 		}
 		throw new CliExit(
-			await runAetherMailerd([
+			await runAetherIdentityd([
 				"tunnel",
 				"--url",
 				argv.url,

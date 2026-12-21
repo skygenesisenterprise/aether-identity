@@ -1,4 +1,4 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	libsql,
 	mariadb,
@@ -6,13 +6,13 @@ import {
 	mysql,
 	postgres,
 	redis,
-} from "@aether-mailer/server/db/schema";
-import { deployLibsql } from "@aether-mailer/server/services/libsql";
-import { deployMariadb } from "@aether-mailer/server/services/mariadb";
-import { deployMongo } from "@aether-mailer/server/services/mongo";
-import { deployMySql } from "@aether-mailer/server/services/mysql";
-import { deployPostgres } from "@aether-mailer/server/services/postgres";
-import { deployRedis } from "@aether-mailer/server/services/redis";
+} from "@aether-identity/server/db/schema";
+import { deployLibsql } from "@aether-identity/server/services/libsql";
+import { deployMariadb } from "@aether-identity/server/services/mariadb";
+import { deployMongo } from "@aether-identity/server/services/mongo";
+import { deployMySql } from "@aether-identity/server/services/mysql";
+import { deployPostgres } from "@aether-identity/server/services/postgres";
+import { deployRedis } from "@aether-identity/server/services/redis";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { removeService } from "../docker/utils";

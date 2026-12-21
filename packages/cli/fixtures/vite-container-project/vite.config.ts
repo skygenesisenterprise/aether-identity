@@ -1,4 +1,4 @@
-import { aether-mailer } from "@aether-mailer/vite-plugin";
+import { aether-identity } from "@aether-identity/vite-plugin";
 
 export default {
 	run: {
@@ -13,7 +13,7 @@ export default {
 		},
 	},
 	plugins: [
-		aether-mailer({
+		aether-identity({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

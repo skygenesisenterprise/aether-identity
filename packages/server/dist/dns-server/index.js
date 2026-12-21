@@ -8,9 +8,9 @@ import { dnsRecord } from "../db/schema/index.js";
 import { and, eq } from "drizzle-orm";
 /**
  * Minimal authoritative-forwarding DNS server. Names that fall inside a
- * Aether Mailer Internal DNS zone (`dns_zone` rows owned by a `aether-mailer-internal`
+ * Aether Identity Internal DNS zone (`dns_zone` rows owned by a `aether-identity-internal`
  * provider) are answered from `dns_record`; every other name is forwarded to
- * the configured upstream resolvers. That is what makes `gitlab.aether-mailer.lan`
+ * the configured upstream resolvers. That is what makes `gitlab.aether-identity.lan`
  * resolve for LAN clients while the rest of DNS keeps working.
  */
 const TYPE_CODES = {
@@ -199,7 +199,7 @@ const getInternalZones = async () => {
     }
     const zones = await db.query.dnsZone.findMany({ with: { provider: true } });
     const internal = zones
-        .filter((zone) => zone.provider?.providerType === "aether-mailer-internal")
+        .filter((zone) => zone.provider?.providerType === "aether-identity-internal")
         .map((zone) => ({ dnsZoneId: zone.dnsZoneId, name: normalizeName(zone.name) }));
     zoneCache = { at: Date.now(), zones: internal };
     return internal;
@@ -236,7 +236,7 @@ const resolveInternal = async (name, qtype) => {
     }
     return answers;
 };
-const parseUpstreams = () => (process.env.AETHER_MAILER_DNS_UPSTREAM ?? getServers().join(","))
+const parseUpstreams = () => (process.env.AETHER_IDENTITY_DNS_UPSTREAM ?? getServers().join(","))
     .split(",")
     .map((server) => server.trim())
     .filter(server => net.isIP(server) && !["127.0.0.1", "::1"].includes(server)).slice(0, 4);
@@ -324,15 +324,15 @@ const handleQuery = async (query, tcp = false) => {
 /**
  * Starts the UDP and TCP listeners. Binding is best-effort: an unavailable
  * port (for example 53 in a container without the capability) is logged and
- * never crashes the main Aether Mailer server.
+ * never crashes the main Aether Identity server.
  */
 export const startInternalDnsServer = (options = {}) => {
-    const enabled = options.enabled ?? process.env.AETHER_MAILER_DNS_SERVER !== "false";
+    const enabled = options.enabled ?? process.env.AETHER_IDENTITY_DNS_SERVER !== "false";
     if (!enabled) {
         return;
     }
-    const host = options.host ?? process.env.AETHER_MAILER_DNS_HOST ?? "0.0.0.0";
-    const port = options.port ?? Number.parseInt(process.env.AETHER_MAILER_DNS_PORT ?? "53", 10);
+    const host = options.host ?? process.env.AETHER_IDENTITY_DNS_HOST ?? "0.0.0.0";
+    const port = options.port ?? Number.parseInt(process.env.AETHER_IDENTITY_DNS_PORT ?? "53", 10);
     const udp = dgram.createSocket(net.isIPv6(host) ? "udp6" : "udp4");
     udp.on("message", (message, remote) => {
         void handleQuery(Buffer.from(message)).then((response) => {

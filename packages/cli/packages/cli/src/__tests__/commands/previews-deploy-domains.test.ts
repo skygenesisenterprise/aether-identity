@@ -1,10 +1,10 @@
-import { writeWorkerConfig } from "@aether-mailer/build-output-utils";
-import { InputWorkerSchema } from "@aether-mailer/config";
+import { writeWorkerConfig } from "@aether-identity/build-output-utils";
+import { InputWorkerSchema } from "@aether-identity/config";
 import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../helpers/mock-deploy-context.js";
@@ -28,8 +28,8 @@ describe("cf previews deploy — custom domains", () => {
 	const std = mockConsoleMethods();
 
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", ACCOUNT_ID);
 	});
 
 	it("uses the parent's hosting and returns custom domain URLs", async () => {
@@ -64,10 +64,10 @@ describe("cf previews deploy — custom domains", () => {
 			})
 		);
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: true },
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 		await writeWorkerConfig({

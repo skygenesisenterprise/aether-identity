@@ -12,13 +12,13 @@ import {
 	removeForwardAuthProxy,
 	removeForwardAuthSettings,
 	setForwardAuthSettings,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import {
 	apiDeployForwardAuthOnServer,
 	apiForwardAuthDomainTarget,
 	apiForwardAuthServerTarget,
 	apiSetForwardAuthSettings,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

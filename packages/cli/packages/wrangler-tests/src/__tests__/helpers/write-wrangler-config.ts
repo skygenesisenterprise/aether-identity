@@ -6,8 +6,8 @@ import {
 	parseTOML,
 	PATH_TO_DEPLOY_CONFIG,
 	readFileSync,
-} from "@aether-mailer/workers-utils";
-import type { RawConfig, RedirectedRawConfig } from "@aether-mailer/workers-utils";
+} from "@aether-identity/workers-utils";
+import type { RawConfig, RedirectedRawConfig } from "@aether-identity/workers-utils";
 
 /** Write a mock wrangler config file to disk. */
 export function writeWranglerConfig(

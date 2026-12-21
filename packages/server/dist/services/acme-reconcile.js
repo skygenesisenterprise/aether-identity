@@ -13,8 +13,8 @@ import { getWebServerSettings, recoverDashboardAssignment, updateWebServerSettin
 // Verify the mounted file, since a bind mount can still point at an old inode.
 async function verifyMount(serverId, content) {
     const command = `set -e
-id=$(docker ps -q --filter label=com.docker.swarm.service.name=aether-mailer-traefik)
-if [ -z "$id" ]; then id=aether-mailer-traefik; fi
+id=$(docker ps -q --filter label=com.docker.swarm.service.name=aether-identity-traefik)
+if [ -z "$id" ]; then id=aether-identity-traefik; fi
 docker exec "$id" sha256sum /etc/traefik/traefik.yml`;
     const { stdout } = serverId
         ? await execAsyncRemote(serverId, command)
@@ -58,7 +58,7 @@ export async function reconcileAcmeEmail(value, serverId = null) {
             if (changed) {
                 await replace(candidate, raw);
                 written = true;
-                await reloadDockerResource("aether-mailer-traefik", serverId ?? undefined);
+                await reloadDockerResource("aether-identity-traefik", serverId ?? undefined);
             }
             await verifyMount(serverId, candidate);
             const actual = await getStaticConfig(serverId);
@@ -103,7 +103,7 @@ export async function reconcileAcmeEmail(value, serverId = null) {
             if (written) {
                 try {
                     await replace(raw, candidate);
-                    await reloadDockerResource("aether-mailer-traefik", serverId ?? undefined);
+                    await reloadDockerResource("aether-identity-traefik", serverId ?? undefined);
                     await verifyMount(serverId, raw);
                 }
                 catch {

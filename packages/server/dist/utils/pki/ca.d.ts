@@ -1,15 +1,15 @@
 import forge from "node-forge";
-import { type AetherMailerCapability, type AetherMailerProduct } from "./types.js";
+import { type AetherIdentityCapability, type AetherIdentityProduct } from "./types.js";
 /**
  * Native PKI / certificate authority (issue #75 §2).
  *
- * Aether Mailer's trust model has two layers:
+ * Aether Identity's trust model has two layers:
  *  - an offline **root** trust anchor, and
  *  - **issuing** CAs that sign instance certificates.
  *
  * Self-hosted instances bootstrap a *local* root and issuing CA so they can
  * validate their own trust chain without any online dependency. Cloud/Console
- * chain to a Aether Mailer-issued CA. Either way, CA private keys never leave the
+ * chain to a Aether Identity-issued CA. Either way, CA private keys never leave the
  * machine that generated them and are never returned by a public API.
  *
  * Only X.509 primitives are used here so instance certificates stay
@@ -53,7 +53,7 @@ export declare const generateInstanceKeyPair: (keySize?: number) => InstanceKeyP
 export declare const publicKeyFingerprint: (publicKey: forge.pki.PublicKey) => string;
 /**
  * Creates a self-signed root certificate authority. For self-hosted this is the
- * instance's own offline trust anchor; for Aether Mailer it is the published root
+ * instance's own offline trust anchor; for Aether Identity it is the published root
  * whose private key is kept offline.
  */
 export declare const createRootCertificateAuthority: (options?: {
@@ -84,8 +84,8 @@ export declare const issueInstanceCertificate: (options: {
     issuer: CertificateAuthority;
     publicKey: forge.pki.PublicKey;
     instanceId: string;
-    product: AetherMailerProduct;
-    capabilities: AetherMailerCapability[];
+    product: AetherIdentityProduct;
+    capabilities: AetherIdentityCapability[];
     subjectKeyFingerprint: string;
     createdAt?: Date;
     validityDays?: number;

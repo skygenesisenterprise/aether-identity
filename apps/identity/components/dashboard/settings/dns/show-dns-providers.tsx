@@ -125,7 +125,7 @@ export const ShowDnsProviders = () => {
 								DNS Providers
 							</CardTitle>
 							<CardDescription>
-								Connect managed, self-hosted or internal DNS so Aether Mailer can
+								Connect managed, self-hosted or internal DNS so Aether Identity can
 								create the records a domain needs without leaving the Console.
 							</CardDescription>
 						</CardHeader>

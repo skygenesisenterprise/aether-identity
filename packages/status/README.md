@@ -1,24 +1,24 @@
-# AetherMailer Status
+# AetherIdentity Status
 
-[![npm](https://img.shields.io/npm/v/@aether-mailer/status.svg?style=flat&color=brightgreen)](https://www.npmjs.com/package/@aether-mailer/status)
+[![npm](https://img.shields.io/npm/v/@aether-identity/status.svg?style=flat&color=brightgreen)](https://www.npmjs.com/package/@aether-identity/status)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22.5.0-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Hono](https://img.shields.io/badge/Hono-HTTP-E36002)](https://hono.dev)
 [![SQLite](https://img.shields.io/badge/SQLite-embedded-003B57?logo=sqlite&logoColor=white)](https://sqlite.org)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](./LICENSE)
 
-> An independent status page platform engine for the AetherMailer and SGE ecosystems.
+> An independent status page platform engine for the AetherIdentity and SGE ecosystems.
 
-**`@aether-mailer/status`** owns the domain model, state computation, durable persistence, public/admin/integration HTTP API, notification outbox and integration client of AetherMailer Status. It is a library: the web interface lives in `apps/status` and consumes it.
+**`@aether-identity/status`** owns the domain model, state computation, durable persistence, public/admin/integration HTTP API, notification outbox and integration client of AetherIdentity Status. It is a library: the web interface lives in `apps/status` and consumes it.
 
-The platform has no dependency on AetherMailer Console and keeps serving the last known public state when the control plane, or its own storage, is down.
+The platform has no dependency on AetherIdentity Console and keeps serving the last known public state when the control plane, or its own storage, is down.
 
 **Perfect for:** operators who need a status page that survives a control-plane outage, teams that want a status engine independent of their main application, and integrations that publish incidents and component state through a scoped API.
 
 ## Contents
 
-- [AetherMailer Status](#aether-mailer-status)
+- [AetherIdentity Status](#aether-identity-status)
   - [Contents](#contents)
-  - [Why AetherMailer Status matters](#why-aether-mailer-status-matters)
+  - [Why AetherIdentity Status matters](#why-aether-identity-status-matters)
   - [What you can do](#what-you-can-do)
   - [Quick start](#quick-start)
     - [Requirements](#requirements)
@@ -32,7 +32,7 @@ The platform has no dependency on AetherMailer Console and keeps serving the las
     - [Public API](#public-api)
     - [Admin API](#admin-api)
     - [Integration API](#integration-api)
-  - [How AetherMailer Status is built](#how-aether-mailer-status-is-built)
+  - [How AetherIdentity Status is built](#how-aether-identity-status-is-built)
     - [Status Core](#status-core)
     - [Status Operations](#status-operations)
     - [Status API](#status-api)
@@ -49,7 +49,7 @@ The platform has no dependency on AetherMailer Console and keeps serving the las
   - [License](#license)
   - [Note](#note)
 
-## Why AetherMailer Status matters
+## Why AetherIdentity Status matters
 
 🎯 **Failure-independent** — Its own SQLite database lives outside the control-plane database, so a control-plane outage cannot take the status page down.
 
@@ -84,18 +84,18 @@ The platform has no dependency on AetherMailer Console and keeps serving the las
 
 ```bash
 pnpm install
-pnpm --filter @aether-mailer/status build
-pnpm --filter @aether-mailer/status typecheck
+pnpm --filter @aether-identity/status build
+pnpm --filter @aether-identity/status typecheck
 ```
 
 ### Bootstrap a page and a token
 
 ```bash
-# Create the AetherMailer page and its components from the shipped catalog.
-pnpm --filter @aether-mailer/status seed -- --slug aether-mailer
+# Create the AetherIdentity page and its components from the shipped catalog.
+pnpm --filter @aether-identity/status seed -- --slug aether-identity
 
 # Create a token with least-privilege scopes. The value is printed once.
-pnpm --filter @aether-mailer/status token:create -- --name "Console" --scopes write,publish,ingest
+pnpm --filter @aether-identity/status token:create -- --name "Console" --scopes write,publish,ingest
 ```
 
 The seed is idempotent: an existing page or component is left untouched, so it is safe to re-run after an upgrade.
@@ -105,7 +105,7 @@ The seed is idempotent: an existing page or component is left untouched, so it i
 `createStatusApi` returns a plain Hono app that any host can serve. The Next.js status application mounts it through a catch-all route.
 
 ```ts
-import { createStatusPlatform } from "@aether-mailer/status";
+import { createStatusPlatform } from "@aether-identity/status";
 
 const platform = createStatusPlatform();
 // platform.api.fetch(request) — mount in the host of your choice.
@@ -114,9 +114,9 @@ const platform = createStatusPlatform();
 Or build the API directly from a context:
 
 ```ts
-import { createStatusContext } from "@aether-mailer/status";
-import { createStatusApi } from "@aether-mailer/status/api";
-import { loadConfig } from "@aether-mailer/status";
+import { createStatusContext } from "@aether-identity/status";
+import { createStatusApi } from "@aether-identity/status/api";
+import { loadConfig } from "@aether-identity/status";
 
 const config = loadConfig();
 const ctx = createStatusContext({ config });
@@ -244,13 +244,13 @@ Sensitive operations are audited, and publication POSTs honour the `Idempotency-
 | `GET` | `/pages/:slug/components/:componentId/state` | Read observed and last published state. |
 
 ```bash
-curl -X POST "$STATUS_PUBLIC_URL/api/v1/integration/pages/aether-mailer/components/<componentId>/state" \
+curl -X POST "$STATUS_PUBLIC_URL/api/v1/integration/pages/aether-identity/components/<componentId>/state" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{ "observedStatus": "operational" }'
 ```
 
-## How AetherMailer Status is built
+## How AetherIdentity Status is built
 
 The package is TypeScript with strict mode. It depends only on Hono and Zod at runtime and persists to SQLite through the built-in `node:sqlite`.
 
@@ -266,7 +266,7 @@ The package is TypeScript with strict mode. It depends only on Hono and Zod at r
 
 ### Status Core
 
-`src/core/` defines the domain types and Zod contracts, the shipped catalog (`AETHER_MAILER_STATUS_CATALOG`), the status engine, time helpers and uptime math. The engine computes the global status from component states and incident impact.
+`src/core/` defines the domain types and Zod contracts, the shipped catalog (`AETHER_IDENTITY_STATUS_CATALOG`), the status engine, time helpers and uptime math. The engine computes the global status from component states and incident impact.
 
 ### Status Operations
 
@@ -285,8 +285,8 @@ The package is TypeScript with strict mode. It depends only on Hono and Zod at r
 ### Backups and restore
 
 ```bash
-pnpm --filter @aether-mailer/status backup           # create a consistent backup
-pnpm --filter @aether-mailer/status backup -- --list  # list backups, newest first
+pnpm --filter @aether-identity/status backup           # create a consistent backup
+pnpm --filter @aether-identity/status backup -- --list  # list backups, newest first
 ```
 
 Restore is manual by design: stop the application, replace `<STATUS_DATA_DIR>/status.db` with the backup file, then restart. Retention keeps the last `STATUS_BACKUP_RETENTION` backups.
@@ -302,18 +302,18 @@ The sampler records daily uptime buckets on `STATUS_UPTIME_INTERVAL_MS`. When it
 ## Development
 
 ```bash
-pnpm --filter @aether-mailer/status test          # vitest run
-pnpm --filter @aether-mailer/status test:watch    # vitest
-pnpm --filter @aether-mailer/status lint          # biome check
-pnpm --filter @aether-mailer/status lint:fix      # biome check --write
-pnpm --filter @aether-mailer/status generate:openapi
+pnpm --filter @aether-identity/status test          # vitest run
+pnpm --filter @aether-identity/status test:watch    # vitest
+pnpm --filter @aether-identity/status lint          # biome check
+pnpm --filter @aether-identity/status lint:fix      # biome check --write
+pnpm --filter @aether-identity/status generate:openapi
 ```
 
 Tests cover the catalog, uptime helpers, token parsing and bearer authentication, plus public/admin isolation.
 
 ## FAQ
 
-### Does the status page depend on AetherMailer Console?
+### Does the status page depend on AetherIdentity Console?
 
 No. It runs independently and keeps serving the last known public state when the control plane is unavailable.
 
@@ -335,7 +335,7 @@ Set `published`, or call the publish endpoint. Creating or ingesting content nev
 
 ### Can I use this from another service?
 
-Yes. Use `createStatusPublisher` from `@aether-mailer/status/client`, or call the integration API with an `ingest` token.
+Yes. Use `createStatusPublisher` from `@aether-identity/status/client`, or call the integration API with an `ingest` token.
 
 ## Related resources
 
@@ -344,15 +344,15 @@ Yes. Use `createStatusPublisher` from `@aether-mailer/status/client`, or call th
 - Domain model: [`src/core`](src/core)
 - Integration client: [`src/integration/client.ts`](src/integration/client.ts)
 - OpenAPI document: `/api/v1/openapi.json`
-- AetherMailer repository: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating. Run the tests and lint before opening a pull request, and do not push directly to `main`.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating. Run the tests and lint before opening a pull request, and do not push directly to `main`.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer). Keep `STATUS_DATA_DIR` private, treat tokens as secrets, and store the plaintext value only in a secret manager.
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity). Keep `STATUS_DATA_DIR` private, treat tokens as secrets, and store the plaintext value only in a secret manager.
 
 ## License
 
@@ -360,4 +360,4 @@ Distributed under the Apache License 2.0. See [LICENSE](./LICENSE) for more info
 
 ## Note
 
-AetherMailer Status is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.
+AetherIdentity Status is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.

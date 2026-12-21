@@ -21,7 +21,7 @@
 export declare const TOR_CONTAINER_DATA_PATH = "/var/lib/tor";
 export declare const TOR_CONTAINER_CONFIG_PATH = "/etc/tor/torrc";
 export declare const TOR_HIDDEN_SERVICE_DIR_NAME = "hidden_service";
-export declare const ONION_CONTAINER_PREFIX = "aether-mailer-onion-";
+export declare const ONION_CONTAINER_PREFIX = "aether-identity-onion-";
 /**
  * Conservative Docker image reference check. The image name ends up in a
  * generated `docker run` command, so anything that could break out of it is

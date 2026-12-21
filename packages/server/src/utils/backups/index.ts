@@ -1,10 +1,10 @@
 import { reconcileCertificates } from "../../services/native-acme";
-import { CLEANUP_CRON_JOB } from "@aether-mailer/server/constants";
-import { member } from "@aether-mailer/server/db/schema";
-import type { BackupSchedule } from "@aether-mailer/server/services/backup";
-import { findDestinationById } from "@aether-mailer/server/services/destination";
-import { getAllServers } from "@aether-mailer/server/services/server";
-import { getWebServerSettings } from "@aether-mailer/server/services/web-server-settings";
+import { CLEANUP_CRON_JOB } from "@aether-identity/server/constants";
+import { member } from "@aether-identity/server/db/schema";
+import type { BackupSchedule } from "@aether-identity/server/services/backup";
+import { findDestinationById } from "@aether-identity/server/services/destination";
+import { getAllServers } from "@aether-identity/server/services/server";
+import { getWebServerSettings } from "@aether-identity/server/services/web-server-settings";
 import { eq } from "drizzle-orm";
 import { scheduleJob } from "node-schedule";
 import { db } from "../../db/index";
@@ -144,7 +144,7 @@ export const keepLatestNBackups = async (
 		const appName = getServiceAppName(backup);
 		const backupFilesPath = `:s3:${destination.bucket}/${appName}/${normalizeS3Path(backup.prefix)}`;
 
-		// --include "*.bson.gz" or "*.sql.gz" or "*.zip" ensures nothing else other than the aether-mailer backup files are touched by rclone
+		// --include "*.bson.gz" or "*.sql.gz" or "*.zip" ensures nothing else other than the aether-identity backup files are touched by rclone
 		const rcloneList = `rclone lsf ${rcloneFlags.join(" ")} --include "*${backup.databaseType === "web-server" ? ".zip" : ".{sql.gz,bson.gz}"}" ${backupFilesPath}`;
 		// when we pipe the above command with this one, we only get the list of files we want to delete
 		const sortAndPickUnwantedBackups = `sort -r | tail -n +$((${backup.keepLatestCount}+1)) | xargs -I{}`;

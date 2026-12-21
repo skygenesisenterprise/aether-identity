@@ -17,7 +17,7 @@ const parseAddressList = (value: string | undefined) =>
 		.filter((item) => isIP(item) !== 0);
 
 /**
- * Authorized ingress addresses are derived from Aether Mailer's own managed server
+ * Authorized ingress addresses are derived from Aether Identity's own managed server
  * configuration and administrator-provided bindings. Never from a DNS result
  * alone: a private DNS answer is not an access authorization.
  */
@@ -25,7 +25,7 @@ export const authorizedIngressAddresses = async (params: {
 	organizationId: string;
 	serverId?: string | null;
 }): Promise<string[]> => {
-	const addresses = new Set<string>(parseAddressList(process.env.AETHER_MAILER_INGRESS_ADDRESSES));
+	const addresses = new Set<string>(parseAddressList(process.env.AETHER_IDENTITY_INGRESS_ADDRESSES));
 	if (params.serverId) {
 		const row = await db.query.server.findFirst({
 			where: eq(serverTable.serverId, params.serverId),
@@ -38,7 +38,7 @@ export const authorizedIngressAddresses = async (params: {
 	} else {
 		const settings = await getWebServerSettings();
 		if (settings?.serverIp && isIP(settings.serverIp)) addresses.add(settings.serverIp);
-		const configured = parseAddressList(process.env.AETHER_MAILER_LOCAL_INGRESS_ADDRESSES);
+		const configured = parseAddressList(process.env.AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES);
 		for (const address of configured) addresses.add(address);
 		// Automatic interface discovery is only a fallback. When the
 		// administrator configured explicit local ingress addresses, every
@@ -55,8 +55,8 @@ export const authorizedIngressAddresses = async (params: {
 };
 
 export const trustPolicyForTarget = (customCaPem?: string): TlsTrustPolicy => {
-	if (process.env.AETHER_MAILER_ACME_STAGING === "true") return "acme-staging";
-	if (customCaPem?.includes("BEGIN CERTIFICATE") || process.env.AETHER_MAILER_CUSTOM_CA_PEM?.includes("BEGIN CERTIFICATE")) {
+	if (process.env.AETHER_IDENTITY_ACME_STAGING === "true") return "acme-staging";
+	if (customCaPem?.includes("BEGIN CERTIFICATE") || process.env.AETHER_IDENTITY_CUSTOM_CA_PEM?.includes("BEGIN CERTIFICATE")) {
 		return "custom-ca";
 	}
 	return "public-ca";
@@ -89,7 +89,7 @@ export async function buildTlsVerificationContext(params: {
 		// a private address is private unless the public view proves otherwise.
 		network = params.serverId ? "private" : "public";
 	}
-	const customCaPem = params.customCaPem ?? process.env.AETHER_MAILER_CUSTOM_CA_PEM;
+	const customCaPem = params.customCaPem ?? process.env.AETHER_IDENTITY_CUSTOM_CA_PEM;
 	return {
 		hostname,
 		organizationId: params.organizationId,

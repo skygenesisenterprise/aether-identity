@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/multiroot/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/whitelist"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/multiroot/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/whitelist"
 )
 
 func TestLoadSignersRejectsMLDSAWithoutRegisteringSigner(t *testing.T) {

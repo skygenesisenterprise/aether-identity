@@ -1,4 +1,4 @@
-import { getAuthFromEnv } from "@aether-mailer/workers-auth";
+import { getAuthFromEnv } from "@aether-identity/workers-auth";
 import {
 	getActiveProfile,
 	readAuthCredentials,
@@ -27,7 +27,7 @@ function reloginCommand(force: boolean): string {
 	return force ? "cf auth login --force" : "cf auth login";
 }
 
-// The schema-help wording points at AETHER_MAILER_API_TOKEN, which this command
+// The schema-help wording points at AETHER_IDENTITY_API_TOKEN, which this command
 // never uses.
 function describeCatalogueFailure(err: unknown): string {
 	const status = (err as { statusCode?: number } | null)?.statusCode;
@@ -78,7 +78,7 @@ const scopesCommand: CommandModule<object, ScopesArgs> = {
 
 		if (getAuthFromEnv({ allowGlobalAuthKey: false }) !== undefined) {
 			log.warn(
-				`${theme.code("AETHER_MAILER_API_TOKEN")} is set, so its own permissions apply rather than OAuth scopes.`
+				`${theme.code("AETHER_IDENTITY_API_TOKEN")} is set, so its own permissions apply rather than OAuth scopes.`
 			);
 			return;
 		}
@@ -114,7 +114,7 @@ const scopesCommand: CommandModule<object, ScopesArgs> = {
 			});
 		} catch (err) {
 			log.warn(
-				`Couldn't load AetherMailer's scope catalogue (${describeCatalogueFailure(err)}), so scopes are listed without product groups.`
+				`Couldn't load AetherIdentity's scope catalogue (${describeCatalogueFailure(err)}), so scopes are listed without product groups.`
 			);
 			console.log(scopes.join("\n"));
 			return;

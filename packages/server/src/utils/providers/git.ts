@@ -1,9 +1,9 @@
 import path, { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
+import { paths } from "@aether-identity/server/constants";
 import {
 	findSSHKeyById,
 	updateSSHKeyById,
-} from "@aether-mailer/server/services/ssh-key";
+} from "@aether-identity/server/services/ssh-key";
 import { quote } from "shell-quote";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 

@@ -53,7 +53,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf dns domainconnect post-verify",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

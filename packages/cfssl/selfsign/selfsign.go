@@ -15,9 +15,9 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
 )
 
 const threeMonths = 2190 * time.Hour

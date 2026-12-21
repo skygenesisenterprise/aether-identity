@@ -1,18 +1,18 @@
 import path from "node:path";
-import { convertToWranglerConfig } from "@aether-mailer/config";
-import { normalizeAndValidateConfig } from "@aether-mailer/workers-utils";
+import { convertToWranglerConfig } from "@aether-identity/config";
+import { normalizeAndValidateConfig } from "@aether-identity/workers-utils";
 import { BuildOutputConfigError } from "./build-output-error.js";
 import type {
 	BuildOutputWorker,
 	BuildOutputWorkers,
-} from "@aether-mailer/build-output-utils";
-import type { ParsedOutputRootConfig } from "@aether-mailer/config";
-import type { ContainerlessConfig } from "@aether-mailer/deploy-helpers";
-import type { Config, RawConfig } from "@aether-mailer/workers-utils";
+} from "@aether-identity/build-output-utils";
+import type { ParsedOutputRootConfig } from "@aether-identity/config";
+import type { ContainerlessConfig } from "@aether-identity/deploy-helpers";
+import type { Config, RawConfig } from "@aether-identity/workers-utils";
 
 // Re-export so consumers/tests have a single import site for read/validate
 // errors thrown by the Build Output Specification reader.
-export { BuildOutputError } from "@aether-mailer/build-output-utils";
+export { BuildOutputError } from "@aether-identity/build-output-utils";
 export { BuildOutputConfigError } from "./build-output-error.js";
 
 export interface ParsedWorkerConfig {
@@ -133,7 +133,7 @@ export function parseWorkerConfig(
 		);
 	}
 
-	const userConfigPath = path.resolve("aether-mailer.config.ts");
+	const userConfigPath = path.resolve("aether-identity.config.ts");
 	const { validationConfig, containerReferences } =
 		prepareContainerlessValidationConfig(wranglerRawConfig);
 

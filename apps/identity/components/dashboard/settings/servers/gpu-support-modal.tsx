@@ -25,7 +25,7 @@ export const GPUSupportModal = () => {
 			<DialogContent className="sm:max-w-4xl">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Aether Mailer Server GPU Setup
+						Aether Identity Server GPU Setup
 					</DialogTitle>
 				</DialogHeader>
 

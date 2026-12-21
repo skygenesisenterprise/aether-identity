@@ -4,8 +4,8 @@ import {
 	findPreviewDeploymentsByApplicationId,
 	IS_CLOUD,
 	removePreviewDeployment,
-} from "@aether-mailer/server";
-import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
+} from "@aether-identity/server";
+import { checkServicePermissionAndAccess } from "@aether-identity/server/services/permission";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindAllByApplication } from "@/server/db/schema";

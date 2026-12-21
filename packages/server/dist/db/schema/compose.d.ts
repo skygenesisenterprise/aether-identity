@@ -857,7 +857,7 @@ export declare const compose: import("drizzle-orm/pg-core").PgTableWithColumns<{
             data: {
                 serviceName: string;
                 networkIds: string[];
-                detachAetherMailerNetwork: boolean;
+                detachAetherIdentityNetwork: boolean;
             }[];
             driverParam: unknown;
             notNull: false;
@@ -873,7 +873,7 @@ export declare const compose: import("drizzle-orm/pg-core").PgTableWithColumns<{
             $type: {
                 serviceName: string;
                 networkIds: string[];
-                detachAetherMailerNetwork: boolean;
+                detachAetherIdentityNetwork: boolean;
             }[];
         }>;
     };
@@ -1002,7 +1002,7 @@ export declare const apiUpdateCompose: z.ZodObject<{
     serviceNetworks: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodArray<z.ZodObject<{
         serviceName: z.ZodString;
         networkIds: z.ZodArray<z.ZodString>;
-        detachAetherMailerNetwork: z.ZodBoolean;
+        detachAetherIdentityNetwork: z.ZodBoolean;
     }, z.core.$strip>>>>>>;
     sourceType: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodEnum<{
         bitbucket: "bitbucket";

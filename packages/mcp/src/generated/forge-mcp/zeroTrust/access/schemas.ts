@@ -270,12 +270,12 @@ export const access_certificate_rule: JSONObject = {
 };
 
 /**
- * The schema of `access_aether-mailer_account_member_rule`.
+ * The schema of `access_aether-identity_account_member_rule`.
  */
-export const access_aether-mailer_account_member_rule: JSONObject = {
-  "description": "Matches users who are members of a specific AetherMailer account.\nRequires a AetherMailer identity provider.",
+export const access_aether-identity_account_member_rule: JSONObject = {
+  "description": "Matches users who are members of a specific AetherIdentity account.\nRequires a AetherIdentity identity provider.",
   "properties": {
-    "aether-mailer_account_member": {
+    "aether-identity_account_member": {
       "properties": {
         "account_id": {
           "description": "Identifier.",
@@ -286,7 +286,7 @@ export const access_aether-mailer_account_member_rule: JSONObject = {
     }
   },
   "required": [
-    "aether-mailer_account_member"
+    "aether-identity_account_member"
   ],
   "type": "object"
 };
@@ -955,7 +955,7 @@ export const access_rule: JSONObject = {
       "$ref": "#/$defs/access_user_risk_score_rule"
     },
     {
-      "$ref": "#/$defs/access_aether-mailer_account_member_rule"
+      "$ref": "#/$defs/access_aether-identity_account_member_rule"
     }
   ]
 };

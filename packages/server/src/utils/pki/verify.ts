@@ -7,10 +7,10 @@ import {
 	type InstanceCertificateInfo,
 	type InstanceIdentityDocument,
 	type InstanceIdentityStatus,
-	isAetherMailerCapability,
-	isAetherMailerProduct,
-	AETHER_MAILER_IDENTITY_EXTENSION_OID,
-	type AetherMailerCapability,
+	isAetherIdentityCapability,
+	isAetherIdentityProduct,
+	AETHER_IDENTITY_IDENTITY_EXTENSION_OID,
+	type AetherIdentityCapability,
 } from "./types";
 
 /**
@@ -40,17 +40,17 @@ const validateIdentityDocument = (
 		typeof document.instanceId !== "string" ||
 		!document.instanceId ||
 		typeof document.product !== "string" ||
-		!isAetherMailerProduct(document.product) ||
+		!isAetherIdentityProduct(document.product) ||
 		!Array.isArray(document.capabilities) ||
 		typeof document.subjectKeyFingerprint !== "string" ||
 		typeof document.createdAt !== "string"
 	) {
-		throw new Error("The Aether Mailer instance identity document is malformed");
+		throw new Error("The Aether Identity instance identity document is malformed");
 	}
 
 	const capabilities = document.capabilities.filter(
-		(value): value is AetherMailerCapability =>
-			typeof value === "string" && isAetherMailerCapability(value),
+		(value): value is AetherIdentityCapability =>
+			typeof value === "string" && isAetherIdentityCapability(value),
 	);
 
 	return {
@@ -64,7 +64,7 @@ const validateIdentityDocument = (
 };
 
 /**
- * Extracts the Aether Mailer identity document from an instance certificate. Throws
+ * Extracts the Aether Identity identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export const parseIdentityDocument = (
@@ -73,12 +73,12 @@ export const parseIdentityDocument = (
 	// @types/node-forge mistypes the `id` option as a number; at runtime forge
 	// looks it up as the dotted OID string, so the cast is required.
 	const extension = certificate.getExtension({
-		id: AETHER_MAILER_IDENTITY_EXTENSION_OID,
+		id: AETHER_IDENTITY_IDENTITY_EXTENSION_OID,
 	} as unknown as { id: number }) as { value?: unknown } | undefined;
 
 	if (!extension || typeof extension.value !== "string") {
 		throw new Error(
-			"The certificate has no Aether Mailer instance identity extension",
+			"The certificate has no Aether Identity instance identity extension",
 		);
 	}
 
@@ -87,7 +87,7 @@ export const parseIdentityDocument = (
 		parsed = JSON.parse(extension.value);
 	} catch {
 		throw new Error(
-			"The Aether Mailer instance identity extension is not valid JSON",
+			"The Aether Identity instance identity extension is not valid JSON",
 		);
 	}
 
@@ -102,7 +102,7 @@ export const parseIdentityDocumentJson = (
 	try {
 		parsed = JSON.parse(raw);
 	} catch {
-		throw new Error("The Aether Mailer instance identity document is not valid JSON");
+		throw new Error("The Aether Identity instance identity document is not valid JSON");
 	}
 	return validateIdentityDocument(parsed);
 };

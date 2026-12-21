@@ -27,7 +27,7 @@ const SENSITIVE_FIELDS = {
     coredns: ["password"],
     unbound: [],
     custom: ["apiToken"],
-    "aether-mailer-internal": [],
+    "aether-identity-internal": [],
 };
 export const maskDnsProviderConfig = (config) => {
     const masked = { ...config };
@@ -163,7 +163,7 @@ export const removeDnsProvider = async (dnsProviderId) => {
  * scope its own tables. They are injected here so callers keep passing a plain
  * config around.
  */
-const withAdapterScope = (config, provider) => config.providerType === "aether-mailer-internal"
+const withAdapterScope = (config, provider) => config.providerType === "aether-identity-internal"
     ? {
         ...config,
         dnsProviderId: provider?.dnsProviderId ?? "",

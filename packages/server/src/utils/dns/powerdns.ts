@@ -1,4 +1,4 @@
-import type { powerdnsDnsConfigSchema } from "@aether-mailer/server/db/schema";
+import type { powerdnsDnsConfigSchema } from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import { type DnsClient, dnsFetch } from "./types";
 

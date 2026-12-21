@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/client"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/core"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/client"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/core"
 )
 
 var (

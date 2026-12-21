@@ -64,7 +64,7 @@ export declare const validateBuildServer: ({ buildServerId, session, }: {
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;

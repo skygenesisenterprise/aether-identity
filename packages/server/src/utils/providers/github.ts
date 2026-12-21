@@ -1,9 +1,9 @@
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import type { apiFindGithubBranches } from "@aether-mailer/server/db/schema";
-import { findGithubById, type Github } from "@aether-mailer/server/services/github";
-import { getGithubUserToken } from "@aether-mailer/server/services/github-device-flow";
-import type { InferResultType } from "@aether-mailer/server/types/with";
+import { paths } from "@aether-identity/server/constants";
+import type { apiFindGithubBranches } from "@aether-identity/server/db/schema";
+import { findGithubById, type Github } from "@aether-identity/server/services/github";
+import { getGithubUserToken } from "@aether-identity/server/services/github-device-flow";
+import type { InferResultType } from "@aether-identity/server/types/with";
 import { createAppAuth } from "@octokit/auth-app";
 import { TRPCError } from "@trpc/server";
 import { Octokit } from "octokit";
@@ -78,7 +78,7 @@ export const deriveGithubApiUrl = (githubUrl?: string | null): string => {
 };
 
 /**
- * True for a connection of the official public Aether Mailer App.
+ * True for a connection of the official public Aether Identity App.
  *
  * Such a connection holds a GitHub *user* access token obtained with the
  * device flow. It never holds the App private key or client secret, and it
@@ -413,7 +413,7 @@ export const getGithubBranches = async (
  * GitHub implementation of the normalized provider contract.
  *
  * Two credential modes share this adapter: a custom App installation token,
- * and — for the official Aether Mailer App — a user token from the device flow. Each
+ * and — for the official Aether Identity App — a user token from the device flow. Each
  * branch differs only where the credential differs (identity, repository list,
  * clone token); branches, tags, commits and permissions reuse the same calls.
  */

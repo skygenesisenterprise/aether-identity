@@ -1,4 +1,4 @@
-export declare const FORWARD_AUTH_SERVICE_NAME = "aether-mailer-forward-auth";
+export declare const FORWARD_AUTH_SERVICE_NAME = "aether-identity-forward-auth";
 export declare const FORWARD_AUTH_PORT = 4180;
 export interface ForwardAuthOidcConfig {
     clientId: string;

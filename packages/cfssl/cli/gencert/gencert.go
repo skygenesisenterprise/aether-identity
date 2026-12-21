@@ -5,14 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/generator"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/genkey"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/sign"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/initca"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/generator"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli/genkey"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli/sign"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/initca"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
 )
 
 var gencertUsageText = `cfssl gencert -- generate a new key and signed certificate

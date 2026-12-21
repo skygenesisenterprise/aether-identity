@@ -2,7 +2,7 @@
  * Normalized Git provider contract.
  *
  * GitHub, GitLab, Bitbucket and Gitea each speak a different dialect, but the
- * rest of Aether Mailer must not: an Application only needs to know that a source
+ * rest of Aether Identity must not: an Application only needs to know that a source
  * repository can be listed, searched, cloned and pinned to a ref. This module is
  * the single place where that translation is described, mirroring the DNS
  * provider adapters in `utils/dns`, so provider differences stay contained in

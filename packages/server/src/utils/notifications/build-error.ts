@@ -1,7 +1,7 @@
-import { db } from "@aether-mailer/server/db";
-import { notifications } from "@aether-mailer/server/db/schema";
-import BuildFailedEmail from "@aether-mailer/server/emails/emails/build-failed";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
+import { db } from "@aether-identity/server/db";
+import { notifications } from "@aether-identity/server/db/schema";
+import BuildFailedEmail from "@aether-identity/server/emails/emails/build-failed";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -95,7 +95,7 @@ export const sendBuildErrorNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Build failed for aether-mailer",
+						"Build failed for aether-identity",
 						template,
 					);
 				}
@@ -103,7 +103,7 @@ export const sendBuildErrorNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Build failed for aether-mailer",
+						"Build failed for aether-identity",
 						template,
 					);
 				}
@@ -160,7 +160,7 @@ export const sendBuildErrorNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Aether Mailer Build Notification",
+						text: "Aether Identity Build Notification",
 					},
 				});
 			}
@@ -273,7 +273,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Aether Mailer Bot",
+					username: mattermost.username || "Aether Identity Bot",
 				});
 			}
 

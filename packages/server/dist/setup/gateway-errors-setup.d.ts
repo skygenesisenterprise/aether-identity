@@ -1,7 +1,7 @@
 import { getRemoteDocker } from "../utils/servers/remote-docker.js";
-export declare const GATEWAY_ERRORS_RESOURCE_NAME = "aether-mailer-gateway-errors";
+export declare const GATEWAY_ERRORS_RESOURCE_NAME = "aether-identity-gateway-errors";
 export declare const GATEWAY_ERRORS_INTERNAL_PORT = 8080;
-export declare const GATEWAY_ERRORS_NETWORK = "aether-mailer-network";
+export declare const GATEWAY_ERRORS_NETWORK = "aether-identity-network";
 type Docker = Awaited<ReturnType<typeof getRemoteDocker>>;
 export interface SetupGatewayErrorsOptions {
     serverId?: string;

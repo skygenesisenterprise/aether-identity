@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/client"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/client"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
 )
 
 // This package contains CFSSL integration.

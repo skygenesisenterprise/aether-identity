@@ -1,27 +1,27 @@
 ---
 title: "Compose"
-description: "Docker Compose projects: templates, imports, isolated deployments and previews. Generated from the `aether-mailer` command surface."
+description: "Docker Compose projects: templates, imports, isolated deployments and previews. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Docker Compose projects: templates, imports, isolated deployments and previews.
 
-`aether-mailer compose` exposes **31 commands**. They map one-to-one onto the `compose.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity compose` exposes **31 commands**. They map one-to-one onto the `compose.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer compose --help` to list these commands in your terminal, or
-	`aether-mailer compose <command> --help` for a single command.
+	Run `aether-identity compose --help` to list these commands in your terminal, or
+	`aether-identity compose <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer compose cancel-deployment`
+### `aether-identity compose cancel-deployment`
 
 Calls `POST /api/trpc/compose.cancelDeployment`.
 
 ```bash
-aether-mailer compose cancel-deployment --composeId <value> [options]
+aether-identity compose cancel-deployment --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer compose cancel-deployment --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose clean-queues`
+### `aether-identity compose clean-queues`
 
 Calls `POST /api/trpc/compose.cleanQueues`.
 
 ```bash
-aether-mailer compose clean-queues --composeId <value> [options]
+aether-identity compose clean-queues --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer compose clean-queues --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose clear-deployments`
+### `aether-identity compose clear-deployments`
 
 Calls `POST /api/trpc/compose.clearDeployments`.
 
 ```bash
-aether-mailer compose clear-deployments --composeId <value> [options]
+aether-identity compose clear-deployments --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer compose clear-deployments --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose create`
+### `aether-identity compose create`
 
 Calls `POST /api/trpc/compose.create`.
 
 ```bash
-aether-mailer compose create --name <value> --environmentId <value> [options]
+aether-identity compose create --name <value> --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -75,12 +75,12 @@ aether-mailer compose create --name <value> --environmentId <value> [options]
 | `--sourceType <value>` | string | No | `git`, `github`, `gitlab`, `bitbucket`, `gitea`, `raw` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose delete`
+### `aether-identity compose delete`
 
 Calls `POST /api/trpc/compose.delete`.
 
 ```bash
-aether-mailer compose delete --composeId <value> --deleteVolumes [options]
+aether-identity compose delete --composeId <value> --deleteVolumes [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -89,12 +89,12 @@ aether-mailer compose delete --composeId <value> --deleteVolumes [options]
 | `--deleteVolumes [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose deploy`
+### `aether-identity compose deploy`
 
 Calls `POST /api/trpc/compose.deploy`.
 
 ```bash
-aether-mailer compose deploy --composeId <value> [options]
+aether-identity compose deploy --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -106,12 +106,12 @@ aether-mailer compose deploy --composeId <value> [options]
 | `--no-freshVolumes` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose deploy-template`
+### `aether-identity compose deploy-template`
 
 Calls `POST /api/trpc/compose.deployTemplate`.
 
 ```bash
-aether-mailer compose deploy-template --environmentId <value> --id <value> [options]
+aether-identity compose deploy-template --environmentId <value> --id <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -122,12 +122,12 @@ aether-mailer compose deploy-template --environmentId <value> --id <value> [opti
 | `--baseUrl <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose disconnect-git-provider`
+### `aether-identity compose disconnect-git-provider`
 
 Calls `POST /api/trpc/compose.disconnectGitProvider`.
 
 ```bash
-aether-mailer compose disconnect-git-provider --composeId <value> [options]
+aether-identity compose disconnect-git-provider --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -135,12 +135,12 @@ aether-mailer compose disconnect-git-provider --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose fetch-source-type`
+### `aether-identity compose fetch-source-type`
 
 Calls `POST /api/trpc/compose.fetchSourceType`.
 
 ```bash
-aether-mailer compose fetch-source-type --composeId <value> [options]
+aether-identity compose fetch-source-type --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -148,12 +148,12 @@ aether-mailer compose fetch-source-type --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose get-converted-compose`
+### `aether-identity compose get-converted-compose`
 
 Calls `GET /api/trpc/compose.getConvertedCompose`.
 
 ```bash
-aether-mailer compose get-converted-compose --composeId <value> [options]
+aether-identity compose get-converted-compose --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -161,12 +161,12 @@ aether-mailer compose get-converted-compose --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose get-default-command`
+### `aether-identity compose get-default-command`
 
 Calls `GET /api/trpc/compose.getDefaultCommand`.
 
 ```bash
-aether-mailer compose get-default-command --composeId <value> [options]
+aether-identity compose get-default-command --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -174,12 +174,12 @@ aether-mailer compose get-default-command --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose get-tags`
+### `aether-identity compose get-tags`
 
 Calls `GET /api/trpc/compose.getTags`.
 
 ```bash
-aether-mailer compose get-tags [options]
+aether-identity compose get-tags [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -187,12 +187,12 @@ aether-mailer compose get-tags [options]
 | `--baseUrl <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose import`
+### `aether-identity compose import`
 
 Calls `POST /api/trpc/compose.import`.
 
 ```bash
-aether-mailer compose import --base64 <value> --composeId <value> [options]
+aether-identity compose import --base64 <value> --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -201,12 +201,12 @@ aether-mailer compose import --base64 <value> --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose isolated-deployment`
+### `aether-identity compose isolated-deployment`
 
 Calls `POST /api/trpc/compose.isolatedDeployment`.
 
 ```bash
-aether-mailer compose isolated-deployment --composeId <value> [options]
+aether-identity compose isolated-deployment --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -215,12 +215,12 @@ aether-mailer compose isolated-deployment --composeId <value> [options]
 | `--suffix <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose kill-build`
+### `aether-identity compose kill-build`
 
 Calls `POST /api/trpc/compose.killBuild`.
 
 ```bash
-aether-mailer compose kill-build --composeId <value> [options]
+aether-identity compose kill-build --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -228,12 +228,12 @@ aether-mailer compose kill-build --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose load-mounts-by-service`
+### `aether-identity compose load-mounts-by-service`
 
 Calls `GET /api/trpc/compose.loadMountsByService`.
 
 ```bash
-aether-mailer compose load-mounts-by-service --composeId <value> --serviceName <value> [options]
+aether-identity compose load-mounts-by-service --composeId <value> --serviceName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -242,12 +242,12 @@ aether-mailer compose load-mounts-by-service --composeId <value> --serviceName <
 | `--serviceName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose load-services`
+### `aether-identity compose load-services`
 
 Calls `GET /api/trpc/compose.loadServices`.
 
 ```bash
-aether-mailer compose load-services --composeId <value> [options]
+aether-identity compose load-services --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -256,12 +256,12 @@ aether-mailer compose load-services --composeId <value> [options]
 | `--type <value>` | string | No | `fetch`, `cache` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose move`
+### `aether-identity compose move`
 
 Calls `POST /api/trpc/compose.move`.
 
 ```bash
-aether-mailer compose move --composeId <value> --targetEnvironmentId <value> [options]
+aether-identity compose move --composeId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -270,12 +270,12 @@ aether-mailer compose move --composeId <value> --targetEnvironmentId <value> [op
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose one`
+### `aether-identity compose one`
 
 Calls `GET /api/trpc/compose.one`.
 
 ```bash
-aether-mailer compose one --composeId <value> [options]
+aether-identity compose one --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -283,12 +283,12 @@ aether-mailer compose one --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose preview-template`
+### `aether-identity compose preview-template`
 
 Calls `POST /api/trpc/compose.previewTemplate`.
 
 ```bash
-aether-mailer compose preview-template --base64 <value> --appName <value> [options]
+aether-identity compose preview-template --base64 <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -298,12 +298,12 @@ aether-mailer compose preview-template --base64 <value> --appName <value> [optio
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose process-template`
+### `aether-identity compose process-template`
 
 Calls `POST /api/trpc/compose.processTemplate`.
 
 ```bash
-aether-mailer compose process-template --base64 <value> --composeId <value> [options]
+aether-identity compose process-template --base64 <value> --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -312,12 +312,12 @@ aether-mailer compose process-template --base64 <value> --composeId <value> [opt
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose randomize-compose`
+### `aether-identity compose randomize-compose`
 
 Calls `POST /api/trpc/compose.randomizeCompose`.
 
 ```bash
-aether-mailer compose randomize-compose --composeId <value> [options]
+aether-identity compose randomize-compose --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -326,12 +326,12 @@ aether-mailer compose randomize-compose --composeId <value> [options]
 | `--suffix <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose read-logs`
+### `aether-identity compose read-logs`
 
 Calls `GET /api/trpc/compose.readLogs`.
 
 ```bash
-aether-mailer compose read-logs --composeId <value> --containerId <value> [options]
+aether-identity compose read-logs --composeId <value> --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -343,12 +343,12 @@ aether-mailer compose read-logs --composeId <value> --containerId <value> [optio
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose redeploy`
+### `aether-identity compose redeploy`
 
 Calls `POST /api/trpc/compose.redeploy`.
 
 ```bash
-aether-mailer compose redeploy --composeId <value> [options]
+aether-identity compose redeploy --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -360,12 +360,12 @@ aether-mailer compose redeploy --composeId <value> [options]
 | `--no-freshVolumes` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose refresh-token`
+### `aether-identity compose refresh-token`
 
 Calls `POST /api/trpc/compose.refreshToken`.
 
 ```bash
-aether-mailer compose refresh-token --composeId <value> [options]
+aether-identity compose refresh-token --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -373,12 +373,12 @@ aether-mailer compose refresh-token --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose save-environment`
+### `aether-identity compose save-environment`
 
 Calls `POST /api/trpc/compose.saveEnvironment`.
 
 ```bash
-aether-mailer compose save-environment --composeId <value> --env <value> [options]
+aether-identity compose save-environment --composeId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -389,12 +389,12 @@ aether-mailer compose save-environment --composeId <value> --env <value> [option
 | `--no-createEnvFile` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose search`
+### `aether-identity compose search`
 
 Calls `GET /api/trpc/compose.search`.
 
 ```bash
-aether-mailer compose search [options]
+aether-identity compose search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -409,12 +409,12 @@ aether-mailer compose search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose start`
+### `aether-identity compose start`
 
 Calls `POST /api/trpc/compose.start`.
 
 ```bash
-aether-mailer compose start --composeId <value> [options]
+aether-identity compose start --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -422,12 +422,12 @@ aether-mailer compose start --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose stop`
+### `aether-identity compose stop`
 
 Calls `POST /api/trpc/compose.stop`.
 
 ```bash
-aether-mailer compose stop --composeId <value> [options]
+aether-identity compose stop --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -435,12 +435,12 @@ aether-mailer compose stop --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose templates`
+### `aether-identity compose templates`
 
 Calls `GET /api/trpc/compose.templates`.
 
 ```bash
-aether-mailer compose templates [options]
+aether-identity compose templates [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -448,12 +448,12 @@ aether-mailer compose templates [options]
 | `--baseUrl <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer compose update`
+### `aether-identity compose update`
 
 Calls `POST /api/trpc/compose.update`.
 
 ```bash
-aether-mailer compose update --composeId <value> [options]
+aether-identity compose update --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

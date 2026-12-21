@@ -8,7 +8,7 @@ import { findApplicationById } from "./application.js";
 import { ensureCloudWildcardRecord } from "./cloud-domain-dns.js";
 import { isManagedCloud } from "./instance-identity.js";
 /**
- * Aether Mailer Cloud managed hostnames (issue https://github.com/skygenesisenterprise/aether-mailer/issues/113).
+ * Aether Identity managed hostnames (issue https://github.com/skygenesisenterprise/aether-identity/issues/113).
  *
  * Allocation lives in `cloud_domain`, not in `domain`: the ledger must survive
  * application deletion so a released hostname can never be handed to another
@@ -16,9 +16,9 @@ import { isManagedCloud } from "./instance-identity.js";
  * provider) and is created from the ledger with `cloudManaged = true`, which
  * keeps the hostname out of the editable custom-domain list.
  */
-export const CLOUD_DOMAIN_ENV = "AETHER_MAILER_CLOUD_DOMAIN";
-export const CLOUD_CERT_RESOLVER_ENV = "AETHER_MAILER_CLOUD_CERT_RESOLVER";
-const DEFAULT_CLOUD_DOMAIN = "aether-mailer.app";
+export const CLOUD_DOMAIN_ENV = "AETHER_IDENTITY_CLOUD_DOMAIN";
+export const CLOUD_CERT_RESOLVER_ENV = "AETHER_IDENTITY_CLOUD_CERT_RESOLVER";
+const DEFAULT_CLOUD_DOMAIN = "aether-identity.app";
 const MAX_LABEL_LENGTH = 48;
 const MAX_CANDIDATES = 20;
 /** Labels that must never be assigned to a single tenant. */
@@ -52,7 +52,7 @@ export const normalizeCloudDomainBase = (value) => {
 };
 /**
  * Wildcard zone used for generated hostnames, or `null` when the feature is
- * disabled. Managed Cloud defaults to `aether-mailer.app`; setting the env var to an
+ * disabled. Managed Cloud defaults to `aether-identity.app`; setting the env var to an
  * empty value disables allocation, and self-hosted/console never allocate.
  */
 export const getCloudDomainBase = (env = process.env, managedCloud = isManagedCloud()) => {
@@ -194,7 +194,7 @@ export const provisionCloudDomainRouting = async (cloudDomainId) => {
         return cloudDomain;
     }
     try {
-        // Central Cloudflare wildcard (`*.aether-mailer.app`). Ownership stays in the
+        // Central Cloudflare wildcard (`*.aether-identity.app`). Ownership stays in the
         // ledger; DNS is only the resolution layer, so a Cloudflare outage marks
         // the hostname recoverable instead of freeing it for another tenant.
         await ensureCloudWildcardRecord({ base: getCloudDomainBase() });

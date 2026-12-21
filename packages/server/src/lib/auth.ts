@@ -153,7 +153,7 @@ const createBetterAuth = () =>
 				allowDifferentEmails: true,
 			},
 		},
-		appName: "Aether Mailer",
+		appName: "Aether Identity",
 		// Only register a social provider when its credentials are configured:
 		// an entry with missing env vars makes better-auth warn on every boot
 		// and offers a sign-in path that can never succeed.
@@ -261,12 +261,12 @@ const createBetterAuth = () =>
 							return { data: { emailVerified: true } };
 						}
 						if (!IS_CLOUD) {
-							const xAetherMailerToken =
-								context?.request?.headers?.get("x-aether-mailer-token");
-							if (xAetherMailerToken) {
+							const xAetherIdentityToken =
+								context?.request?.headers?.get("x-aether-identity-token");
+							if (xAetherIdentityToken) {
 								let invitation: Awaited<ReturnType<typeof getUserByToken>>;
 								try {
-									invitation = await getUserByToken(xAetherMailerToken);
+									invitation = await getUserByToken(xAetherIdentityToken);
 								} catch {
 									throw new APIError("BAD_REQUEST", {
 										message: "Invalid invitation token",
@@ -602,7 +602,7 @@ export interface RequestApiKey {
 /**
  * Reads the API key from a request.
  *
- * `x-api-key` is Aether Mailer's own header and stays the documented one, but CI
+ * `x-api-key` is Aether Identity's own header and stays the documented one, but CI
  * clients (GitHub Actions included) speak `Authorization: Bearer <token>`, so
  * both are accepted rather than forcing every action to build a custom header.
  */

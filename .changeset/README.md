@@ -28,16 +28,16 @@ version and publish the packages in the pnpm workspace.
 
 Published to npmjs (public):
 
-- `@aether-mailer/cli`
-- `@aether-mailer/sdk`
-- `@aether-mailer/trpc-openapi`
+- `@aether-identity/cli`
+- `@aether-identity/sdk`
+- `@aether-identity/trpc-openapi`
 
 Other workspace packages are not published by this workflow. Some may be
 versioned by Changesets or shipped as containers:
 
-- `@aether-mailer/app` (the dashboard/server, shipped as a Docker image)
-- `@aether-mailer/docs`, `@aether-mailer/website` (deployed to GitHub Pages and Docker)
-- `@aether-mailer/api`, `@aether-mailer/schedules` (internal services, ignored by changesets)
+- `@aether-identity/app` (the dashboard/server, shipped as a Docker image)
+- `@aether-identity/docs`, `@aether-identity/website` (deployed to GitHub Pages and Docker)
+- `@aether-identity/api`, `@aether-identity/schedules` (internal services, ignored by changesets)
 
 ## Common commands
 

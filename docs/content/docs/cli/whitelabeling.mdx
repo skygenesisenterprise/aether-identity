@@ -1,63 +1,63 @@
 ---
 title: "Whitelabeling"
-description: "Rebrand the instance: application name, logos, favicon and links. Generated from the `aether-mailer` command surface."
+description: "Rebrand the instance: application name, logos, favicon and links. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Rebrand the instance: application name, logos, favicon and links.
 
-`aether-mailer whitelabeling` exposes **4 commands**. They map one-to-one onto the `whitelabeling.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity whitelabeling` exposes **4 commands**. They map one-to-one onto the `whitelabeling.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer whitelabeling --help` to list these commands in your terminal, or
-	`aether-mailer whitelabeling <command> --help` for a single command.
+	Run `aether-identity whitelabeling --help` to list these commands in your terminal, or
+	`aether-identity whitelabeling <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer whitelabeling get`
+### `aether-identity whitelabeling get`
 
 Calls `GET /api/trpc/whitelabeling.get`.
 
 ```bash
-aether-mailer whitelabeling get [options]
+aether-identity whitelabeling get [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer whitelabeling get-public`
+### `aether-identity whitelabeling get-public`
 
 Calls `GET /api/trpc/whitelabeling.getPublic`.
 
 ```bash
-aether-mailer whitelabeling get-public [options]
+aether-identity whitelabeling get-public [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer whitelabeling reset`
+### `aether-identity whitelabeling reset`
 
 Calls `POST /api/trpc/whitelabeling.reset`.
 
 ```bash
-aether-mailer whitelabeling reset [options]
+aether-identity whitelabeling reset [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer whitelabeling update`
+### `aether-identity whitelabeling update`
 
 Calls `POST /api/trpc/whitelabeling.update`.
 
 ```bash
-aether-mailer whitelabeling update --whitelabelingConfig <json> [options]
+aether-identity whitelabeling update --whitelabelingConfig <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |

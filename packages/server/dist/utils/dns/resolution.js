@@ -77,11 +77,11 @@ export function resolver(servers) {
     return instance;
 }
 export function publicResolver() {
-    if (!process.env.AETHER_MAILER_PUBLIC_DNS?.trim())
+    if (!process.env.AETHER_IDENTITY_PUBLIC_DNS?.trim())
         throw new Error("PUBLIC_DNS_RESOLVER_REQUIRED");
-    if (!parseResolverServers(process.env.AETHER_MAILER_PUBLIC_DNS))
+    if (!parseResolverServers(process.env.AETHER_IDENTITY_PUBLIC_DNS))
         throw new Error("PUBLIC_DNS_RESOLVER_INVALID");
-    return resolver(process.env.AETHER_MAILER_PUBLIC_DNS);
+    return resolver(process.env.AETHER_IDENTITY_PUBLIC_DNS);
 }
 /** Pure configuration check, usable at startup and in tests without network. */
 export function classifyResolverSetting(name, value) {
@@ -123,12 +123,12 @@ export function classifyResolverSetting(name, value) {
 export async function diagnoseDnsResolvers() {
     const results = [];
     const values = {
-        public: process.env.AETHER_MAILER_PUBLIC_DNS,
-        private: process.env.AETHER_MAILER_PRIVATE_DNS,
-        upstream: process.env.AETHER_MAILER_DNS_UPSTREAM,
-        acme: process.env.AETHER_MAILER_ACME_STAGING,
-        http01: process.env.AETHER_MAILER_HTTP01,
-        dns01Hosts: process.env.AETHER_MAILER_DNS01_HOSTS,
+        public: process.env.AETHER_IDENTITY_PUBLIC_DNS,
+        private: process.env.AETHER_IDENTITY_PRIVATE_DNS,
+        upstream: process.env.AETHER_IDENTITY_DNS_UPSTREAM,
+        acme: process.env.AETHER_IDENTITY_ACME_STAGING,
+        http01: process.env.AETHER_IDENTITY_HTTP01,
+        dns01Hosts: process.env.AETHER_IDENTITY_DNS01_HOSTS,
     };
     for (const name of ["public", "private", "upstream"]) {
         const setting = classifyResolverSetting(name, values[name]);
@@ -211,12 +211,12 @@ export async function networkContext(host, serverId) {
     const info = analyzeHostname(host);
     if (!info.valid)
         throw new Error("INVALID_HOSTNAME");
-    if (!serverId && process.env.AETHER_MAILER_PRIVATE_DNS?.trim() && !parseResolverServers(process.env.AETHER_MAILER_PRIVATE_DNS))
+    if (!serverId && process.env.AETHER_IDENTITY_PRIVATE_DNS?.trim() && !parseResolverServers(process.env.AETHER_IDENTITY_PRIVATE_DNS))
         throw new Error("PRIVATE_DNS_RESOLVER_INVALID");
     const name = info.hostname.replace(/^\*\./, "");
     const localPrivateView = async () => {
-        if (process.env.AETHER_MAILER_PRIVATE_DNS?.trim()) {
-            return resolveAddresses(resolver(process.env.AETHER_MAILER_PRIVATE_DNS), name);
+        if (process.env.AETHER_IDENTITY_PRIVATE_DNS?.trim()) {
+            return resolveAddresses(resolver(process.env.AETHER_IDENTITY_PRIVATE_DNS), name);
         }
         // No explicit private resolver: the container resolver is libc
         // getaddrinfo (honours /etc/hosts and /etc/resolv.conf).
@@ -226,7 +226,7 @@ export async function networkContext(host, serverId) {
         return resolveAddresses(resolver(), name);
     };
     const [publicDns, privateDns] = await Promise.all([
-        info.publicCertificateEligible && process.env.AETHER_MAILER_PUBLIC_DNS?.trim()
+        info.publicCertificateEligible && process.env.AETHER_IDENTITY_PUBLIC_DNS?.trim()
             ? resolveAddresses(publicResolver(), name) : { status: "NETWORK_ERROR", addresses: [] },
         serverId ? remoteView(serverId, name) : localPrivateView(),
     ]);
@@ -248,7 +248,7 @@ export async function diagnoseDomainResolution(host, serverId) {
     });
     let caa = [];
     try {
-        const publicDns = process.env.AETHER_MAILER_PUBLIC_DNS?.trim();
+        const publicDns = process.env.AETHER_IDENTITY_PUBLIC_DNS?.trim();
         const r = publicDns ? publicResolver() : resolver();
         const records = await r.resolveCaa(context.hostname.replace(/^\*\./, ""));
         caa = records.map((record) => [record.issue, record.issuewild, record.iodef].filter(Boolean).join(" ") || "caa");

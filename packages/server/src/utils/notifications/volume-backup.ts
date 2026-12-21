@@ -1,7 +1,7 @@
-import { db } from "@aether-mailer/server/db";
-import { notifications } from "@aether-mailer/server/db/schema";
-import { VolumeBackupEmail } from "@aether-mailer/server/emails/emails/volume-backup";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
+import { db } from "@aether-identity/server/db";
+import { notifications } from "@aether-identity/server/db/schema";
+import { VolumeBackupEmail } from "@aether-identity/server/emails/emails/volume-backup";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -181,7 +181,7 @@ export const sendVolumeBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Aether Mailer Volume Backup Notification",
+						text: "Aether Identity Volume Backup Notification",
 					},
 				});
 			}
@@ -322,7 +322,7 @@ export const sendVolumeBackupNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**${statusEmoji} Volume Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Volume Name:** ${volumeName}\n**Service Type:** ${serviceType}${sizeInfo}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Aether Mailer",
+					username: mattermost.username || "Aether Identity",
 				});
 			}
 

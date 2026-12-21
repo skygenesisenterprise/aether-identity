@@ -151,7 +151,7 @@ export * from "./utils/notifications/build-error.js";
 export * from "./utils/notifications/build-success.js";
 export * from "./utils/notifications/database-backup.js";
 export * from "./utils/notifications/docker-cleanup.js";
-export * from "./utils/notifications/aether-mailer-restart.js";
+export * from "./utils/notifications/aether-identity-restart.js";
 export * from "./utils/notifications/server-threshold.js";
 export * from "./utils/notifications/utils.js";
 export * from "./utils/onion/index.js";

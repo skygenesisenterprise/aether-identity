@@ -5,10 +5,10 @@ import { and, eq } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { compose } from "../db/schema/index.js";
 import { initializeStandaloneTraefik, initializeTraefikService, } from "../setup/traefik-setup.js";
-import { getAetherMailerImageTag, AETHER_MAILER_IMAGE, toReleaseTag } from "./update.js";
+import { getAetherIdentityImageTag, AETHER_IDENTITY_IMAGE, toReleaseTag } from "./update.js";
 // The update detection/status model lives in `./update`; re-exported here so the
 // historical import path keeps working for the API, SDK and desktop clients.
-export { checkReleaseAssets, computeUpdateStatus, DEFAULT_UPDATE_DATA, getAetherMailerImageTag, getUpdateData, getUpdateStatus, invalidateUpdateCache, isUpdateInstallable, AETHER_MAILER_GITHUB_REPOSITORY, AETHER_MAILER_IMAGE, normalizeVersion, REQUIRED_RELEASE_ASSETS, toReleaseTag, UPDATE_INSTALLABLE_STATUS, UPDATE_PENDING_STATUSES, updateAetherMailerServices, } from "./update.js";
+export { checkReleaseAssets, computeUpdateStatus, DEFAULT_UPDATE_DATA, getAetherIdentityImageTag, getUpdateData, getUpdateStatus, invalidateUpdateCache, isUpdateInstallable, AETHER_IDENTITY_GITHUB_REPOSITORY, AETHER_IDENTITY_IMAGE, normalizeVersion, REQUIRED_RELEASE_ASSETS, toReleaseTag, UPDATE_INSTALLABLE_STATUS, UPDATE_PENDING_STATUSES, updateAetherIdentityServices, } from "./update.js";
 export const readDirectory = async (dirPath, serverId) => {
     if (serverId) {
         const { stdout } = await execAsyncRemote(serverId, `
@@ -138,14 +138,14 @@ export const reloadDockerResource = async (resourceName, serverId, version) => {
     const resourceType = await getDockerResourceType(resourceName, serverId);
     let command = "";
     if (resourceType === "service") {
-        if (resourceName === "aether-mailer") {
-            const currentImageTag = getAetherMailerImageTag();
+        if (resourceName === "aether-identity") {
+            const currentImageTag = getAetherIdentityImageTag();
             // `canary` and `feature` installations stay on their channel, every
             // other one moves to the released version when one is given.
             const imageTag = currentImageTag === "canary" || currentImageTag === "feature"
                 ? currentImageTag
                 : toReleaseTag(version || currentImageTag);
-            command = `docker service update --force --image ${AETHER_MAILER_IMAGE}:${imageTag} ${resourceName}`;
+            command = `docker service update --force --image ${AETHER_IDENTITY_IMAGE}:${imageTag} ${resourceName}`;
         }
         else {
             command = `docker service update --force ${resourceName}`;
@@ -249,7 +249,7 @@ export const readPorts = async (resourceName, serverId) => {
 export const checkPortInUse = async (port, serverId) => {
     try {
         // Check if port is in use by a Docker container
-        const dockerCommand = `docker ps -a --format '{{.Names}}' | grep -v '^aether-mailer-traefik$' | while read name; do docker port "$name" 2>/dev/null | grep -q ':${port}' && echo "$name" && break; done || true`;
+        const dockerCommand = `docker ps -a --format '{{.Names}}' | grep -v '^aether-identity-traefik$' | while read name; do docker port "$name" 2>/dev/null | grep -q ':${port}' && echo "$name" && break; done || true`;
         const { stdout: dockerOut } = serverId
             ? await execAsyncRemote(serverId, dockerCommand)
             : await execAsync(dockerCommand);
@@ -261,7 +261,7 @@ export const checkPortInUse = async (port, serverId) => {
             };
         }
         // Check if port is in use by a host-level service (non-Docker)
-        // Aether Mailer runs inside a container, so we spawn an ephemeral container
+        // Aether Identity runs inside a container, so we spawn an ephemeral container
         // with --net=host to share the host's network stack and use nc -z to
         // check if something is listening on the port
         const hostCommand = `docker run --rm --net=host busybox sh -c 'nc -z 0.0.0.0 ${port} 2>/dev/null && echo in_use || echo free'`;
@@ -282,7 +282,7 @@ export const checkPortInUse = async (port, serverId) => {
     }
 };
 export const writeTraefikSetup = async (input) => {
-    const resourceType = await getDockerResourceType("aether-mailer-traefik", input.serverId);
+    const resourceType = await getDockerResourceType("aether-identity-traefik", input.serverId);
     if (resourceType === "service") {
         await initializeTraefikService({
             env: input.env,
@@ -312,7 +312,7 @@ export const reconnectServicesToTraefik = async (serverId) => {
     }
     let commands = "";
     for (const compose of composeResult) {
-        commands += `docker network connect ${compose.appName} $(docker ps --filter "name=aether-mailer-traefik" -q) >/dev/null 2>&1\n`;
+        commands += `docker network connect ${compose.appName} $(docker ps --filter "name=aether-identity-traefik" -q) >/dev/null 2>&1\n`;
     }
     if (serverId) {
         await execAsyncRemote(serverId, commands);

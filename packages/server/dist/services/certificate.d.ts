@@ -20,7 +20,7 @@ export type CertificateInventoryItem = CertificatePublic & {
     } | null;
 };
 /**
- * Derives the lifecycle state Aether Mailer displays. Mirrors the states of issue #59:
+ * Derives the lifecycle state Aether Identity displays. Mirrors the states of issue #59:
  * a certificate without validity dates cannot be judged yet, so it stays
  * `pending` until its metadata has been extracted.
  */

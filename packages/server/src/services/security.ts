@@ -1,9 +1,9 @@
-import { db } from "@aether-mailer/server/db";
-import { type apiCreateSecurity, security } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import { type apiCreateSecurity, security } from "@aether-identity/server/db/schema";
 import {
 	createSecurityMiddleware,
 	removeSecurityMiddleware,
-} from "@aether-mailer/server/utils/traefik/security";
+} from "@aether-identity/server/utils/traefik/security";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

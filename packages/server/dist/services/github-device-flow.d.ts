@@ -4,7 +4,7 @@ import { type GithubInstallationSummary } from "../utils/providers/github-offici
  * Numeric id of a GitHub account (user or organization).
  *
  * The install page accepts `suggested_target_id` to preselect the account, so a
- * user who already typed the organization in Aether Mailer does not have to pick it
+ * user who already typed the organization in Aether Identity does not have to pick it
  * again on github.com. Best effort: a private, misspelled or unreachable login
  * returns `null`, and the caller falls back to the plain install page.
  */

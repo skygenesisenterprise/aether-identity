@@ -22,7 +22,7 @@ const lastUpdatedLabel = (lastUpdatedAt: number): string => {
 };
 
 /**
- * Aether Mailer Console — the internal operator workbench.
+ * Aether Identity Console — the internal operator workbench.
  *
  * The page is organised by operational question rather than by product page:
  * what needs attention, what changed, what capacity remains, and which
@@ -71,8 +71,8 @@ export const ConsoleHome = () => {
 		<HomeShell>
 			<HomeHeader
 				title="Platform overview"
-				description="Operator workbench for Aether Mailer Cloud: incidents, operations, measured capacity and the dependencies Aether Mailer records."
-				scope="Aether Mailer Console"
+				description="Operator workbench for Aether Identity: incidents, operations, measured capacity and the dependencies Aether Identity records."
+				scope="Aether Identity Console"
 				scopeDetail="Status platform · this console host · this organization"
 				actions={
 					<>

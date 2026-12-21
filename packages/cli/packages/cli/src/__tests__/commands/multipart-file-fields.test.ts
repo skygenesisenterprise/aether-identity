@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw";
 import {
 	afterEach,
@@ -23,9 +23,9 @@ describe("multipart binary fields beyond the payload", () => {
 	setupMsw();
 
 	const ENV = {
-		AETHER_MAILER_API_TOKEN: "test-token",
-		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_IDENTITY_API_TOKEN: "test-token",
+		AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+		AETHER_IDENTITY_ACCOUNT_ID: "test-account",
 		DO_NOT_TRACK: "1",
 	};
 	const DEPLOYMENTS_URL = `${TEST_BASE_URL}/accounts/test-account/pages/projects/site/deployments`;

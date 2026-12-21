@@ -1,27 +1,27 @@
 ---
 title: "SCIM"
-description: "SCIM provisioning providers and tokens used for directory sync. Generated from the `aether-mailer` command surface."
+description: "SCIM provisioning providers and tokens used for directory sync. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 SCIM provisioning providers and tokens used for directory sync.
 
-`aether-mailer scim` exposes **3 commands**. They map one-to-one onto the `scim.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity scim` exposes **3 commands**. They map one-to-one onto the `scim.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer scim --help` to list these commands in your terminal, or
-	`aether-mailer scim <command> --help` for a single command.
+	Run `aether-identity scim --help` to list these commands in your terminal, or
+	`aether-identity scim <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer scim delete-provider`
+### `aether-identity scim delete-provider`
 
 Calls `POST /api/trpc/scim.deleteProvider`.
 
 ```bash
-aether-mailer scim delete-provider --providerId <value> [options]
+aether-identity scim delete-provider --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer scim delete-provider --providerId <value> [options]
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer scim generate-token`
+### `aether-identity scim generate-token`
 
 Calls `POST /api/trpc/scim.generateToken`.
 
 ```bash
-aether-mailer scim generate-token --providerId <value> [options]
+aether-identity scim generate-token --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer scim generate-token --providerId <value> [options]
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer scim list-providers`
+### `aether-identity scim list-providers`
 
 Calls `GET /api/trpc/scim.listProviders`.
 
 ```bash
-aether-mailer scim list-providers [options]
+aether-identity scim list-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |

@@ -52,7 +52,7 @@ export declare const testBitbucketConnection: (input: z.infer<typeof apiBitbucke
  *
  * Bitbucket has no application-install model, so the connection is a static
  * Atlassian API token (or an app password) plus the workspace to act in. That
- * has two consequences the rest of Aether Mailer has to know about: the identity is
+ * has two consequences the rest of Aether Identity has to know about: the identity is
  * the Atlassian account, and repositories are always scoped to a workspace —
  * which is why `organizations` and `webhooks` are reported as unsupported.
  */

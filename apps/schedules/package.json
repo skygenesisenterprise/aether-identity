@@ -1,12 +1,12 @@
 {
-	"name": "@aether-mailer/schedules",
+	"name": "@aether-identity/schedules",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
+		"url": "git+https://github.com/skygenesisenterprise/aether-identity.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
+	"homepage": "https://github.com/skygenesisenterprise/aether-identity",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
+		"url": "https://github.com/skygenesisenterprise/aether-identity/issues"
 	},
 	"type": "module",
 	"scripts": {
@@ -16,7 +16,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@aether-mailer/server": "workspace:*",
+		"@aether-identity/server": "workspace:*",
 		"@hono/node-server": "^1.14.3",
 		"@hono/zod-validator": "0.9.1",
 		"bullmq": "5.67.3",

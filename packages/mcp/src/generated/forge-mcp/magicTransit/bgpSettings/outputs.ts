@@ -23,7 +23,7 @@ export const magic_bgp_redistribute_sources: JSONObject = {
  */
 export const magic_bgp_settings: JSONObject = {
   "properties": {
-    "aether-mailer_asn": {
+    "aether-identity_asn": {
       "type": "integer"
     },
     "modified_on": {
@@ -35,7 +35,7 @@ export const magic_bgp_settings: JSONObject = {
     }
   },
   "required": [
-    "aether-mailer_asn",
+    "aether-identity_asn",
     "redistribute"
   ],
   "type": "object"

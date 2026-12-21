@@ -1,4 +1,4 @@
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -24,9 +24,9 @@ describe("API fields renamed off cf-owned flags", () => {
 	setupMsw();
 
 	const ENV = {
-		AETHER_MAILER_API_TOKEN: "test-token",
-		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_IDENTITY_API_TOKEN: "test-token",
+		AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+		AETHER_IDENTITY_ACCOUNT_ID: "test-account",
 		CI: "true",
 	};
 	const ZONE = "023e105f4ecef8ad9ca31a8372d0c353";
@@ -74,7 +74,7 @@ describe("API fields renamed off cf-owned flags", () => {
 			"update",
 			"--zone",
 			ZONE,
-			"--aether-mailer-version",
+			"--aether-identity-version",
 			"1.0",
 			"--detection-mode",
 			"arm",

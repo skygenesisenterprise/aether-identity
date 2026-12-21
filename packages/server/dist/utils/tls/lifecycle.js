@@ -1,10 +1,10 @@
 export const verificationIntervalMs = () => {
-    const raw = Number(process.env.AETHER_MAILER_TLS_VERIFY_INTERVAL_MS ?? "");
+    const raw = Number(process.env.AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS ?? "");
     const value = Number.isFinite(raw) && raw > 0 ? raw : 60 * 60 * 1000;
     return Math.min(24 * 60 * 60 * 1000, Math.max(60 * 1000, value));
 };
 export const degradedRetryMs = () => {
-    const raw = Number(process.env.AETHER_MAILER_TLS_DEGRADED_RETRY_MS ?? "");
+    const raw = Number(process.env.AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS ?? "");
     const value = Number.isFinite(raw) && raw > 0 ? raw : 60 * 1000;
     return Math.min(60 * 60 * 1000, Math.max(15 * 1000, value));
 };

@@ -6,7 +6,7 @@ export default {
 	fullPath: ["access", "login"],
 	category: "action",
 	description:
-		"Authenticate with an Access application and store its JWT through aether-mailerd.",
+		"Authenticate with an Access application and store its JWT through aether-identityd.",
 	usage: "cf access login <url>",
 	arguments: [
 		{

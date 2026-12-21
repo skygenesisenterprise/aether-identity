@@ -1,8 +1,8 @@
 import _ from "lodash";
 export const addSuffixToNetworksRoot = (networks, suffix) => {
     return _.mapKeys(networks, (_value, key) => {
-        if (key === "aether-mailer-network") {
-            return "aether-mailer-network";
+        if (key === "aether-identity-network") {
+            return "aether-identity-network";
         }
         return `${key}-${suffix}`;
     });
@@ -13,8 +13,8 @@ export const addSuffixToServiceNetworks = (services, suffix) => {
             // 1 Case the most common
             if (Array.isArray(service.networks)) {
                 service.networks = service.networks.map((network) => {
-                    if (network === "aether-mailer-network") {
-                        return "aether-mailer-network";
+                    if (network === "aether-identity-network") {
+                        return "aether-identity-network";
                     }
                     return `${network}-${suffix}`;
                 });
@@ -22,8 +22,8 @@ export const addSuffixToServiceNetworks = (services, suffix) => {
             else {
                 // 2 Case
                 service.networks = _.mapKeys(service.networks, (_value, key) => {
-                    if (key === "aether-mailer-network") {
-                        return "aether-mailer-network";
+                    if (key === "aether-identity-network") {
+                        return "aether-identity-network";
                     }
                     return `${key}-${suffix}`;
                 });

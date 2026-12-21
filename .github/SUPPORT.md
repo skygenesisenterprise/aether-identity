@@ -17,8 +17,8 @@ If you're using the open-source version of Aether Account and need help with:
 
 Please use one of the following channels:
 
-- 💬 [GitHub Discussions](https://github.com/skygenesisenterprise/aether-account/discussions)
-- 🐞 [GitHub Issues](https://github.com/skygenesisenterprise/aether-account/issues) – for bug reports only
+- 💬 [GitHub Discussions](https://github.com/skygenesisenterprise/aether-identity/discussions)
+- 🐞 [GitHub Issues](https://github.com/skygenesisenterprise/aether-identity/issues) – for bug reports only
 - 📚 [Documentation](https://wiki.skygenesisenterprise.com)
 
 Our community and contributors will do their best to assist.

@@ -2,22 +2,22 @@ import { writeTraefikConfig, writeTraefikConfigRemote } from "./application";
 import type { FileConfig } from "./file-types";
 
 export const GATEWAY_ERRORS_CONFIG_NAME = "gateway-errors";
-export const GATEWAY_ERRORS_MIDDLEWARE_NAME = "aether-mailer-gateway-errors";
-export const GATEWAY_ERRORS_SERVICE_NAME = "aether-mailer-gateway-errors";
-export const GATEWAY_ERRORS_ERROR_PATH = "/__aether-mailer_error";
+export const GATEWAY_ERRORS_MIDDLEWARE_NAME = "aether-identity-gateway-errors";
+export const GATEWAY_ERRORS_SERVICE_NAME = "aether-identity-gateway-errors";
+export const GATEWAY_ERRORS_ERROR_PATH = "/__aether-identity_error";
 
 const GATEWAY_ERRORS_PORT = 8080;
 
 export const buildGatewayErrorsConfig = (): FileConfig => ({
 	http: {
 		routers: {
-			"aether-mailer-gateway-errors-web": {
+			"aether-identity-gateway-errors-web": {
 				rule: "PathPrefix(`/`)",
 				priority: 1,
 				service: GATEWAY_ERRORS_SERVICE_NAME,
 				entryPoints: ["web"],
 			},
-			"aether-mailer-gateway-errors-websecure": {
+			"aether-identity-gateway-errors-websecure": {
 				rule: "PathPrefix(`/`)",
 				priority: 1,
 				service: GATEWAY_ERRORS_SERVICE_NAME,

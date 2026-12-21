@@ -6,9 +6,9 @@ import {
 	communitySources,
 	db,
 	github,
-} from "@aether-mailer/server/db";
-import { findGitProviderById } from "@aether-mailer/server/services/git-provider";
-import type { Github } from "@aether-mailer/server/services/github";
+} from "@aether-identity/server/db";
+import { findGitProviderById } from "@aether-identity/server/services/git-provider";
+import type { Github } from "@aether-identity/server/services/github";
 import {
 	classifyCommunityEvent,
 	classifyGithubFailure,
@@ -24,11 +24,11 @@ import {
 	mapGithubRepository,
 	resolveAttentionThresholds,
 	summarizeCommunityHealth,
-} from "@aether-mailer/server/utils/community/mappers";
+} from "@aether-identity/server/utils/community/mappers";
 import {
 	authGithub,
 	haveGithubRequirements,
-} from "@aether-mailer/server/utils/providers/github";
+} from "@aether-identity/server/utils/providers/github";
 import {
 	and,
 	count,

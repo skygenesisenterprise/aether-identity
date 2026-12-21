@@ -19,7 +19,7 @@ export declare const getWebServerSettings: () => Promise<{
     logCleanupCron: string | null;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -76,7 +76,7 @@ export declare const updateWebServerSettings: (updates: Partial<typeof webServer
     logCleanupCron: string | null;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -136,7 +136,7 @@ export declare function assignDashboardDomain(input: DashboardInput, organizatio
     logCleanupCron: string | null;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;

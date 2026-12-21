@@ -1,0 +1,13 @@
+http:
+  routers:
+    aether-identity-router-app:
+      rule: Host(`aether-identity.docker.localhost`) && PathPrefix(`/`)
+      service: aether-identity-service-app
+      entryPoints:
+        - web
+  services:
+    aether-identity-service-app:
+      loadBalancer:
+        servers:
+          - url: http://aether-identity:3000
+        passHostHeader: true

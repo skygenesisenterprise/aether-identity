@@ -1,27 +1,27 @@
 ---
 title: "Onion services"
-description: "Tor onion services attached to a Compose stack: create, start, stop and inspect their status. Generated from the `aether-mailer` command surface."
+description: "Tor onion services attached to a Compose stack: create, start, stop and inspect their status. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Tor onion services attached to a Compose stack: create, start, stop and inspect their status.
 
-`aether-mailer onion` exposes **9 commands**. They map one-to-one onto the `onion.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity onion` exposes **9 commands**. They map one-to-one onto the `onion.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer onion --help` to list these commands in your terminal, or
-	`aether-mailer onion <command> --help` for a single command.
+	Run `aether-identity onion --help` to list these commands in your terminal, or
+	`aether-identity onion <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer onion create`
+### `aether-identity onion create`
 
 Calls `POST /api/trpc/onion.create`.
 
 ```bash
-aether-mailer onion create --name <value> --composeId <value> --serviceName <value> --targetPort <value> [options]
+aether-identity onion create --name <value> --composeId <value> --serviceName <value> --targetPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -33,12 +33,12 @@ aether-mailer onion create --name <value> --composeId <value> --serviceName <val
 | `--virtualPort <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion delete`
+### `aether-identity onion delete`
 
 Calls `POST /api/trpc/onion.delete`.
 
 ```bash
-aether-mailer onion delete --onionServiceId <value> [options]
+aether-identity onion delete --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -48,12 +48,12 @@ aether-mailer onion delete --onionServiceId <value> [options]
 | `--no-deleteIdentity` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion list`
+### `aether-identity onion list`
 
 Calls `GET /api/trpc/onion.list`.
 
 ```bash
-aether-mailer onion list --composeId <value> [options]
+aether-identity onion list --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -61,12 +61,12 @@ aether-mailer onion list --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion one`
+### `aether-identity onion one`
 
 Calls `GET /api/trpc/onion.one`.
 
 ```bash
-aether-mailer onion one --onionServiceId <value> [options]
+aether-identity onion one --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -74,12 +74,12 @@ aether-mailer onion one --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion restart`
+### `aether-identity onion restart`
 
 Calls `POST /api/trpc/onion.restart`.
 
 ```bash
-aether-mailer onion restart --onionServiceId <value> [options]
+aether-identity onion restart --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -87,12 +87,12 @@ aether-mailer onion restart --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion start`
+### `aether-identity onion start`
 
 Calls `POST /api/trpc/onion.start`.
 
 ```bash
-aether-mailer onion start --onionServiceId <value> [options]
+aether-identity onion start --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -100,12 +100,12 @@ aether-mailer onion start --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion status`
+### `aether-identity onion status`
 
 Calls `GET /api/trpc/onion.status`.
 
 ```bash
-aether-mailer onion status --onionServiceId <value> [options]
+aether-identity onion status --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -113,12 +113,12 @@ aether-mailer onion status --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion stop`
+### `aether-identity onion stop`
 
 Calls `POST /api/trpc/onion.stop`.
 
 ```bash
-aether-mailer onion stop --onionServiceId <value> [options]
+aether-identity onion stop --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -126,12 +126,12 @@ aether-mailer onion stop --onionServiceId <value> [options]
 | `--onionServiceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer onion update`
+### `aether-identity onion update`
 
 Calls `POST /api/trpc/onion.update`.
 
 ```bash
-aether-mailer onion update --onionServiceId <value> [options]
+aether-identity onion update --onionServiceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

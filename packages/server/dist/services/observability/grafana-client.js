@@ -79,7 +79,7 @@ export const createGrafanaClient = (options) => {
                 isDefault: entry.isDefault ?? false,
             }));
         },
-        listDashboards: async (query = "aether-mailer") => {
+        listDashboards: async (query = "aether-identity") => {
             const params = new URLSearchParams({ type: "dash-db", query });
             const body = await request(`/api/search?${params.toString()}`);
             return (Array.isArray(body) ? body : []).map((entry) => ({
@@ -116,7 +116,7 @@ export const createGrafanaClient = (options) => {
         },
         /** Deep link to Grafana Explore for a PromQL expression. */
         exploreUrl: (expr) => `${baseUrl}/explore?left=${encodeURIComponent(JSON.stringify({
-            datasource: "Aether Mailer Prometheus",
+            datasource: "Aether Identity Prometheus",
             queries: [{ expr }],
         }))}`,
     };

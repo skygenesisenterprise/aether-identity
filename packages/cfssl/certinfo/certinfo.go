@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
 )
 
 // Certificate represents a JSON description of an X.509 certificate.

@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "ip": {
@@ -85,10 +85,10 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Networks Write",
-          "AetherMailer One Networks Read",
-          "AetherMailer Tunnel Write",
-          "AetherMailer Tunnel Read"
+          "AetherIdentity One Networks Write",
+          "AetherIdentity One Networks Read",
+          "AetherIdentity Tunnel Write",
+          "AetherIdentity Tunnel Read"
         ]
       },
       responses: {

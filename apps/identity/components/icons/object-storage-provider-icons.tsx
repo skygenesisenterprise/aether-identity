@@ -68,8 +68,8 @@ export const AwsIcon = ({ className }: Props) => (
 	</svg>
 );
 
-export const AetherMailerR2Icon = ({ className }: Props) => (
-	<BrandIcon data={objectStorageBrandIcons.aether-mailer} className={className} />
+export const AetherIdentityR2Icon = ({ className }: Props) => (
+	<BrandIcon data={objectStorageBrandIcons.aether-identity} className={className} />
 );
 
 export const ScalewayIcon = ({ className }: Props) => (
@@ -162,12 +162,12 @@ export const S3CompatibleIcon = ({ className }: Props) => (
 );
 
 /**
- * First-party AetherMailer Internal Storage. Uses the AetherMailer brand mark published
- * in `public/aether-mailer.png`.
+ * First-party AetherIdentity Internal Storage. Uses the AetherIdentity brand mark published
+ * in `public/aether-identity.png`.
  */
-export const AetherMailerInternalIcon = ({ className }: Props) => (
+export const AetherIdentityInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/aether-mailer.png"
+		src="/aether-identity.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}
@@ -178,7 +178,7 @@ export const AetherMailerInternalIcon = ({ className }: Props) => (
 
 export const objectStorageProviderIcons = {
 	aws: AwsIcon,
-	"aether-mailer-r2": AetherMailerR2Icon,
+	"aether-identity-r2": AetherIdentityR2Icon,
 	scaleway: ScalewayIcon,
 	wasabi: WasabiIcon,
 	digitalocean: DigitalOceanIcon,
@@ -193,7 +193,7 @@ export const objectStorageProviderIcons = {
 	seaweedfs: SeaweedfsIcon,
 	garage: GarageIcon,
 	"s3-compatible": S3CompatibleIcon,
-	"aether-mailer-internal": AetherMailerInternalIcon,
+	"aether-identity-internal": AetherIdentityInternalIcon,
 } as const;
 
 export type ObjectStorageProviderIconKey =

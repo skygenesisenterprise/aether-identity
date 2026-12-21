@@ -14,7 +14,7 @@ export declare const createMariadb: (input: z.infer<typeof apiCreateMariaDB>) =>
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -123,7 +123,7 @@ export declare const findMariadbById: (mariadbId: string) => Promise<{
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -192,7 +192,7 @@ export declare const findMariadbById: (mariadbId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -261,7 +261,7 @@ export declare const updateMariadbById: (mariadbId: string, mariadbData: Partial
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 } | undefined>;
 export declare const removeMariadbById: (mariadbId: string) => Promise<{
     appName: string;
@@ -276,7 +276,7 @@ export declare const removeMariadbById: (mariadbId: string) => Promise<{
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -335,7 +335,7 @@ export declare const findMariadbByBackupId: (backupId: string) => Promise<{
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 }>;
 export declare const deployMariadb: (mariadbId: string, onData?: (data: any) => void) => Promise<{
     appName: string;
@@ -422,7 +422,7 @@ export declare const deployMariadb: (mariadbId: string, onData?: (data: any) => 
     databaseRootPassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -491,7 +491,7 @@ export declare const deployMariadb: (mariadbId: string, onData?: (data: any) => 
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

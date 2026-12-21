@@ -1,17 +1,17 @@
 import * as fsp from "node:fs/promises";
 import * as path from "node:path";
-import { generateTypes, loadAndParseConfig } from "@aether-mailer/config";
+import { generateTypes, loadAndParseConfig } from "@aether-identity/config";
 import {
 	generateRuntimeTypes,
 	RUNTIME_TYPES_MARKER,
-} from "@aether-mailer/runtime-types";
+} from "@aether-identity/runtime-types";
 import {
-	AETHER_MAILER_CONFIG_FILENAME,
+	AETHER_IDENTITY_CONFIG_FILENAME,
 	formatConfigIssues,
 } from "#lib/project-settings.js";
 
 export const TYPES_OUTPUT_PATH = path.join(
-	".aether-mailer",
+	".aether-identity",
 	"types",
 	"index.d.ts"
 );
@@ -31,7 +31,7 @@ function importPath(fromDirectory: string, target: string): string {
 }
 
 /**
- * Writes `.aether-mailer/types/index.d.ts` next to `configPath` and returns its
+ * Writes `.aether-identity/types/index.d.ts` next to `configPath` and returns its
  * absolute path. Shared by `cf workers types` and the `cf init` scaffold.
  */
 export async function generateWorkerTypes(
@@ -44,14 +44,14 @@ export async function generateWorkerTypes(
 	});
 	if (!loaded.result.success) {
 		throw new Error(
-			`Invalid ${AETHER_MAILER_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
+			`Invalid ${AETHER_IDENTITY_CONFIG_FILENAME}:\n${formatConfigIssues(loaded.result.error.issues)}`
 		);
 	}
 
 	const worker = loaded.result.data.worker;
 	if (worker === undefined) {
 		throw new Error(
-			`${AETHER_MAILER_CONFIG_FILENAME} must define a Worker to generate types.`
+			`${AETHER_IDENTITY_CONFIG_FILENAME} must define a Worker to generate types.`
 		);
 	}
 

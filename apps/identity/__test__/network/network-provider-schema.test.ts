@@ -1,7 +1,7 @@
 import {
 	apiCreateNetworkProvider,
 	apiUpdateNetworkProvider,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const wireguardConfig = {

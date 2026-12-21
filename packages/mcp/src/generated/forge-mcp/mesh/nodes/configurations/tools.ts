@@ -82,10 +82,10 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/warp_connector/${"tunnel_id"}/configurations`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connectors Read",
-          "AetherMailer One Connector: WARP Write",
-          "AetherMailer One Connector: WARP Read"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connectors Read",
+          "AetherIdentity One Connector: WARP Write",
+          "AetherIdentity One Connector: WARP Read"
         ]
       },
       responses: {
@@ -178,8 +178,8 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: WARP Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: WARP Write"
         ]
       },
       responses: {

@@ -15,7 +15,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 ips list\n\nGet IPs used on the AetherMailer/JD Cloud network, see https://github.com/skygenesisenterprise/aether-mailer for AetherMailer IPs or https://github.com/skygenesisenterprise/aether-mailer for JD Cloud IPs."
+			"$0 ips list\n\nGet IPs used on the AetherIdentity/JD Cloud network, see https://github.com/skygenesisenterprise/aether-identity for AetherIdentity IPs or https://github.com/skygenesisenterprise/aether-identity for JD Cloud IPs."
 		)
 		.option("networks", {
 			type: "string",
@@ -33,7 +33,7 @@ type Args = InferArgs<typeof builder>;
 
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "list",
-	describe: "AetherMailer/JD Cloud IP Details",
+	describe: "AetherIdentity/JD Cloud IP Details",
 	builder,
 	handler: async (argv): Promise<void> =>
 		runWithTelemetry(
@@ -52,7 +52,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf ips list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

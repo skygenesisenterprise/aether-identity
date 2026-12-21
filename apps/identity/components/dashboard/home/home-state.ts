@@ -89,7 +89,7 @@ export const HOME_TONES: Record<
 	},
 };
 
-/** Tone of a service status as recorded by Aether Mailer. */
+/** Tone of a service status as recorded by Aether Identity. */
 export const serviceStatusTone = (status: string | null): HomeTone => {
 	if (status === "done") return "healthy";
 	if (status === "running") return "warning";
@@ -97,7 +97,7 @@ export const serviceStatusTone = (status: string | null): HomeTone => {
 	return "neutral";
 };
 
-/** Label of a service status as recorded by Aether Mailer. */
+/** Label of a service status as recorded by Aether Identity. */
 export const serviceStatusLabel = (status: string | null): string => {
 	if (status === "done") return "Healthy";
 	if (status === "running") return "Deploying";

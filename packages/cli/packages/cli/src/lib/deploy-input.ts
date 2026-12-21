@@ -5,15 +5,15 @@ import type { SharedUploadArgs } from "../commands/deploy/shared.js";
 import type {
 	BuildOutputWorker,
 	ResolvedOutputWorkerConfig,
-} from "@aether-mailer/build-output-utils";
-import type { ModuleType } from "@aether-mailer/config";
+} from "@aether-identity/build-output-utils";
+import type { ModuleType } from "@aether-identity/config";
 import type {
 	ContainerDeployConfig,
 	DeployProps,
 	TriggerProps,
 	VersionsUploadProps,
 	WorkerBuildResult,
-} from "@aether-mailer/deploy-helpers";
+} from "@aether-identity/deploy-helpers";
 import type {
 	CfModule,
 	CfModuleType,
@@ -22,7 +22,7 @@ import type {
 	Entry,
 	Route,
 	ValidatedAssetsOptions,
-} from "@aether-mailer/workers-utils";
+} from "@aether-identity/workers-utils";
 
 type DeployUploadArgs = SharedUploadArgs & {
 	provision?: boolean;

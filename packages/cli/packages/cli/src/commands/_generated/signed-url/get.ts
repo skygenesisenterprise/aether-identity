@@ -42,7 +42,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf signed-url get",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						bodyKind: "none",
 					});

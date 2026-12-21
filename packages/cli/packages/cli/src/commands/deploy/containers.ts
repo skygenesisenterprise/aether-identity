@@ -2,21 +2,21 @@ import {
 	InstanceType,
 	SchedulingPolicy,
 	resolveImageName,
-} from "@aether-mailer/containers-shared";
-import { isLiveDurableObjectExport } from "@aether-mailer/workers-utils";
+} from "@aether-identity/containers-shared";
+import { isLiveDurableObjectExport } from "@aether-identity/workers-utils";
 import { BuildOutputConfigError } from "../../lib/build-output-error.js";
-import type { BuildOutputContainers } from "@aether-mailer/build-output-utils";
-import type { ParsedOutputContainerConfig } from "@aether-mailer/config";
+import type { BuildOutputContainers } from "@aether-identity/build-output-utils";
+import type { ParsedOutputContainerConfig } from "@aether-identity/config";
 import type {
 	BuiltContainerImage,
 	ContainerNormalizedConfig,
 	InstanceTypeOrLimits,
 	SharedContainerConfig,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import type {
 	BuiltDurableObjectContainerImage,
 	ContainerDeployConfig,
-} from "@aether-mailer/deploy-helpers";
+} from "@aether-identity/deploy-helpers";
 import type {
 	Config,
 	ContainerApp,
@@ -24,7 +24,7 @@ import type {
 	DurableObjectExport,
 	Exports,
 	Observability,
-} from "@aether-mailer/workers-utils";
+} from "@aether-identity/workers-utils";
 
 type OutputImage = { reference: string } | { localReference: string };
 

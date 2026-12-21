@@ -30,7 +30,7 @@ const internalRequirements = (scope) => ({
 });
 /**
  * Number of trailing labels kept as the internal DNS zone, mirroring how
- * registrable domains work: `gitlab.aether-mailer.lan` belongs to `aether-mailer.lan`.
+ * registrable domains work: `gitlab.aether-identity.lan` belongs to `aether-identity.lan`.
  */
 const INTERNAL_ZONE_LABEL_COUNT = 2;
 export const deriveInternalDnsZone = (host) => {

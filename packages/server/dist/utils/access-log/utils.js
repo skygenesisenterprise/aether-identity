@@ -13,7 +13,7 @@ export function processLogs(logString, dateRange) {
         .map((entry) => {
         try {
             const log = JSON.parse(entry);
-            if (log.ServiceName === "aether-mailer-service-app@file") {
+            if (log.ServiceName === "aether-identity-service-app@file") {
                 return null;
             }
             const date = new Date(log.StartUTC);
@@ -65,8 +65,8 @@ export function parseRawConfig(rawConfig, page, sort, search, status, dateRange)
         })
             .compact()
             .value();
-        // Filter out Aether Mailer dashboard requests
-        parsedLogs = parsedLogs.filter((log) => log.ServiceName !== "aether-mailer-service-app@file");
+        // Filter out Aether Identity dashboard requests
+        parsedLogs = parsedLogs.filter((log) => log.ServiceName !== "aether-identity-service-app@file");
         // Apply date range filter if provided
         if (dateRange?.start || dateRange?.end) {
             parsedLogs = parsedLogs.filter((log) => {

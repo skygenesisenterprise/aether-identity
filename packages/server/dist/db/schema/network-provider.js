@@ -10,7 +10,7 @@ import { server } from "./server.js";
  * A network provider is the connectivity layer behind one or more networks.
  * Docker's own networking is a provider, WireGuard/Tailscale/OpenVPN are
  * providers, and organizations with their own connectivity platform can plug
- * in through the `custom` adapter. The rest of Aether Mailer only needs a provider
+ * in through the `custom` adapter. The rest of Aether Identity only needs a provider
  * id and a network id, never the vendor specifics.
  *
  * Secrets are never stored inline: configs carry *references* to entries in the
@@ -42,7 +42,7 @@ export const dockerNetworkConfigSchema = z.object({
     // Driver new networks default to when none is chosen explicitly.
     defaultDriver: z.enum(["bridge", "overlay"]).default("bridge"),
     // Registered server whose daemon owns these networks. Omit for the local
-    // Aether Mailer server.
+    // Aether Identity server.
     serverId: z.string().trim().optional(),
 });
 // ---------------------------------------------------------------------------
@@ -123,7 +123,7 @@ export const networkProvider = pgTable("network_provider", {
     uniqueIndex("network_provider_org_name_idx").on(table.organizationId, table.name),
 ]);
 /**
- * A peer is one endpoint inside a VPN network — typically a registered Aether Mailer
+ * A peer is one endpoint inside a VPN network — typically a registered Aether Identity
  * server. Docker networks have no peers, so the table stays empty for them.
  */
 export const networkPeer = pgTable("network_peer", {

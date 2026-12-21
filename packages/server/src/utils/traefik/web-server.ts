@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import type { webServerSettings } from "@aether-mailer/server/db/schema/web-server-settings";
+import { paths } from "@aether-identity/server/constants";
+import type { webServerSettings } from "@aether-identity/server/db/schema/web-server-settings";
 
 import { hostRule, routerTls } from "../tls/strategy";
 import { applyTraefikConfig, loadOrCreateConfig } from "./application";
@@ -13,10 +13,10 @@ export const updateServerTraefik = async (
 	settings: typeof webServerSettings.$inferSelect | null,
 	newHost: string | null,
 ) => {
-	await withTraefikLock({ resource: "file:aether-mailer" }, async () => {
+	await withTraefikLock({ resource: "file:aether-identity" }, async () => {
 		if (!newHost) return;
 		const config = dashboardConfig(settings, newHost);
-		await applyTraefikConfig(config, "aether-mailer", { requireRuntime: true });
+		await applyTraefikConfig(config, "aether-identity", { requireRuntime: true });
 	});
 };
 
@@ -25,7 +25,7 @@ export const dashboardConfig = (
 	newHost: string,
 ) => {
 	const { https } = settings || {};
-	const appName = "aether-mailer";
+	const appName = "aether-identity";
 	const config: FileConfig = loadOrCreateConfig(appName);
 
 	config.http = config.http || { routers: {}, services: {} };
@@ -33,9 +33,9 @@ export const dashboardConfig = (
 	config.http.services = config.http.services || {};
 
 	const routers = config.http.routers;
-	const service = "aether-mailer-service-app";
+	const service = "aether-identity-service-app";
 	const rule = hostRule(newHost);
-	const http = routers["aether-mailer-router-app"];
+	const http = routers["aether-identity-router-app"];
 	const redirect = (name: string) => /^redirect-to-https(@file)?$/.test(name);
 	const middlewares = (http?.middlewares ?? []).filter(
 		(name, index, list) =>
@@ -43,27 +43,27 @@ export const dashboardConfig = (
 	);
 	if (https && !middlewares.some(redirect))
 		middlewares.push("redirect-to-https");
-	routers["aether-mailer-router-app"] = {
+	routers["aether-identity-router-app"] = {
 		...http,
 		service,
 		rule,
 		middlewares,
 		entryPoints: ["web"],
 	};
-	delete routers["aether-mailer-router-app"].tls;
-	// Compose aliases the client as aether-mailer; Swarm uses the service name.
+	delete routers["aether-identity-router-app"].tls;
+	// Compose aliases the client as aether-identity; Swarm uses the service name.
 	config.http.services[service] ??= {
 		loadBalancer: {
-			servers: [{ url: "http://aether-mailer:3000" }],
+			servers: [{ url: "http://aether-identity:3000" }],
 			passHostHeader: true,
 		},
 	};
 
 	if (https) {
-		const secure = routers["aether-mailer-router-app-secure"];
+		const secure = routers["aether-identity-router-app-secure"];
 		const tls = { ...secure?.tls };
 		delete tls.certResolver;
-		routers["aether-mailer-router-app-secure"] = {
+		routers["aether-identity-router-app-secure"] = {
 			...secure,
 			rule,
 			service,
@@ -71,7 +71,7 @@ export const dashboardConfig = (
 			tls: { ...tls, ...routerTls({ ...settings, host: newHost }) },
 		};
 	} else {
-		delete routers["aether-mailer-router-app-secure"];
+		delete routers["aether-identity-router-app-secure"];
 	}
 	return config;
 };

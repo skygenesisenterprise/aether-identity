@@ -95,7 +95,7 @@ const formSchema = z
 			"application",
 			"compose",
 			"server",
-			"aether-mailer-server",
+			"aether-identity-server",
 		]),
 		script: z.string(),
 		timezone: z.string().optional(),
@@ -110,7 +110,7 @@ const formSchema = z
 		}
 
 		if (
-			(data.scheduleType === "aether-mailer-server" ||
+			(data.scheduleType === "aether-identity-server" ||
 				data.scheduleType === "server") &&
 			!data.script
 		) {
@@ -137,7 +137,7 @@ const formSchema = z
 interface Props {
 	id?: string;
 	scheduleId?: string;
-	scheduleType?: "application" | "compose" | "server" | "aether-mailer-server";
+	scheduleType?: "application" | "compose" | "server" | "aether-identity-server";
 }
 
 export const ScheduleFormField = <TFieldValues extends FieldValues>({
@@ -306,7 +306,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 			...(scheduleType === "server" && {
 				serverId: id || "",
 			}),
-			...(scheduleType === "aether-mailer-server" && {
+			...(scheduleType === "aether-identity-server" && {
 				userId: id || "",
 			}),
 		})
@@ -347,7 +347,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 			</DialogTrigger>
 			<DialogContent
 				className={cn(
-					scheduleTypeForm === "aether-mailer-server" || scheduleTypeForm === "server"
+					scheduleTypeForm === "aether-identity-server" || scheduleTypeForm === "server"
 						? "sm:max-w-2xl"
 						: "sm:max-w-lg",
 				)}
@@ -649,7 +649,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 							</>
 						)}
 
-						{(scheduleTypeForm === "aether-mailer-server" ||
+						{(scheduleTypeForm === "aether-identity-server" ||
 							scheduleTypeForm === "server") && (
 							<FormField
 								control={form.control}

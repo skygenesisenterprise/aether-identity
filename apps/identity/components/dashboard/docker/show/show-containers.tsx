@@ -692,7 +692,7 @@ function ContainerDetails({
 								</DetailSection>
 							)}
 							{(composeProject || composeService) && (
-								<DetailSection title="Aether Mailer / Compose relationship">
+								<DetailSection title="Aether Identity / Compose relationship">
 									<DetailValue label="Project / stack" value={composeProject} />
 									<DetailValue label="Service" value={composeService} />
 								</DetailSection>

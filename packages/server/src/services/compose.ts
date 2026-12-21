@@ -1,44 +1,44 @@
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
+import { paths } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateCompose,
 	buildAppName,
 	cleanAppName,
 	compose,
-} from "@aether-mailer/server/db/schema";
-import { getBuildComposeCommand } from "@aether-mailer/server/utils/builders/compose";
-import { randomizeSpecificationFile } from "@aether-mailer/server/utils/docker/compose";
+} from "@aether-identity/server/db/schema";
+import { getBuildComposeCommand } from "@aether-identity/server/utils/builders/compose";
+import { randomizeSpecificationFile } from "@aether-identity/server/utils/docker/compose";
 import {
 	cloneCompose,
 	loadDockerCompose,
 	loadDockerComposeRemote,
-} from "@aether-mailer/server/utils/docker/domain";
-import type { ComposeSpecification } from "@aether-mailer/server/utils/docker/types";
-import { sendBuildErrorNotifications } from "@aether-mailer/server/utils/notifications/build-error";
-import { sendBuildSuccessNotifications } from "@aether-mailer/server/utils/notifications/build-success";
+} from "@aether-identity/server/utils/docker/domain";
+import type { ComposeSpecification } from "@aether-identity/server/utils/docker/types";
+import { sendBuildErrorNotifications } from "@aether-identity/server/utils/notifications/build-error";
+import { sendBuildSuccessNotifications } from "@aether-identity/server/utils/notifications/build-success";
 import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
-import { cloneBitbucketRepository } from "@aether-mailer/server/utils/providers/bitbucket";
+} from "@aether-identity/server/utils/process/execAsync";
+import { cloneBitbucketRepository } from "@aether-identity/server/utils/providers/bitbucket";
 import {
 	cloneGitRepository,
 	getGitCommitInfo,
-} from "@aether-mailer/server/utils/providers/git";
-import { cloneGiteaRepository } from "@aether-mailer/server/utils/providers/gitea";
-import { cloneGithubRepository } from "@aether-mailer/server/utils/providers/github";
-import { cloneGitlabRepository } from "@aether-mailer/server/utils/providers/gitlab";
-import { getCreateComposeFileCommand } from "@aether-mailer/server/utils/providers/raw";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
+} from "@aether-identity/server/utils/providers/git";
+import { cloneGiteaRepository } from "@aether-identity/server/utils/providers/gitea";
+import { cloneGithubRepository } from "@aether-identity/server/utils/providers/github";
+import { cloneGitlabRepository } from "@aether-identity/server/utils/providers/gitlab";
+import { getCreateComposeFileCommand } from "@aether-identity/server/utils/providers/raw";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { parse } from "yaml";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
-import { getAetherMailerUrl } from "./admin";
+import { getAetherIdentityUrl } from "./admin";
 import {
 	createDeploymentCompose,
 	updateDeployment,
@@ -256,7 +256,7 @@ export const deployCompose = async ({
 }) => {
 	const compose = await findComposeById(composeId);
 
-	const buildLink = `${await getAetherMailerUrl()}/dashboard/project/${
+	const buildLink = `${await getAetherIdentityUrl()}/dashboard/project/${
 		compose.environment.projectId
 	}/environment/${compose.environmentId}/services/compose/${compose.composeId}?tab=deployments`;
 	const deployment = await createDeploymentCompose({
@@ -491,7 +491,7 @@ export const removeCompose = async (
 
 		if (compose.composeType === "stack") {
 			const command = `
-			docker network disconnect ${compose.appName} aether-mailer-traefik;
+			docker network disconnect ${compose.appName} aether-identity-traefik;
 			docker stack rm ${compose.appName};
 			rm -rf ${projectPath}`;
 
@@ -502,7 +502,7 @@ export const removeCompose = async (
 			}
 		} else {
 			const command = `
-			docker network disconnect ${compose.appName} aether-mailer-traefik;
+			docker network disconnect ${compose.appName} aether-identity-traefik;
 			env -i PATH="$PATH" docker compose -p ${compose.appName} down ${
 				deleteVolumes ? "--volumes" : ""
 			};

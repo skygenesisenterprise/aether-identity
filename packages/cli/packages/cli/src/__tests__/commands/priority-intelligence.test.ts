@@ -1,4 +1,4 @@
-import { runInTempDir, seed } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir, seed } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -15,9 +15,9 @@ describe.each(["create", "update"])("cf priority-intelligence %s", (method) => {
 	runInTempDir();
 	setupMsw();
 	const env = {
-		AETHER_MAILER_API_TOKEN: "test-token",
-		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_IDENTITY_API_TOKEN: "test-token",
+		AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+		AETHER_IDENTITY_ACCOUNT_ID: "test-account",
 	};
 	const args = [
 		"cloudforce-one",

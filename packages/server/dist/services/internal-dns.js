@@ -21,7 +21,7 @@ const resolveServerIp = async (serverId) => {
     return settings?.serverIp ?? null;
 };
 export const findInternalDnsProvider = async (organizationId) => db.query.dnsProvider.findFirst({
-    where: and(eq(dnsProvider.organizationId, organizationId), eq(dnsProvider.providerType, "aether-mailer-internal")),
+    where: and(eq(dnsProvider.organizationId, organizationId), eq(dnsProvider.providerType, "aether-identity-internal")),
 });
 export const ensureInternalDnsZone = async (provider, name) => {
     const existing = await db.query.dnsZone.findFirst({
@@ -46,8 +46,8 @@ export const ensureInternalDnsZone = async (provider, name) => {
     return created.dnsZoneId;
 };
 /**
- * Registers a LAN/internal domain in the organization's Aether Mailer Internal DNS
- * provider so `gitlab.aether-mailer.lan` or `gitlab.aether-mailer.local` resolves without
+ * Registers a LAN/internal domain in the organization's Aether Identity Internal DNS
+ * provider so `gitlab.aether-identity.lan` or `gitlab.aether-identity.local` resolves without
  * any external DNS. Public and localhost domains are ignored. The provider is
  * never created implicitly: when none exists the caller receives `no-provider`
  * and can point the user at the DNS settings page.
@@ -61,7 +61,7 @@ export const syncDomainToInternalDns = async ({ host, serverId, organizationId, 
     if (!provider) {
         return {
             status: "no-provider",
-            message: "No Aether Mailer Internal DNS provider is configured",
+            message: "No Aether Identity Internal DNS provider is configured",
         };
     }
     const ip = await resolveServerIp(serverId);

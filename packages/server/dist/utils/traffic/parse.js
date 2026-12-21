@@ -1,5 +1,5 @@
-/** The Traefik service name of Aether Mailer's own dashboard, when observed locally. */
-export const AETHER_MAILER_SERVICE_NAME = "aether-mailer-service-app@file";
+/** The Traefik service name of Aether Identity's own dashboard, when observed locally. */
+export const AETHER_IDENTITY_SERVICE_NAME = "aether-identity-service-app@file";
 const MAX_ROUTE_LENGTH = 240;
 const MAX_ROUTE_SEGMENTS = 8;
 const UUID_SEGMENT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -241,7 +241,7 @@ export const parseTraefikAccessLog = (raw, options = {}) => {
  * Resolve a request host to the property that owns it.
  *
  * Exact domain first, then the longest matching parent domain when sub-domains
- * are allowed, so `docs.aether-mailer.com` wins over a declared `aether-mailer.com` when
+ * are allowed, so `docs.aether-identity.com` wins over a declared `aether-identity.com` when
  * both are watched separately.
  */
 export const resolvePropertyId = (host, properties) => {

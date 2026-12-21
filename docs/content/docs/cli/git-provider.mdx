@@ -1,51 +1,51 @@
 ---
 title: "Git providers"
-description: "List, share and remove every Git provider connected to an organization. Generated from the `aether-mailer` command surface."
+description: "List, share and remove every Git provider connected to an organization. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 List, share and remove every Git provider connected to an organization.
 
-`aether-mailer git-provider` exposes **4 commands**. They map one-to-one onto the `git-provider.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity git-provider` exposes **4 commands**. They map one-to-one onto the `git-provider.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer git-provider --help` to list these commands in your terminal, or
-	`aether-mailer git-provider <command> --help` for a single command.
+	Run `aether-identity git-provider --help` to list these commands in your terminal, or
+	`aether-identity git-provider <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer git-provider all-for-permissions`
+### `aether-identity git-provider all-for-permissions`
 
 Calls `GET /api/trpc/gitProvider.allForPermissions`.
 
 ```bash
-aether-mailer git-provider all-for-permissions [options]
+aether-identity git-provider all-for-permissions [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer git-provider get-all`
+### `aether-identity git-provider get-all`
 
 Calls `GET /api/trpc/gitProvider.getAll`.
 
 ```bash
-aether-mailer git-provider get-all [options]
+aether-identity git-provider get-all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer git-provider remove`
+### `aether-identity git-provider remove`
 
 Calls `POST /api/trpc/gitProvider.remove`.
 
 ```bash
-aether-mailer git-provider remove --gitProviderId <value> [options]
+aether-identity git-provider remove --gitProviderId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -53,12 +53,12 @@ aether-mailer git-provider remove --gitProviderId <value> [options]
 | `--gitProviderId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer git-provider toggle-share`
+### `aether-identity git-provider toggle-share`
 
 Calls `POST /api/trpc/gitProvider.toggleShare`.
 
 ```bash
-aether-mailer git-provider toggle-share --gitProviderId <value> --sharedWithOrganization [options]
+aether-identity git-provider toggle-share --gitProviderId <value> --sharedWithOrganization [options]
 ```
 
 | Option | Type | Required | Allowed values |

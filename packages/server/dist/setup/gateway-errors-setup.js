@@ -3,10 +3,10 @@ import os from "node:os";
 import path from "node:path";
 import { getGatewayErrorPageConfig } from "../gateway-errors/config.js";
 import { getRemoteDocker } from "../utils/servers/remote-docker.js";
-export const GATEWAY_ERRORS_RESOURCE_NAME = "aether-mailer-gateway-errors";
+export const GATEWAY_ERRORS_RESOURCE_NAME = "aether-identity-gateway-errors";
 export const GATEWAY_ERRORS_INTERNAL_PORT = 8080;
-export const GATEWAY_ERRORS_NETWORK = "aether-mailer-network";
-const DEFAULT_IMAGE = "ghcr.io/skygenesisenterprise/aether-mailer:latest";
+export const GATEWAY_ERRORS_NETWORK = "aether-identity-network";
+const DEFAULT_IMAGE = "ghcr.io/skygenesisenterprise/aether-identity:latest";
 const DEFAULT_VERSION_TAG = "latest";
 const arraysEqual = (left, right) => left.length === right.length &&
     left.every((value, index) => value === right[index]);
@@ -33,18 +33,18 @@ const resolveRunningImage = async (docker, serverId) => {
     }
 };
 export const getGatewayErrorsImage = async (docker, serverId, env) => {
-    const explicit = env.AETHER_MAILER_GATEWAY_ERRORS_IMAGE?.trim();
+    const explicit = env.AETHER_IDENTITY_GATEWAY_ERRORS_IMAGE?.trim();
     if (explicit)
         return explicit;
     const runningImage = await resolveRunningImage(docker, serverId);
     if (runningImage)
         return runningImage;
-    const configuredImage = env.AETHER_MAILER_IMAGE?.trim();
+    const configuredImage = env.AETHER_IDENTITY_IMAGE?.trim();
     if (configuredImage) {
         if (hasImageTag(configuredImage))
             return configuredImage;
-        const version = env.AETHER_MAILER_VERSION?.trim() ||
-            env.AETHER_MAILER_VERSION_TAG?.trim() ||
+        const version = env.AETHER_IDENTITY_VERSION?.trim() ||
+            env.AETHER_IDENTITY_VERSION_TAG?.trim() ||
             DEFAULT_VERSION_TAG;
         return `${configuredImage}:${version}`;
     }
@@ -53,25 +53,25 @@ export const getGatewayErrorsImage = async (docker, serverId, env) => {
 export const buildGatewayErrorsEnv = (env = process.env) => {
     const config = getGatewayErrorPageConfig(env);
     const values = {
-        AETHER_MAILER_GATEWAY_BRAND_NAME: config.brandName,
-        AETHER_MAILER_GATEWAY_LOCALE: config.locale,
-        AETHER_MAILER_GATEWAY_PORT: String(GATEWAY_ERRORS_INTERNAL_PORT),
+        AETHER_IDENTITY_GATEWAY_BRAND_NAME: config.brandName,
+        AETHER_IDENTITY_GATEWAY_LOCALE: config.locale,
+        AETHER_IDENTITY_GATEWAY_PORT: String(GATEWAY_ERRORS_INTERNAL_PORT),
         IS_CLOUD: config.isCloud ? "true" : "false",
     };
     if (config.docsUrl)
-        values.AETHER_MAILER_GATEWAY_DOCS_URL = config.docsUrl;
+        values.AETHER_IDENTITY_GATEWAY_DOCS_URL = config.docsUrl;
     if (config.statusUrl)
-        values.AETHER_MAILER_GATEWAY_STATUS_URL = config.statusUrl;
+        values.AETHER_IDENTITY_GATEWAY_STATUS_URL = config.statusUrl;
     if (config.supportUrl) {
-        values.AETHER_MAILER_GATEWAY_SUPPORT_URL = config.supportUrl;
+        values.AETHER_IDENTITY_GATEWAY_SUPPORT_URL = config.supportUrl;
     }
     return Object.entries(values).map(([key, value]) => `${key}=${value}`);
 };
 const readGatewayErrorsScript = () => {
     const candidates = [
-        process.env.AETHER_MAILER_GATEWAY_ERRORS_SCRIPT_PATH,
+        process.env.AETHER_IDENTITY_GATEWAY_ERRORS_SCRIPT_PATH,
         path.join(process.cwd(), "dist/gateway-errors-server.cjs"),
-        path.join(process.cwd(), "apps/aether-mailer/dist/gateway-errors-server.cjs"),
+        path.join(process.cwd(), "apps/identity/dist/gateway-errors-server.cjs"),
     ].filter((candidate) => Boolean(candidate));
     for (const candidate of candidates) {
         try {
@@ -83,12 +83,12 @@ const readGatewayErrorsScript = () => {
     return null;
 };
 const resolveGatewayErrorsCommand = (env) => {
-    const customCommand = env.AETHER_MAILER_GATEWAY_ERRORS_COMMAND?.trim();
+    const customCommand = env.AETHER_IDENTITY_GATEWAY_ERRORS_COMMAND?.trim();
     if (customCommand) {
         return {
             entrypoint: ["/bin/sh", "-lc"],
             args: [customCommand],
-            workingDir: env.AETHER_MAILER_GATEWAY_ERRORS_WORKDIR?.trim() || undefined,
+            workingDir: env.AETHER_IDENTITY_GATEWAY_ERRORS_WORKDIR?.trim() || undefined,
         };
     }
     const script = readGatewayErrorsScript();
@@ -101,7 +101,7 @@ const resolveGatewayErrorsCommand = (env) => {
 };
 const detectTraefikMode = async (docker) => {
     try {
-        await docker.getService("aether-mailer-traefik").inspect();
+        await docker.getService("aether-identity-traefik").inspect();
         return "service";
     }
     catch {
@@ -158,7 +158,7 @@ const upsertContainer = async (docker, image, command, env) => {
         Env: env,
         Labels: {
             "traefik.enable": "false",
-            "aether-mailer.gateway-errors": "true",
+            "aether-identity.gateway-errors": "true",
         },
         NetworkingConfig: {
             EndpointsConfig: {
@@ -178,7 +178,7 @@ const upsertService = async (docker, image, command, env) => {
     const settings = {
         Name: GATEWAY_ERRORS_RESOURCE_NAME,
         Labels: {
-            "aether-mailer.gateway-errors": "true",
+            "aether-identity.gateway-errors": "true",
         },
         TaskTemplate: {
             ContainerSpec: {

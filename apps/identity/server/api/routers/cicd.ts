@@ -8,8 +8,8 @@ import {
 	readDeploymentLogs,
 	resolveCicdTarget,
 	toGithubDeploymentStatus,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
 import {
 	apiCicdDeploy,
 	apiCicdDeploymentId,
@@ -23,7 +23,7 @@ import {
 	deployments,
 	environments,
 	projects,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import {
 	assertCicdTarget,
 	buildCicdApiKeyMetadata,
@@ -31,16 +31,16 @@ import {
 	type CicdTokenScope,
 	parseCicdTokenScope,
 	resolveCicdActions,
-} from "@aether-mailer/server/lib/cicd-scope";
-import { findApplicationById } from "@aether-mailer/server/services/application";
-import { findDeploymentById } from "@aether-mailer/server/services/deployment";
+} from "@aether-identity/server/lib/cicd-scope";
+import { findApplicationById } from "@aether-identity/server/services/application";
+import { findDeploymentById } from "@aether-identity/server/services/deployment";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
 	type PermissionCtx,
-} from "@aether-mailer/server/services/permission";
-import { createApiKey } from "@aether-mailer/server/services/user";
+} from "@aether-identity/server/services/permission";
+import { createApiKey } from "@aether-identity/server/services/user";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, inArray, like } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -69,7 +69,7 @@ import { createTRPCRouter, protectedProcedure, withCicdAction } from "../trpc";
  * 3. `assertCicdTarget` → the target is inside the token's project (and inside
  *    its environment/application/repository restrictions when set).
  * 4. `checkServicePermissionAndAccess` → the token's user still has the
- *    underlying AetherMailer permission, so revoking a member's access immediately
+ *    underlying AetherIdentity permission, so revoking a member's access immediately
  *    stops their workflows from deploying.
  */
 
@@ -290,7 +290,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Deploy a commit",
 				description:
-					"Queues a deployment for an exact commit sha and returns the AetherMailer deployment id, which can be polled with the status endpoint.",
+					"Queues a deployment for an exact commit sha and returns the AetherIdentity deployment id, which can be polled with the status endpoint.",
 			},
 		})
 		.mutation(async ({ ctx, input }) => {
@@ -376,7 +376,7 @@ export const cicdRouter = createTRPCRouter({
 					deploymentUrl: target.dashboardUrl,
 					applicationUrl: target.dashboardUrl,
 					environmentUrl: target.environmentUrl,
-					message: "AetherMailer could not start the deployment",
+					message: "AetherIdentity could not start the deployment",
 				};
 			}
 
@@ -442,7 +442,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Get a deployment status",
 				description:
-					"Returns the AetherMailer status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
+					"Returns the AetherIdentity status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
 			},
 		})
 		.query(async ({ ctx, input }) => {
@@ -460,7 +460,7 @@ export const cicdRouter = createTRPCRouter({
 				tags: ["cicd"],
 				summary: "Read deployment logs",
 				description:
-					"Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open AetherMailer.",
+					"Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open AetherIdentity.",
 			},
 		})
 		.query(async ({ ctx, input }) => {
@@ -584,7 +584,7 @@ export const cicdRouter = createTRPCRouter({
 			if (!deploymentId) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "AetherMailer could not start the redeployment",
+					message: "AetherIdentity could not start the redeployment",
 				});
 			}
 

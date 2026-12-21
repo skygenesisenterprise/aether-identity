@@ -368,8 +368,8 @@ export const transferService = async (input, log) => {
             });
         }
     }
-    const sourceName = service.server?.name ?? "Aether Mailer Server";
-    const targetName = targetServer?.name ?? "Aether Mailer Server";
+    const sourceName = service.server?.name ?? "Aether Identity Server";
+    const targetName = targetServer?.name ?? "Aether Identity Server";
     const originalNetworkIds = "networkIds" in service ? service.networkIds : undefined;
     let switched = false;
     let volumes = [];

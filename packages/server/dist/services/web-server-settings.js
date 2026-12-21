@@ -43,7 +43,7 @@ export const updateWebServerSettings = async (updates) => {
 };
 const dashboardFiles = () => {
     const { MAIN_TRAEFIK_PATH, DYNAMIC_TRAEFIK_PATH } = paths();
-    const route = join(DYNAMIC_TRAEFIK_PATH, "aether-mailer.yml");
+    const route = join(DYNAMIC_TRAEFIK_PATH, "aether-identity.yml");
     return { route, good: `${route}.last-good`, journal: join(MAIN_TRAEFIK_PATH, ".dashboard.pending") };
 };
 const read = (file) => existsSync(file) ? readFileSync(file, "utf8") : null;
@@ -84,7 +84,7 @@ async function recoverPending(current) {
                 throw new Error("ROLLBACK_FAILED");
             writeMainConfig(previous.staticConfig);
             const { reloadDockerResource } = await import("./settings.js");
-            await reloadDockerResource("aether-mailer-traefik");
+            await reloadDockerResource("aether-identity-traefik");
         }
     }
     rmSync(files.journal);
@@ -92,7 +92,7 @@ async function recoverPending(current) {
 export async function recoverDashboardAssignment() {
     if (!existsSync(dashboardFiles().journal))
         return;
-    await withTraefikLock({ resource: "file:aether-mailer" }, () => withTraefikLock({ resource: "static:traefik.yml" }, async () => {
+    await withTraefikLock({ resource: "file:aether-identity" }, () => withTraefikLock({ resource: "static:traefik.yml" }, async () => {
         const current = await getWebServerSettings();
         if (!current)
             throw new Error("ROLLBACK_FAILED");
@@ -100,7 +100,7 @@ export async function recoverDashboardAssignment() {
     }));
 }
 export async function assignDashboardDomain(input, organizationId) {
-    return withTraefikLock({ resource: "file:aether-mailer" }, (lock) => withTraefikLock({ resource: "static:traefik.yml" }, async (staticLock) => {
+    return withTraefikLock({ resource: "file:aether-identity" }, (lock) => withTraefikLock({ resource: "static:traefik.yml" }, async (staticLock) => {
         const current = await getWebServerSettings();
         if (!current)
             throw new Error("SETTINGS_NOT_FOUND");

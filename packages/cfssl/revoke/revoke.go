@@ -20,8 +20,8 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 )
 
 // HTTPClient is an instance of http.Client that will be used for all HTTP requests.

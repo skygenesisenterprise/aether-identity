@@ -162,7 +162,7 @@ export const DnsRecordForm = ({
 
 	const panelIp = panelPublicIp || panelStoredIp;
 	const ipSuggestions = [
-		...(panelIp ? [{ ip: panelIp, label: "This Aether Mailer server" }] : []),
+		...(panelIp ? [{ ip: panelIp, label: "This Aether Identity server" }] : []),
 		...(servers ?? []).map((server) => ({
 			ip: server.ipAddress,
 			label: server.name,
@@ -200,7 +200,7 @@ export const DnsRecordForm = ({
 	const type = form.watch("type");
 	const proxied = form.watch("proxied");
 	const canProxy =
-		provider?.providerType === "aether-mailer" && PROXIABLE_TYPES.includes(type);
+		provider?.providerType === "aether-identity" && PROXIABLE_TYPES.includes(type);
 	const supportsMultipleValues = provider?.providerType === "route53";
 	const usesAutomaticTtl = canProxy && proxied;
 
@@ -391,8 +391,8 @@ export const DnsRecordForm = ({
 									</fieldset>
 									<FormDescription>
 										{field.value
-											? "Traffic runs through AetherMailer and the origin IP stays hidden."
-											: "AetherMailer only answers the DNS query; traffic reaches the origin directly."}
+											? "Traffic runs through AetherIdentity and the origin IP stays hidden."
+											: "AetherIdentity only answers the DNS query; traffic reaches the origin directly."}
 									</FormDescription>
 								</FormItem>
 							)}

@@ -1,27 +1,27 @@
 ---
 title: "Swarm"
-description: "Inspect Docker Swarm nodes, node workloads and container statistics. Generated from the `aether-mailer` command surface."
+description: "Inspect Docker Swarm nodes, node workloads and container statistics. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Inspect Docker Swarm nodes, node workloads and container statistics.
 
-`aether-mailer swarm` exposes **5 commands**. They map one-to-one onto the `swarm.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity swarm` exposes **5 commands**. They map one-to-one onto the `swarm.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer swarm --help` to list these commands in your terminal, or
-	`aether-mailer swarm <command> --help` for a single command.
+	Run `aether-identity swarm --help` to list these commands in your terminal, or
+	`aether-identity swarm <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer swarm get-console`
+### `aether-identity swarm get-console`
 
 Calls `GET /api/trpc/swarm.getConsole`.
 
 ```bash
-aether-mailer swarm get-console [options]
+aether-identity swarm get-console [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer swarm get-console [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer swarm get-container-stats`
+### `aether-identity swarm get-container-stats`
 
 Calls `GET /api/trpc/swarm.getContainerStats`.
 
 ```bash
-aether-mailer swarm get-container-stats [options]
+aether-identity swarm get-container-stats [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer swarm get-container-stats [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer swarm get-node-apps`
+### `aether-identity swarm get-node-apps`
 
 Calls `GET /api/trpc/swarm.getNodeApps`.
 
 ```bash
-aether-mailer swarm get-node-apps [options]
+aether-identity swarm get-node-apps [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer swarm get-node-apps [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer swarm get-node-info`
+### `aether-identity swarm get-node-info`
 
 Calls `GET /api/trpc/swarm.getNodeInfo`.
 
 ```bash
-aether-mailer swarm get-node-info --nodeId <value> [options]
+aether-identity swarm get-node-info --nodeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -69,12 +69,12 @@ aether-mailer swarm get-node-info --nodeId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer swarm get-nodes`
+### `aether-identity swarm get-nodes`
 
 Calls `GET /api/trpc/swarm.getNodes`.
 
 ```bash
-aether-mailer swarm get-nodes [options]
+aether-identity swarm get-nodes [options]
 ```
 
 | Option | Type | Required | Allowed values |

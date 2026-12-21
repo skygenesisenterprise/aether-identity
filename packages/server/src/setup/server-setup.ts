@@ -1,14 +1,14 @@
 import path from "node:path";
-import { IS_CLOUD, paths } from "@aether-mailer/server/constants";
-import { getAetherMailerUrl } from "@aether-mailer/server/services/admin";
+import { IS_CLOUD, paths } from "@aether-identity/server/constants";
+import { getAetherIdentityUrl } from "@aether-identity/server/services/admin";
 import {
 	createServerDeployment,
 	updateDeploymentStatus,
-} from "@aether-mailer/server/services/deployment";
+} from "@aether-identity/server/services/deployment";
 import {
 	findServerById,
 	updateServerById,
-} from "@aether-mailer/server/services/server";
+} from "@aether-identity/server/services/server";
 import {
 	getDefaultMiddlewares,
 	getDefaultServerTraefikConfig,
@@ -16,7 +16,7 @@ import {
 	TRAEFIK_PORT,
 	TRAEFIK_SSL_PORT,
 	TRAEFIK_VERSION,
-} from "@aether-mailer/server/setup/traefik-setup";
+} from "@aether-identity/server/setup/traefik-setup";
 import slug from "slugify";
 import { Client } from "ssh2";
 import { recreateDirectory } from "../utils/filesystem/directory";
@@ -83,7 +83,7 @@ export const serverSetup = async (
 		if (IS_CLOUD) {
 			onData?.("\nConfiguring Monitoring: 🔄\n");
 
-			const baseUrl = await getAetherMailerUrl();
+			const baseUrl = await getAetherIdentityUrl();
 			const token = generateToken();
 			const urlCallback = `${baseUrl}/api/trpc/notification.receiveNotification`;
 
@@ -387,8 +387,8 @@ const installRequirements = async (
 						`Technical details: ${technicalDetail}`,
 						"",
 						"💡 Hints:",
-						"  • Check that the SSH key you added in Aether Mailer is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
-						"  • Try generating a new SSH key in Aether Mailer and add only the public key to the server, then try again.",
+						"  • Check that the SSH key you added in Aether Identity is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
+						"  • Try generating a new SSH key in Aether Identity and add only the public key to the server, then try again.",
 						"  • Make sure to follow the instructions on the Setup Server Button on the SSH Keys tab",
 					].join("\n");
 					onData?.(friendlyMessage);
@@ -409,7 +409,7 @@ const installRequirements = async (
 						"",
 						"💡 Hints:",
 						"  • Check that the server IP address and SSH port are correct and the server is powered on.",
-						"  • If the server is in a private network, ensure Aether Mailer can reach it (VPN, firewall rules, or correct security groups).",
+						"  • If the server is in a private network, ensure Aether Identity can reach it (VPN, firewall rules, or correct security groups).",
 						"  • Make sure the SSH port (usually 22) is open and the SSH service is running on the server.",
 					].join("\n");
 					onData?.(friendlyMessage);
@@ -443,17 +443,17 @@ const setupDirectories = () => {
 };
 
 const setupMainDirectory = () => `
-	# Check if the /etc/aether-mailer directory exists
-	if [ -d /etc/aether-mailer ]; then
-		echo "/etc/aether-mailer already exists ✅"
+	# Check if the /etc/aether-identity directory exists
+	if [ -d /etc/aether-identity ]; then
+		echo "/etc/aether-identity already exists ✅"
 	else
-		# Create the /etc/aether-mailer directory
-		$SUDO_CMD mkdir -p /etc/aether-mailer
-		echo "Directory /etc/aether-mailer created ✅"
+		# Create the /etc/aether-identity directory
+		$SUDO_CMD mkdir -p /etc/aether-identity
+		echo "Directory /etc/aether-identity created ✅"
 	fi
 	# Ensure the current user owns the directory
 	if [ -n "$SUDO_CMD" ]; then
-		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/aether-mailer
+		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/aether-identity
 	fi
 `;
 
@@ -515,15 +515,15 @@ export const setupSwarm = () => `
 	`;
 
 const setupNetwork = () => `
-	# Check if the aether-mailer-network already exists
-	if $SUDO_CMD docker network ls | grep -q 'aether-mailer-network'; then
-		echo "Network aether-mailer-network already exists ✅"
+	# Check if the aether-identity-network already exists
+	if $SUDO_CMD docker network ls | grep -q 'aether-identity-network'; then
+		echo "Network aether-identity-network already exists ✅"
 	else
-		# Create the aether-mailer-network if it doesn't exist
-		if $SUDO_CMD docker network create --driver overlay --attachable aether-mailer-network; then
+		# Create the aether-identity-network if it doesn't exist
+		if $SUDO_CMD docker network create --driver overlay --attachable aether-identity-network; then
 			echo "Network created ✅"
 		else
-			echo "Failed to create aether-mailer-network ❌" >&2
+			echo "Failed to create aether-identity-network ❌" >&2
 			exit 1
 		fi
 	fi
@@ -588,7 +588,7 @@ if [ -x "$(command -v snap)" ]; then
     SNAP_DOCKER_INSTALLED=$(snap list docker >/dev/null 2>&1 && echo "true" || echo "false")
     if [ "$SNAP_DOCKER_INSTALLED" = "true" ]; then
         echo " - Docker is installed via snap."
-        echo "   Please note that Aether Mailer does not support Docker installed via snap."
+        echo "   Please note that Aether Identity does not support Docker installed via snap."
         echo "   Please remove Docker with snap (snap remove docker) and reexecute this script."
         exit 1
     fi
@@ -717,13 +717,13 @@ const createTraefikConfig = () => {
 	const config = getDefaultServerTraefikConfig();
 
 	const command = `
-	if [ -f "/etc/aether-mailer/traefik/dynamic/acme.json" ]; then
-		chmod 600 "/etc/aether-mailer/traefik/dynamic/acme.json"
+	if [ -f "/etc/aether-identity/traefik/dynamic/acme.json" ]; then
+		chmod 600 "/etc/aether-identity/traefik/dynamic/acme.json"
 	fi
-	if [ -f "/etc/aether-mailer/traefik/traefik.yml" ]; then
+	if [ -f "/etc/aether-identity/traefik/traefik.yml" ]; then
 		echo "Traefik config already exists ✅"
 	else
-		echo "${config}" > /etc/aether-mailer/traefik/traefik.yml
+		echo "${config}" > /etc/aether-identity/traefik/traefik.yml
 	fi
 	`;
 
@@ -733,10 +733,10 @@ const createTraefikConfig = () => {
 const createDefaultMiddlewares = () => {
 	const config = getDefaultMiddlewares();
 	const command = `
-	if [ -f "/etc/aether-mailer/traefik/dynamic/middlewares.yml" ]; then
+	if [ -f "/etc/aether-identity/traefik/dynamic/middlewares.yml" ]; then
 		echo "Middlewares config already exists ✅"
 	else
-		echo "${config}" > /etc/aether-mailer/traefik/dynamic/middlewares.yml
+		echo "${config}" > /etc/aether-identity/traefik/dynamic/middlewares.yml
 	fi
 	`;
 	return command;
@@ -755,30 +755,30 @@ export const installRClone = () => `
 export const createTraefikInstance = () => {
 	const command = `
 	    # Check if dokpyloy-traefik exists
-		if $SUDO_CMD docker service inspect aether-mailer-traefik > /dev/null 2>&1; then
+		if $SUDO_CMD docker service inspect aether-identity-traefik > /dev/null 2>&1; then
 			echo "Migrating Traefik to Standalone..."
-			$SUDO_CMD docker service rm aether-mailer-traefik
+			$SUDO_CMD docker service rm aether-identity-traefik
 			sleep 8
 			echo "Traefik migrated to Standalone ✅"
 		fi
 
-		if $SUDO_CMD docker inspect aether-mailer-traefik > /dev/null 2>&1; then
+		if $SUDO_CMD docker inspect aether-identity-traefik > /dev/null 2>&1; then
 			echo "Traefik already exists ✅"
 		else
-			# Create the aether-mailer-traefik container
+			# Create the aether-identity-traefik container
 			TRAEFIK_VERSION=${TRAEFIK_VERSION}
 			$SUDO_CMD docker run -d \
-				--name aether-mailer-traefik \
+				--name aether-identity-traefik \
 				--restart always \
-				-v /etc/aether-mailer/traefik/traefik.yml:/etc/traefik/traefik.yml \
-				-v /etc/aether-mailer/traefik/dynamic:/etc/aether-mailer/traefik/dynamic \
+				-v /etc/aether-identity/traefik/traefik.yml:/etc/traefik/traefik.yml \
+				-v /etc/aether-identity/traefik/dynamic:/etc/aether-identity/traefik/dynamic \
 				-v /var/run/docker.sock:/var/run/docker.sock \
 				-p ${TRAEFIK_SSL_PORT}:${TRAEFIK_SSL_PORT} \
 				-p ${TRAEFIK_PORT}:${TRAEFIK_PORT} \
 				-p ${TRAEFIK_HTTP3_PORT}:${TRAEFIK_HTTP3_PORT}/udp \
 				traefik:v$TRAEFIK_VERSION
 
-			$SUDO_CMD docker network connect aether-mailer-network aether-mailer-traefik;
+			$SUDO_CMD docker network connect aether-identity-network aether-identity-traefik;
 			echo "Traefik version $TRAEFIK_VERSION installed ✅"
 		fi
 	`;
@@ -815,8 +815,8 @@ const setupPermissions = () => `
 		else
 			echo "User $CURRENT_USER already in docker group ✅"
 		fi
-		# Ensure the user owns the aether-mailer directory
-		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/aether-mailer
+		# Ensure the user owns the aether-identity directory
+		$SUDO_CMD chown -R $CURRENT_USER:$CURRENT_USER /etc/aether-identity
 		echo "Permissions configured for $CURRENT_USER ✅"
 	else
 		echo "Running as root, no extra permissions needed ✅"

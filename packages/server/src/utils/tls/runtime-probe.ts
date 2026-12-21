@@ -221,7 +221,7 @@ const resolvePolicy = (options: TlsProbeOptions): IngressPolicy => {
 			organizationId: ctx.organizationId,
 		};
 	}
-	const staging = options.allowUntrustedChain || process.env.AETHER_MAILER_ACME_STAGING === "true";
+	const staging = options.allowUntrustedChain || process.env.AETHER_IDENTITY_ACME_STAGING === "true";
 	return {
 		networkContext:
 			options.networkContext ?? (staging ? "private" : "public"),
@@ -236,7 +236,7 @@ const resolvePolicy = (options: TlsProbeOptions): IngressPolicy => {
 async function remoteResolve(serverId: string, name: string, privateDns: boolean) {
 	// Use dig inside the remote server network namespace/tooling. Never replace
 	// a remote private answer with the control-plane resolver's view.
-	const servers = privateDns ? process.env.AETHER_MAILER_PRIVATE_DNS?.trim() : process.env.AETHER_MAILER_PUBLIC_DNS?.trim();
+	const servers = privateDns ? process.env.AETHER_IDENTITY_PRIVATE_DNS?.trim() : process.env.AETHER_IDENTITY_PUBLIC_DNS?.trim();
 	const parsed = servers ? parseResolverServers(servers) : null;
 	if (servers && !parsed) throw new Error(privateDns ? "PRIVATE_DNS_RESOLVER_INVALID" : "PUBLIC_DNS_RESOLVER_INVALID");
 	const serverArg = parsed?.length ? `@${parsed[0]} ` : "";
@@ -265,8 +265,8 @@ async function resolveForPolicy(
 	serverId: string | null | undefined,
 	policy: IngressPolicy,
 ): Promise<string[]> {
-	const privateServers = process.env.AETHER_MAILER_PRIVATE_DNS?.trim();
-	const publicServers = process.env.AETHER_MAILER_PUBLIC_DNS?.trim();
+	const privateServers = process.env.AETHER_IDENTITY_PRIVATE_DNS?.trim();
+	const publicServers = process.env.AETHER_IDENTITY_PUBLIC_DNS?.trim();
 	if (privateServers && !parseResolverServers(privateServers)) throw new Error("PRIVATE_DNS_RESOLVER_INVALID");
 	if (publicServers && !parseResolverServers(publicServers)) throw new Error("PUBLIC_DNS_RESOLVER_INVALID");
 

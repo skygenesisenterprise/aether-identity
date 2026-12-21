@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "organization_id": {
-              "description": "Identifies the AetherMailer organization.",
+              "description": "Identifies the AetherIdentity organization.",
               "type": "string"
             }
           },

@@ -20,7 +20,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID.",
+              "description": "AetherIdentity account ID.",
               "type": "string"
             }
           },

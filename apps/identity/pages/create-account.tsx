@@ -1,9 +1,9 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import { GlobeIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { Banner, Button, Field, Input, Text } from "@zenthcloud/react";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
-import { readOnboardingStatus } from "@zenthcloud/server/services/onboarding";
-import { workspacePath } from "@zenthcloud/server/services/onboarding-paths";
+import { Banner, Button, Field, Input, Text } from "@aether-identity/react";
+import { validateRequest } from "@aether-identity/server/lib/auth";
+import { readOnboardingStatus } from "@aether-identity/server/services/onboarding";
+import { workspacePath } from "@aether-identity/server/services/onboarding-paths";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -133,7 +133,7 @@ export default function CreateAccountPage({ email }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>ZenthCloud Dashboard | Create your workspace</title>
+				<title>Aether Identity Dashboard | Create your workspace</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -176,7 +176,7 @@ export default function CreateAccountPage({ email }: Props) {
 						as="p"
 						DANGEROUS_className="mt-6 text-center leading-relaxed"
 					>
-						Name the ZenthCloud organization your account will own. You can
+						Name the Aether Identity organization your account will own. You can
 						invite your team once it exists.
 					</Text>
 

@@ -1,7 +1,7 @@
 /**
  * Shared AI contracts.
  *
- * A provider describes *how* Aether Mailer reaches a model endpoint. A model is an
+ * A provider describes *how* Aether Identity reaches a model endpoint. A model is an
  * identifier exposed by that endpoint. Capabilities describe what the adapter
  * knows about the protocol, not what every model served by it can do — an
  * `unknown` capability must never be presented as guaranteed.

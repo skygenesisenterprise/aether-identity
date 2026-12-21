@@ -27,7 +27,7 @@ export const tools: readonly Tool[] = [
   {
     name: "tunnels_config_get",
     title: "Get Tunnel configuration",
-    description: "Retrieves the configuration for a remotely managed AetherMailer Tunnel.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations",
+    description: "Retrieves the configuration for a remotely managed AetherIdentity Tunnel.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations",
     inputSchema: {
       type: "object",
       properties: {
@@ -81,12 +81,12 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/configurations`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connectors Read",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer One Connector: aether-mailerd Read",
-          "AetherMailer Tunnel Write",
-          "AetherMailer Tunnel Read"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connectors Read",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity One Connector: aether-identityd Read",
+          "AetherIdentity Tunnel Write",
+          "AetherIdentity Tunnel Read"
         ]
       },
       responses: {
@@ -114,7 +114,7 @@ export const tools: readonly Tool[] = [
   {
     name: "tunnels_config_update",
     title: "Update Tunnel configuration",
-    description: "Replaces the configuration for a remotely managed AetherMailer Tunnel, including its ingress rules and origin request settings.\n\nPUT /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations",
+    description: "Replaces the configuration for a remotely managed AetherIdentity Tunnel, including its ingress rules and origin request settings.\n\nPUT /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations",
     inputSchema: {
       type: "object",
       properties: {
@@ -183,9 +183,9 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {

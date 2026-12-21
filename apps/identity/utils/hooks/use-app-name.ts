@@ -9,7 +9,7 @@ import {
  * Branded application name of the current environment.
  *
  * A whitelabel app name wins when set; otherwise the product decides — so the
- * three environments read "AetherMailer", "AetherMailer Cloud" and "AetherMailer Console".
+ * three environments read "AetherIdentity", "Aether Identity" and "AetherIdentity Console".
  * Used for the browser tab, page titles and branded surfaces.
  */
 export function useAppName(): string {

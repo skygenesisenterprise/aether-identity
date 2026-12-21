@@ -56,8 +56,8 @@ export const getStartOnionServiceCommand = ({ paths, bindSources, image, network
         // would be noise. The container is a publisher, not a probe target.
         "--no-healthcheck",
         `--network ${quote([dockerNetwork])}`,
-        `--label ${quote([`aether-mailer.onionServiceId=${onionServiceId}`])}`,
-        `--label ${quote([`aether-mailer.composeId=${composeId}`])}`,
+        `--label ${quote([`aether-identity.onionServiceId=${onionServiceId}`])}`,
+        `--label ${quote([`aether-identity.composeId=${composeId}`])}`,
         // No `--publish`: the onion address is the only ingress, the target
         // service is never exposed on a host port by enabling an Onion Service.
         `-v ${quote([`${bindSources.dataDir}:${paths.containerDataDir}`])}`,

@@ -30,7 +30,7 @@ import {
 } from "@phosphor-icons/react";
 
 /**
- * Navigation model of the AetherMailer panel.
+ * Navigation model of the AetherIdentity panel.
  *
  * This is the organization-wide product surface served under `/{organizationId}` —
  * not the infrastructure dashboard under `/dashboard`. The two surfaces share
@@ -2348,8 +2348,8 @@ const DOMAIN_WORKSPACES: readonly DomainWorkspaceDefinition[] = [
 						implemented: true,
 					},
 					{
-						label: "AetherMailer Notifications",
-						path: "observability/notifications/aether-mailer",
+						label: "AetherIdentity Notifications",
+						path: "observability/notifications/aether-identity",
 						implemented: true,
 					},
 					{ label: "Usage", path: "observability/usage", implemented: true },

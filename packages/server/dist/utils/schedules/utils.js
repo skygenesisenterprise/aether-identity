@@ -101,7 +101,7 @@ export const runCommand = async (scheduleId) => {
                 }
             }
         }
-        else if (scheduleType === "aether-mailer-server") {
+        else if (scheduleType === "aether-identity-server") {
             const writeStream = createWriteStream(deployment.logPath, { flags: "a" });
             const { SCHEDULES_PATH } = paths();
             const fullPath = path.join(SCHEDULES_PATH, appName || "");

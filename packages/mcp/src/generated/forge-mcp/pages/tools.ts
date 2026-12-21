@@ -30,8 +30,8 @@ import {
 export const tools: readonly Tool[] = [
   {
     name: "pages_create",
-    title: "Create a AetherMailer Pages project",
-    description: "Create a AetherMailer Pages project for configuring and deploying a site or application.\n\nPOST /accounts/{account_id}/pages/projects",
+    title: "Create a AetherIdentity Pages project",
+    description: "Create a AetherIdentity Pages project for configuring and deploying a site or application.\n\nPOST /accounts/{account_id}/pages/projects",
     inputSchema: {
       type: "object",
       properties: {
@@ -265,7 +265,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": false,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Create a AetherMailer Pages project"
+      "title": "Create a AetherIdentity Pages project"
     },
     [OPERATION]: {
       method: "POST",
@@ -321,8 +321,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "pages_delete",
-    title: "Delete a AetherMailer Pages project",
-    description: "Permanently delete a AetherMailer Pages project and its deployments.\n\nDELETE /accounts/{account_id}/pages/projects/{project_name}",
+    title: "Delete a AetherIdentity Pages project",
+    description: "Permanently delete a AetherIdentity Pages project and its deployments.\n\nDELETE /accounts/{account_id}/pages/projects/{project_name}",
     inputSchema: {
       type: "object",
       properties: {
@@ -384,7 +384,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Delete a AetherMailer Pages project"
+      "title": "Delete a AetherIdentity Pages project"
     },
     [OPERATION]: {
       method: "DELETE",
@@ -436,8 +436,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "pages_edit",
-    title: "Update a AetherMailer Pages project",
-    description: "Update the build, deployment, source, or environment settings for a AetherMailer Pages project. To delete an environment variable, set its key to `null`.\n\nPATCH /accounts/{account_id}/pages/projects/{project_name}",
+    title: "Update a AetherIdentity Pages project",
+    description: "Update the build, deployment, source, or environment settings for a AetherIdentity Pages project. To delete an environment variable, set its key to `null`.\n\nPATCH /accounts/{account_id}/pages/projects/{project_name}",
     inputSchema: {
       type: "object",
       properties: {
@@ -672,7 +672,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": false,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Update a AetherMailer Pages project"
+      "title": "Update a AetherIdentity Pages project"
     },
     [OPERATION]: {
       method: "PATCH",
@@ -728,8 +728,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "pages_get",
-    title: "Get a AetherMailer Pages project",
-    description: "Retrieve the configuration and deployment settings for a AetherMailer Pages project.\n\nGET /accounts/{account_id}/pages/projects/{project_name}",
+    title: "Get a AetherIdentity Pages project",
+    description: "Retrieve the configuration and deployment settings for a AetherIdentity Pages project.\n\nGET /accounts/{account_id}/pages/projects/{project_name}",
     inputSchema: {
       type: "object",
       properties: {
@@ -794,7 +794,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get a AetherMailer Pages project"
+      "title": "Get a AetherIdentity Pages project"
     },
     [OPERATION]: {
       method: "GET",
@@ -850,8 +850,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "pages_list",
-    title: "List AetherMailer Pages projects",
-    description: "List the AetherMailer Pages projects in an account.\n\nGET /accounts/{account_id}/pages/projects",
+    title: "List AetherIdentity Pages projects",
+    description: "List the AetherIdentity Pages projects in an account.\n\nGET /accounts/{account_id}/pages/projects",
     inputSchema: {
       type: "object",
       properties: {
@@ -929,7 +929,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "List AetherMailer Pages projects"
+      "title": "List AetherIdentity Pages projects"
     },
     [OPERATION]: {
       method: "GET",

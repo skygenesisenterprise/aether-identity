@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
-import { type apiCreatePatch, patch } from "@aether-mailer/server/db/schema";
+import { paths } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
+import { type apiCreatePatch, patch } from "@aether-identity/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";

@@ -107,22 +107,22 @@ export declare const findInternalDnsProvider: (organizationId: string) => Promis
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 } | undefined>;
 export declare const ensureInternalDnsZone: (provider: {
     dnsProviderId: string;
     organizationId: string;
 }, name: string) => Promise<string>;
 /**
- * Registers a LAN/internal domain in the organization's Aether Mailer Internal DNS
- * provider so `gitlab.aether-mailer.lan` or `gitlab.aether-mailer.local` resolves without
+ * Registers a LAN/internal domain in the organization's Aether Identity Internal DNS
+ * provider so `gitlab.aether-identity.lan` or `gitlab.aether-identity.local` resolves without
  * any external DNS. Public and localhost domains are ignored. The provider is
  * never created implicitly: when none exists the caller receives `no-provider`
  * and can point the user at the DNS settings page.

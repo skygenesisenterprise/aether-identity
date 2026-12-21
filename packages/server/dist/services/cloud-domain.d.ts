@@ -1,6 +1,6 @@
 import { cloudDomains } from "../db/schema/index.js";
 /**
- * Aether Mailer Cloud managed hostnames (issue https://github.com/skygenesisenterprise/aether-mailer/issues/113).
+ * Aether Identity managed hostnames (issue https://github.com/skygenesisenterprise/aether-identity/issues/113).
  *
  * Allocation lives in `cloud_domain`, not in `domain`: the ledger must survive
  * application deletion so a released hostname can never be handed to another
@@ -8,8 +8,8 @@ import { cloudDomains } from "../db/schema/index.js";
  * provider) and is created from the ledger with `cloudManaged = true`, which
  * keeps the hostname out of the editable custom-domain list.
  */
-export declare const CLOUD_DOMAIN_ENV = "AETHER_MAILER_CLOUD_DOMAIN";
-export declare const CLOUD_CERT_RESOLVER_ENV = "AETHER_MAILER_CLOUD_CERT_RESOLVER";
+export declare const CLOUD_DOMAIN_ENV = "AETHER_IDENTITY_CLOUD_DOMAIN";
+export declare const CLOUD_CERT_RESOLVER_ENV = "AETHER_IDENTITY_CLOUD_CERT_RESOLVER";
 export type CloudDomainRow = typeof cloudDomains.$inferSelect;
 export interface CloudDomainView {
     cloudDomainId: string | null;
@@ -22,7 +22,7 @@ export interface CloudDomainView {
 export declare const normalizeCloudDomainBase: (value?: string | null) => string | null;
 /**
  * Wildcard zone used for generated hostnames, or `null` when the feature is
- * disabled. Managed Cloud defaults to `aether-mailer.app`; setting the env var to an
+ * disabled. Managed Cloud defaults to `aether-identity.app`; setting the env var to an
  * empty value disables allocation, and self-hosted/console never allocate.
  */
 export declare const getCloudDomainBase: (env?: Record<string, string | undefined>, managedCloud?: boolean) => string | null;

@@ -101,7 +101,7 @@ export declare const getDnsClient: (providerType: DnsProviderConfig["providerTyp
     zones: string[];
     allowInsecureTls: boolean;
 } | {
-    providerType: "aether-mailer-internal";
+    providerType: "aether-identity-internal";
     defaultTtl: number;
 }>;
 export declare const getDnsCapabilities: (providerType: DnsProviderConfig["providerType"]) => DnsCapabilityMatrix;

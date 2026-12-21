@@ -2,18 +2,18 @@ import {
 	parseCredentialTransports,
 	resolveWebAuthnRequestContext,
 	toSecurityKeySummary,
-} from "@aether-mailer/server/lib/plugins/webauthn-two-factor";
+} from "@aether-identity/server/lib/plugins/webauthn-two-factor";
 import { describe, expect, it } from "vitest";
 
 describe("resolveWebAuthnRequestContext", () => {
 	it("derives the relying party from the request origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://aether-mailer.example.com",
+				requestOrigin: "https://aether-identity.example.com",
 			}),
 		).toEqual({
-			rpID: "aether-mailer.example.com",
-			origin: "https://aether-mailer.example.com",
+			rpID: "aether-identity.example.com",
+			origin: "https://aether-identity.example.com",
 		});
 	});
 
@@ -30,11 +30,11 @@ describe("resolveWebAuthnRequestContext", () => {
 		// runs the ceremony on that host, so it is the relying party.
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://aether-mailer.ngrok-free.app",
+				requestOrigin: "https://aether-identity.ngrok-free.app",
 			}),
 		).toEqual({
-			rpID: "aether-mailer.ngrok-free.app",
-			origin: "https://aether-mailer.ngrok-free.app",
+			rpID: "aether-identity.ngrok-free.app",
+			origin: "https://aether-identity.ngrok-free.app",
 		});
 		expect(
 			resolveWebAuthnRequestContext({
@@ -46,31 +46,31 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("keeps an explicitly configured relying party ID", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "aether-mailer.example.com",
-				requestOrigin: "https://aether-mailer.example.com",
+				configuredRpID: "aether-identity.example.com",
+				requestOrigin: "https://aether-identity.example.com",
 			}),
 		).toEqual({
-			rpID: "aether-mailer.example.com",
-			origin: "https://aether-mailer.example.com",
+			rpID: "aether-identity.example.com",
+			origin: "https://aether-identity.example.com",
 		});
 	});
 
 	it("accepts a pinned relying party that covers a subdomain", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "aether-mailer.example.com",
-				requestOrigin: "https://app.aether-mailer.example.com",
+				configuredRpID: "aether-identity.example.com",
+				requestOrigin: "https://app.aether-identity.example.com",
 			}),
 		).toEqual({
-			rpID: "aether-mailer.example.com",
-			origin: "https://app.aether-mailer.example.com",
+			rpID: "aether-identity.example.com",
+			origin: "https://app.aether-identity.example.com",
 		});
 	});
 
 	it("rejects a pinned relying party that does not cover the origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "aether-mailer.example.com",
+				configuredRpID: "aether-identity.example.com",
 				requestOrigin: "https://evil.example.net",
 			}),
 		).toBeNull();
@@ -79,7 +79,7 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("rejects plain HTTP outside loopback", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "http://aether-mailer.example.com",
+				requestOrigin: "http://aether-identity.example.com",
 			}),
 		).toBeNull();
 	});

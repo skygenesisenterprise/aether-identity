@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { IS_CLOUD, AETHER_MAILER_TOR_IMAGE } from "../constants/index.js";
+import { IS_CLOUD, AETHER_IDENTITY_TOR_IMAGE } from "../constants/index.js";
 import { db } from "../db/index.js";
 import { ONION_VIRTUAL_PORT_DEFAULT, onionServices, } from "../db/schema/index.js";
 import { loadDockerCompose, loadDockerComposeRemote } from "../utils/docker/domain.js";
@@ -14,7 +14,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { parse } from "yaml";
 import { findComposeById } from "./compose.js";
-const cloudOnionServicesOptIn = () => ["1", "true", "yes"].includes((process.env.AETHER_MAILER_ALLOW_CLOUD_ONION_SERVICES ?? "").toLowerCase());
+const cloudOnionServicesOptIn = () => ["1", "true", "yes"].includes((process.env.AETHER_IDENTITY_ALLOW_CLOUD_ONION_SERVICES ?? "").toLowerCase());
 /**
  * Managed Onion Services are a self-hosted capability. Hosted Cloud tenants
  * need a separate security, abuse-prevention and operational review, so the
@@ -24,7 +24,7 @@ export const assertManagedOnionServicesEnabled = () => {
     if (IS_CLOUD && !cloudOnionServicesOptIn()) {
         throw new TRPCError({
             code: "FORBIDDEN",
-            message: "Managed Tor Onion Services are disabled on Aether Mailer Cloud. Enable them deliberately with AETHER_MAILER_ALLOW_CLOUD_ONION_SERVICES after a security review.",
+            message: "Managed Tor Onion Services are disabled on Aether Identity. Enable them deliberately with AETHER_IDENTITY_ALLOW_CLOUD_ONION_SERVICES after a security review.",
         });
     }
 };
@@ -44,7 +44,7 @@ const assertComposeSupportsOnionServices = (compose) => {
 };
 /**
  * Service names of a Compose project. Raw projects keep their file in the
- * database; every other source is read from disk (or over SSH) because Aether Mailer
+ * database; every other source is read from disk (or over SSH) because Aether Identity
  * never parses the file it deployed from memory.
  */
 export const listComposeServiceNames = async (compose) => {
@@ -62,7 +62,7 @@ const ensureTargetServiceExists = async (compose, serviceName) => {
     if (services.length === 0) {
         throw new TRPCError({
             code: "BAD_REQUEST",
-            message: "The Compose file of this project could not be read. Deploy the project once so Aether Mailer can inspect its services, then try again",
+            message: "The Compose file of this project could not be read. Deploy the project once so Aether Identity can inspect its services, then try again",
         });
     }
     if (!services.includes(serviceName)) {
@@ -219,7 +219,7 @@ export const createOnionService = async (input) => {
         targetPort,
         virtualPort,
     });
-    const image = AETHER_MAILER_TOR_IMAGE;
+    const image = AETHER_IDENTITY_TOR_IMAGE;
     try {
         assertOnionRuntimeInputs({
             serviceName,
@@ -356,7 +356,7 @@ export const startOnionService = async (onionServiceId) => {
         await runOnionCommand(compose.serverId, getStartOnionServiceCommand({
             paths,
             bindSources,
-            image: AETHER_MAILER_TOR_IMAGE,
+            image: AETHER_IDENTITY_TOR_IMAGE,
             network,
             onionServiceId: onionService.onionServiceId,
             composeId: compose.composeId,

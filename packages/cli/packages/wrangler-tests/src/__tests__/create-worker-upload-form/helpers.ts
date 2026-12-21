@@ -1,5 +1,5 @@
 import type { StartDevWorkerInput } from "../../api/startDevWorker/types";
-import type { CfWorkerInit } from "@aether-mailer/workers-utils";
+import type { CfWorkerInit } from "@aether-identity/workers-utils";
 
 /**
  * Helper to parse the metadata JSON from a FormData upload form.

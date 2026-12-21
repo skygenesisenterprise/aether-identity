@@ -24,7 +24,7 @@ import { ONION_PORT_MAX, ONION_PORT_MIN, ONION_SERVICE_NAME_MESSAGE, ONION_SERVI
 export const TOR_CONTAINER_DATA_PATH = "/var/lib/tor";
 export const TOR_CONTAINER_CONFIG_PATH = "/etc/tor/torrc";
 export const TOR_HIDDEN_SERVICE_DIR_NAME = "hidden_service";
-export const ONION_CONTAINER_PREFIX = "aether-mailer-onion-";
+export const ONION_CONTAINER_PREFIX = "aether-identity-onion-";
 /**
  * Conservative Docker image reference check. The image name ends up in a
  * generated `docker run` command, so anything that could break out of it is
@@ -97,7 +97,7 @@ export const renderTorrc = ({ hiddenServiceDir, serviceName, targetPort, virtual
     const target = assertOnionPort(targetPort, "Target port");
     const virtual = assertOnionPort(virtualPort, "Virtual port");
     return [
-        "# Managed by Aether Mailer — do not edit by hand.",
+        "# Managed by Aether Identity — do not edit by hand.",
         "# The address, the keys and this configuration are owned by the",
         "# Onion Service resource and are rewritten on every lifecycle action.",
         "DataDirectory /var/lib/tor",

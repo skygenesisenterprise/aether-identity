@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/ocsp"
 
 	stdocsp "golang.org/x/crypto/ocsp"
 )

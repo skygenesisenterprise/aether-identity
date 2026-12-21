@@ -2,21 +2,21 @@ import {
   ExternalTokenError,
   type ResolveExternalTokenInput,
   type ResolveExternalTokenResult
-} from '@aether-mailer/workers-oauth-provider'
+} from '@aether-identity/workers-oauth-provider'
 
 import {
-  AetherMailerIdentitySchema,
-  resolveAetherMailerCredential,
-  type AetherMailerIdentity,
-  type AetherMailerTokenOwner
-} from './aether-mailer-identity'
+  AetherIdentityIdentitySchema,
+  resolveAetherIdentityCredential,
+  type AetherIdentityIdentity,
+  type AetherIdentityTokenOwner
+} from './aether-identity-identity'
 import { AUTH_PROPS_VERSION, type AuthProps } from './types'
 import { OAuthError } from './workers-oauth-utils'
 
 const API_TOKEN_IDENTITY_CACHE_TTL_SECONDS = 2_592_000
 
 /** Prefixes are ownership hints; unprefixed legacy credentials remain supported. */
-export function aether-mailerTokenOwner(token: string): AetherMailerTokenOwner {
+export function aether-identityTokenOwner(token: string): AetherIdentityTokenOwner {
   if (token.startsWith('cfat_')) return 'account'
   if (token.startsWith('cfut_') || token.startsWith('cfoat_')) return 'user'
   return 'unknown'
@@ -29,15 +29,15 @@ async function hashApiToken(token: string): Promise<string> {
 
 async function getCachedIdentity(
   token: string,
-  tokenOwner: AetherMailerTokenOwner,
+  tokenOwner: AetherIdentityTokenOwner,
   kv: KVNamespace
-): Promise<AetherMailerIdentity> {
+): Promise<AetherIdentityIdentity> {
   const cacheKey = `api-token-identity:v4:${await hashApiToken(token)}`
 
   try {
     const cachedValue = await kv.get(cacheKey, 'json')
     if (cachedValue !== null) {
-      const cached = AetherMailerIdentitySchema.safeParse(cachedValue)
+      const cached = AetherIdentityIdentitySchema.safeParse(cachedValue)
       if (cached.success) return cached.data
       console.warn('api_token_identity_probe ignored invalid cache entry')
     }
@@ -45,7 +45,7 @@ async function getCachedIdentity(
     console.warn('api_token_identity_probe kv-cache read failed', error)
   }
 
-  const identity = await resolveAetherMailerCredential(token, tokenOwner)
+  const identity = await resolveAetherIdentityCredential(token, tokenOwner)
 
   try {
     await kv.put(cacheKey, JSON.stringify(identity), {
@@ -60,7 +60,7 @@ async function getCachedIdentity(
 
 function externalTokenError(
   error: OAuthError,
-  tokenOwner: AetherMailerTokenOwner
+  tokenOwner: AetherIdentityTokenOwner
 ): ExternalTokenError {
   const common = { description: error.description, headers: error.headers }
 
@@ -91,8 +91,8 @@ function externalTokenError(
   }
 }
 
-/** Convert a verified AetherMailer identity into request-local tool props. */
-export function buildAuthProps(token: string, identity: AetherMailerIdentity): AuthProps {
+/** Convert a verified AetherIdentity identity into request-local tool props. */
+export function buildAuthProps(token: string, identity: AetherIdentityIdentity): AuthProps {
   switch (identity.type) {
     case 'account':
       return {
@@ -115,19 +115,19 @@ export function buildAuthProps(token: string, identity: AetherMailerIdentity): A
 /**
  * Whether a token has the shape workers-oauth-provider gives its own tokens,
  * `userId:grantId:secret`, matching the provider's own check in `unwrapToken`.
- * AetherMailer credentials never contain `:`.
+ * AetherIdentity credentials never contain `:`.
  */
 function isProviderTokenShape(token: string): boolean {
   return token.split(':').length === 3
 }
 
-/** Resolve direct AetherMailer credentials after the provider's internal token lookup misses. */
+/** Resolve direct AetherIdentity credentials after the provider's internal token lookup misses. */
 export async function resolveExternalToken({
   token,
   env
 }: ResolveExternalTokenInput<Env>): Promise<ResolveExternalTokenResult> {
   // The provider only calls this after its own lookup missed, so a token of its shape
-  // is one it issued that has expired or been revoked. Asking AetherMailer about it costs
+  // is one it issued that has expired or been revoked. Asking AetherIdentity about it costs
   // two API calls and always ends in a 400.
   if (isProviderTokenShape(token)) {
     throw new ExternalTokenError('invalid_token', {
@@ -136,12 +136,12 @@ export async function resolveExternalToken({
     })
   }
 
-  const tokenOwner = aether-mailerTokenOwner(token)
+  const tokenOwner = aether-identityTokenOwner(token)
   try {
     const identity = await getCachedIdentity(token, tokenOwner, env.OAUTH_KV)
     return {
       props: buildAuthProps(token, identity),
-      // AetherMailer API tokens are opaque credentials, so successful identity
+      // AetherIdentity API tokens are opaque credentials, so successful identity
       // validation establishes their local protected-resource audience.
       audience: env.MCP_RESOURCE
     }

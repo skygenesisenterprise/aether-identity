@@ -1,5 +1,5 @@
 ---
-"@aether-mailer/cli": patch
+"@aether-identity/cli": patch
 ---
 
 cloud command support

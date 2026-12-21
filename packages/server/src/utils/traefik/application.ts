@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 import fs, { createReadStream } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import { paths } from "@aether-mailer/server/constants";
-import type { Domain } from "@aether-mailer/server/services/domain";
+import { paths } from "@aether-identity/server/constants";
+import type { Domain } from "@aether-identity/server/services/domain";
 import { quote } from "shell-quote";
 import { parse, stringify } from "yaml";
 import {
@@ -165,8 +165,8 @@ export const readMonitoringConfig = async (readAll = false) => {
 						trimmed.endsWith("}")
 					) {
 						const log = JSON.parse(trimmed);
-						// Exclude Aether Mailer service app and Dashboard requests
-						if (log.ServiceName !== "aether-mailer-service-app@file") {
+						// Exclude Aether Identity service app and Dashboard requests
+						if (log.ServiceName !== "aether-identity-service-app@file") {
 							content += `${line}\n`;
 							validCount++;
 							if (validCount >= 500) {
@@ -280,7 +280,7 @@ export const writeConfigRemote = async (
 /**
  * Resolves a user supplied Traefik file path and rejects anything that escapes
  * the Traefik configuration directory. Without this check a `traefikFiles: write`
- * permission would allow overwriting any file the Aether Mailer process can write
+ * permission would allow overwriting any file the Aether Identity process can write
  * (compose files, .env, authorized_keys) via `../../..` or an absolute path.
  *
  * Reads may also target the static `traefik.yml`, which the diagnostics view
@@ -288,7 +288,7 @@ export const writeConfigRemote = async (
  * directory and can never touch the static config that defines the ACME
  * resolvers.
  *
- * Remote servers get the same check against their own path under /etc/aether-mailer.
+ * Remote servers get the same check against their own path under /etc/aether-identity.
  */
 const pathIsInside = (root: string, target: string, separator = path.sep) =>
 	target === root ||
@@ -799,7 +799,7 @@ export function checkTraefikRuntimeState(params: {
 	return issues;
 }
 
-export const convergenceMs = (value = process.env.AETHER_MAILER_TRAEFIK_CONVERGE_MS) => {
+export const convergenceMs = (value = process.env.AETHER_IDENTITY_TRAEFIK_CONVERGE_MS) => {
 	const raw = value?.trim();
 	if (!raw || !/^\d+(\.\d+)?$/.test(raw) || !Number.isFinite(Number(raw))) return 5000;
 	return Math.min(15_000, Number(raw));

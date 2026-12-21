@@ -17,8 +17,8 @@ const app = new Hono();
 
 // Initialize Inngest client
 export const inngest = new Inngest({
-	id: "aether-mailer-deployments",
-	name: "AetherMailer Deployment Service",
+	id: "aether-identity-deployments",
+	name: "AetherIdentity Deployment Service",
 });
 
 export const deploymentFunction = inngest.createFunction(

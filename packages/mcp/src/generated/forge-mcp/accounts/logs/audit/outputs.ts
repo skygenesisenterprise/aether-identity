@@ -32,7 +32,7 @@ export const aaa_audit$$logs$$v2: JSONObject = {
             "type": {
               "enum": [
                 "account",
-                "aether-mailer_admin",
+                "aether-identity_admin",
                 "delegated_service",
                 "system",
                 "user"

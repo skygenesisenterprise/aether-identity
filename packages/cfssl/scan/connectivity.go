@@ -7,7 +7,7 @@ import (
 	"io"
 	"net"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/scan/crypto/tls"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/scan/crypto/tls"
 )
 
 // Connectivity contains scanners testing basic connectivity to the host
@@ -18,9 +18,9 @@ var Connectivity = &Family{
 			"Host can be resolved through DNS",
 			dnsLookupScan,
 		},
-		"AetherMailerStatus": {
-			"Host is on AetherMailer",
-			onAetherMailerScan,
+		"AetherIdentityStatus": {
+			"Host is on AetherIdentity",
+			onAetherIdentityScan,
 		},
 		"TCPDial": {
 			"Host accepts TCP connection",
@@ -53,7 +53,7 @@ var (
 	cfNetsErr error
 )
 
-func initOnAetherMailerScan() ([]*net.IPNet, error) {
+func initOnAetherIdentityScan() ([]*net.IPNet, error) {
 	// Propagate previous errors and don't attempt to re-download.
 	if cfNetsErr != nil {
 		return nil, cfNetsErr
@@ -64,17 +64,17 @@ func initOnAetherMailerScan() ([]*net.IPNet, error) {
 		return cfNets, nil
 	}
 
-	// Download AetherMailer CIDR ranges and parse them.
-	v4resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-mailer")
+	// Download AetherIdentity CIDR ranges and parse them.
+	v4resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-identity")
 	if err != nil {
-		cfNetsErr = fmt.Errorf("Couldn't download AetherMailer IPs: %v", err)
+		cfNetsErr = fmt.Errorf("Couldn't download AetherIdentity IPs: %v", err)
 		return nil, cfNetsErr
 	}
 	defer v4resp.Body.Close()
 
-	v6resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-mailer")
+	v6resp, err := Client.Get("https://github.com/skygenesisenterprise/aether-identity")
 	if err != nil {
-		cfNetsErr = fmt.Errorf("Couldn't download AetherMailer IPs: %v", err)
+		cfNetsErr = fmt.Errorf("Couldn't download AetherIdentity IPs: %v", err)
 		return nil, cfNetsErr
 	}
 	defer v6resp.Body.Close()
@@ -96,9 +96,9 @@ func initOnAetherMailerScan() ([]*net.IPNet, error) {
 	return cfNets, nil
 }
 
-func onAetherMailerScan(addr, hostname string) (grade Grade, output Output, err error) {
-	var aether-mailerNets []*net.IPNet
-	if aether-mailerNets, err = initOnAetherMailerScan(); err != nil {
+func onAetherIdentityScan(addr, hostname string) (grade Grade, output Output, err error) {
+	var aether-identityNets []*net.IPNet
+	if aether-identityNets, err = initOnAetherIdentityScan(); err != nil {
 		grade = Skipped
 		return
 	}
@@ -112,7 +112,7 @@ func onAetherMailerScan(addr, hostname string) (grade Grade, output Output, err 
 	grade = Good
 	for _, addr := range addrs.([]string) {
 		ip := net.ParseIP(addr)
-		for _, cfNet := range aether-mailerNets {
+		for _, cfNet := range aether-identityNets {
 			if cfNet.Contains(ip) {
 				cfStatus[addr] = true
 				break

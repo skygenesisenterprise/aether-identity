@@ -22,10 +22,10 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 	"github.com/jmhodges/clock"
 	"golang.org/x/crypto/ocsp"
 )

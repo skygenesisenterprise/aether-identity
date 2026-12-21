@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -66,9 +66,9 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/warp_connector/${"tunnel_id"}/token`,
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Connectors Write",
-          "AetherMailer One Connector: aether-mailerd Write",
-          "AetherMailer Tunnel Write"
+          "AetherIdentity One Connectors Write",
+          "AetherIdentity One Connector: aether-identityd Write",
+          "AetherIdentity Tunnel Write"
         ]
       },
       responses: {

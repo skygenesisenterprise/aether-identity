@@ -1,4 +1,4 @@
-import { isAetherMailerCapability, productCapabilities, protectedProducts, } from "./types.js";
+import { isAetherIdentityCapability, productCapabilities, protectedProducts, } from "./types.js";
 /**
  * Central capability evaluation (issue #75 §5).
  *
@@ -9,7 +9,7 @@ import { isAetherMailerCapability, productCapabilities, protectedProducts, } fro
  *
  *   installation.hasCapability("cloud.fleet")
  *
- * Legacy `AETHER_MAILER_FLAVOR` / `IS_CLOUD` values are only ever *hints*: a protected
+ * Legacy `AETHER_IDENTITY_FLAVOR` / `IS_CLOUD` values are only ever *hints*: a protected
  * product's capabilities come from a signed entitlement, never from the
  * environment.
  */
@@ -25,13 +25,13 @@ export const capabilityLabels = {
     "console.remote-management": "Remote management",
 };
 export const capabilityDescriptions = {
-    "self.hosted": "Run the full Aether Mailer control plane on your own host.",
+    "self.hosted": "Run the full Aether Identity control plane on your own host.",
     "self.local-registry": "Host and serve container images from a registry on the instance.",
-    "self.offline": "Operate without any permanent connectivity to Aether Mailer services.",
-    "cloud.control-plane": "Run the managed Aether Mailer Cloud control plane.",
-    "cloud.managed-services": "Offer Aether Mailer-operated managed services to tenants.",
-    "cloud.fleet": "Manage a fleet of Aether Mailer instances from the cloud.",
-    "console.instance-management": "Manage individual Aether Mailer instances.",
+    "self.offline": "Operate without any permanent connectivity to Aether Identity services.",
+    "cloud.control-plane": "Run the managed Aether Identity control plane.",
+    "cloud.managed-services": "Offer Aether Identity-operated managed services to tenants.",
+    "cloud.fleet": "Manage a fleet of Aether Identity instances from the cloud.",
+    "console.instance-management": "Manage individual Aether Identity instances.",
     "console.fleet": "Manage groups of instances from the Console.",
     "console.remote-management": "Perform privileged remote operations on managed instances.",
 };
@@ -64,7 +64,7 @@ export const evaluateCapabilities = (options) => {
  * Whether a set of capabilities includes one. Accepts the dot-namespaced ids;
  * an unknown id is always false so a typo cannot grant access by accident.
  */
-export const hasCapability = (capabilities, capability) => isAetherMailerCapability(capability) && capabilities.includes(capability);
+export const hasCapability = (capabilities, capability) => isAetherIdentityCapability(capability) && capabilities.includes(capability);
 /**
  * Maps legacy flavour signals to a product. This is a *hint* only and must never
  * be the sole basis for unlocking a protected product; the entitlement's product

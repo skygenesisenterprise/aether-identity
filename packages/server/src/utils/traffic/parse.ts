@@ -1,7 +1,7 @@
 import type {
 	TrafficDeviceType,
 	TrafficStatusClass,
-} from "@aether-mailer/server/db/schema/traffic";
+} from "@aether-identity/server/db/schema/traffic";
 
 /**
  * Normalisation layer of the HTTP observability pipeline.
@@ -38,7 +38,7 @@ export interface TrafficHttpEvent {
 	bytesOut: number;
 	/** Total request duration (`Duration`, converted from nanoseconds). */
 	durationMs: number;
-	/** `ServiceName`, used to recognise Aether Mailer's own control plane. */
+	/** `ServiceName`, used to recognise Aether Identity's own control plane. */
 	serviceName: string | null;
 	protocol: string | null;
 }
@@ -50,8 +50,8 @@ export interface ParsedTrafficLog {
 	invalidLines: number;
 }
 
-/** The Traefik service name of Aether Mailer's own dashboard, when observed locally. */
-export const AETHER_MAILER_SERVICE_NAME = "aether-mailer-service-app@file";
+/** The Traefik service name of Aether Identity's own dashboard, when observed locally. */
+export const AETHER_IDENTITY_SERVICE_NAME = "aether-identity-service-app@file";
 
 const MAX_ROUTE_LENGTH = 240;
 const MAX_ROUTE_SEGMENTS = 8;
@@ -341,7 +341,7 @@ export interface ResolvableProperty {
  * Resolve a request host to the property that owns it.
  *
  * Exact domain first, then the longest matching parent domain when sub-domains
- * are allowed, so `docs.aether-mailer.com` wins over a declared `aether-mailer.com` when
+ * are allowed, so `docs.aether-identity.com` wins over a declared `aether-identity.com` when
  * both are watched separately.
  */
 export const resolvePropertyId = (

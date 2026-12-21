@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/bundler"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/ubiquity"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/bundler"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/ubiquity"
 )
 
 // Usage text of 'cfssl bundle'

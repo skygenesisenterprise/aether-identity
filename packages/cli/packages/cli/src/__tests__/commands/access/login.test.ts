@@ -1,42 +1,42 @@
 import { writeFile } from "node:fs/promises";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
+import { runAetherIdentityd } from "../../../commands/aether-identityd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-identityd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runAetherMailerd: vi.fn(),
+	runAetherIdentityd: vi.fn(),
 }));
 
 describe("cf access login", () => {
 	runInTempDir();
 
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
-		vi.mocked(runAetherMailerd).mockReset();
-		vi.mocked(runAetherMailerd).mockResolvedValue(0);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", undefined);
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", undefined);
+		vi.mocked(runAetherIdentityd).mockReset();
+		vi.mocked(runAetherIdentityd).mockResolvedValue(0);
 	});
 
-	it("restores dotenv credentials before starting aether-mailerd", async () => {
+	it("restores dotenv credentials before starting aether-identityd", async () => {
 		await writeFile(
 			".env",
 			[
-				"AETHER_MAILER_API_TOKEN=file-token",
-				"AETHER_MAILER_COMPLIANCE_REGION=fedramp_high",
+				"AETHER_IDENTITY_API_TOKEN=file-token",
+				"AETHER_IDENTITY_COMPLIANCE_REGION=fedramp_high",
 			].join("\n")
 		);
 		let inheritedApiToken: string | undefined;
-		vi.mocked(runAetherMailerd).mockImplementationOnce(async () => {
-			inheritedApiToken = process.env.AETHER_MAILER_API_TOKEN;
+		vi.mocked(runAetherIdentityd).mockImplementationOnce(async () => {
+			inheritedApiToken = process.env.AETHER_IDENTITY_API_TOKEN;
 			return 0;
 		});
 
 		const result = await runCf(["access", "login", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"login",
@@ -46,12 +46,12 @@ describe("cf access login", () => {
 	});
 
 	it("uses the FedRAMP Access flow for FedRAMP projects", async () => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf(["access", "login", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"login",
@@ -63,14 +63,14 @@ describe("cf access login", () => {
 		const result = await runCf(["access", "login", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"login",
 			"https://app.example.com",
 		]);
 	});
 
-	it("forwards the global quiet flag to aether-mailerd login", async () => {
+	it("forwards the global quiet flag to aether-identityd login", async () => {
 		const result = await runCf([
 			"access",
 			"login",
@@ -79,7 +79,7 @@ describe("cf access login", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"login",
 			"--quiet",
@@ -87,10 +87,10 @@ describe("cf access login", () => {
 		]);
 	});
 
-	it("rejects local mode before starting aether-mailerd", async () => {
+	it("rejects local mode before starting aether-identityd", async () => {
 		await expect(
 			runCf(["access", "login", "https://app.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access login.");
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 });

@@ -1,16 +1,16 @@
 import { type CertificateAuthority } from "./ca.js";
-import { type IdentityDiagnostic, type InstanceIdentity, type AetherMailerProduct } from "./types.js";
+import { type IdentityDiagnostic, type InstanceIdentity, type AetherIdentityProduct } from "./types.js";
 /**
  * Local instance identity store (issue #75 §1, §3).
  *
- * Everything lives under `identityDir` (default `/etc/aether-mailer/identity`):
+ * Everything lives under `identityDir` (default `/etc/aether-identity/identity`):
  *
  *   instance.key  — private key, mode 0600, never leaves the instance
  *   instance.crt  — signed instance certificate
  *   ca.crt        — trust anchor to validate the identity chain
  *   ca.key        — local CA signing key (self-hosted only), mode 0600
  *   identity.json — non-secret identity metadata
- *   entitlement.token — optional Aether Mailer-signed entitlement (cloud/console)
+ *   entitlement.token — optional Aether Identity-signed entitlement (cloud/console)
  *
  * Private keys are never returned by a public API and never included in the
  * secret-free `InstanceIdentity` projection.
@@ -37,7 +37,7 @@ export declare const identityFileNames: {
 export declare const identityFiles: (identityDir: string) => IdentityFiles;
 export interface GenerateIdentityOptions {
     identityDir: string;
-    product?: AetherMailerProduct;
+    product?: AetherIdentityProduct;
     instanceId?: string;
     keySize?: number;
     validityDays?: number;
@@ -57,7 +57,7 @@ export interface GeneratedInstanceIdentity {
 /**
  * Bootstraps a self-hosted instance identity entirely locally: generates the key
  * pair, creates a local trust anchor and signs the instance certificate. No
- * network access is required and no Aether Mailer account is involved.
+ * network access is required and no Aether Identity account is involved.
  */
 export declare const generateLocalInstanceIdentity: (options: GenerateIdentityOptions) => GeneratedInstanceIdentity;
 /** Reads the local CA private key and certificate, for rotation. */
@@ -72,7 +72,7 @@ export interface RawIdentityFiles {
 export declare const readRawIdentityFiles: (identityDir: string) => RawIdentityFiles;
 export interface InstanceIdentityLoadResult {
     identity: InstanceIdentity | null;
-    /** Raw Aether Mailer-signed token, still to be verified by the caller. */
+    /** Raw Aether Identity-signed token, still to be verified by the caller. */
     entitlementToken: string | null;
     diagnostics: IdentityDiagnostic[];
     files: IdentityFiles;
@@ -85,7 +85,7 @@ export interface InstanceIdentityLoadResult {
 export declare const loadInstanceIdentity: (identityDir: string, options?: {
     now?: Date;
 }) => InstanceIdentityLoadResult;
-/** Persists a Aether Mailer-signed entitlement token, mode 0600. */
+/** Persists a Aether Identity-signed entitlement token, mode 0600. */
 export declare const writeEntitlementToken: (identityDir: string, token: string) => void;
 /**
  * Reads the local revocation list: SHA-256 certificate fingerprints to refuse,

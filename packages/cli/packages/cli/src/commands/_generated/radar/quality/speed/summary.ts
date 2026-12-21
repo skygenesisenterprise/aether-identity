@@ -15,7 +15,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 radar quality speed summary\n\nRetrieves a summary of bandwidth, latency, jitter, and packet loss, from the previous 90 days of AetherMailer Speed Test data."
+			"$0 radar quality speed summary\n\nRetrieves a summary of bandwidth, latency, jitter, and packet loss, from the previous 90 days of AetherIdentity Speed Test data."
 		)
 		.option("name", {
 			type: "string",
@@ -86,7 +86,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf radar quality speed summary",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/aether-mailer`,
+						url: `https://github.com/skygenesisenterprise/aether-identity`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

@@ -1,9 +1,9 @@
-import { db } from "@aether-mailer/server/db";
-import { dnsProvider, dnsZone } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import { dnsProvider, dnsZone } from "@aether-identity/server/db/schema";
 import {
 	deriveInternalDnsZone,
 	getDomainRequirements,
-} from "@aether-mailer/server/utils/domain-scope";
+} from "@aether-identity/server/utils/domain-scope";
 import { and, eq } from "drizzle-orm";
 import { createDnsProviderRecord } from "./dns-provider";
 import { findServerById } from "./server";
@@ -38,7 +38,7 @@ export const findInternalDnsProvider = async (organizationId: string) =>
 	db.query.dnsProvider.findFirst({
 		where: and(
 			eq(dnsProvider.organizationId, organizationId),
-			eq(dnsProvider.providerType, "aether-mailer-internal"),
+			eq(dnsProvider.providerType, "aether-identity-internal"),
 		),
 	});
 
@@ -74,8 +74,8 @@ export const ensureInternalDnsZone = async (
 };
 
 /**
- * Registers a LAN/internal domain in the organization's Aether Mailer Internal DNS
- * provider so `gitlab.aether-mailer.lan` or `gitlab.aether-mailer.local` resolves without
+ * Registers a LAN/internal domain in the organization's Aether Identity Internal DNS
+ * provider so `gitlab.aether-identity.lan` or `gitlab.aether-identity.local` resolves without
  * any external DNS. Public and localhost domains are ignored. The provider is
  * never created implicitly: when none exists the caller receives `no-provider`
  * and can point the user at the DNS settings page.
@@ -98,7 +98,7 @@ export const syncDomainToInternalDns = async ({
 	if (!provider) {
 		return {
 			status: "no-provider",
-			message: "No Aether Mailer Internal DNS provider is configured",
+			message: "No Aether Identity Internal DNS provider is configured",
 		};
 	}
 

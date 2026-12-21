@@ -152,7 +152,7 @@ export const createPreviewDeploymentComment = async ({ owner, repository, issue_
         owner: owner || "",
         repo: repository || "",
         issue_number: Number.parseInt(issue_number),
-        body: `### Aether Mailer Preview Deployment\n\n${runningComment}`,
+        body: `### Aether Identity Preview Deployment\n\n${runningComment}`,
     });
     return await updatePreviewDeployment(previewDeploymentId, {
         pullRequestCommentId: `${issue.data.id}`,

@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
 )
 
 func TestAppendIf(t *testing.T) {

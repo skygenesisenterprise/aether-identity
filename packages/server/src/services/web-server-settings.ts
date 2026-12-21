@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { db } from "@aether-mailer/server/db";
-import { webServerSettings } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import { webServerSettings } from "@aether-identity/server/db/schema";
 import { eq } from "drizzle-orm";
 import { parse } from "yaml";
 import { paths } from "../constants";
@@ -66,7 +66,7 @@ type DashboardInput = Pick<Settings, "host"> &
 
 const dashboardFiles = () => {
 	const { MAIN_TRAEFIK_PATH, DYNAMIC_TRAEFIK_PATH } = paths();
-	const route = join(DYNAMIC_TRAEFIK_PATH, "aether-mailer.yml");
+	const route = join(DYNAMIC_TRAEFIK_PATH, "aether-identity.yml");
 	return {
 		route,
 		good: `${route}.last-good`,
@@ -121,7 +121,7 @@ async function recoverPending(current: Settings) {
 				throw new Error("ROLLBACK_FAILED");
 			writeMainConfig(previous.staticConfig);
 			const { reloadDockerResource } = await import("./settings");
-			await reloadDockerResource("aether-mailer-traefik");
+			await reloadDockerResource("aether-identity-traefik");
 		}
 	}
 	rmSync(files.journal);
@@ -129,7 +129,7 @@ async function recoverPending(current: Settings) {
 
 export async function recoverDashboardAssignment() {
 	if (!existsSync(dashboardFiles().journal)) return;
-	await withTraefikLock({ resource: "file:aether-mailer" }, () =>
+	await withTraefikLock({ resource: "file:aether-identity" }, () =>
 		withTraefikLock({ resource: "static:traefik.yml" }, async () => {
 			const current = await getWebServerSettings();
 			if (!current) throw new Error("ROLLBACK_FAILED");
@@ -142,7 +142,7 @@ export async function assignDashboardDomain(
 	input: DashboardInput,
 	organizationId: string,
 ) {
-	return withTraefikLock({ resource: "file:aether-mailer" }, (lock) =>
+	return withTraefikLock({ resource: "file:aether-identity" }, (lock) =>
 		withTraefikLock({ resource: "static:traefik.yml" }, async (staticLock) => {
 			const current = await getWebServerSettings();
 			if (!current) throw new Error("SETTINGS_NOT_FOUND");

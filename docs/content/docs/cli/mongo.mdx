@@ -1,27 +1,27 @@
 ---
 title: "MongoDB"
-description: "Provision and operate MongoDB databases, including backups and external ports. Generated from the `aether-mailer` command surface."
+description: "Provision and operate MongoDB databases, including backups and external ports. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate MongoDB databases, including backups and external ports.
 
-`aether-mailer mongo` exposes **16 commands**. They map one-to-one onto the `mongo.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity mongo` exposes **16 commands**. They map one-to-one onto the `mongo.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer mongo --help` to list these commands in your terminal, or
-	`aether-mailer mongo <command> --help` for a single command.
+	Run `aether-identity mongo --help` to list these commands in your terminal, or
+	`aether-identity mongo <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer mongo change-password`
+### `aether-identity mongo change-password`
 
 Calls `POST /api/trpc/mongo.changePassword`.
 
 ```bash
-aether-mailer mongo change-password --mongoId <value> --password <value> [options]
+aether-identity mongo change-password --mongoId <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -30,12 +30,12 @@ aether-mailer mongo change-password --mongoId <value> --password <value> [option
 | `--password <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo change-status`
+### `aether-identity mongo change-status`
 
 Calls `POST /api/trpc/mongo.changeStatus`.
 
 ```bash
-aether-mailer mongo change-status --mongoId <value> --applicationStatus <value> [options]
+aether-identity mongo change-status --mongoId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ aether-mailer mongo change-status --mongoId <value> --applicationStatus <value> 
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo create`
+### `aether-identity mongo create`
 
 Calls `POST /api/trpc/mongo.create`.
 
 ```bash
-aether-mailer mongo create --name <value> --environmentId <value> --databaseUser <value> --databasePassword <value> [options]
+aether-identity mongo create --name <value> --environmentId <value> --databaseUser <value> --databasePassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -66,12 +66,12 @@ aether-mailer mongo create --name <value> --environmentId <value> --databaseUser
 | `--no-replicaSets` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo deploy`
+### `aether-identity mongo deploy`
 
 Calls `POST /api/trpc/mongo.deploy`.
 
 ```bash
-aether-mailer mongo deploy --mongoId <value> [options]
+aether-identity mongo deploy --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -79,12 +79,12 @@ aether-mailer mongo deploy --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo move`
+### `aether-identity mongo move`
 
 Calls `POST /api/trpc/mongo.move`.
 
 ```bash
-aether-mailer mongo move --mongoId <value> --targetEnvironmentId <value> [options]
+aether-identity mongo move --mongoId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -93,12 +93,12 @@ aether-mailer mongo move --mongoId <value> --targetEnvironmentId <value> [option
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo one`
+### `aether-identity mongo one`
 
 Calls `GET /api/trpc/mongo.one`.
 
 ```bash
-aether-mailer mongo one --mongoId <value> [options]
+aether-identity mongo one --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -106,12 +106,12 @@ aether-mailer mongo one --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo read-logs`
+### `aether-identity mongo read-logs`
 
 Calls `GET /api/trpc/mongo.readLogs`.
 
 ```bash
-aether-mailer mongo read-logs --mongoId <value> [options]
+aether-identity mongo read-logs --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -122,12 +122,12 @@ aether-mailer mongo read-logs --mongoId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo rebuild`
+### `aether-identity mongo rebuild`
 
 Calls `POST /api/trpc/mongo.rebuild`.
 
 ```bash
-aether-mailer mongo rebuild --mongoId <value> [options]
+aether-identity mongo rebuild --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -135,12 +135,12 @@ aether-mailer mongo rebuild --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo reload`
+### `aether-identity mongo reload`
 
 Calls `POST /api/trpc/mongo.reload`.
 
 ```bash
-aether-mailer mongo reload --mongoId <value> --appName <value> [options]
+aether-identity mongo reload --mongoId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -149,12 +149,12 @@ aether-mailer mongo reload --mongoId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo remove`
+### `aether-identity mongo remove`
 
 Calls `POST /api/trpc/mongo.remove`.
 
 ```bash
-aether-mailer mongo remove --mongoId <value> [options]
+aether-identity mongo remove --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -162,12 +162,12 @@ aether-mailer mongo remove --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo save-environment`
+### `aether-identity mongo save-environment`
 
 Calls `POST /api/trpc/mongo.saveEnvironment`.
 
 ```bash
-aether-mailer mongo save-environment --mongoId <value> --env <value> [options]
+aether-identity mongo save-environment --mongoId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -176,12 +176,12 @@ aether-mailer mongo save-environment --mongoId <value> --env <value> [options]
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo save-external-port`
+### `aether-identity mongo save-external-port`
 
 Calls `POST /api/trpc/mongo.saveExternalPort`.
 
 ```bash
-aether-mailer mongo save-external-port --mongoId <value> --externalPort <value> [options]
+aether-identity mongo save-external-port --mongoId <value> --externalPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -190,12 +190,12 @@ aether-mailer mongo save-external-port --mongoId <value> --externalPort <value> 
 | `--externalPort <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo search`
+### `aether-identity mongo search`
 
 Calls `GET /api/trpc/mongo.search`.
 
 ```bash
-aether-mailer mongo search [options]
+aether-identity mongo search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -210,12 +210,12 @@ aether-mailer mongo search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo start`
+### `aether-identity mongo start`
 
 Calls `POST /api/trpc/mongo.start`.
 
 ```bash
-aether-mailer mongo start --mongoId <value> [options]
+aether-identity mongo start --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -223,12 +223,12 @@ aether-mailer mongo start --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo stop`
+### `aether-identity mongo stop`
 
 Calls `POST /api/trpc/mongo.stop`.
 
 ```bash
-aether-mailer mongo stop --mongoId <value> [options]
+aether-identity mongo stop --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -236,12 +236,12 @@ aether-mailer mongo stop --mongoId <value> [options]
 | `--mongoId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mongo update`
+### `aether-identity mongo update`
 
 Calls `POST /api/trpc/mongo.update`.
 
 ```bash
-aether-mailer mongo update --mongoId <value> [options]
+aether-identity mongo update --mongoId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -279,6 +279,6 @@ aether-mailer mongo update --mongoId <value> [options]
 | `--replicaSets [boolean]` | boolean | No | — |
 | `--no-replicaSets` | boolean | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAetherIdentityNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherIdentityNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |

@@ -24,7 +24,7 @@ export const access_azureAD: JSONObject = {
             {
               "properties": {
                 "conditional_access_enabled": {
-                  "description": "Should AetherMailer try to load authentication contexts from your account",
+                  "description": "Should AetherIdentity try to load authentication contexts from your account",
                   "type": "boolean"
                 },
                 "directory_id": {
@@ -41,7 +41,7 @@ export const access_azureAD: JSONObject = {
                   "type": "string"
                 },
                 "support_groups": {
-                  "description": "Should AetherMailer try to load groups from your account",
+                  "description": "Should AetherIdentity try to load groups from your account",
                   "type": "boolean"
                 }
               },
@@ -97,9 +97,9 @@ export const access_centrify: JSONObject = {
 };
 
 /**
- * The schema of `access_aether-mailer`.
+ * The schema of `access_aether-identity`.
  */
-export const access_aether-mailer: JSONObject = {
+export const access_aether-identity: JSONObject = {
   "allOf": [
     {
       "$ref": "#/$defs/access_identity-provider"
@@ -110,7 +110,7 @@ export const access_aether-mailer: JSONObject = {
           "properties": {
             "restrict_to_account_members": {
               "default": false,
-              "description": "When enabled, only users who are members of your AetherMailer account can authenticate through this identity provider. When disabled, any user with a AetherMailer account can authenticate, subject to your Access policies.",
+              "description": "When enabled, only users who are members of your AetherIdentity account can authenticate through this identity provider. When disabled, any user with a AetherIdentity account can authenticate, subject to your Access policies.",
               "type": "boolean"
             }
           },
@@ -118,7 +118,7 @@ export const access_aether-mailer: JSONObject = {
         },
         "type": {
           "enum": [
-            "aether-mailer"
+            "aether-identity"
           ],
           "type": "string"
         }
@@ -126,7 +126,7 @@ export const access_aether-mailer: JSONObject = {
       "type": "object"
     }
   ],
-  "description": "AetherMailer"
+  "description": "AetherIdentity"
 };
 
 /**
@@ -328,7 +328,7 @@ export const access_google$$apps: JSONObject = {
 export const access_identity$$provider: JSONObject = {
   "properties": {
     "config": {
-      "description": "The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-mailer).",
+      "description": "The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity).",
       "type": "object"
     },
     "id": {
@@ -376,7 +376,7 @@ export const access_identity$$provider: JSONObject = {
       "type": "object"
     },
     "type": {
-      "description": "The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-mailer).",
+      "description": "The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity).",
       "enum": [
         "onetimepin",
         "azureAD",
@@ -393,7 +393,7 @@ export const access_identity$$provider: JSONObject = {
         "onelogin",
         "pingone",
         "yandex",
-        "aether-mailer",
+        "aether-identity",
         "passkeys"
       ],
       "type": "string"
@@ -458,7 +458,7 @@ export const access_identity$$providers: JSONObject = {
       "$ref": "#/$defs/access_onetimepin"
     },
     {
-      "$ref": "#/$defs/access_aether-mailer"
+      "$ref": "#/$defs/access_aether-identity"
     },
     {
       "$ref": "#/$defs/access_passkeys"

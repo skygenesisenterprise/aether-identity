@@ -1721,8 +1721,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -5744,8 +5744,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -6025,8 +6025,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -6284,8 +6284,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -6764,8 +6764,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -7463,15 +7463,15 @@
           "notNull": true,
           "default": false
         },
-        "aether-mailerRestart": {
-          "name": "aether-mailerRestart",
+        "aether-identityRestart": {
+          "name": "aether-identityRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
           "default": false
         },
-        "aether-mailerBackup": {
-          "name": "aether-mailerBackup",
+        "aether-identityBackup": {
+          "name": "aether-identityBackup",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -8820,8 +8820,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -9327,8 +9327,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachAetherMailerNetwork": {
-          "name": "detachAetherMailerNetwork",
+        "detachAetherIdentityNetwork": {
+          "name": "detachAetherIdentityNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -12192,7 +12192,7 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true,
-          "default": "'{\"server\":{\"type\":\"Aether Mailer\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
+          "default": "'{\"server\":{\"type\":\"Aether Identity\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
         },
         "whitelabelingConfig": {
           "name": "whitelabelingConfig",
@@ -12414,7 +12414,7 @@
         "coredns",
         "unbound",
         "custom",
-        "aether-mailer-internal"
+        "aether-identity-internal"
       ]
     },
     "public.dnsRecordType": {
@@ -12540,7 +12540,7 @@
         "seaweedfs",
         "garage",
         "s3-compatible",
-        "aether-mailer-internal"
+        "aether-identity-internal"
       ]
     },
     "public.operationalEventCategory": {
@@ -12644,7 +12644,7 @@
         "application",
         "compose",
         "server",
-        "aether-mailer-server"
+        "aether-identity-server"
       ]
     },
     "public.shellType": {

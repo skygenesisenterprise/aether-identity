@@ -200,7 +200,7 @@ export declare const webServerSettings: import("drizzle-orm/pg-core").PgTableWit
             columnType: "PgJsonb";
             data: {
                 server: {
-                    type: "Aether Mailer" | "Remote";
+                    type: "Aether Identity" | "Remote";
                     refreshRate: number;
                     port: number;
                     token: string;
@@ -233,7 +233,7 @@ export declare const webServerSettings: import("drizzle-orm/pg-core").PgTableWit
         }, {}, {
             $type: {
                 server: {
-                    type: "Aether Mailer" | "Remote";
+                    type: "Aether Identity" | "Remote";
                     refreshRate: number;
                     port: number;
                     token: string;
@@ -456,7 +456,7 @@ export declare const apiUpdateWebServerSettings: z.ZodObject<{
     metricsConfig: z.ZodOptional<z.ZodObject<{
         server: z.ZodObject<{
             type: z.ZodEnum<{
-                Aether Mailer: "Aether Mailer";
+                Aether Identity: "Aether Identity";
                 Remote: "Remote";
             }>;
             refreshRate: z.ZodNumber;

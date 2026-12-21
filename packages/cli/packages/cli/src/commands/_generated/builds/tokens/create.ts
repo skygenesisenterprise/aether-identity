@@ -31,9 +31,9 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			type: "string",
 			description: "The build_token_secret field",
 		})
-		.option("aether-mailer-token-id", {
+		.option("aether-identity-token-id", {
 			type: "string",
-			description: "The aether-mailer_token_id field",
+			description: "The aether-identity_token_id field",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -67,7 +67,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf builds tokens create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/builds/tokens`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${__cfDryRunAccountId ?? "<account-id>"}/builds/tokens`,
 						pathParams: {},
 						bodyKind: "json",
 						body:
@@ -84,9 +84,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 											"build-token-secret",
 											"text"
 										),
-										aether-mailer_token_id: resolveFileToken(
-											argv["aether-mailer-token-id"] as string | undefined,
-											"aether-mailer-token-id",
+										aether-identity_token_id: resolveFileToken(
+											argv["aether-identity-token-id"] as string | undefined,
+											"aether-identity-token-id",
 											"text"
 										),
 									}),
@@ -119,10 +119,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						"The build_token_secret field"
 					);
 				}
-				if (argv["aether-mailer-token-id"] === undefined) {
-					argv["aether-mailer-token-id"] = await promptForRequiredField(
-						"aether-mailer-token-id",
-						"The aether-mailer_token_id field"
+				if (argv["aether-identity-token-id"] === undefined) {
+					argv["aether-identity-token-id"] = await promptForRequiredField(
+						"aether-identity-token-id",
+						"The aether-identity_token_id field"
 					);
 				}
 
@@ -138,9 +138,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						"build-token-secret",
 						"text"
 					),
-					aether-mailer_token_id: resolveFileToken(
-						argv["aether-mailer-token-id"] as string | undefined,
-						"aether-mailer-token-id",
+					aether-identity_token_id: resolveFileToken(
+						argv["aether-identity-token-id"] as string | undefined,
+						"aether-identity-token-id",
 						"text"
 					),
 				});

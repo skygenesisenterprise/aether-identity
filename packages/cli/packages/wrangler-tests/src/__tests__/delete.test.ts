@@ -66,7 +66,7 @@ describe("delete", () => {
 			"{
 			  "command": "cf workers delete",
 			  "method": "DELETE",
-			  "url": "https://github.com/skygenesisenterprise/aether-mailer",
+			  "url": "https://github.com/skygenesisenterprise/aether-identity",
 			  "pathParams": {
 			    "worker": "xyz"
 			  },

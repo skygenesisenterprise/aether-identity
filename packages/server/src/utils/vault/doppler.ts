@@ -1,4 +1,4 @@
-import type { dopplerVaultConfigSchema } from "@aether-mailer/server/db/schema";
+import type { dopplerVaultConfigSchema } from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

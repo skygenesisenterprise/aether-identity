@@ -21,7 +21,7 @@ export declare const getContainerByName: (name: string) => Promise<ContainerInfo
 /**
  * Docker commands sent using this method are held in a hold when Docker is busy.
  *
- * https://github.com/skygenesisenterprise/aether-mailer/pull/3064
+ * https://github.com/skygenesisenterprise/aether-identity/pull/3064
  */
 export declare const dockerSafeExec: (exec: string) => string;
 export declare const cleanupContainers: (serverId?: string) => Promise<void>;

@@ -9,13 +9,13 @@ import (
 	"net"
 	"path/filepath"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/client"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/core"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/client"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/core"
 )
 
 type authError struct {

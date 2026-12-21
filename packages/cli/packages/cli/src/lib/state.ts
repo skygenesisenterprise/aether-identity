@@ -2,7 +2,7 @@ import { join } from "node:path";
 import {
 	createJsonFileStorage,
 	getCfConfigPath,
-} from "@aether-mailer/workers-auth/cf";
+} from "@aether-identity/workers-auth/cf";
 
 interface TelemetryPreference {
 	enabled: boolean;

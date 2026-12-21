@@ -1,13 +1,13 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { readBuildOutput } from "@aether-mailer/build-output-utils";
-import { createWorkerUploadForm } from "@aether-mailer/deploy-helpers/create-worker-upload-form";
+import { readBuildOutput } from "@aether-identity/build-output-utils";
+import { createWorkerUploadForm } from "@aether-identity/deploy-helpers/create-worker-upload-form";
 import {
 	analyseBundle,
 	getBundleSize,
 	summarizeStartupProfile,
-} from "@aether-mailer/deploy-helpers/startup-profile";
-import { getBindings } from "@aether-mailer/workers-utils";
+} from "@aether-identity/deploy-helpers/startup-profile";
+import { getBindings } from "@aether-identity/workers-utils";
 import type { CommonYargsOptions, InferArgs } from "#lib/cli-types.js";
 import type { Argv, CommandModule } from "yargs";
 import { runBuild } from "#commands/build/index.js";
@@ -76,7 +76,7 @@ const command: CommandModule<CommonYargsOptions, CheckArgs> = {
 
 		if (buildResult.bundleType === "commonjs") {
 			throw new BuildOutputConfigError(
-				"Startup profiling does not support service-worker format Workers. Refer to https://github.com/skygenesisenterprise/aether-mailer for migration guidance."
+				"Startup profiling does not support service-worker format Workers. Refer to https://github.com/skygenesisenterprise/aether-identity for migration guidance."
 			);
 		}
 
@@ -142,7 +142,7 @@ const command: CommandModule<CommonYargsOptions, CheckArgs> = {
 					sampleCount: summary.sampleCount,
 				},
 				profile: argv.outfile,
-				note: "This profile was measured locally. Use it to understand where startup time is spent, not to predict startup time on AetherMailer.",
+				note: "This profile was measured locally. Use it to understand where startup time is spent, not to predict startup time on AetherIdentity.",
 			},
 			{ quiet: argv.quiet }
 		);

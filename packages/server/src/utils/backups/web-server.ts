@@ -2,18 +2,18 @@ import { createWriteStream } from "node:fs";
 import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { IS_CLOUD, paths } from "@aether-mailer/server/constants";
+import { IS_CLOUD, paths } from "@aether-identity/server/constants";
 import {
 	ENCRYPTION_KEY_BACKUP_FILE,
 	exportEncryptionKeys,
-} from "@aether-mailer/server/lib/encryption";
-import type { BackupSchedule } from "@aether-mailer/server/services/backup";
+} from "@aether-identity/server/lib/encryption";
+import type { BackupSchedule } from "@aether-identity/server/services/backup";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@aether-mailer/server/services/deployment";
-import { findDestinationById } from "@aether-mailer/server/services/destination";
-import { sendAetherMailerBackupNotifications } from "../notifications/aether-mailer-backup";
+} from "@aether-identity/server/services/deployment";
+import { findDestinationById } from "@aether-identity/server/services/destination";
+import { sendAetherIdentityBackupNotifications } from "../notifications/aether-identity-backup";
 import { execAsync } from "../process/execAsync";
 import { redactRcloneCredentials } from "./redact";
 import { getBackupTimestamp, getS3Credentials, normalizeS3Path } from "./utils";
@@ -44,7 +44,7 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 		const rcloneFlags = getS3Credentials(destination);
 		const timestamp = getBackupTimestamp();
 		const { BASE_PATH } = paths();
-		const tempDir = await mkdtemp(join(tmpdir(), "aether-mailer-backup-"));
+		const tempDir = await mkdtemp(join(tmpdir(), "aether-identity-backup-"));
 		const backupFileName = `webserver-backup-${timestamp}.zip`;
 		const s3Path = `:s3:${destination.bucket}/${backup.appName}/${normalizeS3Path(backup.prefix)}${backupFileName}`;
 
@@ -53,21 +53,21 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 
 			// First get the container ID
 			const { stdout: containerId } = await execAsync(
-				`docker ps --filter "name=aether-mailer-postgres" --filter "status=running" -q | head -n 1`,
+				`docker ps --filter "name=aether-identity-postgres" --filter "status=running" -q | head -n 1`,
 			);
 
 			if (!containerId) {
-				writeStream.write("Aether Mailer postgres container not found❌\n");
+				writeStream.write("Aether Identity postgres container not found❌\n");
 				writeStream.end();
-				throw new Error("Aether Mailer postgres container not found");
+				throw new Error("Aether Identity postgres container not found");
 			}
 
-			writeStream.write(`Aether Mailer postgres container ID: ${containerId}\n`);
+			writeStream.write(`Aether Identity postgres container ID: ${containerId}\n`);
 
 			const postgresContainerId = containerId.trim();
 
 			// First dump the database inside the container
-			const dumpCommand = `docker exec ${postgresContainerId} pg_dump -v -Fc -U aether-mailer -d aether-mailer -f /tmp/database.sql`;
+			const dumpCommand = `docker exec ${postgresContainerId} pg_dump -v -Fc -U aether-identity -d aether-identity -f /tmp/database.sql`;
 			writeStream.write(`Running dump command: ${dumpCommand}\n`);
 			await execAsync(dumpCommand);
 
@@ -119,7 +119,7 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 			await execAsync(uploadCommand);
 			writeStream.write("Uploaded backup to S3 ✅\n");
 			writeStream.end();
-			await sendAetherMailerBackupNotifications({
+			await sendAetherIdentityBackupNotifications({
 				type: "success",
 				backupSize: formatBytes(computedBackupSize),
 			});
@@ -143,7 +143,7 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 		writeStream.write("Backup error❌\n");
 		writeStream.write(`${safeErrorMessage}\n`);
 		writeStream.end();
-		await sendAetherMailerBackupNotifications({
+		await sendAetherIdentityBackupNotifications({
 			type: "error",
 			errorMessage: safeErrorMessage || "Error message not provided",
 			backupSize: formatBytes(computedBackupSize),

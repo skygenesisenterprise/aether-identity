@@ -36,7 +36,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the Flagship app.",
+              "description": "AetherIdentity account ID that owns the Flagship app.",
               "type": "string"
             }
           },
@@ -118,7 +118,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.flagship.create"
+            "com.aether-identity.api.account.flagship.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -213,7 +213,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the Flagship app.",
+              "description": "AetherIdentity account ID that owns the Flagship app.",
               "type": "string"
             },
             "app_id": {
@@ -298,7 +298,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.flagship.app.delete"
+            "com.aether-identity.api.account.flagship.app.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -396,7 +396,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the Flagship app.",
+              "description": "AetherIdentity account ID that owns the Flagship app.",
               "type": "string"
             },
             "app_id": {
@@ -482,7 +482,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.flagship.app.read"
+            "com.aether-identity.api.account.flagship.app.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -577,7 +577,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the Flagship app.",
+              "description": "AetherIdentity account ID that owns the Flagship app.",
               "type": "string"
             }
           },
@@ -661,7 +661,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.flagship.read"
+            "com.aether-identity.api.account.flagship.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -768,7 +768,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID that owns the Flagship app.",
+              "description": "AetherIdentity account ID that owns the Flagship app.",
               "type": "string"
             },
             "app_id": {
@@ -855,7 +855,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.api.account.flagship.app.update"
+            "com.aether-identity.api.account.flagship.app.update"
           ]
         },
         "x-cfPlanAvailability": {

@@ -3,9 +3,9 @@
 		"target": "esnext",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"types": ["@aether-mailer/workers-types"],
+		"types": ["@aether-identity/workers-types"],
 		"strict": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "aether-mailer.config.ts", "vite.config.ts"]
+	"include": ["src", "aether-identity.config.ts", "vite.config.ts"]
 }

@@ -9,21 +9,21 @@ export const createRestartSafeBackupCommand = ({ stopCommand, backupCommand, sta
 	(
 		${backupCommand}
 	)
-	AETHER_MAILER_VOLUME_BACKUP_STATUS=$?
+	AETHER_IDENTITY_VOLUME_BACKUP_STATUS=$?
 	(
 		set -e
 		${startCommand}
 	)
-	AETHER_MAILER_VOLUME_RESTART_STATUS=$?
+	AETHER_IDENTITY_VOLUME_RESTART_STATUS=$?
 	set -e
-	if [ "$AETHER_MAILER_VOLUME_BACKUP_STATUS" -ne 0 ]; then
-		if [ "$AETHER_MAILER_VOLUME_RESTART_STATUS" -ne 0 ]; then
-			echo "Service restart also failed with exit code $AETHER_MAILER_VOLUME_RESTART_STATUS"
+	if [ "$AETHER_IDENTITY_VOLUME_BACKUP_STATUS" -ne 0 ]; then
+		if [ "$AETHER_IDENTITY_VOLUME_RESTART_STATUS" -ne 0 ]; then
+			echo "Service restart also failed with exit code $AETHER_IDENTITY_VOLUME_RESTART_STATUS"
 		fi
-		exit "$AETHER_MAILER_VOLUME_BACKUP_STATUS"
+		exit "$AETHER_IDENTITY_VOLUME_BACKUP_STATUS"
 	fi
-	if [ "$AETHER_MAILER_VOLUME_RESTART_STATUS" -ne 0 ]; then
-		exit "$AETHER_MAILER_VOLUME_RESTART_STATUS"
+	if [ "$AETHER_IDENTITY_VOLUME_RESTART_STATUS" -ne 0 ]; then
+		exit "$AETHER_IDENTITY_VOLUME_RESTART_STATUS"
 	fi
 	${uploadCommand}
 `;

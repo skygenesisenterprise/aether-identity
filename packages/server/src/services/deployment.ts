@@ -1,7 +1,7 @@
 import { existsSync, promises as fsPromises } from "node:fs";
 import path from "node:path";
-import { IS_CLOUD, paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
+import { IS_CLOUD, paths } from "@aether-identity/server/constants";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateDeployment,
 	type apiCreateDeploymentBackup,
@@ -17,13 +17,13 @@ import {
 	environments,
 	gameServers,
 	projects,
-} from "@aether-mailer/server/db/schema";
-import { removeDirectoryIfExistsContent } from "@aether-mailer/server/utils/filesystem/directory";
+} from "@aether-identity/server/db/schema";
+import { removeDirectoryIfExistsContent } from "@aether-identity/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
+} from "@aether-identity/server/utils/process/execAsync";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { format } from "date-fns";
 import {
@@ -205,7 +205,7 @@ export const createDeployment = async (
 			const command = `
 				mkdir -p ${LOGS_PATH}/${application.appName};
             	echo "Initializing deployment" >> ${logFilePath};
-			    echo "Building on ${serverId ? "Build Server" : "Aether Mailer Server"}" >> ${logFilePath};
+			    echo "Building on ${serverId ? "Build Server" : "Aether Identity Server"}" >> ${logFilePath};
 			`;
 
 			await execAsyncRemote(server.serverId, command);

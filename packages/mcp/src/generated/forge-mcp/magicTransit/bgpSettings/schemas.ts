@@ -22,8 +22,8 @@ export const magic_update_bgp_settings_redistribute_sources: JSONObject = {
  */
 export const magic_update_bgp_settings_request: JSONObject = {
   "properties": {
-    "aether-mailer_asn": {
-      "description": "Route advertisements from AetherMailer to ramps in this account will use this ASN.",
+    "aether-identity_asn": {
+      "description": "Route advertisements from AetherIdentity to ramps in this account will use this ASN.",
       "type": "integer"
     },
     "redistribute": {

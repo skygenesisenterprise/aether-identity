@@ -1,7 +1,7 @@
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
+} from "@aether-identity/server/utils/process/execAsync";
 import { quote } from "shell-quote";
 
 export interface DockerImage {

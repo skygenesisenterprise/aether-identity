@@ -1,11 +1,11 @@
-import { db } from "@aether-mailer/server/db";
-import { type apiCreateRegistry, registry } from "@aether-mailer/server/db/schema";
-import { execAsync } from "@aether-mailer/server/utils/process/execAsync";
+import { db } from "@aether-identity/server/db";
+import { type apiCreateRegistry, registry } from "@aether-identity/server/db/schema";
+import { execAsync } from "@aether-identity/server/utils/process/execAsync";
 import {
 	createOciRegistryAdapter,
 	normalizeRegistryEndpoint,
 	type RegistryCredentials,
-} from "@aether-mailer/server/utils/registry";
+} from "@aether-identity/server/utils/registry";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

@@ -1,4 +1,4 @@
-import { auth } from "@zenthcloud/server/index";
+import { auth } from "@aether-identity/server/index";
 import { toNodeHandler } from "better-auth/node";
 
 // Disallow body parsing, we will parse it manually

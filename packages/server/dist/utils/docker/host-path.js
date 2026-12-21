@@ -2,7 +2,7 @@ import { hostname } from "node:os";
 import { relative, resolve } from "node:path";
 import { docker, paths } from "../../constants/index.js";
 /**
- * Map a path Aether Mailer holds inside its own container onto the path the Docker
+ * Map a path Aether Identity holds inside its own container onto the path the Docker
  * daemon resolves it to on the host.
  *
  * A bind source is resolved by the daemon, not by the process that builds the
@@ -36,7 +36,7 @@ const findConfigHostPath = async () => {
     }
 };
 /**
- * Path to give the daemon as a bind source for something Aether Mailer wrote inside
+ * Path to give the daemon as a bind source for something Aether Identity wrote inside
  * its own container. Paths outside the configuration tree are returned as they
  * are.
  */

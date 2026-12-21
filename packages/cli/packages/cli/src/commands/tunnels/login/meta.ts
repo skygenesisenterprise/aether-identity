@@ -6,7 +6,7 @@ export default {
 	fullPath: ["tunnels", "login"],
 	category: "action",
 	description:
-		"Authorize aether-mailerd and download an origin certificate for locally managed tunnels.",
+		"Authorize aether-identityd and download an origin certificate for locally managed tunnels.",
 	usage: "cf tunnels login",
 	arguments: [],
 	options: [

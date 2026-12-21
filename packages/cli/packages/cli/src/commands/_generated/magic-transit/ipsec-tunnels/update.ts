@@ -65,15 +65,15 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			description:
 				"MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
 		})
-		.option("aether-mailer-endpoint", {
+		.option("aether-identity-endpoint", {
 			type: "string",
 			description:
-				"The IP address assigned to the AetherMailer side of the IPsec tunnel.",
+				"The IP address assigned to the AetherIdentity side of the IPsec tunnel.",
 		})
 		.option("custom-remote-identities-fqdn-id", {
 			type: "string",
 			description:
-				"A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The\ngenerated IKE IDs can still be used even if this custom value is specified.\n\nMust be of the form `<custom label>.<account ID>.custom.ipsec.aether-mailer.com`.\n\nThis custom ID does not need to be unique. Two IPsec tunnels may have the same custom\nfqdn_id. However, if another IPsec tunnel has the same value then the two tunnels\ncannot have the same aether-mailer_endpoint.",
+				"A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The\ngenerated IKE IDs can still be used even if this custom value is specified.\n\nMust be of the form `<custom label>.<account ID>.custom.ipsec.aether-identity.com`.\n\nThis custom ID does not need to be unique. Two IPsec tunnels may have the same custom\nfqdn_id. However, if another IPsec tunnel has the same value then the two tunnels\ncannot have the same aether-identity_endpoint.",
 		})
 		.option("customer-endpoint", {
 			type: "string",
@@ -114,7 +114,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("health-check-direction", {
 			type: "string",
 			description:
-				"The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherMailer via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.",
+				"The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherIdentity via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.",
 			choices: ["unidirectional", "bidirectional"],
 		})
 		.coerce("health-check-direction", (value) =>
@@ -143,7 +143,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("replay-protection", {
 			type: "boolean",
 			description:
-				"If `true`, then IPsec replay protection will be supported in the AetherMailer-to-customer direction.",
+				"If `true`, then IPsec replay protection will be supported in the AetherIdentity-to-customer direction.",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -210,7 +210,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf magic-transit ipsec-tunnels update",
 						method: "PUT",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${__cfDryRunAccountId ?? "<account-id>"}/magic/ipsec_tunnels/${argv["ipsec-tunnel-id"] == null ? "<ipsec-tunnel-id>" : encodeURIComponent(String(argv["ipsec-tunnel-id"]))}`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${__cfDryRunAccountId ?? "<account-id>"}/magic/ipsec_tunnels/${argv["ipsec-tunnel-id"] == null ? "<ipsec-tunnel-id>" : encodeURIComponent(String(argv["ipsec-tunnel-id"]))}`,
 						pathParams: {
 							"ipsec-tunnel-id": String(argv["ipsec-tunnel-id"] ?? ""),
 						},
@@ -239,9 +239,9 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 												"text"
 											),
 										},
-										aether-mailer_endpoint: resolveFileToken(
-											argv["aether-mailer-endpoint"] as string | undefined,
-											"aether-mailer-endpoint",
+										aether-identity_endpoint: resolveFileToken(
+											argv["aether-identity-endpoint"] as string | undefined,
+											"aether-identity-endpoint",
 											"text"
 										),
 										custom_remote_identities: {
@@ -326,10 +326,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatOutput(result, { successLabel: `Updated` });
 					return;
 				}
-				if (argv["aether-mailer-endpoint"] === undefined) {
-					argv["aether-mailer-endpoint"] = await promptForRequiredField(
-						"aether-mailer-endpoint",
-						"The IP address assigned to the AetherMailer side of the IPsec tunnel."
+				if (argv["aether-identity-endpoint"] === undefined) {
+					argv["aether-identity-endpoint"] = await promptForRequiredField(
+						"aether-identity-endpoint",
+						"The IP address assigned to the AetherIdentity side of the IPsec tunnel."
 					);
 				}
 				if (argv["interface-address"] === undefined) {
@@ -395,13 +395,13 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 							"text"
 						)
 					);
-				if (argv["aether-mailer-endpoint"] !== undefined)
+				if (argv["aether-identity-endpoint"] !== undefined)
 					setNestedValue(
 						bodyData,
-						["aether-mailer_endpoint"],
+						["aether-identity_endpoint"],
 						resolveFileToken(
-							argv["aether-mailer-endpoint"] as string | undefined,
-							"aether-mailer-endpoint",
+							argv["aether-identity-endpoint"] as string | undefined,
+							"aether-identity-endpoint",
 							"text"
 						)
 					);

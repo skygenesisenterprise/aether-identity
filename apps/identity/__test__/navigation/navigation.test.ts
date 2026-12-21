@@ -938,8 +938,8 @@ describe("external navigation", () => {
 			"support",
 		]);
 		expect(navigation.external.map((item) => item.href)).toEqual([
-			"https://docs.aether-mailer.com/docs/core",
-			"https://aether-mailer.com/community",
+			"https://docs.aether-identity.com/docs/core",
+			"https://aether-identity.com/community",
 		]);
 	});
 

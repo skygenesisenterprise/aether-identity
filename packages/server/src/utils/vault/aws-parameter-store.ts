@@ -4,7 +4,7 @@ import {
 	paginateDescribeParameters,
 	SSMClient,
 } from "@aws-sdk/client-ssm";
-import type { awsParameterStoreVaultConfigSchema } from "@aether-mailer/server/db/schema";
+import type { awsParameterStoreVaultConfigSchema } from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import type { VaultClient } from "./types";
 

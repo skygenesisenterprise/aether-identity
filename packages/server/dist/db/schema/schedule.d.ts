@@ -1,6 +1,6 @@
 import { z } from "zod";
 export declare const shellTypes: import("drizzle-orm/pg-core").PgEnum<["bash", "sh"]>;
-export declare const scheduleType: import("drizzle-orm/pg-core").PgEnum<["application", "compose", "server", "aether-mailer-server"]>;
+export declare const scheduleType: import("drizzle-orm/pg-core").PgEnum<["application", "compose", "server", "aether-identity-server"]>;
 export declare const schedules: import("drizzle-orm/pg-core").PgTableWithColumns<{
     name: "schedule";
     schema: undefined;
@@ -129,14 +129,14 @@ export declare const schedules: import("drizzle-orm/pg-core").PgTableWithColumns
             tableName: "schedule";
             dataType: "string";
             columnType: "PgEnumColumn";
-            data: "application" | "compose" | "aether-mailer-server" | "server";
+            data: "application" | "compose" | "aether-identity-server" | "server";
             driverParam: string;
             notNull: true;
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
             hasRuntimeDefault: false;
-            enumValues: ["application", "compose", "server", "aether-mailer-server"];
+            enumValues: ["application", "compose", "server", "aether-identity-server"];
             baseColumn: never;
             identity: undefined;
             generated: undefined;
@@ -321,7 +321,7 @@ export declare const createScheduleSchema: z.ZodObject<{
     scheduleType: z.ZodOptional<z.ZodEnum<{
         application: "application";
         compose: "compose";
-        "aether-mailer-server": "aether-mailer-server";
+        "aether-identity-server": "aether-identity-server";
         server: "server";
     }>>;
     script: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -345,7 +345,7 @@ export declare const updateScheduleSchema: z.ZodObject<{
     scheduleType: z.ZodOptional<z.ZodEnum<{
         application: "application";
         compose: "compose";
-        "aether-mailer-server": "aether-mailer-server";
+        "aether-identity-server": "aether-identity-server";
         server: "server";
     }>>;
     script: z.ZodOptional<z.ZodNullable<z.ZodString>>;

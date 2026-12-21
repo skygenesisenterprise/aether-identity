@@ -4,7 +4,7 @@
 import { OPERATION, type Tool, encodePath } from "../../_/tool.js";
 import {
   abuse$$reports_AuthErrorResponse,
-  abuse$$reports_AetherMailerAPIErrorResponse,
+  abuse$$reports_AetherIdentityAPIErrorResponse,
   abuse$$reports_ErrorMessage,
   abuse$$reports_Message,
   abuse$$reports_UnauthorizedErrorResponse,
@@ -26,7 +26,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer Account ID",
+              "description": "AetherIdentity Account ID",
               "type": "string"
             },
             "report_id": {
@@ -125,7 +125,7 @@ export const tools: readonly Tool[] = [
             "$ref": "#/$defs/abuse-reports_UnauthorizedErrorResponse"
           },
           "403": {
-            "$ref": "#/$defs/abuse-reports_AetherMailerAPIErrorResponse"
+            "$ref": "#/$defs/abuse-reports_AetherIdentityAPIErrorResponse"
           },
           "404": {
             "properties": {
@@ -165,7 +165,7 @@ export const tools: readonly Tool[] = [
         $defs: {
           "abuse-reports_AppealEligibility": abuse$$reports_AppealEligibility,
           "abuse-reports_AuthErrorResponse": abuse$$reports_AuthErrorResponse,
-          "abuse-reports_AetherMailerAPIErrorResponse": abuse$$reports_AetherMailerAPIErrorResponse,
+          "abuse-reports_AetherIdentityAPIErrorResponse": abuse$$reports_AetherIdentityAPIErrorResponse,
           "abuse-reports_ErrorMessage": abuse$$reports_ErrorMessage,
           "abuse-reports_Message": abuse$$reports_Message,
           "abuse-reports_UnauthorizedErrorResponse": abuse$$reports_UnauthorizedErrorResponse,

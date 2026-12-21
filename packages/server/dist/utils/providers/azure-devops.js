@@ -100,7 +100,7 @@ export const azureDevOpsGitProviderAdapter = {
         const project = owner || config.project || config.namespace;
         if (!project)
             return null;
-        return `https://aether-mailer:${config.accessToken}@${host}/${config.namespace}/${project}/_git/${name}`;
+        return `https://aether-identity:${config.accessToken}@${host}/${config.namespace}/${project}/_git/${name}`;
     },
     testConnection: async (config) => {
         const data = await request(config, "/_apis/git/repositories");

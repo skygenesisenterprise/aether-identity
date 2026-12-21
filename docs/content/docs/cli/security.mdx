@@ -1,27 +1,27 @@
 ---
 title: "Security"
-description: "Per-application HTTP basic auth and response security headers. Generated from the `aether-mailer` command surface."
+description: "Per-application HTTP basic auth and response security headers. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Per-application HTTP basic auth and response security headers.
 
-`aether-mailer security` exposes **4 commands**. They map one-to-one onto the `security.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity security` exposes **4 commands**. They map one-to-one onto the `security.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer security --help` to list these commands in your terminal, or
-	`aether-mailer security <command> --help` for a single command.
+	Run `aether-identity security --help` to list these commands in your terminal, or
+	`aether-identity security <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer security create`
+### `aether-identity security create`
 
 Calls `POST /api/trpc/security.create`.
 
 ```bash
-aether-mailer security create --applicationId <value> --username <value> --password <value> [options]
+aether-identity security create --applicationId <value> --username <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ aether-mailer security create --applicationId <value> --username <value> --passw
 | `--password <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer security delete`
+### `aether-identity security delete`
 
 Calls `POST /api/trpc/security.delete`.
 
 ```bash
-aether-mailer security delete --securityId <value> [options]
+aether-identity security delete --securityId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ aether-mailer security delete --securityId <value> [options]
 | `--securityId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer security one`
+### `aether-identity security one`
 
 Calls `GET /api/trpc/security.one`.
 
 ```bash
-aether-mailer security one --securityId <value> [options]
+aether-identity security one --securityId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -57,12 +57,12 @@ aether-mailer security one --securityId <value> [options]
 | `--securityId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer security update`
+### `aether-identity security update`
 
 Calls `POST /api/trpc/security.update`.
 
 ```bash
-aether-mailer security update --securityId <value> --username <value> --password <value> [options]
+aether-identity security update --securityId <value> --username <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

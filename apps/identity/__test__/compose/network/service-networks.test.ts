@@ -1,18 +1,18 @@
-import type { Compose, ComposeSpecification } from "@aether-mailer/server";
+import type { Compose, ComposeSpecification } from "@aether-identity/server";
 import {
 	applyServiceNetworks,
 	declareUsedNetworksInRoot,
 	isolatedNetworkName,
 	resolveServiceNetworks,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { getRemoteDocker } from "@aether-mailer/server/utils/servers/remote-docker";
+} from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
+import { getRemoteDocker } from "@aether-identity/server/utils/servers/remote-docker";
 import { beforeEach, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
 // `resolveServiceNetworks` reaches the daemon to make sure a service's dedicated
 // network exists, so the Docker client is stubbed for the isolation cases.
-vi.mock("@aether-mailer/server/utils/servers/remote-docker", () => ({
+vi.mock("@aether-identity/server/utils/servers/remote-docker", () => ({
 	getRemoteDocker: vi.fn(),
 }));
 
@@ -63,7 +63,7 @@ services:
 			{
 				serviceName: "web",
 				networkIds: ["net-1"],
-				detachAetherMailerNetwork: false,
+				detachAetherIdentityNetwork: false,
 			},
 		]),
 	);
@@ -72,25 +72,25 @@ services:
 	expect(result.services?.web?.networks).toContain("shared-net");
 });
 
-test("applyServiceNetworks: detach removes aether-mailer-network and default", async () => {
+test("applyServiceNetworks: detach removes aether-identity-network and default", async () => {
 	const result = parse(`
 services:
   db:
     image: postgres
     networks:
-      - aether-mailer-network
+      - aether-identity-network
       - default
 `) as ComposeSpecification;
 
 	const injected = await applyServiceNetworks(
 		result,
 		withServiceNetworks([
-			{ serviceName: "db", networkIds: [], detachAetherMailerNetwork: true },
+			{ serviceName: "db", networkIds: [], detachAetherIdentityNetwork: true },
 		]),
 	);
 
 	expect(injected.size).toBe(0);
-	expect(result.services?.db?.networks).not.toContain("aether-mailer-network");
+	expect(result.services?.db?.networks).not.toContain("aether-identity-network");
 	expect(result.services?.db?.networks).not.toContain("default");
 });
 
@@ -109,7 +109,7 @@ services:
 			{
 				serviceName: "web",
 				networkIds: ["missing"],
-				detachAetherMailerNetwork: false,
+				detachAetherIdentityNetwork: false,
 			},
 		]),
 	);
@@ -132,7 +132,7 @@ services:
 			{
 				serviceName: "ghost",
 				networkIds: ["net-1"],
-				detachAetherMailerNetwork: false,
+				detachAetherIdentityNetwork: false,
 			},
 		]),
 	);
@@ -141,16 +141,16 @@ services:
 	expect(result.services?.web?.networks).toBeUndefined();
 });
 
-test("declareUsedNetworksInRoot: declares aether-mailer-network only when used", () => {
+test("declareUsedNetworksInRoot: declares aether-identity-network only when used", () => {
 	const used = parse(`
 services:
   web:
     image: nginx
     networks:
-      - aether-mailer-network
+      - aether-identity-network
 `) as ComposeSpecification;
 	declareUsedNetworksInRoot(used, new Set());
-	expect(used.networks).toHaveProperty("aether-mailer-network");
+	expect(used.networks).toHaveProperty("aether-identity-network");
 
 	const unused = parse(`
 services:
@@ -160,7 +160,7 @@ services:
       - default
 `) as ComposeSpecification;
 	declareUsedNetworksInRoot(unused, new Set());
-	expect(unused.networks ?? {}).not.toHaveProperty("aether-mailer-network");
+	expect(unused.networks ?? {}).not.toHaveProperty("aether-identity-network");
 });
 
 test("declareUsedNetworksInRoot: declares injected networks that are used", () => {
@@ -178,14 +178,14 @@ services:
 	expect(result.networks ?? {}).not.toHaveProperty("unused-net");
 });
 
-test("resolveServiceNetworks: returns aether-mailer-network by default", async () => {
+test("resolveServiceNetworks: returns aether-identity-network by default", async () => {
 	const resolved = await resolveServiceNetworks({});
-	expect(resolved).toEqual([{ Target: "aether-mailer-network" }]);
+	expect(resolved).toEqual([{ Target: "aether-identity-network" }]);
 	expect(findManyMock).not.toHaveBeenCalled();
 });
 
-test("resolveServiceNetworks: omits aether-mailer-network when detached", async () => {
-	const resolved = await resolveServiceNetworks({ detachAetherMailerNetwork: true });
+test("resolveServiceNetworks: omits aether-identity-network when detached", async () => {
+	const resolved = await resolveServiceNetworks({ detachAetherIdentityNetwork: true });
 	expect(resolved).toEqual([]);
 });
 
@@ -195,7 +195,7 @@ test("resolveServiceNetworks: appends overlay networks by networkId", async () =
 	const resolved = await resolveServiceNetworks({ networkIds: ["net-a"] });
 
 	expect(resolved).toEqual([
-		{ Target: "aether-mailer-network" },
+		{ Target: "aether-identity-network" },
 		{ Target: "overlay-a" },
 	]);
 });
@@ -209,7 +209,7 @@ test("resolveServiceNetworks: networkSwarm override takes precedence", async () 
 });
 
 test("isolatedNetworkName: prefixes the app name to avoid reserved networks", () => {
-	expect(isolatedNetworkName("gitea")).toBe("aether-mailer-iso-gitea");
+	expect(isolatedNetworkName("gitea")).toBe("aether-identity-iso-gitea");
 });
 
 test("resolveServiceNetworks: attaches a dedicated isolated network", async () => {
@@ -225,10 +225,10 @@ test("resolveServiceNetworks: attaches a dedicated isolated network", async () =
 		appName: "myapp",
 	});
 
-	// It stays on aether-mailer-network so Traefik keeps serving the domain.
+	// It stays on aether-identity-network so Traefik keeps serving the domain.
 	expect(resolved).toEqual([
-		{ Target: "aether-mailer-network" },
-		{ Target: "aether-mailer-iso-myapp" },
+		{ Target: "aether-identity-network" },
+		{ Target: "aether-identity-iso-myapp" },
 	]);
 	expect(createNetwork).not.toHaveBeenCalled();
 });
@@ -251,12 +251,12 @@ test("resolveServiceNetworks: creates the isolated network when missing", async 
 	});
 
 	expect(resolved).toEqual([
-		{ Target: "aether-mailer-network" },
-		{ Target: "aether-mailer-iso-myapp" },
+		{ Target: "aether-identity-network" },
+		{ Target: "aether-identity-iso-myapp" },
 	]);
 	expect(createNetwork).toHaveBeenCalledWith(
 		expect.objectContaining({
-			Name: "aether-mailer-iso-myapp",
+			Name: "aether-identity-iso-myapp",
 			Driver: "overlay",
 			Attachable: true,
 		}),
@@ -267,6 +267,6 @@ test("resolveServiceNetworks: no dedicated network when isolation is off", async
 	getRemoteDockerMock.mockReset();
 	const resolved = await resolveServiceNetworks({ appName: "myapp" });
 
-	expect(resolved).toEqual([{ Target: "aether-mailer-network" }]);
+	expect(resolved).toEqual([{ Target: "aether-identity-network" }]);
 	expect(getRemoteDockerMock).not.toHaveBeenCalled();
 });

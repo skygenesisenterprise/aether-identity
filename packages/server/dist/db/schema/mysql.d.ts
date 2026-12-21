@@ -656,8 +656,8 @@ export declare const mysql: import("drizzle-orm/pg-core").PgTableWithColumns<{
             }, {}, {}, import("drizzle-orm").ColumnBuilderExtraConfig>;
             size: undefined;
         }>;
-        detachAetherMailerNetwork: import("drizzle-orm/pg-core").PgColumn<{
-            name: "detachAetherMailerNetwork";
+        detachAetherIdentityNetwork: import("drizzle-orm/pg-core").PgColumn<{
+            name: "detachAetherIdentityNetwork";
             tableName: "mysql";
             dataType: "boolean";
             columnType: "PgBoolean";
@@ -741,7 +741,7 @@ export declare const apiUpdateMySql: z.ZodObject<{
     databaseRootPassword: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     databaseUser: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;
-    detachAetherMailerNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    detachAetherIdentityNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
     endpointSpecSwarm: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNullable<z.ZodObject<{
         Mode: z.ZodOptional<z.ZodString>;
         Ports: z.ZodOptional<z.ZodArray<z.ZodObject<{

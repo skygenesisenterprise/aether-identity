@@ -37,7 +37,7 @@ const generateRestoreCommand = (type, credentials) => {
 // would redirect the restore away from the database selected in the dialog.
 export const stripDatabaseSwitchCommand = `grep -viE '^[[:space:]]*(use|create[[:space:]]+database)[[:space:]]'`;
 const getMongoSpecificCommand = (rcloneCommand, restoreCommand, backupFile) => {
-    const tempDir = "/tmp/aether-mailer-restore";
+    const tempDir = "/tmp/aether-identity-restore";
     const fileName = backupFile.split("/").pop() || "backup.sql.gz";
     const decompressedName = fileName.replace(".gz", "");
     return `

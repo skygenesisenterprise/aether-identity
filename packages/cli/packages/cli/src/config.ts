@@ -1,1 +1,1 @@
-export * from "@aether-mailer/config/public";
+export * from "@aether-identity/config/public";

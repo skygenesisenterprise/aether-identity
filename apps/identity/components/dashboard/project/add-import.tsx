@@ -124,7 +124,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 			const result = await previewTemplate({
 				appName: data.appName,
 				base64: data.base64.trim(),
-				serverId: data.serverId === "aether-mailer" ? undefined : data.serverId,
+				serverId: data.serverId === "aether-identity" ? undefined : data.serverId,
 			});
 			setTemplateInfo(result);
 			setPreviewOpen(true);
@@ -143,7 +143,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 				appName: data.appName,
 				environmentId,
 				composeType: "docker-compose",
-				serverId: data.serverId === "aether-mailer" ? undefined : data.serverId,
+				serverId: data.serverId === "aether-identity" ? undefined : data.serverId,
 			});
 			await importCompose({
 				composeId: compose.composeId,
@@ -246,22 +246,22 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 											<Select
 												onValueChange={field.onChange}
 												defaultValue={
-													field.value || (!isCloud ? "aether-mailer" : undefined)
+													field.value || (!isCloud ? "aether-identity" : undefined)
 												}
 											>
 												<SelectTrigger>
 													<SelectValue
 														placeholder={
-															!isCloud ? "aether-mailer" : "Select a Server"
+															!isCloud ? "aether-identity" : "Select a Server"
 														}
 													/>
 												</SelectTrigger>
 												<SelectContent>
 													<SelectGroup>
 														{!isCloud && (
-															<SelectItem value="aether-mailer">
+															<SelectItem value="aether-identity">
 																<span className="flex items-center gap-2 justify-between w-full">
-																	<span>aether-mailer</span>
+																	<span>aether-identity</span>
 																	<span className="text-muted-foreground text-xs self-center">
 																		Default
 																	</span>

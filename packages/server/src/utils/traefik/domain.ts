@@ -1,5 +1,5 @@
 import { hostRule,routerTls } from "../tls/strategy";
-import type { Domain } from "@aether-mailer/server/services/domain";
+import type { Domain } from "@aether-identity/server/services/domain";
 import type { ApplicationNested } from "../builders";
 import {
 	createServiceConfig,

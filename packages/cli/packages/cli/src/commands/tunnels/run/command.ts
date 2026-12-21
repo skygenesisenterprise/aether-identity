@@ -1,9 +1,9 @@
 import { createCommandClient } from "../../../lib/auth.js";
 import { CliExit } from "../../../lib/cli-exit.js";
 import { getAccountId } from "../../../lib/context.js";
-import { withAetherMailerDotEnv } from "../../../lib/dotenv.js";
+import { withAetherIdentityDotEnv } from "../../../lib/dotenv.js";
 import { withProgress } from "../../../lib/progress.js";
-import { AETHER_MAILERD_LOG_LEVELS, runAetherMailerd } from "../../aether-mailerd.js";
+import { AETHER_IDENTITYD_LOG_LEVELS, runAetherIdentityd } from "../../aether-identityd.js";
 import { getTunnelToken, resolveTunnelId } from "./client.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
@@ -11,7 +11,7 @@ import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 interface TunnelRunArgs extends CommonYargsOptions {
 	tunnel?: string;
 	token?: string;
-	"log-level": (typeof AETHER_MAILERD_LOG_LEVELS)[number];
+	"log-level": (typeof AETHER_IDENTITYD_LOG_LEVELS)[number];
 }
 
 function builder(yargs: Argv<CommonYargsOptions>): Argv<TunnelRunArgs> {
@@ -22,20 +22,20 @@ function builder(yargs: Argv<CommonYargsOptions>): Argv<TunnelRunArgs> {
 		})
 		.option("token", {
 			type: "string",
-			description: "Tunnel token supplied directly to aether-mailerd",
+			description: "Tunnel token supplied directly to aether-identityd",
 		})
 		.option("log-level", {
 			type: "string",
-			choices: AETHER_MAILERD_LOG_LEVELS,
+			choices: AETHER_IDENTITYD_LOG_LEVELS,
 			default: "info" as const,
-			description: "aether-mailerd log level",
+			description: "aether-identityd log level",
 		}) as Argv<TunnelRunArgs>;
 }
 
 const command: CommandModule<CommonYargsOptions, TunnelRunArgs> = {
 	command: "run [tunnel]",
 	describe:
-		"Run a named AetherMailer Tunnel using the cf-managed aether-mailerd binary.",
+		"Run a named AetherIdentity Tunnel using the cf-managed aether-identityd binary.",
 	builder,
 	handler: async (argv: ArgumentsCamelCase<TunnelRunArgs>): Promise<void> => {
 		if (argv.local) {
@@ -50,7 +50,7 @@ const command: CommandModule<CommonYargsOptions, TunnelRunArgs> = {
 					"Either a tunnel name/UUID or --token must be provided."
 				);
 			}
-			token = await withAetherMailerDotEnv(argv, async () => {
+			token = await withAetherIdentityDotEnv(argv, async () => {
 				const client = await createCommandClient(argv);
 				const accountId = await getAccountId();
 				return withProgress("Fetching tunnel token", async () => {
@@ -64,7 +64,7 @@ const command: CommandModule<CommonYargsOptions, TunnelRunArgs> = {
 		args.push("run");
 
 		throw new CliExit(
-			await runAetherMailerd(args, { env: { TUNNEL_TOKEN: token } })
+			await runAetherIdentityd(args, { env: { TUNNEL_TOKEN: token } })
 		);
 	},
 };

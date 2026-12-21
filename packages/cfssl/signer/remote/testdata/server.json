@@ -1,8 +1,8 @@
 {
-    "CN": "AetherMailer server",
+    "CN": "AetherIdentity server",
     "hosts": [
-        "aether-mailer.com",
-        "www.aether-mailer.com",
+        "aether-identity.com",
+        "www.aether-identity.com",
         "127.0.0.1"
     ],
     "key": {
@@ -13,7 +13,7 @@
         {
             "C": "US",
             "L": "San Francisco",
-            "O": "AetherMailer",
+            "O": "AetherIdentity",
             "OU": "Systems Engineering",
             "ST": "California"
         }

@@ -1,5 +1,5 @@
-import { GrantType, OAuthError as ProviderOAuthError } from '@aether-mailer/workers-oauth-provider'
-import { env } from 'aether-mailer:workers'
+import { GrantType, OAuthError as ProviderOAuthError } from '@aether-identity/workers-oauth-provider'
+import { env } from 'aether-identity:workers'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -21,7 +21,7 @@ function refreshCallback(refreshToken = 'old-refresh-token') {
       grantId,
       scope: ['read', 'write'],
       requestedScope: ['read', 'write'],
-      resource: 'https://github.com/skygenesisenterprise/aether-mailer',
+      resource: 'https://github.com/skygenesisenterprise/aether-identity',
       env,
       props: {
         type: 'user_token',
@@ -49,7 +49,7 @@ const expectedRefreshResult = {
   accessTokenScope: ['read']
 }
 
-const OAUTH_TOKEN_URL = 'https://github.com/skygenesisenterprise/aether-mailer'
+const OAUTH_TOKEN_URL = 'https://github.com/skygenesisenterprise/aether-identity'
 
 beforeEach(() => {
   grantId = `grant-${++grantSequence}`

@@ -1,9 +1,9 @@
 import { http, HttpResponse } from "msw/http";
 import { describe, expect, it } from "vite-plus/test";
-import { createAetherMailerClientWithToken } from "../../lib/auth.js";
+import { createAetherIdentityClientWithToken } from "../../lib/auth.js";
 import { resolveZoneId } from "../../lib/resolve.js";
 import { server, setupMsw, TEST_BASE_URL } from "../helpers/msw.js";
-import type { AetherMailer } from "../../lib/auth.js";
+import type { AetherIdentity } from "../../lib/auth.js";
 
 /**
  * Network-level tests for `resolveZoneId` against a *real* API client
@@ -23,8 +23,8 @@ import type { AetherMailer } from "../../lib/auth.js";
 describe("resolveZoneId (network)", () => {
 	setupMsw();
 
-	function client(): AetherMailer {
-		return createAetherMailerClientWithToken({
+	function client(): AetherIdentity {
+		return createAetherIdentityClientWithToken({
 			apiToken: "test-token",
 			baseURL: TEST_BASE_URL,
 		});

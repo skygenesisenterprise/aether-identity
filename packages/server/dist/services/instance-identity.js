@@ -1,27 +1,27 @@
 import fs from "node:fs";
-import { allowUnlicensedDevInstance, IS_CLOUD, AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY, AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE, AETHER_MAILER_FLAVOR, AETHER_MAILER_PRODUCT, paths, } from "../constants/index.js";
+import { allowUnlicensedDevInstance, IS_CLOUD, AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY, AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE, AETHER_IDENTITY_FLAVOR, AETHER_IDENTITY_PRODUCT, paths, } from "../constants/index.js";
 import { evaluateCapabilities, resolveProductHint, } from "../utils/pki/capabilities.js";
 import { verifyEntitlementForInstance } from "../utils/pki/entitlement.js";
 import { generateLocalInstanceIdentity, isIdentityRevoked, loadInstanceIdentity, rotateLocalInstanceIdentity, writeEntitlementToken, } from "../utils/pki/instance.js";
 import { protectedProducts, } from "../utils/pki/types.js";
 /** Resolves the entitlement public key from config, file or nothing. */
 export const getEntitlementPublicKey = () => {
-    if (AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE) {
+    if (AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE) {
         try {
-            return fs.readFileSync(AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE, "utf8");
+            return fs.readFileSync(AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE, "utf8");
         }
         catch {
             return "";
         }
     }
-    return AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY;
+    return AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY;
 };
 const isProtected = (product) => protectedProducts.includes(product);
 const defaultIdentityDir = () => paths().IDENTITY_PATH;
 /**
  * Product this instance was launched as (`self`, `cloud` or `console`).
  *
- * Resolved from the launcher (`AETHER_MAILER_PRODUCT`, then `AETHER_MAILER_FLAVOR`, then
+ * Resolved from the launcher (`AETHER_IDENTITY_PRODUCT`, then `AETHER_IDENTITY_FLAVOR`, then
  * `IS_CLOUD`) and used for display decisions such as the UI surface and the
  * product name. It is deliberately distinct from `getInstallation().product`,
  * which is authoritative for *authorization* but can differ: the persisted
@@ -29,8 +29,8 @@ const defaultIdentityDir = () => paths().IDENTITY_PATH;
  * under another product.
  */
 export const getConfiguredProduct = () => resolveProductHint({
-    product: AETHER_MAILER_PRODUCT,
-    flavor: AETHER_MAILER_FLAVOR,
+    product: AETHER_IDENTITY_PRODUCT,
+    flavor: AETHER_IDENTITY_FLAVOR,
     isCloud: IS_CLOUD,
 });
 /**
@@ -70,8 +70,8 @@ export const getInstallation = (options = {}) => {
             diagnostics.push({
                 code: "entitlement.invalid",
                 severity: "error",
-                message: "An entitlement token is present but no Aether Mailer entitlement public key is configured",
-                remediation: "Set AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY or AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE to Aether Mailer's public key.",
+                message: "An entitlement token is present but no Aether Identity entitlement public key is configured",
+                remediation: "Set AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY or AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE to Aether Identity's public key.",
             });
         }
         else {
@@ -89,13 +89,13 @@ export const getInstallation = (options = {}) => {
                         : "entitlement.invalid",
                     severity: "error",
                     message: verified.reason,
-                    remediation: "Request a new entitlement for this instance from Aether Mailer and place it in entitlement.token.",
+                    remediation: "Request a new entitlement for this instance from Aether Identity and place it in entitlement.token.",
                 });
             }
         }
     }
     const productHint = resolveProductHint({
-        flavor: AETHER_MAILER_FLAVOR,
+        flavor: AETHER_IDENTITY_FLAVOR,
         isCloud: IS_CLOUD,
     });
     let identity = loaded.identity;
@@ -136,9 +136,9 @@ export const getInstallation = (options = {}) => {
         diagnostics.push({
             code: "entitlement.missing",
             severity: allowUnlicensed ? "warning" : "error",
-            message: `Product "${product}" requires a Aether Mailer-signed entitlement`,
+            message: `Product "${product}" requires a Aether Identity-signed entitlement`,
             remediation: allowUnlicensed
-                ? "Running unlicensed is allowed only in development (AETHER_MAILER_ALLOW_UNLICENSED_DEV). Enroll this instance with a signed entitlement before deploying."
+                ? "Running unlicensed is allowed only in development (AETHER_IDENTITY_ALLOW_UNLICENSED_DEV). Enroll this instance with a signed entitlement before deploying."
                 : "Enroll this instance with a signed entitlement; a local installer flag is not a security boundary.",
         });
     }
@@ -186,7 +186,7 @@ export const validateInstallation = (options = {}) => {
 export const initializeInstallationIdentity = (options = {}) => {
     const identityDir = options.identityDir ?? defaultIdentityDir();
     const product = options.product ??
-        resolveProductHint({ flavor: AETHER_MAILER_FLAVOR, isCloud: IS_CLOUD });
+        resolveProductHint({ flavor: AETHER_IDENTITY_FLAVOR, isCloud: IS_CLOUD });
     if (isProtected(product) && !options.entitlementToken) {
         throw new Error(`Product "${product}" requires a signed entitlement; run the installer with a valid entitlement token.`);
     }

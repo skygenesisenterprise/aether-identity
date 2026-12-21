@@ -1,11 +1,11 @@
 import { isIP } from "node:net";
 import os from "node:os";
-import { db } from "@aether-mailer/server/db";
-import { getWebServerSettings } from "@aether-mailer/server/services/web-server-settings";
-import { generateRandomDomain } from "@aether-mailer/server/templates";
-import { execAsyncRemote } from "@aether-mailer/server/utils/process/execAsync";
-import { manageDomain } from "@aether-mailer/server/utils/traefik/domain";
-import { getPublicIpWithFallback } from "@aether-mailer/server/wss/utils";
+import { db } from "@aether-identity/server/db";
+import { getWebServerSettings } from "@aether-identity/server/services/web-server-settings";
+import { generateRandomDomain } from "@aether-identity/server/templates";
+import { execAsyncRemote } from "@aether-identity/server/utils/process/execAsync";
+import { manageDomain } from "@aether-identity/server/utils/traefik/domain";
+import { getPublicIpWithFallback } from "@aether-identity/server/wss/utils";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";

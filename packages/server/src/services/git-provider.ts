@@ -1,5 +1,5 @@
-import { db } from "@aether-mailer/server/db";
-import { gitProvider, member } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import { gitProvider, member } from "@aether-identity/server/db/schema";
 import {
 	classifyGitProviderFailure,
 	type GitProviderAdapter,
@@ -11,7 +11,7 @@ import {
 	getGitProviderAdapter,
 	gitProviderAuthorizationMessages,
 	gitProviderLabels,
-} from "@aether-mailer/server/utils/providers";
+} from "@aether-identity/server/utils/providers";
 import { TRPCError } from "@trpc/server";
 import { and, eq, ne } from "drizzle-orm";
 import { syncGithubOfficialConnection } from "./github-device-flow";

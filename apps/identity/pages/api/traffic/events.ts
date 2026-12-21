@@ -7,7 +7,7 @@ import {
 	ingestAudienceEvents,
 	MAX_AUDIENCE_PAYLOAD_BYTES,
 	TrafficServiceError,
-} from "@zenthcloud/server";
+} from "@aether-identity/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 /**

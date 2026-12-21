@@ -80,7 +80,7 @@
     },
     {
       "command": "cf load-balancers searches list",
-      "args": ["--query", "aether-mailer"],
+      "args": ["--query", "aether-identity"],
       "env": {
         "scope": "account"
       }

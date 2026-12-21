@@ -1,27 +1,27 @@
-import { env } from 'aether-mailer:workers'
+import { env } from 'aether-identity:workers'
 import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it } from 'vitest'
-import { API_BASE, cfAccountsSuccess, cfSuccess } from './helpers/aether-mailer-api'
+import { API_BASE, cfAccountsSuccess, cfSuccess } from './helpers/aether-identity-api'
 import { clearKv } from './helpers/kv'
 import { callTool, toolText } from './helpers/mcp'
 import { server } from './setup/msw'
 
 /**
  * Worker-seam tests: drive the real worker entrypoint (`src/index.ts`) end to
- * end through the @aether-mailer/vitest-plugin runtime. A JSON-RPC `tools/call` for the
+ * end through the @aether-identity/vitest-plugin runtime. A JSON-RPC `tools/call` for the
  * `execute` tool runs actual code inside a Worker Loader isolate, whose
- * `aether-mailer.request()` is forwarded by the real `GlobalOutbound` binding.
+ * `aether-identity.request()` is forwarded by the real `GlobalOutbound` binding.
  *
  * Auth, the MCP transport, tool dispatch, Worker Loader and the outbound proxy
  * are all real. The ONLY mock is outbound `fetch()` (declared with MSW), since
- * we don't want to hit the live AetherMailer API.
+ * we don't want to hit the live AetherIdentity API.
  *
- * https://github.com/skygenesisenterprise/aether-mailer
+ * https://github.com/skygenesisenterprise/aether-identity
  */
 
 const ACCOUNT_ID = '00000000000000000000000000000001'
 
-// A prefixed account-owned AetherMailer API token. The OAuth provider tries its
+// A prefixed account-owned AetherIdentity API token. The OAuth provider tries its
 // own token store first, then delegates the miss to the external token resolver.
 const API_TOKEN = 'cfat_test-api-token-e2e'
 
@@ -39,7 +39,7 @@ describe('worker: execute tool call', () => {
       })
     )
 
-    // The AetherMailer API call the executed code makes, forwarded by GlobalOutbound.
+    // The AetherIdentity API call the executed code makes, forwarded by GlobalOutbound.
     let verifyCalled = false
     server.use(
       http.get(`${API_BASE}/accounts/${ACCOUNT_ID}/tokens/verify`, () => {
@@ -49,7 +49,7 @@ describe('worker: execute tool call', () => {
     )
 
     const code = `async () => {
-      return await aether-mailer.request({
+      return await aether-identity.request({
         method: "GET",
         path: "/accounts/${ACCOUNT_ID}/tokens/verify"
       })
@@ -61,7 +61,7 @@ describe('worker: execute tool call', () => {
     expect(result.result?.isError).toBeFalsy()
 
     const text = toolText(result)
-    // The executed code returns the aether-mailer.request() envelope; assert the
+    // The executed code returns the aether-identity.request() envelope; assert the
     // mocked result round-tripped all the way back through the isolate.
     expect(text).toContain('"status": "active"')
     expect(text).toContain('token-1')

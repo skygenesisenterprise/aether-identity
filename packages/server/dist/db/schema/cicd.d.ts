@@ -21,11 +21,11 @@ export declare const cicdProviderSchema: z.ZodEnum<{
     gitlab: "gitlab";
 }>;
 /**
- * External deployment metadata for a Aether Mailer deployment.
+ * External deployment metadata for a Aether Identity deployment.
  *
  * A row exists only when the deployment was requested through the CI/CD API
  * (see `packages/server/src/services/cicd.ts`), which is what lets the dashboard
- * and the API link a Aether Mailer deployment back to the GitHub Actions run that
+ * and the API link a Aether Identity deployment back to the GitHub Actions run that
  * created it, and the workflow back to the deployment.
  *
  * `externalId` is the idempotency key. CI clients retry requests (a workflow

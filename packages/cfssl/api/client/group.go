@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/auth"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/info"
 )
 
 // Strategy is the means by which the server to use as a remote should

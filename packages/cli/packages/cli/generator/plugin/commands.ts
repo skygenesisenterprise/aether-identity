@@ -18,7 +18,7 @@ import type {
 	Group as ForgeGroup,
 	Method as ForgeMethod,
 	Json,
-} from "@aether-mailer/forge/plugin";
+} from "@aether-identity/forge/plugin";
 
 /** A method: one operation, as a leaf command. */
 export interface Method {

@@ -10,13 +10,13 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/info"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/multiroot/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/whitelist"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/info"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/multiroot/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/whitelist"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
 	_ "github.com/go-sql-driver/mysql" // import to support MySQL

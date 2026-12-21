@@ -1,7 +1,7 @@
 import semver from "semver";
 import { execAsync } from "../utils/process/execAsync.js";
 /**
- * Aether Mailer update detection and availability.
+ * Aether Identity update detection and availability.
  *
  * A GitHub release is *not* automatically an installable update: a release can
  * exist while the artifacts the installer needs are still being published. This
@@ -14,14 +14,14 @@ import { execAsync } from "../utils/process/execAsync.js";
  * The backend is the single source of truth: the frontend never talks to GitHub
  * directly, it reads the status computed here.
  */
-/** Repository publishing the Aether Mailer releases. */
-export const AETHER_MAILER_GITHUB_REPOSITORY = "skygenesisenterprise/aether-mailer";
+/** Repository publishing the Aether Identity releases. */
+export const AETHER_IDENTITY_GITHUB_REPOSITORY = "skygenesisenterprise/aether-identity";
 /**
  * Self-hosted image published by .github/workflows/docker-publish.yml. Releases
  * are consumed from the GitHub Releases API, images from the GitHub Container
  * Registry, so no Docker Hub credential is involved anymore.
  */
-export const AETHER_MAILER_IMAGE = `ghcr.io/${AETHER_MAILER_GITHUB_REPOSITORY}`;
+export const AETHER_IDENTITY_IMAGE = `ghcr.io/${AETHER_IDENTITY_GITHUB_REPOSITORY}`;
 /**
  * docker-publish.yml publishes the platform image under a bare `vX.Y.Z` tag;
  * `-mcp`, `-github` and `-templates` belong to the other images of the matrix.
@@ -38,10 +38,10 @@ const RELEASES_CACHE_TTL_MS = 15 * 60 * 1000;
 // batch as the page data. Keep the best-effort GitHub check short so an
 // unreachable API delays no page by more than a few seconds.
 const RELEASES_REQUEST_TIMEOUT_MS = 3_000;
-const RELEASES_URL = `https://api.github.com/repos/${AETHER_MAILER_GITHUB_REPOSITORY}/releases?per_page=100`;
+const RELEASES_URL = `https://api.github.com/repos/${AETHER_IDENTITY_GITHUB_REPOSITORY}/releases?per_page=100`;
 /**
  * Assets an installation needs to be able to run. `docker-publish.yml` copies
- * `install.sh` to `install-aether-mailer.sh` and publishes both; `install.sh` is the
+ * `install.sh` to `install-aether-identity.sh` and publishes both; `install.sh` is the
  * canonical one the documentation points to, so it is what we require.
  */
 export const REQUIRED_RELEASE_ASSETS = ["install.sh"];
@@ -61,12 +61,12 @@ export const DEFAULT_UPDATE_DATA = {
 };
 /**
  * Returns the tag the running image was deployed with. The Swarm installer sets
- * `RELEASE_TAG`; the Compose stack sets `AETHER_MAILER_VERSION`. `latest` is the
+ * `RELEASE_TAG`; the Compose stack sets `AETHER_IDENTITY_VERSION`. `latest` is the
  * fallback for local builds.
  */
-export const getAetherMailerImageTag = () => {
+export const getAetherIdentityImageTag = () => {
     return (process.env.RELEASE_TAG?.trim() ||
-        process.env.AETHER_MAILER_VERSION?.trim() ||
+        process.env.AETHER_IDENTITY_VERSION?.trim() ||
         "latest");
 };
 /**
@@ -186,7 +186,7 @@ const fetchSelfHostedReleases = async () => {
             headers: {
                 Accept: "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "aether-mailer",
+                "User-Agent": "aether-identity",
                 // A token is optional, it only raises the rate limit from 60 to 5000
                 // requests per hour.
                 ...(process.env.GITHUB_TOKEN
@@ -248,7 +248,7 @@ export const invalidateUpdateCache = () => {
  * Full update status. This is what the API exposes and the frontend renders:
  * version, availability, release metadata and the derived status.
  */
-export const getUpdateStatus = async (currentVersion, channel = getAetherMailerImageTag()) => {
+export const getUpdateStatus = async (currentVersion, channel = getAetherIdentityImageTag()) => {
     const checkedAt = new Date().toISOString();
     const normalizedCurrent = normalizeVersion(currentVersion) ?? currentVersion;
     const base = {
@@ -300,7 +300,7 @@ export const getUpdateStatus = async (currentVersion, channel = getAetherMailerI
  * Backward-compatible view of {@link getUpdateStatus}. Existing consumers
  * (SDK, desktop, layout badge) keep working unchanged.
  */
-export const getUpdateData = async (currentVersion, channel = getAetherMailerImageTag()) => {
+export const getUpdateData = async (currentVersion, channel = getAetherIdentityImageTag()) => {
     const status = await getUpdateStatus(currentVersion, channel);
     return {
         latestVersion: status.latestVersion,
@@ -311,20 +311,20 @@ export const getUpdateData = async (currentVersion, channel = getAetherMailerIma
 export const isUpdateInstallable = (status) => status.status === UPDATE_INSTALLABLE_STATUS;
 /**
  * Applies a release to the Swarm services created by install.sh. Both roles must
- * move together: `aether-mailer-api` owns migrations, credentials and workers while
- * `aether-mailer` is the client, so updating only one of them leaves a mixed stack.
+ * move together: `aether-identity-api` owns migrations, credentials and workers while
+ * `aether-identity` is the client, so updating only one of them leaves a mixed stack.
  * The image is pulled first: a registry failure must leave the running version
  * untouched.
  */
-export const updateAetherMailerServices = async (rawTag) => {
+export const updateAetherIdentityServices = async (rawTag) => {
     const tag = toReleaseTag(rawTag);
     if (!IMAGE_TAG_REGEX.test(tag)) {
         throw new Error(`Refusing to update to an invalid image tag: ${tag}`);
     }
-    const image = `${AETHER_MAILER_IMAGE}:${tag}`;
+    const image = `${AETHER_IDENTITY_IMAGE}:${tag}`;
     await execAsync(`docker pull ${image}`);
     const services = [];
-    for (const name of ["aether-mailer-api", "aether-mailer"]) {
+    for (const name of ["aether-identity-api", "aether-identity"]) {
         try {
             await execAsync(`docker service inspect ${name}`);
             services.push(name);
@@ -334,7 +334,7 @@ export const updateAetherMailerServices = async (rawTag) => {
         }
     }
     if (services.length === 0) {
-        throw new Error("No Aether Mailer Swarm services found. Use install.sh update or make update for this installation.");
+        throw new Error("No Aether Identity Swarm services found. Use install.sh update or make update for this installation.");
     }
     for (const service of services) {
         await execAsync(`docker service update --force --image ${image} --env-add RELEASE_TAG=${tag} ${service}`);

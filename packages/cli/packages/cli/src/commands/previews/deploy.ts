@@ -1,20 +1,20 @@
-import { readBuildOutput } from "@aether-mailer/build-output-utils";
+import { readBuildOutput } from "@aether-identity/build-output-utils";
 import {
 	ApplicationsService,
 	configureOpenAPIForContainerPull,
 	initContainersSharedContext,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import {
 	assertPreviewBuildOutputRootConfig,
 	getBranchName,
 	initDeployHelpersContext,
 	previewBuildOutput,
-} from "@aether-mailer/deploy-helpers";
+} from "@aether-identity/deploy-helpers";
 import {
-	getAetherMailerApiBaseUrl,
-	getAetherMailerComplianceRegion,
+	getAetherIdentityApiBaseUrl,
+	getAetherIdentityComplianceRegion,
 	writeOutput,
-} from "@aether-mailer/workers-utils";
+} from "@aether-identity/workers-utils";
 import { resolveBuildOutputAuth } from "../../lib/build-output-auth.js";
 import { BuildOutputConfigError } from "../../lib/build-output-error.js";
 import {
@@ -26,7 +26,7 @@ import {
 } from "../../lib/build-output.js";
 import { createDeployContext } from "../../lib/deploy-context.js";
 import { assembleBuildResult } from "../../lib/deploy-input.js";
-import { withAetherMailerDotEnv } from "../../lib/dotenv.js";
+import { withAetherIdentityDotEnv } from "../../lib/dotenv.js";
 import { formatOutput } from "../../lib/output.js";
 import { runBuild } from "../build/index.js";
 import {
@@ -39,7 +39,7 @@ import {
 } from "../deploy/static-assets.js";
 import { createPreviewContainerCallbacks } from "./containers.js";
 import type { CommonYargsOptions, InferArgs } from "../../lib/cli-types.js";
-import type { PreviewResult } from "@aether-mailer/deploy-helpers";
+import type { PreviewResult } from "@aether-identity/deploy-helpers";
 import type { Argv, CommandModule } from "yargs";
 
 function builder(yargs: Argv<CommonYargsOptions>) {
@@ -80,7 +80,7 @@ export async function runPreviewDeploy(
 	const explicitPreviewName = argv["preview-name"];
 	const previewName = explicitPreviewName ?? getBranchName();
 	// deploy-helpers checks Workers CI, GitHub, and GitLab before falling back to Git.
-	// TODO(aether-mailer/cf#329): Return undefined for detached checkouts without a CI branch.
+	// TODO(aether-identity/cf#329): Return undefined for detached checkouts without a CI branch.
 	if (!previewName || (!explicitPreviewName && previewName === "HEAD")) {
 		throw new Error(
 			"We couldn't determine a Preview name from CI or Git. The name is optional when a branch is available. Otherwise, run:\n\n  cf previews deploy --preview-name PREVIEW_NAME"
@@ -98,7 +98,7 @@ export async function runPreviewDeploy(
 		);
 	}
 
-	return withAetherMailerDotEnv(argv, () =>
+	return withAetherIdentityDotEnv(argv, () =>
 		deployPreviewBuildOutput(argv, previewName)
 	);
 }
@@ -120,14 +120,14 @@ async function deployPreviewBuildOutput(
 		output.rootConfig
 	);
 
-	const complianceRegion = getAetherMailerComplianceRegion(wranglerConfig);
+	const complianceRegion = getAetherIdentityComplianceRegion(wranglerConfig);
 	const { authToken, accountId } = await resolveBuildOutputAuth({
 		accountId: output.rootConfig.accountId,
 		complianceRegion,
 		isPreview: true,
 	});
 	const deployContext = createDeployContext(authToken);
-	// TODO(aether-mailer/cf#330): Let previewBuildOutput() return without printing.
+	// TODO(aether-identity/cf#330): Let previewBuildOutput() return without printing.
 	// Until then, hide its summary so this command prints one clean JSON result.
 	initDeployHelpersContext({
 		...deployContext,
@@ -165,7 +165,7 @@ async function deployPreviewBuildOutput(
 	const previewContainers = containerDeployConfig.source;
 	// Wrangler skips these apps during Preview normalization, which can report
 	// success without preparing their named images. Reject before uploading.
-	// https://github.com/skygenesisenterprise/aether-mailer
+	// https://github.com/skygenesisenterprise/aether-identity
 	if (
 		previewContainers?.some(
 			(container) => container.scheduling_policy === "durable_object"
@@ -179,7 +179,7 @@ async function deployPreviewBuildOutput(
 		configureOpenAPIForContainerPull(
 			accountId,
 			authToken,
-			getAetherMailerApiBaseUrl(wranglerConfig)
+			getAetherIdentityApiBaseUrl(wranglerConfig)
 		);
 	}
 

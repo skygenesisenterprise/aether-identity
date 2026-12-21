@@ -1,4 +1,4 @@
-import { env } from 'aether-mailer:workers'
+import { env } from 'aether-identity:workers'
 import { afterEach, describe, expect, it } from 'vitest'
 import { syncSkills } from '../../src/skills/sync'
 import {

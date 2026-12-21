@@ -1,6 +1,6 @@
 import { createDnsHttp, stripTrailingDot } from "../http.js";
 /**
- * Contract for organizations with their own DNS platform. Aether Mailer does not need
+ * Contract for organizations with their own DNS platform. Aether Identity does not need
  * to know the product natively — only this small documented interface:
  *
  *   GET    /zones

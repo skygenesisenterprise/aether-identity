@@ -59,7 +59,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the AetherMailer account identifier.",
+              "description": "Specify the AetherIdentity account identifier.",
               "type": "string"
             }
           },
@@ -138,7 +138,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the AetherMailer account identifier.",
+              "description": "Specify the AetherIdentity account identifier.",
               "type": "string"
             },
             "pacfile_id": {
@@ -217,7 +217,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the AetherMailer account identifier.",
+              "description": "Specify the AetherIdentity account identifier.",
               "type": "string"
             },
             "pacfile_id": {
@@ -299,7 +299,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the AetherMailer account identifier.",
+              "description": "Specify the AetherIdentity account identifier.",
               "type": "string"
             }
           },
@@ -421,7 +421,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Specify the AetherMailer account identifier.",
+              "description": "Specify the AetherIdentity account identifier.",
               "type": "string"
             },
             "pacfile_id": {

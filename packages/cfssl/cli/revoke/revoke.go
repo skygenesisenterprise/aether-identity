@@ -4,11 +4,11 @@ package revoke
 import (
 	"errors"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/ocsp"
 )
 
 var revokeUsageTxt = `cfssl revoke -- revoke a certificate in the certificate store

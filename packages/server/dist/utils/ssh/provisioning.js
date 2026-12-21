@@ -1,7 +1,7 @@
 import { withSshSession, } from "./client.js";
 import { SshError } from "./errors.js";
 /** Comment appended to the generated key so it can be recognized later. */
-export const MANAGED_KEY_COMMENT = "aether-mailer";
+export const MANAGED_KEY_COMMENT = "aether-identity";
 const shellQuote = (value) => `'${value.replace(/'/g, `'\\''`)}'`;
 const base64 = (value) => Buffer.from(value).toString("base64");
 /**
@@ -39,7 +39,7 @@ export const parsePrivilegeProbe = (output) => {
     }
     return { mode, home };
 };
-/** Resolves how (and where) Aether Mailer's key should be installed. */
+/** Resolves how (and where) Aether Identity's key should be installed. */
 export const detectSshPrivilege = async (session) => {
     const { stdout } = await session.exec(buildPrivilegeProbeCommand(), {
         timeoutMs: 30_000,
@@ -105,7 +105,7 @@ const asAuthorizationError = (error) => {
             command: error instanceof SshError ? error.command : undefined,
             cause: error,
             detail: "the SSH account could not write to ~/.ssh/authorized_keys",
-            message: "Aether Mailer could not write its key to the server. Use root or a non-root account with passwordless sudo access.",
+            message: "Aether Identity could not write its key to the server. Use root or a non-root account with passwordless sudo access.",
         });
     }
     throw error;
@@ -199,8 +199,8 @@ export const verifyKeyBasedConnection = async (target) => {
         hostKey: target.hostKey,
         clientFactory: target.clientFactory,
     }, async (session) => {
-        const { stdout } = await session.exec("echo aether-mailer-ssh-ok");
-        if (!stdout.includes("aether-mailer-ssh-ok")) {
+        const { stdout } = await session.exec("echo aether-identity-ssh-ok");
+        if (!stdout.includes("aether-identity-ssh-ok")) {
             throw new SshError({
                 category: "command",
                 detail: "key-based verification did not return the expected marker",

@@ -6,7 +6,7 @@ import {
 	apiUpdateOnionService,
 	onionServiceStatus,
 	onionServices,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const validInput = {

@@ -28,8 +28,8 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 	const { data: isCloud } = api.settings.isCloud.useQuery();
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
-	// Cloud: show only if there are remote servers (no aether-mailer option)
-	// Self-hosted: show only if there are remote servers (aether-mailer is default, hide if no remote servers)
+	// Cloud: show only if there are remote servers (no aether-identity option)
+	// Self-hosted: show only if there are remote servers (aether-identity is default, hide if no remote servers)
 	const shouldShowServerDropdown = hasServers;
 
 	const handleExampleClick = (example: string) => {
@@ -61,10 +61,10 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 							<Select
 								value={
 									templateInfo.server?.serverId ||
-									(!isCloud ? "aether-mailer" : undefined)
+									(!isCloud ? "aether-identity" : undefined)
 								}
 								onValueChange={(value) => {
-									if (value === "aether-mailer") {
+									if (value === "aether-identity") {
 										setTemplateInfo({
 											...templateInfo,
 											server: undefined,
@@ -82,15 +82,15 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 							>
 								<SelectTrigger className="w-full">
 									<SelectValue
-										placeholder={!isCloud ? "aether-mailer" : "Select a Server"}
+										placeholder={!isCloud ? "aether-identity" : "Select a Server"}
 									/>
 								</SelectTrigger>
 								<SelectContent>
 									<SelectGroup>
 										{!isCloud && (
-											<SelectItem value="aether-mailer">
+											<SelectItem value="aether-identity">
 												<span className="flex items-center gap-2 justify-between w-full">
-													<span>aether-mailer</span>
+													<span>aether-identity</span>
 													<span className="text-muted-foreground text-xs self-center">
 														Default
 													</span>

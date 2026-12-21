@@ -98,7 +98,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.vectorize.index.create"
+            "com.aether-identity.edge.vectorize.index.create"
           ]
         }
       },
@@ -209,7 +209,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.vectorize.index.delete"
+            "com.aether-identity.edge.vectorize.index.delete"
           ]
         }
       },

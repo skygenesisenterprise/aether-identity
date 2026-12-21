@@ -115,7 +115,7 @@ export const createPreviewDeployment = async (schema) => {
         owner: application?.owner || "",
         repo: application?.repository || "",
         issue_number: Number.parseInt(schema.pullRequestNumber),
-        body: `### Aether Mailer Preview Deployment\n\n${runningComment}`,
+        body: `### Aether Identity Preview Deployment\n\n${runningComment}`,
     });
     const previewDeployment = await db
         .insert(previewDeployments)

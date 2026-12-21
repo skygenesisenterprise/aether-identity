@@ -1,27 +1,27 @@
 ---
 title: "Docker"
-description: "Containers, the Docker daemon configuration, events and container files. Generated from the `aether-mailer` command surface."
+description: "Containers, the Docker daemon configuration, events and container files. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Containers, the Docker daemon configuration, events and container files.
 
-`aether-mailer docker` exposes **20 commands**. They map one-to-one onto the `docker.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity docker` exposes **20 commands**. They map one-to-one onto the `docker.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer docker --help` to list these commands in your terminal, or
-	`aether-mailer docker <command> --help` for a single command.
+	Run `aether-identity docker --help` to list these commands in your terminal, or
+	`aether-identity docker <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer docker delete-container-file`
+### `aether-identity docker delete-container-file`
 
 Calls `POST /api/trpc/docker.deleteContainerFile`.
 
 ```bash
-aether-mailer docker delete-container-file --containerId <value> --path <value> [options]
+aether-identity docker delete-container-file --containerId <value> --path <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ aether-mailer docker delete-container-file --containerId <value> --path <value> 
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-config`
+### `aether-identity docker get-config`
 
 Calls `GET /api/trpc/docker.getConfig`.
 
 ```bash
-aether-mailer docker get-config --containerId <value> [options]
+aether-identity docker get-config --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ aether-mailer docker get-config --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-containers`
+### `aether-identity docker get-containers`
 
 Calls `GET /api/trpc/docker.getContainers`.
 
 ```bash
-aether-mailer docker get-containers [options]
+aether-identity docker get-containers [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -58,12 +58,12 @@ aether-mailer docker get-containers [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-containers-by-app-label`
+### `aether-identity docker get-containers-by-app-label`
 
 Calls `GET /api/trpc/docker.getContainersByAppLabel`.
 
 ```bash
-aether-mailer docker get-containers-by-app-label --appName <value> --type <value> [options]
+aether-identity docker get-containers-by-app-label --appName <value> --type <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -73,12 +73,12 @@ aether-mailer docker get-containers-by-app-label --appName <value> --type <value
 | `--type <value>` | string | Yes | `standalone`, `swarm` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-containers-by-app-name-match`
+### `aether-identity docker get-containers-by-app-name-match`
 
 Calls `GET /api/trpc/docker.getContainersByAppNameMatch`.
 
 ```bash
-aether-mailer docker get-containers-by-app-name-match --appName <value> [options]
+aether-identity docker get-containers-by-app-name-match --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -88,12 +88,12 @@ aether-mailer docker get-containers-by-app-name-match --appName <value> [options
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-engine-info`
+### `aether-identity docker get-engine-info`
 
 Calls `GET /api/trpc/docker.getEngineInfo`.
 
 ```bash
-aether-mailer docker get-engine-info [options]
+aether-identity docker get-engine-info [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -101,12 +101,12 @@ aether-mailer docker get-engine-info [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-events`
+### `aether-identity docker get-events`
 
 Calls `GET /api/trpc/docker.getEvents`.
 
 ```bash
-aether-mailer docker get-events [options]
+aether-identity docker get-events [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -115,24 +115,24 @@ aether-mailer docker get-events [options]
 | `--minutes <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-fleet-containers`
+### `aether-identity docker get-fleet-containers`
 
 Calls `GET /api/trpc/docker.getFleetContainers`.
 
 ```bash
-aether-mailer docker get-fleet-containers [options]
+aether-identity docker get-fleet-containers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-server-health`
+### `aether-identity docker get-server-health`
 
 Calls `GET /api/trpc/docker.getServerHealth`.
 
 ```bash
-aether-mailer docker get-server-health [options]
+aether-identity docker get-server-health [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -141,12 +141,12 @@ aether-mailer docker get-server-health [options]
 | `--sinceHours <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-service-containers-by-app-name`
+### `aether-identity docker get-service-containers-by-app-name`
 
 Calls `GET /api/trpc/docker.getServiceContainersByAppName`.
 
 ```bash
-aether-mailer docker get-service-containers-by-app-name --appName <value> [options]
+aether-identity docker get-service-containers-by-app-name --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -155,12 +155,12 @@ aether-mailer docker get-service-containers-by-app-name --appName <value> [optio
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker get-stack-containers-by-app-name`
+### `aether-identity docker get-stack-containers-by-app-name`
 
 Calls `GET /api/trpc/docker.getStackContainersByAppName`.
 
 ```bash
-aether-mailer docker get-stack-containers-by-app-name --appName <value> [options]
+aether-identity docker get-stack-containers-by-app-name --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -169,12 +169,12 @@ aether-mailer docker get-stack-containers-by-app-name --appName <value> [options
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker kill-container`
+### `aether-identity docker kill-container`
 
 Calls `POST /api/trpc/docker.killContainer`.
 
 ```bash
-aether-mailer docker kill-container --containerId <value> [options]
+aether-identity docker kill-container --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -183,12 +183,12 @@ aether-mailer docker kill-container --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker list-container-files`
+### `aether-identity docker list-container-files`
 
 Calls `GET /api/trpc/docker.listContainerFiles`.
 
 ```bash
-aether-mailer docker list-container-files --containerId <value> --path <value> [options]
+aether-identity docker list-container-files --containerId <value> --path <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -198,12 +198,12 @@ aether-mailer docker list-container-files --containerId <value> --path <value> [
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker read-container-file`
+### `aether-identity docker read-container-file`
 
 Calls `GET /api/trpc/docker.readContainerFile`.
 
 ```bash
-aether-mailer docker read-container-file --containerId <value> --path <value> [options]
+aether-identity docker read-container-file --containerId <value> --path <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -213,12 +213,12 @@ aether-mailer docker read-container-file --containerId <value> --path <value> [o
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker remove-container`
+### `aether-identity docker remove-container`
 
 Calls `POST /api/trpc/docker.removeContainer`.
 
 ```bash
-aether-mailer docker remove-container --containerId <value> [options]
+aether-identity docker remove-container --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -227,12 +227,12 @@ aether-mailer docker remove-container --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker restart-container`
+### `aether-identity docker restart-container`
 
 Calls `POST /api/trpc/docker.restartContainer`.
 
 ```bash
-aether-mailer docker restart-container --containerId <value> [options]
+aether-identity docker restart-container --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -241,12 +241,12 @@ aether-mailer docker restart-container --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker start-container`
+### `aether-identity docker start-container`
 
 Calls `POST /api/trpc/docker.startContainer`.
 
 ```bash
-aether-mailer docker start-container --containerId <value> [options]
+aether-identity docker start-container --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -255,12 +255,12 @@ aether-mailer docker start-container --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker stop-container`
+### `aether-identity docker stop-container`
 
 Calls `POST /api/trpc/docker.stopContainer`.
 
 ```bash
-aether-mailer docker stop-container --containerId <value> [options]
+aether-identity docker stop-container --containerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -269,24 +269,24 @@ aether-mailer docker stop-container --containerId <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker upload-file-to-container`
+### `aether-identity docker upload-file-to-container`
 
 Calls `POST /api/trpc/docker.uploadFileToContainer`.
 
 ```bash
-aether-mailer docker upload-file-to-container [options]
+aether-identity docker upload-file-to-container [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer docker write-container-file`
+### `aether-identity docker write-container-file`
 
 Calls `POST /api/trpc/docker.writeContainerFile`.
 
 ```bash
-aether-mailer docker write-container-file --containerId <value> --path <value> --content <value> [options]
+aether-identity docker write-container-file --containerId <value> --path <value> --content <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

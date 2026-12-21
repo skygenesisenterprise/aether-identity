@@ -1,11 +1,11 @@
 import { join } from "node:path";
-import { paths } from "@aether-mailer/server/constants";
+import { paths } from "@aether-identity/server/constants";
 import {
 	findGiteaById,
 	type Gitea,
 	updateGitea,
-} from "@aether-mailer/server/services/gitea";
-import type { InferResultType } from "@aether-mailer/server/types/with";
+} from "@aether-identity/server/services/gitea";
+import type { InferResultType } from "@aether-identity/server/types/with";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import {
@@ -57,7 +57,7 @@ export const refreshGiteaToken = async (giteaProviderId: string) => {
 		}
 
 		// Token is expired or about to expire, refresh it
-		// Use internal URL when Gitea is on same instance as Aether Mailer
+		// Use internal URL when Gitea is on same instance as Aether Identity
 		const baseUrl = giteaProvider.giteaInternalUrl || giteaProvider.giteaUrl;
 		const tokenEndpoint = `${baseUrl}/login/oauth/access_token`;
 		const params = new URLSearchParams({

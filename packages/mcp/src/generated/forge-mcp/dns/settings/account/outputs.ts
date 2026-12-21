@@ -153,9 +153,9 @@ export const dns$$settings_dns$$settings$$account$$response: JSONObject = {
           "properties": {
             "type": {
               "enum": [
-                "aether-mailer.standard",
-                "aether-mailer.advanced",
-                "aether-mailer.standard.random",
+                "aether-identity.standard",
+                "aether-identity.advanced",
+                "aether-identity.standard.random",
                 "custom.account",
                 "custom.tenant"
               ],

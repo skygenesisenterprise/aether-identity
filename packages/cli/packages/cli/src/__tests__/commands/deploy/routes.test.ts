@@ -2,7 +2,7 @@ import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../../helpers/mock-deploy-context.js";
@@ -30,8 +30,8 @@ describe("cf deploy — routes", () => {
 	const std = mockConsoleMethods();
 
 	beforeEach(async () => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", ACCOUNT_ID);
 		mockDefaultHandlers();
 		await seedBuildDelegate();
 	});
@@ -41,11 +41,11 @@ describe("cf deploy — routes", () => {
 		const routes = captureRoutes();
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "fetch", pattern: "example.com/*" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -63,14 +63,14 @@ describe("cf deploy — routes", () => {
 		const routes = captureRoutes();
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [
 					{ type: "fetch", pattern: "api.example.com/*" },
 					{ type: "fetch", pattern: "app.example.com/*" },
 				],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -91,11 +91,11 @@ describe("cf deploy — routes", () => {
 		const domains = captureCustomDomains();
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				domains: ["custom.example.com"],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -129,15 +129,15 @@ describe("cf deploy — routes", () => {
 			mockWorkerUpload();
 			const domains = captureCustomDomains();
 			await seed({
-				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-				".aether-mailer/output/v0/workers/default/worker.config.json":
+				".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+				".aether-identity/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						domains: [
 							"example.com",
 							{ hostname: "custom.example.com", ...traffic },
 						],
 					}),
-				".aether-mailer/output/v0/workers/default/bundle/index.js":
+				".aether-identity/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -169,11 +169,11 @@ describe("cf deploy — routes", () => {
 		const upload = mockWorkerUpload();
 		const domains = captureCustomDomains();
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				domains: [domain],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -191,12 +191,12 @@ describe("cf deploy — routes", () => {
 		const domains = captureCustomDomains();
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				domains: ["custom.example.com"],
 				triggers: [{ type: "fetch", pattern: "api.example.com/*" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -224,14 +224,14 @@ describe("cf deploy — routes", () => {
 		);
 
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [
 					{ type: "fetch", pattern: "example.com/*" },
 					{ type: "scheduled", schedule: "0 * * * *" },
 				],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 

@@ -1,7 +1,7 @@
 /**
  * Phase 1 — shared observability contracts for Prometheus/Grafana.
  *
- * These types are intentionally transport-agnostic: the Aether Mailer console must
+ * These types are intentionally transport-agnostic: the Aether Identity console must
  * not be coupled to whether metrics come from the managed stack or from an
  * external Prometheus/Grafana pair. Adapters (Phase 3) implement these
  * contracts; the console (Phase 4) only consumes them.
@@ -12,7 +12,7 @@
  * - Prometheus read paths must not depend on Grafana at runtime.
  */
 
-/** Stable resource identity used to join Aether Mailer objects to metric series. */
+/** Stable resource identity used to join Aether Identity objects to metric series. */
 export interface ObservableResourceRef {
 	organizationId: string;
 	serverId?: string;
@@ -32,30 +32,30 @@ export interface ObservableResourceRef {
 }
 
 /**
- * Mastered Prometheus label set for Aether Mailer series.
+ * Mastered Prometheus label set for Aether Identity series.
  * Keep cardinality bounded: no secrets, no unbounded/free-form values.
  */
 export type ObservabilityLabelKey =
-	| "aether_mailer_org_id"
-	| "aether_mailer_server_id"
-	| "aether_mailer_project_id"
-	| "aether_mailer_environment_id"
-	| "aether_mailer_service_id"
-	| "aether_mailer_service_type"
-	| "aether_mailer_container_name";
+	| "aether_identity_org_id"
+	| "aether_identity_server_id"
+	| "aether_identity_project_id"
+	| "aether_identity_environment_id"
+	| "aether_identity_service_id"
+	| "aether_identity_service_type"
+	| "aether_identity_container_name";
 
 export type ObservabilityLabels = Partial<
 	Record<ObservabilityLabelKey, string>
 >;
 
 const OBSERVABILITY_LABEL_KEYS: ReadonlySet<string> = new Set([
-	"aether_mailer_org_id",
-	"aether_mailer_server_id",
-	"aether_mailer_project_id",
-	"aether_mailer_environment_id",
-	"aether_mailer_service_id",
-	"aether_mailer_service_type",
-	"aether_mailer_container_name",
+	"aether_identity_org_id",
+	"aether_identity_server_id",
+	"aether_identity_project_id",
+	"aether_identity_environment_id",
+	"aether_identity_service_id",
+	"aether_identity_service_type",
+	"aether_identity_container_name",
 ]);
 
 /** Guard against secret, high-cardinality, or unbounded label keys. */
@@ -66,13 +66,13 @@ export const toObservabilityLabels = (
 	ref: ObservableResourceRef,
 ): ObservabilityLabels => {
 	const labels: ObservabilityLabels = {};
-	if (ref.organizationId) labels.aether_mailer_org_id = ref.organizationId;
-	if (ref.serverId) labels.aether_mailer_server_id = ref.serverId;
-	if (ref.projectId) labels.aether_mailer_project_id = ref.projectId;
-	if (ref.environmentId) labels.aether_mailer_environment_id = ref.environmentId;
-	if (ref.serviceId) labels.aether_mailer_service_id = ref.serviceId;
-	if (ref.serviceType) labels.aether_mailer_service_type = ref.serviceType;
-	if (ref.containerName) labels.aether_mailer_container_name = ref.containerName;
+	if (ref.organizationId) labels.aether_identity_org_id = ref.organizationId;
+	if (ref.serverId) labels.aether_identity_server_id = ref.serverId;
+	if (ref.projectId) labels.aether_identity_project_id = ref.projectId;
+	if (ref.environmentId) labels.aether_identity_environment_id = ref.environmentId;
+	if (ref.serviceId) labels.aether_identity_service_id = ref.serviceId;
+	if (ref.serviceType) labels.aether_identity_service_type = ref.serviceType;
+	if (ref.containerName) labels.aether_identity_container_name = ref.containerName;
 	return labels;
 };
 

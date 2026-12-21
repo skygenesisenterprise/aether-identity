@@ -1,11 +1,11 @@
-import { DOKPLOY_DESTINATION_CAPABILITIES, DOKPLOY_SOURCE_CAPABILITIES, AETHER_MAILER_DESTINATION_CAPABILITIES, AETHER_MAILER_SOURCE_CAPABILITIES, } from "./capabilities.js";
+import { DOKPLOY_DESTINATION_CAPABILITIES, DOKPLOY_SOURCE_CAPABILITIES, AETHER_IDENTITY_DESTINATION_CAPABILITIES, AETHER_IDENTITY_SOURCE_CAPABILITIES, } from "./capabilities.js";
 import { buildCompatibilityReport, buildMigrationPlan } from "./planning.js";
-function isAetherMailerInfra(name) {
-    return name === "aether-mailer" || name.startsWith("aether-mailer-") || name.startsWith("aether-mailer.");
+function isAetherIdentityInfra(name) {
+    return name === "aether-identity" || name.startsWith("aether-identity-") || name.startsWith("aether-identity.");
 }
 function isDokployAttributed(networks, labels) {
     const nets = networks.split(",").map((s) => s.trim());
-    if (nets.some((n) => /dokploy/i.test(n) && !/aether-mailer/i.test(n)))
+    if (nets.some((n) => /dokploy/i.test(n) && !/aether-identity/i.test(n)))
         return true;
     if (/(^|[, ])com\.dokploy/i.test(labels))
         return true;
@@ -24,7 +24,7 @@ export function buildInventoryFromDockerMetadata(args) {
     const unattributed = [];
     let stoppedIds = [];
     for (const c of args.containers) {
-        if (isAetherMailerInfra(c.name))
+        if (isAetherIdentityInfra(c.name))
             continue;
         if (/traefik/i.test(c.name) && !/dokploy/i.test(c.name + (c.image ?? "")))
             continue;
@@ -65,7 +65,7 @@ export function buildInventoryFromDockerMetadata(args) {
         }
     }
     for (const n of args.networks) {
-        if (/aether-mailer/i.test(n))
+        if (/aether-identity/i.test(n))
             continue;
         if (!/dokploy/i.test(n))
             continue;
@@ -78,7 +78,7 @@ export function buildInventoryFromDockerMetadata(args) {
         });
     }
     for (const v of args.volumes) {
-        if (/aether-mailer/i.test(v))
+        if (/aether-identity/i.test(v))
             continue;
         if (!/dokploy/i.test(v))
             continue;
@@ -109,7 +109,7 @@ export function buildInventoryFromDockerMetadata(args) {
 export class DokploySourceAdapter {
     input;
     product = "dokploy";
-    direction = "dokploy-to-aether-mailer";
+    direction = "dokploy-to-aether-identity";
     constructor(input) {
         this.input = input;
     }
@@ -128,7 +128,7 @@ export class DokploySourceAdapter {
     }
     async inventory(detected) {
         return buildInventoryFromDockerMetadata({
-            direction: "dokploy-to-aether-mailer",
+            direction: "dokploy-to-aether-identity",
             source: detected,
             containers: this.input?.containers ?? [],
             networks: this.input?.networks ?? [],
@@ -136,11 +136,11 @@ export class DokploySourceAdapter {
         });
     }
 }
-export class AetherMailerDestinationAdapter {
-    product = "aether-mailer";
-    direction = "dokploy-to-aether-mailer";
+export class AetherIdentityDestinationAdapter {
+    product = "aether-identity";
+    direction = "dokploy-to-aether-identity";
     capabilities() {
-        return AETHER_MAILER_DESTINATION_CAPABILITIES;
+        return AETHER_IDENTITY_DESTINATION_CAPABILITIES;
     }
     async verifyDestination() {
         return { ok: true, errors: [] };
@@ -149,27 +149,27 @@ export class AetherMailerDestinationAdapter {
         return buildMigrationPlan(inventory, compatibility);
     }
     compatibility(inventory) {
-        return buildCompatibilityReport(inventory, AETHER_MAILER_DESTINATION_CAPABILITIES);
+        return buildCompatibilityReport(inventory, AETHER_IDENTITY_DESTINATION_CAPABILITIES);
     }
 }
-export class AetherMailerSourceAdapter {
-    product = "aether-mailer";
-    direction = "aether-mailer-to-dokploy";
+export class AetherIdentitySourceAdapter {
+    product = "aether-identity";
+    direction = "aether-identity-to-dokploy";
     capabilities() {
-        return AETHER_MAILER_SOURCE_CAPABILITIES;
+        return AETHER_IDENTITY_SOURCE_CAPABILITIES;
     }
     async detect() {
         return {
-            product: "aether-mailer",
+            product: "aether-identity",
             version: "unknown",
             installationType: "swarm",
             confidence: "medium",
-            evidence: ["Aether Mailer source declared by caller"],
+            evidence: ["Aether Identity source declared by caller"],
         };
     }
     async inventory(detected) {
         return {
-            direction: "aether-mailer-to-dokploy",
+            direction: "aether-identity-to-dokploy",
             source: detected,
             resources: [],
             unattributedCount: 0,
@@ -181,7 +181,7 @@ export class AetherMailerSourceAdapter {
 export class DokployDestinationAdapter {
     targetVersion;
     product = "dokploy";
-    direction = "aether-mailer-to-dokploy";
+    direction = "aether-identity-to-dokploy";
     constructor(targetVersion) {
         this.targetVersion = targetVersion;
     }

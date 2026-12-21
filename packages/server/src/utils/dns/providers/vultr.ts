@@ -1,4 +1,4 @@
-import type { vultrDnsConfigSchema } from "@aether-mailer/server/db/schema";
+import type { vultrDnsConfigSchema } from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import {
 	createDnsHttp,

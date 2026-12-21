@@ -10,9 +10,9 @@ blank_issues_enabled: false
 
 contact_links:
   - name: ❓ Question or need help
-    url: https://aether-mailer.com/community
-    about: Configuration help, "how do I…", deployment questions, and troubleshooting go to the aether-mailer Discord.
+    url: https://aether-identity.com/community
+    about: Configuration help, "how do I…", deployment questions, and troubleshooting go to the aether-identity Discord.
 
   - name: 🔐 Report a security vulnerability
-    url: https://github.com/skygenesisenterprise/aether-mailer/security/advisories/new
+    url: https://github.com/skygenesisenterprise/aether-identity/security/advisories/new
     about: Report privately. Do not open a public issue for a vulnerability — see SECURITY.md.

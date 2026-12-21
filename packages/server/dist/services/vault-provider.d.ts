@@ -640,7 +640,7 @@ export declare const findVaultSecretById: (vaultSecretId: string) => Promise<{
     updatedAt: string;
 }>;
 /**
- * Secrets Aether Mailer manages itself, encrypted at rest. They resolve through the
+ * Secrets Aether Identity manages itself, encrypted at rest. They resolve through the
  * same `${{vault.<provider>.<name>}}` syntax as the provider's own secrets.
  */
 export declare const listVaultSecretsForProvider: (vaultProviderId: string) => Promise<{

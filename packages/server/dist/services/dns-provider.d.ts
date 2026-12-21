@@ -107,14 +107,14 @@ export declare const createDnsProvider: (input: z.infer<typeof apiCreateDnsProvi
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 }>;
 export declare const findDnsProviderById: (dnsProviderId: string) => Promise<{
     config: {
@@ -217,14 +217,14 @@ export declare const findDnsProviderById: (dnsProviderId: string) => Promise<{
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 }>;
 export declare const findDnsProviderInOrganization: (dnsProviderId: string, organizationId: string) => Promise<{
     config: {
@@ -327,14 +327,14 @@ export declare const findDnsProviderInOrganization: (dnsProviderId: string, orga
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 }>;
 export declare const findDnsProvidersByOrganizationId: (organizationId: string) => Promise<{
     config: {
@@ -437,19 +437,19 @@ export declare const findDnsProvidersByOrganizationId: (organizationId: string) 
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 }[]>;
 export declare const updateDnsProvider: (dnsProviderId: string, name: string, config: DnsProviderConfig) => Promise<{
     dnsProviderId: string;
     name: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
     config: {
         providerType: "cloudflare";
         apiToken: string;
@@ -550,7 +550,7 @@ export declare const updateDnsProvider: (dnsProviderId: string, name: string, co
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     organizationId: string;
@@ -657,14 +657,14 @@ export declare const removeDnsProvider: (dnsProviderId: string) => Promise<{
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     };
     createdAt: string;
     dnsProviderId: string;
     name: string;
     organizationId: string;
-    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+    providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
 }>;
 export declare const testDnsProviderConnection: (config: DnsProviderConfig, provider?: Pick<DnsProvider, "dnsProviderId" | "organizationId">) => Promise<void>;
 export declare const listDnsProviderZones: (config: DnsProviderConfig, provider?: Pick<DnsProvider, "dnsProviderId" | "organizationId">) => Promise<import("../utils/dns/index.js").DnsZone[]>;

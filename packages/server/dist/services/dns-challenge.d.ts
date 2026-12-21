@@ -106,14 +106,14 @@ export declare function challengeTarget(organizationId: string, hostname: string
             zones: string[];
             allowInsecureTls: boolean;
         } | {
-            providerType: "aether-mailer-internal";
+            providerType: "aether-identity-internal";
             defaultTtl: number;
         };
         createdAt: string;
         dnsProviderId: string;
         name: string;
         organizationId: string;
-        providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+        providerType: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
     };
     client: import("../utils/dns/index.js").DnsClient<{
         providerType: "cloudflare";
@@ -215,7 +215,7 @@ export declare function challengeTarget(organizationId: string, hostname: string
         zones: string[];
         allowInsecureTls: boolean;
     } | {
-        providerType: "aether-mailer-internal";
+        providerType: "aether-identity-internal";
         defaultTtl: number;
     }>;
     zoneId: string;

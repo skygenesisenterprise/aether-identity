@@ -20,22 +20,22 @@ export function NavLinks() {
 	const links = [
 		{
 			text: "Login",
-			url: "https://dash.aether-mailer.com/",
+			url: "https://dash.aether-identity.com/",
 			icon: LogIn,
 		},
 		{
 			text: "Sign Up",
-			url: "https://dash.aether-mailer.com/register",
+			url: "https://dash.aether-identity.com/register",
 			icon: UserPlus,
 		},
 		{
 			text: "Website",
-			url: "https://aether-mailer.com",
+			url: "https://aether-identity.com",
 			icon: Globe,
 		},
 		{
 			text: "Templates",
-			url: "https://templates.aether-mailer.com",
+			url: "https://templates.aether-identity.com",
 			icon: LayoutGrid,
 		},
 		{
@@ -60,12 +60,12 @@ export function NavLinks() {
 		},
 		{
 			text: "Github",
-			url: "https://github.com/skygenesisenterprise/aether-mailer",
+			url: "https://github.com/skygenesisenterprise/aether-identity",
 			icon: Github,
 		},
 		{
 			text: "Blog",
-			url: "https://aether-mailer.com/blog",
+			url: "https://aether-identity.com/blog",
 			icon: Rss,
 		},
 	];

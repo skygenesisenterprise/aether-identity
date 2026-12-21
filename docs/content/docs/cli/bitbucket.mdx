@@ -1,39 +1,39 @@
 ---
 title: "Bitbucket"
-description: "Bitbucket connections, plus branch and repository lookups. Generated from the `aether-mailer` command surface."
+description: "Bitbucket connections, plus branch and repository lookups. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Bitbucket connections, plus branch and repository lookups.
 
-`aether-mailer bitbucket` exposes **7 commands**. They map one-to-one onto the `bitbucket.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity bitbucket` exposes **7 commands**. They map one-to-one onto the `bitbucket.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer bitbucket --help` to list these commands in your terminal, or
-	`aether-mailer bitbucket <command> --help` for a single command.
+	Run `aether-identity bitbucket --help` to list these commands in your terminal, or
+	`aether-identity bitbucket <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer bitbucket bitbucket-providers`
+### `aether-identity bitbucket bitbucket-providers`
 
 Calls `GET /api/trpc/bitbucket.bitbucketProviders`.
 
 ```bash
-aether-mailer bitbucket bitbucket-providers [options]
+aether-identity bitbucket bitbucket-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket create`
+### `aether-identity bitbucket create`
 
 Calls `POST /api/trpc/bitbucket.create`.
 
 ```bash
-aether-mailer bitbucket create --authId <value> --name <value> [options]
+aether-identity bitbucket create --authId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -49,12 +49,12 @@ aether-mailer bitbucket create --authId <value> --name <value> [options]
 | `--name <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket get-bitbucket-branches`
+### `aether-identity bitbucket get-bitbucket-branches`
 
 Calls `GET /api/trpc/bitbucket.getBitbucketBranches`.
 
 ```bash
-aether-mailer bitbucket get-bitbucket-branches --owner <value> --repo <value> [options]
+aether-identity bitbucket get-bitbucket-branches --owner <value> --repo <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -64,12 +64,12 @@ aether-mailer bitbucket get-bitbucket-branches --owner <value> --repo <value> [o
 | `--bitbucketId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket get-bitbucket-repositories`
+### `aether-identity bitbucket get-bitbucket-repositories`
 
 Calls `GET /api/trpc/bitbucket.getBitbucketRepositories`.
 
 ```bash
-aether-mailer bitbucket get-bitbucket-repositories --bitbucketId <value> [options]
+aether-identity bitbucket get-bitbucket-repositories --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -77,12 +77,12 @@ aether-mailer bitbucket get-bitbucket-repositories --bitbucketId <value> [option
 | `--bitbucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket one`
+### `aether-identity bitbucket one`
 
 Calls `GET /api/trpc/bitbucket.one`.
 
 ```bash
-aether-mailer bitbucket one --bitbucketId <value> [options]
+aether-identity bitbucket one --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -90,12 +90,12 @@ aether-mailer bitbucket one --bitbucketId <value> [options]
 | `--bitbucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket test-connection`
+### `aether-identity bitbucket test-connection`
 
 Calls `POST /api/trpc/bitbucket.testConnection`.
 
 ```bash
-aether-mailer bitbucket test-connection --bitbucketId <value> [options]
+aether-identity bitbucket test-connection --bitbucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -108,12 +108,12 @@ aether-mailer bitbucket test-connection --bitbucketId <value> [options]
 | `--appPassword <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer bitbucket update`
+### `aether-identity bitbucket update`
 
 Calls `POST /api/trpc/bitbucket.update`.
 
 ```bash
-aether-mailer bitbucket update --bitbucketId <value> --gitProviderId <value> --name <value> [options]
+aether-identity bitbucket update --bitbucketId <value> --gitProviderId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

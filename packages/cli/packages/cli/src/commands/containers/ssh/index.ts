@@ -5,8 +5,8 @@ import {
 	OpenAPI,
 	shouldUseStdio,
 	sshCommand,
-} from "@aether-mailer/containers-shared";
-import { getAetherMailerApiBaseUrl } from "@aether-mailer/workers-utils";
+} from "@aether-identity/containers-shared";
+import { getAetherIdentityApiBaseUrl } from "@aether-identity/workers-utils";
 import { USER_AGENT } from "../../../version.js";
 import type { CommonYargsOptions, InferArgs } from "#lib/cli-types.js";
 import type { Argv, CommandModule } from "yargs";
@@ -65,7 +65,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 		configureOpenAPIForContainerPull(
 			accountId,
 			authToken,
-			getAetherMailerApiBaseUrl(complianceConfig)
+			getAetherIdentityApiBaseUrl(complianceConfig)
 		);
 		await sshCommand(
 			{

@@ -13,7 +13,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "cnis",
 	describe:
-		"Cloud Network Interconnect (CNI) connections — private links from cloud providers to AetherMailer",
+		"Cloud Network Interconnect (CNI) connections — private links from cloud providers to AetherIdentity",
 
 	builder: (yargs) => {
 		return yargs

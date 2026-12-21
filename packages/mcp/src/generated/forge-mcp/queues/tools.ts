@@ -117,7 +117,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.create"
+            "com.aether-identity.edge.worker.queue.create"
           ]
         }
       },
@@ -216,7 +216,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.delete"
+            "com.aether-identity.edge.worker.queue.delete"
           ]
         }
       },
@@ -323,7 +323,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.update"
+            "com.aether-identity.edge.worker.queue.update"
           ]
         }
       },
@@ -444,7 +444,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.read"
+            "com.aether-identity.edge.worker.queue.read"
           ]
         }
       },
@@ -583,7 +583,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.aether-mailer.edge.worker.queue.list"
+            "com.aether-identity.edge.worker.queue.list"
           ]
         }
       },

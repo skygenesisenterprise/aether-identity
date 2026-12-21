@@ -1,7 +1,7 @@
 import type {
 	DnsProviderConfig,
 	DnsRecordType,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 
 export interface DnsZone {
 	id: string;
@@ -51,7 +51,7 @@ export interface DnsClient<C extends DnsProviderConfig = DnsProviderConfig> {
 
 /**
  * Providers fall into three categories. The UI groups providers by them and
- * the rest of Aether Mailer never has to know which concrete product sits behind an
+ * the rest of Aether Identity never has to know which concrete product sits behind an
  * adapter.
  */
 export type DnsProviderCategory = "managed" | "self-hosted" | "internal";
@@ -138,7 +138,7 @@ export const dnsProviderCategory: Record<
 	coredns: "self-hosted",
 	unbound: "self-hosted",
 	custom: "managed",
-	"aether-mailer-internal": "internal",
+	"aether-identity-internal": "internal",
 };
 
 export type DnsProviderHealthStatus =

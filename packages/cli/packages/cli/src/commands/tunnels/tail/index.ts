@@ -2,7 +2,7 @@ import { lazyCommand } from "#lib/lazy-command.js";
 
 export default lazyCommand(
 	"tail [tunnel-id]",
-	"Stream logs from a remote aether-mailerd instance.",
+	"Stream logs from a remote aether-identityd instance.",
 	() => import("./command.js"),
 	{ command: "tunnels tail", recordArgs: false }
 );

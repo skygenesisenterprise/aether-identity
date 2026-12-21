@@ -16,7 +16,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "tokens",
 	describe:
-		"Create and manage scoped API tokens for programmatic access to the AetherMailer API",
+		"Create and manage scoped API tokens for programmatic access to the AetherIdentity API",
 
 	builder: (yargs) => {
 		return yargs

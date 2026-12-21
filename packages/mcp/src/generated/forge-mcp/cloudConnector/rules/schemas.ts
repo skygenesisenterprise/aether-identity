@@ -34,7 +34,7 @@ export const cloud$$connector_rule: JSONObject = {
       "description": "Cloud Provider type",
       "enum": [
         "aws_s3",
-        "aether-mailer_r2",
+        "aether-identity_r2",
         "gcp_storage",
         "azure_storage",
         "oci_storage"

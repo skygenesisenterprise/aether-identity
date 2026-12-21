@@ -178,7 +178,7 @@ export const getForwardAuthServerStatus = async (organizationId) => {
             : [
                 {
                     serverId: null,
-                    name: "Aether Mailer Server (local)",
+                    name: "Aether Identity Server (local)",
                     ipAddress: null,
                 },
             ]),

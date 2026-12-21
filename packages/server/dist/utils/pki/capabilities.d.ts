@@ -1,4 +1,4 @@
-import { type EntitlementPayload, type AetherMailerCapability, type AetherMailerProduct } from "./types.js";
+import { type EntitlementPayload, type AetherIdentityCapability, type AetherIdentityProduct } from "./types.js";
 /**
  * Central capability evaluation (issue #75 §5).
  *
@@ -9,18 +9,18 @@ import { type EntitlementPayload, type AetherMailerCapability, type AetherMailer
  *
  *   installation.hasCapability("cloud.fleet")
  *
- * Legacy `AETHER_MAILER_FLAVOR` / `IS_CLOUD` values are only ever *hints*: a protected
+ * Legacy `AETHER_IDENTITY_FLAVOR` / `IS_CLOUD` values are only ever *hints*: a protected
  * product's capabilities come from a signed entitlement, never from the
  * environment.
  */
-export declare const capabilityLabels: Record<AetherMailerCapability, string>;
-export declare const capabilityDescriptions: Record<AetherMailerCapability, string>;
+export declare const capabilityLabels: Record<AetherIdentityCapability, string>;
+export declare const capabilityDescriptions: Record<AetherIdentityCapability, string>;
 export interface CapabilityEvaluation {
-    product: AetherMailerProduct;
+    product: AetherIdentityProduct;
     /** Effective capabilities the instance may use. */
-    capabilities: AetherMailerCapability[];
+    capabilities: AetherIdentityCapability[];
     /** Capabilities of the product that were not granted. */
-    missingCapabilities: AetherMailerCapability[];
+    missingCapabilities: AetherIdentityCapability[];
     /** Whether the product requires a signed entitlement to be usable. */
     requiresEntitlement: boolean;
     /** True when a protected product is missing its entitlement. */
@@ -34,7 +34,7 @@ export interface CapabilityEvaluation {
  * declared for the product are refused even when an entitlement claims them.
  */
 export declare const evaluateCapabilities: (options: {
-    product: AetherMailerProduct;
+    product: AetherIdentityProduct;
     entitlement?: EntitlementPayload | null;
     /** Self-hosted keeps its built-in capabilities even without an entitlement. */
     allowProductDefaults?: boolean;
@@ -43,15 +43,15 @@ export declare const evaluateCapabilities: (options: {
  * Whether a set of capabilities includes one. Accepts the dot-namespaced ids;
  * an unknown id is always false so a typo cannot grant access by accident.
  */
-export declare const hasCapability: (capabilities: readonly AetherMailerCapability[], capability: string) => boolean;
+export declare const hasCapability: (capabilities: readonly AetherIdentityCapability[], capability: string) => boolean;
 /**
  * Maps legacy flavour signals to a product. This is a *hint* only and must never
  * be the sole basis for unlocking a protected product; the entitlement's product
  * is authoritative.
  */
 export declare const resolveProductHint: (options: {
-    /** Explicit product override (AETHER_MAILER_PRODUCT); wins over every hint. */
+    /** Explicit product override (AETHER_IDENTITY_PRODUCT); wins over every hint. */
     product?: string | null;
     flavor?: string | null;
     isCloud?: boolean;
-}) => AetherMailerProduct;
+}) => AetherIdentityProduct;

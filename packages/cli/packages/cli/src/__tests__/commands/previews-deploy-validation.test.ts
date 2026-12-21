@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
 	readBuildOutput: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/build-output-utils", () => ({
+vi.mock("@aether-identity/build-output-utils", () => ({
 	readBuildOutput: mocks.readBuildOutput,
 }));
 

@@ -6,7 +6,7 @@ package sql
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/testdb"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/testdb"
 )
 
 func TestPostgreSQL(t *testing.T) {

@@ -1,4 +1,4 @@
-import { env } from 'aether-mailer:workers'
+import { env } from 'aether-identity:workers'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { withRefreshAdmission } from '../../src/auth/refresh-admission-gate'

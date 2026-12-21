@@ -1,11 +1,11 @@
 ---
 title: Configuration & environment variables
-description: "Environment variables that configure a Aether Mailer installation."
+description: "Environment variables that configure a Aether Identity installation."
 ---
 
-**Purpose** — Reference the environment variables that configure the Aether Mailer stack itself (the control plane), as opposed to the variables you give your own services. For your services' variables, see [Environment variables](/docs/core/variables).
+**Purpose** — Reference the environment variables that configure the Aether Identity stack itself (the control plane), as opposed to the variables you give your own services. For your services' variables, see [Environment variables](/docs/core/variables).
 
-These variables are read from the `.env` file used by the Docker Compose stack. Copy [`.env.example`](https://github.com/skygenesisenterprise/aether-mailer/blob/master/.env.example) to `.env` and set every placeholder **before** exposing the instance.
+These variables are read from the `.env` file used by the Docker Compose stack. Copy [`.env.example`](https://github.com/skygenesisenterprise/aether-identity/blob/master/.env.example) to `.env` and set every placeholder **before** exposing the instance.
 
 <Callout type="warn" title="Defaults are not safe for production">
 The defaults exist only so `docker compose config` works out of the box. Generate unique values
@@ -16,38 +16,38 @@ for every secret, for example with `openssl rand -hex 32`.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `AETHER_MAILER_FLAVOR` | `selfhosted` | Selects the mode and Dockerfile target: `selfhosted`, `cloud` or `console`. |
-| `AETHER_MAILER_IMAGE` | `ghcr.io/skygenesisenterprise/aether-mailer` | Image reference; override for a mirror. |
-| `AETHER_MAILER_VERSION` | `latest` | Image tag to run. |
+| `AETHER_IDENTITY_FLAVOR` | `selfhosted` | Selects the mode and Dockerfile target: `selfhosted`, `cloud` or `console`. |
+| `AETHER_IDENTITY_IMAGE` | `ghcr.io/skygenesisenterprise/aether-identity` | Image reference; override for a mirror. |
+| `AETHER_IDENTITY_VERSION` | `latest` | Image tag to run. |
 | `IS_CLOUD` | `false` | Switches the app to cloud behaviour (managed queue, billing). Set automatically for `cloud` and `console`. |
-| `AETHER_MAILER_PRODUCT` | _(derived)_ | Explicit product override (`self`, `cloud`, `console`). Cloud and console require a **signed entitlement**. |
+| `AETHER_IDENTITY_PRODUCT` | _(derived)_ | Explicit product override (`self`, `cloud`, `console`). Cloud and console require a **signed entitlement**. |
 
 ## Networking
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `AETHER_MAILER_PORT` | `3000` | Host port for the dashboard. |
-| `AETHER_MAILER_DNS_HOST_PORT` | `53` | Host port for the Aether Mailer DNS server (the container listens on `53`). Must be free — `systemd-resolved`, `dnsmasq` or Pi-hole commonly occupy `53`. |
+| `AETHER_IDENTITY_PORT` | `3000` | Host port for the dashboard. |
+| `AETHER_IDENTITY_DNS_HOST_PORT` | `53` | Host port for the Aether Identity DNS server (the container listens on `53`). Must be free — `systemd-resolved`, `dnsmasq` or Pi-hole commonly occupy `53`. |
 
-## Aether Mailer Cloud generated domains
+## Aether Identity generated domains
 
-Managed Cloud assigns a public `<application>.aether-mailer.app` hostname after a successful deployment. See [Cloud generated domains](/docs/core/cloud-domains) for the lifecycle and routing model. Self-hosted and console instances never allocate these hostnames.
+Managed Cloud assigns a public `<application>.aether-identity.app` hostname after a successful deployment. See [Cloud generated domains](/docs/core/cloud-domains) for the lifecycle and routing model. Self-hosted and console instances never allocate these hostnames.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `AETHER_MAILER_CLOUD_DOMAIN` | `aether-mailer.app` on managed Cloud | Wildcard zone used for generated hostnames. Set it to an empty value to disable allocation. |
-| `AETHER_MAILER_API_TOKEN` | _(unset)_ | Scoped token (`Zone:Read` + `DNS:Edit` on the wildcard zone) used to create the `*.<zone>` record. Without it, DNS provisioning is skipped and the wildcard is assumed to be managed elsewhere. |
-| `AETHER_MAILER_CLOUD_INGRESS_TARGET` | _(unset)_ | IP (A/AAAA) or hostname (CNAME) the wildcard record points at. Required, with the token, to enable AetherMailer provisioning. |
-| `AETHER_MAILER_CLOUD_DNS_ZONE_ID` | _(auto)_ | Pins the AetherMailer zone id instead of resolving it from the zone list. Useful when the token can see several zones. |
-| `AETHER_MAILER_CLOUD_DNS_PROXIED` | `true` | Proxied through AetherMailer, which terminates TLS at the edge for the wildcard. Set to `false` for a DNS-only setup where Traefik issues a certificate per hostname. |
-| `AETHER_MAILER_CLOUD_CERT_RESOLVER` | _(unset)_ | Traefik certificate resolver to use when a wildcard certificate is pre-provisioned. Defaults to per-host Let's Encrypt certificates. |
+| `AETHER_IDENTITY_CLOUD_DOMAIN` | `aether-identity.app` on managed Cloud | Wildcard zone used for generated hostnames. Set it to an empty value to disable allocation. |
+| `AETHER_IDENTITY_API_TOKEN` | _(unset)_ | Scoped token (`Zone:Read` + `DNS:Edit` on the wildcard zone) used to create the `*.<zone>` record. Without it, DNS provisioning is skipped and the wildcard is assumed to be managed elsewhere. |
+| `AETHER_IDENTITY_CLOUD_INGRESS_TARGET` | _(unset)_ | IP (A/AAAA) or hostname (CNAME) the wildcard record points at. Required, with the token, to enable AetherIdentity provisioning. |
+| `AETHER_IDENTITY_CLOUD_DNS_ZONE_ID` | _(auto)_ | Pins the AetherIdentity zone id instead of resolving it from the zone list. Useful when the token can see several zones. |
+| `AETHER_IDENTITY_CLOUD_DNS_PROXIED` | `true` | Proxied through AetherIdentity, which terminates TLS at the edge for the wildcard. Set to `false` for a DNS-only setup where Traefik issues a certificate per hostname. |
+| `AETHER_IDENTITY_CLOUD_CERT_RESOLVER` | _(unset)_ | Traefik certificate resolver to use when a wildcard certificate is pre-provisioned. Defaults to per-host Let's Encrypt certificates. |
 
 ## Database
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `POSTGRES_USER` | `aether-mailer` | Database user. |
-| `POSTGRES_DB` | `aether-mailer` | Database name. |
+| `POSTGRES_USER` | `aether-identity` | Database user. |
+| `POSTGRES_DB` | `aether-identity` | Database name. |
 | `POSTGRES_PASSWORD` | `change-me…` | **Change this.** Generate with `openssl rand -base64 32`. |
 
 ## Authentication
@@ -71,7 +71,7 @@ When running the application directly rather than the container stack:
 | `DATABASE_URL` | PostgreSQL connection string. |
 | `PORT` | Port the application listens on (default `3000`). |
 | `NODE_ENV` | `development` or `production`. |
-| `AETHER_MAILER_TEMPLATES_DIR` | Optional absolute path to template blueprints. Auto-detected in a repository checkout. |
+| `AETHER_IDENTITY_TEMPLATES_DIR` | Optional absolute path to template blueprints. Auto-detected in a repository checkout. |
 
 ## Related
 

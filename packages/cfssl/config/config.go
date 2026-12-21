@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/auth"
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	ocspConfig "github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/auth"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	ocspConfig "github.com/skygenesisenterprise/aether-identity/cfssl/ocsp/config"
 
 	// empty import of zlint/v3 required to have lints registered.
 	_ "github.com/zmap/zlint/v3"

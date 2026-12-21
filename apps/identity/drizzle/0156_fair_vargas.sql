@@ -1,1 +1,1 @@
-ALTER TABLE "notification" ADD COLUMN "aether-mailerBackup" boolean DEFAULT false NOT NULL;
+ALTER TABLE "notification" ADD COLUMN "aether-identityBackup" boolean DEFAULT false NOT NULL;

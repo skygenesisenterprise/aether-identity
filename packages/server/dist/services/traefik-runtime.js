@@ -17,7 +17,7 @@ export async function verifyTraefikTls(params) {
         expectedCertificatePem: params.certificatePem,
         expectedFingerprint: params.expectedFingerprint,
         verificationContext: params.verificationContext,
-        allowUntrustedChain: params.allowUntrustedChain ?? process.env.AETHER_MAILER_ACME_STAGING === "true",
+        allowUntrustedChain: params.allowUntrustedChain ?? process.env.AETHER_IDENTITY_ACME_STAGING === "true",
     });
 }
 const MAX_CONFIG_FILES = 200;
@@ -87,7 +87,7 @@ export function httpAuthorizationFailure(logs, host) {
     });
 }
 export async function failedHttpAuthorization(host, serverId) {
-    const command = "(docker logs --since 1h --tail 200 aether-mailer-traefik 2>&1 || docker service logs --since 1h --tail 200 aether-mailer-traefik 2>&1) | tail -c 131072";
+    const command = "(docker logs --since 1h --tail 200 aether-identity-traefik 2>&1 || docker service logs --since 1h --tail 200 aether-identity-traefik 2>&1) | tail -c 131072";
     try {
         const { stdout } = serverId
             ? await execAsyncRemote(serverId, command)
@@ -493,7 +493,7 @@ export const getTraefikRuntimeOverview = async (serverId, runtimeOnly = false) =
     let status = "unavailable";
     let version = null;
     let message = null;
-    let containerName = "aether-mailer-traefik";
+    let containerName = "aether-identity-traefik";
     const { config: staticConfig, parseError } = await getStaticConfig(serverId);
     const configParseErrors = parseError ? 1 : 0;
     let entryPoints = staticConfig?.entryPoints && typeof staticConfig.entryPoints === "object"
@@ -506,7 +506,7 @@ export const getTraefikRuntimeOverview = async (serverId, runtimeOnly = false) =
     try {
         const docker = await getRemoteDocker(serverId);
         try {
-            const container = await docker.getContainer("aether-mailer-traefik").inspect();
+            const container = await docker.getContainer("aether-identity-traefik").inspect();
             if (container.State?.Running) {
                 status = "running";
                 version = container.Config?.Image ?? null;
@@ -518,7 +518,7 @@ export const getTraefikRuntimeOverview = async (serverId, runtimeOnly = false) =
         }
         catch {
             try {
-                const service = await docker.getService("aether-mailer-traefik").inspect();
+                const service = await docker.getService("aether-identity-traefik").inspect();
                 const tasks = await docker.listTasks({
                     filters: { service: [service.ID], desiredState: ["running"] },
                 });

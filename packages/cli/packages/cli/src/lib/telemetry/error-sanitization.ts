@@ -1,4 +1,4 @@
-import { APIError as WorkersUtilsAPIError } from "@aether-mailer/workers-utils";
+import { APIError as WorkersUtilsAPIError } from "@aether-identity/workers-utils";
 import type { SanitizedError } from "./types.js";
 import { ApiError } from "#api";
 

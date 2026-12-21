@@ -6,12 +6,12 @@ import (
 	"errors"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/dbconf"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/certdb/sql"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/ocsp"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/dbconf"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/certdb/sql"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/ocsp"
 )
 
 // Usage text of 'cfssl ocsprefresh'

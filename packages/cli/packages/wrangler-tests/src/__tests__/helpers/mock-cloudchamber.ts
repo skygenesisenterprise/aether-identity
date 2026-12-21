@@ -4,13 +4,13 @@ import {
 	NodeGroup,
 	PlacementStatusHealth,
 	SchedulingPolicy,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import type {
 	Application,
 	DashApplication,
 	DeploymentV2,
 	PlacementWithEvents,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 
 export const MOCK_DEPLOYMENTS: DeploymentV2[] = [
 	{

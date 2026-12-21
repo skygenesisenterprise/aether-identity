@@ -38,7 +38,7 @@ export declare const createRollback: (input: z.infer<typeof createRollbackSchema
         customGitSSHKeyId: string | null;
         customGitUrl: string | null;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerBuildStage: string | null;
         dockerContextPath: string | null;
         dockerImage: string | null;
@@ -179,7 +179,7 @@ export declare const findRollbackById: (rollbackId: string) => Promise<{
         customGitSSHKeyId: string | null;
         customGitUrl: string | null;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerBuildStage: string | null;
         dockerContextPath: string | null;
         dockerImage: string | null;
@@ -320,7 +320,7 @@ export declare const removeRollbackById: (rollbackId: string) => Promise<{
         customGitSSHKeyId: string | null;
         customGitUrl: string | null;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerBuildStage: string | null;
         dockerContextPath: string | null;
         dockerImage: string | null;

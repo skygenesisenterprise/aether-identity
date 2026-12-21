@@ -1,27 +1,27 @@
 ---
 title: "Ports"
-description: "Publish container ports directly, without routing them through a domain. Generated from the `aether-mailer` command surface."
+description: "Publish container ports directly, without routing them through a domain. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Publish container ports directly, without routing them through a domain.
 
-`aether-mailer port` exposes **4 commands**. They map one-to-one onto the `port.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity port` exposes **4 commands**. They map one-to-one onto the `port.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer port --help` to list these commands in your terminal, or
-	`aether-mailer port <command> --help` for a single command.
+	Run `aether-identity port --help` to list these commands in your terminal, or
+	`aether-identity port <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer port create`
+### `aether-identity port create`
 
 Calls `POST /api/trpc/port.create`.
 
 ```bash
-aether-mailer port create --publishedPort <value> --publishMode <value> --targetPort <value> --protocol <value> --applicationId <value> [options]
+aether-identity port create --publishedPort <value> --publishMode <value> --targetPort <value> --protocol <value> --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -33,12 +33,12 @@ aether-mailer port create --publishedPort <value> --publishMode <value> --target
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer port delete`
+### `aether-identity port delete`
 
 Calls `POST /api/trpc/port.delete`.
 
 ```bash
-aether-mailer port delete --portId <value> [options]
+aether-identity port delete --portId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -46,12 +46,12 @@ aether-mailer port delete --portId <value> [options]
 | `--portId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer port one`
+### `aether-identity port one`
 
 Calls `GET /api/trpc/port.one`.
 
 ```bash
-aether-mailer port one --portId <value> [options]
+aether-identity port one --portId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -59,12 +59,12 @@ aether-mailer port one --portId <value> [options]
 | `--portId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer port update`
+### `aether-identity port update`
 
 Calls `POST /api/trpc/port.update`.
 
 ```bash
-aether-mailer port update --portId <value> --publishedPort <value> --publishMode <value> --targetPort <value> --protocol <value> [options]
+aether-identity port update --portId <value> --publishedPort <value> --publishMode <value> --targetPort <value> --protocol <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

@@ -1,27 +1,27 @@
 ---
 title: "Schedules"
-description: "Cron jobs that run a shell command inside a deployed service. Generated from the `aether-mailer` command surface."
+description: "Cron jobs that run a shell command inside a deployed service. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Cron jobs that run a shell command inside a deployed service.
 
-`aether-mailer schedule` exposes **6 commands**. They map one-to-one onto the `schedule.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity schedule` exposes **6 commands**. They map one-to-one onto the `schedule.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer schedule --help` to list these commands in your terminal, or
-	`aether-mailer schedule <command> --help` for a single command.
+	Run `aether-identity schedule --help` to list these commands in your terminal, or
+	`aether-identity schedule <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer schedule create`
+### `aether-identity schedule create`
 
 Calls `POST /api/trpc/schedule.create`.
 
 ```bash
-aether-mailer schedule create --name <value> --cronExpression <value> --command <value> [options]
+aether-identity schedule create --name <value> --cronExpression <value> --command <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -33,7 +33,7 @@ aether-mailer schedule create --name <value> --cronExpression <value> --command 
 | `--appName <value>` | string | No | — |
 | `--serviceName <value>` | string | No | — |
 | `--shellType <value>` | string | No | `bash`, `sh` |
-| `--scheduleType <value>` | string | No | `application`, `compose`, `server`, `aether-mailer-server` |
+| `--scheduleType <value>` | string | No | `application`, `compose`, `server`, `aether-identity-server` |
 | `--command <value>` | string | Yes | — |
 | `--script <value>` | string | No | — |
 | `--applicationId <value>` | string | No | — |
@@ -46,12 +46,12 @@ aether-mailer schedule create --name <value> --cronExpression <value> --command 
 | `--createdAt <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer schedule delete`
+### `aether-identity schedule delete`
 
 Calls `POST /api/trpc/schedule.delete`.
 
 ```bash
-aether-mailer schedule delete --scheduleId <value> [options]
+aether-identity schedule delete --scheduleId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -59,26 +59,26 @@ aether-mailer schedule delete --scheduleId <value> [options]
 | `--scheduleId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer schedule list`
+### `aether-identity schedule list`
 
 Calls `GET /api/trpc/schedule.list`.
 
 ```bash
-aether-mailer schedule list --id <value> --scheduleType <value> [options]
+aether-identity schedule list --id <value> --scheduleType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--id <value>` | string | Yes | — |
-| `--scheduleType <value>` | string | Yes | `application`, `compose`, `server`, `aether-mailer-server` |
+| `--scheduleType <value>` | string | Yes | `application`, `compose`, `server`, `aether-identity-server` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer schedule one`
+### `aether-identity schedule one`
 
 Calls `GET /api/trpc/schedule.one`.
 
 ```bash
-aether-mailer schedule one --scheduleId <value> [options]
+aether-identity schedule one --scheduleId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -86,12 +86,12 @@ aether-mailer schedule one --scheduleId <value> [options]
 | `--scheduleId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer schedule run-manually`
+### `aether-identity schedule run-manually`
 
 Calls `POST /api/trpc/schedule.runManually`.
 
 ```bash
-aether-mailer schedule run-manually --scheduleId <value> [options]
+aether-identity schedule run-manually --scheduleId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -99,12 +99,12 @@ aether-mailer schedule run-manually --scheduleId <value> [options]
 | `--scheduleId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer schedule update`
+### `aether-identity schedule update`
 
 Calls `POST /api/trpc/schedule.update`.
 
 ```bash
-aether-mailer schedule update --scheduleId <value> --name <value> --cronExpression <value> --command <value> [options]
+aether-identity schedule update --scheduleId <value> --name <value> --cronExpression <value> --command <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -116,7 +116,7 @@ aether-mailer schedule update --scheduleId <value> --name <value> --cronExpressi
 | `--appName <value>` | string | No | — |
 | `--serviceName <value>` | string | No | — |
 | `--shellType <value>` | string | No | `bash`, `sh` |
-| `--scheduleType <value>` | string | No | `application`, `compose`, `server`, `aether-mailer-server` |
+| `--scheduleType <value>` | string | No | `application`, `compose`, `server`, `aether-identity-server` |
 | `--command <value>` | string | Yes | — |
 | `--script <value>` | string | No | — |
 | `--applicationId <value>` | string | No | — |

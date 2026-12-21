@@ -1,7 +1,7 @@
 /**
  * Identity & Access provider model.
  *
- * Aether Mailer integrates with the identity infrastructure the user already runs
+ * Aether Identity integrates with the identity infrastructure the user already runs
  * instead of forcing a specific vendor. Providers are addressed by protocol
  * (OIDC, SAML 2.0, LDAP, Active Directory) rather than by product, so a new
  * OIDC-compatible vendor needs no dedicated implementation.
@@ -10,7 +10,7 @@
  * capability/health contract stays identical on both sides.
  */
 /**
- * Provider types Aether Mailer can describe.
+ * Provider types Aether Identity can describe.
  *
  * `ldap`, `active-directory`, `oauth2` and `custom` are part of the target
  * architecture (issue #46) and are already surfaced in the capability catalog;
@@ -64,7 +64,7 @@ export const identityProviderCategoryDescriptions = {
     federated: "Standards-based federation (OIDC, SAML 2.0) usable by any compatible provider.",
     directory: "Directory-backed identity with search, bind and group synchronization.",
     social: "Sign-in with an account from a developer platform that speaks OAuth 2.0.",
-    custom: "A generic adapter for identity infrastructure Aether Mailer does not model yet.",
+    custom: "A generic adapter for identity infrastructure Aether Identity does not model yet.",
 };
 /** Capabilities a provider may expose. Mirrors the adapter responsibilities. */
 export const identityCapabilities = [

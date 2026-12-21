@@ -12,7 +12,7 @@ export declare const createMongo: (input: z.infer<typeof apiCreateMongo>) => Pro
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -120,7 +120,7 @@ export declare const findMongoById: (mongoId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -190,7 +190,7 @@ export declare const findMongoById: (mongoId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -258,7 +258,7 @@ export declare const updateMongoById: (mongoId: string, mongoData: Partial<Mongo
     serverId: string | null;
     replicaSets: boolean | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 } | undefined>;
 export declare const findMongoByBackupId: (backupId: string) => Promise<{
     mongoId: string;
@@ -294,7 +294,7 @@ export declare const findMongoByBackupId: (backupId: string) => Promise<{
     serverId: string | null;
     replicaSets: boolean | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 }>;
 export declare const findComposeByBackupId: (backupId: string) => Promise<{
     composeId: string;
@@ -348,7 +348,7 @@ export declare const findComposeByBackupId: (backupId: string) => Promise<{
     serviceNetworks: {
         serviceName: string;
         networkIds: string[];
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
     }[] | null;
 }>;
 export declare const removeMongoById: (mongoId: string) => Promise<{
@@ -362,7 +362,7 @@ export declare const removeMongoById: (mongoId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -470,7 +470,7 @@ export declare const deployMongo: (mongoId: string, onData?: (data: any) => void
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -540,7 +540,7 @@ export declare const deployMongo: (mongoId: string, onData?: (data: any) => void
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

@@ -3,11 +3,11 @@ import {
 	memberRole,
 	ownerRole,
 	statements,
-} from "@aether-mailer/server/lib/access-control";
+} from "@aether-identity/server/lib/access-control";
 import { describe, expect, it } from "vitest";
 
 /**
- * AetherMailer does not have licensed resource tiers: every resource in
+ * AetherIdentity does not have licensed resource tiers: every resource in
  * `statements` is reachable by every deployment. What must hold instead is
  * that the static roles cover every resource declared in `statements`, so no
  * resource is silently unreachable for owner/admin and none is accidentally

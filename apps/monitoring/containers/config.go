@@ -3,7 +3,7 @@ package containers
 import (
 	"strings"
 
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/config"
+	"github.com/skygenesisenterprise/aether-identity/apps/monitoring/config"
 )
 
 var monitorConfig *MonitoringConfig

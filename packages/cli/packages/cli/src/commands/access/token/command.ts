@@ -1,7 +1,7 @@
 import { CliExit } from "../../../lib/cli-exit.js";
 import { getComplianceRegion } from "../../../lib/context.js";
-import { withAetherMailerDotEnv } from "../../../lib/dotenv.js";
-import { runAetherMailerd } from "../../aether-mailerd.js";
+import { withAetherIdentityDotEnv } from "../../../lib/dotenv.js";
+import { runAetherIdentityd } from "../../aether-identityd.js";
 import type { CommonYargsOptions } from "../../../lib/cli-types.js";
 import type { ArgumentsCamelCase, Argv, CommandModule } from "yargs";
 
@@ -23,7 +23,7 @@ const command: CommandModule<CommonYargsOptions, AccessTokenArgs> = {
 			throw new Error("--local is not supported by cf access token.");
 		}
 		const args = ["access"];
-		const complianceRegion = await withAetherMailerDotEnv(
+		const complianceRegion = await withAetherIdentityDotEnv(
 			{ mode: argv.mode, local: argv.local },
 			() => getComplianceRegion()
 		);
@@ -31,7 +31,7 @@ const command: CommandModule<CommonYargsOptions, AccessTokenArgs> = {
 			args.push("--fedramp");
 		}
 		args.push("token", argv.url);
-		throw new CliExit(await runAetherMailerd(args));
+		throw new CliExit(await runAetherIdentityd(args));
 	},
 };
 

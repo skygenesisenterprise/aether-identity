@@ -1,6 +1,6 @@
-import type { Compose } from "@aether-mailer/server/services/compose";
-import type { Domain } from "@aether-mailer/server/services/domain";
-import { addDomainToCompose } from "@aether-mailer/server/utils/docker/domain";
+import type { Compose } from "@aether-identity/server/services/compose";
+import type { Domain } from "@aether-identity/server/services/domain";
+import { addDomainToCompose } from "@aether-identity/server/utils/docker/domain";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // With sourceType "raw", addDomainToCompose parses compose.composeFile
@@ -277,7 +277,7 @@ describe("addDomainToCompose enabled filtering", () => {
 			expect(labels).toMatchObject({
 				"custom.label": "preserved",
 				"traefik.enable": "true",
-				[networkLabel]: "aether-mailer-network",
+				[networkLabel]: "aether-identity-network",
 				"traefik.http.routers.test-app-1-web.rule":
 					"Host(`frigate.example.com`)",
 				"traefik.http.services.test-app-1-web.loadbalancer.server.port": "8971",

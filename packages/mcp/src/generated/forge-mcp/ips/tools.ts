@@ -19,8 +19,8 @@ import {
 export const tools: readonly Tool[] = [
   {
     name: "ips_list",
-    title: "AetherMailer/JD Cloud IP Details",
-    description: "Get IPs used on the AetherMailer/JD Cloud network, see https://github.com/skygenesisenterprise/aether-mailer for AetherMailer IPs or https://github.com/skygenesisenterprise/aether-mailer for JD Cloud IPs.\n\nGET /ips",
+    title: "AetherIdentity/JD Cloud IP Details",
+    description: "Get IPs used on the AetherIdentity/JD Cloud network, see https://github.com/skygenesisenterprise/aether-identity for AetherIdentity IPs or https://github.com/skygenesisenterprise/aether-identity for JD Cloud IPs.\n\nGET /ips",
     inputSchema: {
       type: "object",
       properties: {
@@ -73,7 +73,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "AetherMailer/JD Cloud IP Details"
+      "title": "AetherIdentity/JD Cloud IP Details"
     },
     [OPERATION]: {
       method: "GET",

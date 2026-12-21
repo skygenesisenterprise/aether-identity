@@ -1,4 +1,4 @@
-import { prepareEnvironmentVariables } from "@aether-mailer/server/index";
+import { prepareEnvironmentVariables } from "@aether-identity/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

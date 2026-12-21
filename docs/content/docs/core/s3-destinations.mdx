@@ -1,11 +1,11 @@
 ---
 title: Object storage (S3)
-description: "Configure S3-compatible destinations where Aether Mailer writes and restores backups."
+description: "Configure S3-compatible destinations where Aether Identity writes and restores backups."
 ---
 
-**Purpose** — An **S3 destination** is an S3-compatible object storage target that Aether Mailer uses to store backups and restore from them. You configure a destination once, then reference it when scheduling [database](/docs/core/databases/backups) and [volume](/docs/core/volume-backups) backups.
+**Purpose** — An **S3 destination** is an S3-compatible object storage target that Aether Identity uses to store backups and restore from them. You configure a destination once, then reference it when scheduling [database](/docs/core/databases/backups) and [volume](/docs/core/volume-backups) backups.
 
-## How it fits into Aether Mailer
+## How it fits into Aether Identity
 
 An S3 destination is a **resource**: it is not tied to a single service. Multiple databases and volumes can back up to the same destination, and restores read from it. This makes the destination part of your disaster-recovery path — if it is misconfigured, you find out when you try to restore.
 
@@ -17,11 +17,11 @@ Database / Named volume  ──scheduled backup──►  S3 destination (bucket
 
 ## Supported destinations
 
-Aether Mailer works with any S3-compatible provider. Guides are available for the common ones:
+Aether Identity works with any S3-compatible provider. Guides are available for the common ones:
 
 <Cards>
   <Card href="/docs/core/aws-s3" title="AWS S3" description="Amazon's object storage." />
-  <Card href="/docs/core/aether-mailer-r2" title="AetherMailer R2" description="S3-compatible storage with zero egress fees." />
+  <Card href="/docs/core/aether-identity-r2" title="AetherIdentity R2" description="S3-compatible storage with zero egress fees." />
   <Card href="/docs/core/backblaze-b2" title="Backblaze B2" description="Low-cost S3-compatible storage." />
   <Card href="/docs/core/cloud-storage" title="Google Cloud Storage" description="GCS with S3 interoperability." />
 </Cards>
@@ -32,7 +32,7 @@ Multiple destinations are supported, so you can separate production and staging 
 
 - An S3-compatible account with a bucket you control.
 - An access key and secret with permission to read and write objects in that bucket.
-- Network access from the Aether Mailer host to the provider's endpoint.
+- Network access from the Aether Identity host to the provider's endpoint.
 
 ## Configuration
 
@@ -44,7 +44,7 @@ Create a manual backup to the destination and confirm the object appears in the 
 
 ## Security and limitations
 
-- **Never** put real credentials in examples or repositories; store them in Aether Mailer's settings, which are encrypted.
+- **Never** put real credentials in examples or repositories; store them in Aether Identity's settings, which are encrypted.
 - Volume Backups only cover Docker **named volumes**, not bind mounts (`../files`).
 - Restoring overwrites current data — always confirm the snapshot.
 

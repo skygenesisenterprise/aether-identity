@@ -1,7 +1,7 @@
 import {
 	ingestTraefikAccessLog,
 	runTrafficRetention,
-} from "@aether-mailer/server/services/traffic";
+} from "@aether-identity/server/services/traffic";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 
 /**

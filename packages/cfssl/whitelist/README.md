@@ -75,7 +75,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/whitelist"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/whitelist"
 )
 
 var wl = whitelist.NewBasic()

@@ -27,7 +27,7 @@ export default {
 			name: "url",
 			type: "string",
 			required: false,
-			description: "Local host and port to forward to the AetherMailer edge",
+			description: "Local host and port to forward to the AetherIdentity edge",
 		},
 		{
 			name: "header",
@@ -52,7 +52,7 @@ export default {
 			alias: "loglevel",
 			type: "string",
 			required: false,
-			description: "aether-mailerd log level",
+			description: "aether-identityd log level",
 			enum: [
 				"trace",
 				"debug",

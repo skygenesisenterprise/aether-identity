@@ -20,10 +20,10 @@ export const startLogCleanup = async (cronExpression = "0 0 * * *") => {
                     return;
                 }
                 await execAsync(`tail -n 1000 ${accessLogPath} > ${accessLogPath}.tmp && mv ${accessLogPath}.tmp ${accessLogPath}`);
-                // Traefik can run as a standalone container ("aether-mailer-traefik") or a
-                // swarm service task ("aether-mailer-traefik.1.<task-id>"), so resolve the
+                // Traefik can run as a standalone container ("aether-identity-traefik") or a
+                // swarm service task ("aether-identity-traefik.1.<task-id>"), so resolve the
                 // running container id dynamically instead of assuming the name.
-                const { stdout: containerId } = await execAsync('docker ps -q --filter "name=aether-mailer-traefik" --filter "status=running" | head -n 1');
+                const { stdout: containerId } = await execAsync('docker ps -q --filter "name=aether-identity-traefik" --filter "status=running" | head -n 1');
                 const traefikContainerId = containerId.trim();
                 if (!traefikContainerId) {
                     console.error("Traefik container not found, skipping log reopen");

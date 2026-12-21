@@ -1,12 +1,12 @@
 import { z } from "zod";
 /**
- * Every provider Aether Mailer can talk to. Aether Mailer never assumes DNS means one SaaS
+ * Every provider Aether Identity can talk to. Aether Identity never assumes DNS means one SaaS
  * vendor: managed providers, infrastructure the user operates themselves, and
- * Aether Mailer's own internal DNS all sit behind the same adapter contract.
+ * Aether Identity's own internal DNS all sit behind the same adapter contract.
  */
-export declare const dnsProviderTypes: readonly ["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-mailer-internal"];
+export declare const dnsProviderTypes: readonly ["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-identity-internal"];
 export type DnsProviderType = (typeof dnsProviderTypes)[number];
-export declare const dnsProviderType: import("drizzle-orm/pg-core").PgEnum<["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-mailer-internal"]>;
+export declare const dnsProviderType: import("drizzle-orm/pg-core").PgEnum<["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-identity-internal"]>;
 export declare const cloudflareDnsConfigSchema: z.ZodObject<{
     providerType: z.ZodLiteral<"cloudflare">;
     apiToken: z.ZodString;
@@ -147,7 +147,7 @@ export declare const unboundDnsConfigSchema: z.ZodObject<{
     zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 /**
- * Adapter for organizations with their own DNS platform. Aether Mailer speaks a small
+ * Adapter for organizations with their own DNS platform. Aether Identity speaks a small
  * documented HTTP contract instead of natively knowing the product.
  */
 export declare const customDnsConfigSchema: z.ZodObject<{
@@ -157,8 +157,8 @@ export declare const customDnsConfigSchema: z.ZodObject<{
     zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
     allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
 }, z.core.$strip>;
-export declare const aether-mailerInternalDnsConfigSchema: z.ZodObject<{
-    providerType: z.ZodLiteral<"aether-mailer-internal">;
+export declare const aether-identityInternalDnsConfigSchema: z.ZodObject<{
+    providerType: z.ZodLiteral<"aether-identity-internal">;
     defaultTtl: z.ZodDefault<z.ZodNumber>;
 }, z.core.$strip>;
 export declare const dnsProviderConfigSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -276,7 +276,7 @@ export declare const dnsProviderConfigSchema: z.ZodDiscriminatedUnion<[z.ZodObje
     zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
     allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
 }, z.core.$strip>, z.ZodObject<{
-    providerType: z.ZodLiteral<"aether-mailer-internal">;
+    providerType: z.ZodLiteral<"aether-identity-internal">;
     defaultTtl: z.ZodDefault<z.ZodNumber>;
 }, z.core.$strip>], "providerType">;
 export type DnsProviderConfig = z.infer<typeof dnsProviderConfigSchema>;
@@ -323,14 +323,14 @@ export declare const dnsProvider: import("drizzle-orm/pg-core").PgTableWithColum
             tableName: "dns_provider";
             dataType: "string";
             columnType: "PgEnumColumn";
-            data: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-mailer-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+            data: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
             driverParam: string;
             notNull: true;
             hasDefault: false;
             isPrimaryKey: false;
             isAutoincrement: false;
             hasRuntimeDefault: false;
-            enumValues: ["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-mailer-internal"];
+            enumValues: ["cloudflare", "route53", "porkbun", "infomaniak", "ovh", "hetzner", "digitalocean", "gandi", "vultr", "linode", "desec", "bunny", "ns1", "godaddy", "namecheap", "cloudns", "powerdns", "bind", "technitium", "coredns", "unbound", "custom", "aether-identity-internal"];
             baseColumn: never;
             identity: undefined;
             generated: undefined;
@@ -440,7 +440,7 @@ export declare const dnsProvider: import("drizzle-orm/pg-core").PgTableWithColum
                 zones: string[];
                 allowInsecureTls: boolean;
             } | {
-                providerType: "aether-mailer-internal";
+                providerType: "aether-identity-internal";
                 defaultTtl: number;
             };
             driverParam: string;
@@ -495,7 +495,7 @@ export declare const dnsProvider: import("drizzle-orm/pg-core").PgTableWithColum
 }>;
 export declare const dnsRecordTypeEnum: import("drizzle-orm/pg-core").PgEnum<["A", "AAAA", "CNAME", "MX", "TXT", "NS", "SRV", "CAA", "PTR"]>;
 /**
- * Zones and records owned by the first-party Aether Mailer Internal DNS provider.
+ * Zones and records owned by the first-party Aether Identity Internal DNS provider.
  * They are the source of truth for the internal adapter, which is why they are
  * persisted instead of being resolved inside the web application.
  */
@@ -931,7 +931,7 @@ export declare const apiCreateDnsProvider: z.ZodObject<{
         zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
         allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
-        providerType: z.ZodLiteral<"aether-mailer-internal">;
+        providerType: z.ZodLiteral<"aether-identity-internal">;
         defaultTtl: z.ZodDefault<z.ZodNumber>;
     }, z.core.$strip>], "providerType">;
 }, z.core.$strip>;
@@ -1053,7 +1053,7 @@ export declare const apiUpdateDnsProvider: z.ZodObject<{
         zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
         allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
-        providerType: z.ZodLiteral<"aether-mailer-internal">;
+        providerType: z.ZodLiteral<"aether-identity-internal">;
         defaultTtl: z.ZodDefault<z.ZodNumber>;
     }, z.core.$strip>], "providerType">;
 }, z.core.$strip>;
@@ -1180,7 +1180,7 @@ export declare const apiTestDnsProvider: z.ZodObject<{
         zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
         allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
-        providerType: z.ZodLiteral<"aether-mailer-internal">;
+        providerType: z.ZodLiteral<"aether-identity-internal">;
         defaultTtl: z.ZodDefault<z.ZodNumber>;
     }, z.core.$strip>], "providerType">>;
 }, z.core.$strip>;

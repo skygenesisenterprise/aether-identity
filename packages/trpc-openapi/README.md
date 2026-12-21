@@ -1,4 +1,4 @@
-# AetherMailer tRPC OpenAPI
+# AetherIdentity tRPC OpenAPI
 
 [![npm](https://img.shields.io/npm/v/trpc-to-openapi.svg?style=flat&color=brightgreen)](https://www.npmjs.com/package/trpc-to-openapi)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
@@ -15,14 +15,14 @@
 
 ## Contents
 
-- [AetherMailer tRPC OpenAPI](#aether-mailer-trpc-openapi)
+- [AetherIdentity tRPC OpenAPI](#aether-identity-trpc-openapi)
   - [Contents](#contents)
-  - [Why AetherMailer tRPC OpenAPI matters](#why-aether-mailer-trpc-openapi-matters)
+  - [Why AetherIdentity tRPC OpenAPI matters](#why-aether-identity-trpc-openapi-matters)
   - [What you can do](#what-you-can-do)
     - [Customizations (Dokploy-style)](#customizations-dokploy-style)
   - [Quick start](#quick-start)
   - [Requirements](#requirements)
-  - [How AetherMailer tRPC OpenAPI is built](#how-aether-mailer-trpc-openapi-is-built)
+  - [How AetherIdentity tRPC OpenAPI is built](#how-aether-identity-trpc-openapi-is-built)
     - [HTTP requests](#http-requests)
       - [Path parameters](#path-parameters)
       - [Query parameters](#query-parameters)
@@ -47,7 +47,7 @@
   - [License](#license)
   - [Note](#note)
 
-## Why AetherMailer tRPC OpenAPI matters
+## Why AetherIdentity tRPC OpenAPI matters
 
 🎯 **One source of truth** — Define procedures once in tRPC and expose them as REST endpoints and OpenAPI operations.
 
@@ -145,7 +145,7 @@ export const openApiDocument = generateOpenApiDocument(appRouter, {
 
 Adapters are currently available for [`Express`](http://expressjs.com/), [`Next.js`](https://nextjs.org/), [`Fastify`](https://www.fastify.io/), [`Nuxt`](https://nuxtjs.org/) and [`Node:HTTP`](https://nodejs.org/api/http.html).
 
-[`Fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), [`AetherMailer Workers`](https://github.com/skygenesisenterprise/aether-mailer) and more are planned; PRs are welcome. There is no support for AWS lambdas.
+[`Fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), [`AetherIdentity Workers`](https://github.com/skygenesisenterprise/aether-identity) and more are planned; PRs are welcome. There is no support for AWS lambdas.
 
 ```typescript
 import http from 'http';
@@ -192,7 +192,7 @@ Please note:
 - Trailing slashes are ignored.
 - Routing is case-insensitive.
 
-## How AetherMailer tRPC OpenAPI is built
+## How AetherIdentity tRPC OpenAPI is built
 
 The package generates an OpenAPI document from tRPC metadata and routes incoming HTTP requests back to the matching procedure through a framework adapter.
 
@@ -495,15 +495,15 @@ Yes. The `filter` option receives procedure metadata and returns whether to incl
 - OpenAPI specification: [swagger.io/specification](https://swagger.io/specification/)
 - Zod: [github.com/colinhacks/zod](https://github.com/colinhacks/zod)
 - Complete test suite: [`test/`](test)
-- AetherMailer repository: [github.com/skygenesisenterprise/aether-mailer](https://github.com/skygenesisenterprise/aether-mailer)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-mailer) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-mailer).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 

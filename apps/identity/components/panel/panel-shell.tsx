@@ -6,7 +6,7 @@ import {
 	CaretUpDownIcon,
 	MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkProvider, Sidebar } from "@aether-mailer/react";
+import { Button, DropdownMenu, LinkProvider, Sidebar } from "@aether-identity/react";
 import { Check, X } from "lucide-react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
@@ -91,7 +91,7 @@ function PanelFooter() {
 				</span>
 				Préférences relatives aux cookies
 			</button>
-			<span>© 2026 AetherMailer, Inc.</span>
+			<span>© 2026 AetherIdentity, Inc.</span>
 		</footer>
 	);
 }
@@ -231,10 +231,10 @@ function NavigationRow({
 }
 
 /**
- * Shell of the `/{organizationId}` panel: the AetherMailer navigation on the
+ * Shell of the `/{organizationId}` panel: the AetherIdentity navigation on the
  * left, the workspace page on the right.
  *
- * It is built on the official `@aether-mailer/react` Sidebar, so the collapse
+ * It is built on the official `@aether-identity/react` Sidebar, so the collapse
  * behaviour, mobile sheet, tooltips and tokens are the design system's, not a
  * local reimplementation. The shell only decides which destinations exist for
  * this account (permissions, licence) and renders them.

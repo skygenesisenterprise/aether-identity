@@ -1,27 +1,27 @@
 ---
 title: "libSQL"
-description: "Provision and operate libSQL (SQLite-compatible) databases. Generated from the `aether-mailer` command surface."
+description: "Provision and operate libSQL (SQLite-compatible) databases. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate libSQL (SQLite-compatible) databases.
 
-`aether-mailer libsql` exposes **14 commands**. They map one-to-one onto the `libsql.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity libsql` exposes **14 commands**. They map one-to-one onto the `libsql.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer libsql --help` to list these commands in your terminal, or
-	`aether-mailer libsql <command> --help` for a single command.
+	Run `aether-identity libsql --help` to list these commands in your terminal, or
+	`aether-identity libsql <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer libsql change-status`
+### `aether-identity libsql change-status`
 
 Calls `POST /api/trpc/libsql.changeStatus`.
 
 ```bash
-aether-mailer libsql change-status --libsqlId <value> --applicationStatus <value> [options]
+aether-identity libsql change-status --libsqlId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -30,12 +30,12 @@ aether-mailer libsql change-status --libsqlId <value> --applicationStatus <value
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql create`
+### `aether-identity libsql create`
 
 Calls `POST /api/trpc/libsql.create`.
 
 ```bash
-aether-mailer libsql create --name <value> --appName <value> --dockerImage <value> --environmentId <value> --description <value> --databaseUser <value> --databasePassword <value> --sqldNode <value> --sqldPrimaryUrl <value> --enableNamespaces --serverId <value> [options]
+aether-identity libsql create --name <value> --appName <value> --dockerImage <value> --environmentId <value> --description <value> --databaseUser <value> --databasePassword <value> --sqldNode <value> --sqldPrimaryUrl <value> --enableNamespaces --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -53,12 +53,12 @@ aether-mailer libsql create --name <value> --appName <value> --dockerImage <valu
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql deploy`
+### `aether-identity libsql deploy`
 
 Calls `POST /api/trpc/libsql.deploy`.
 
 ```bash
-aether-mailer libsql deploy --libsqlId <value> [options]
+aether-identity libsql deploy --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -66,12 +66,12 @@ aether-mailer libsql deploy --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql move`
+### `aether-identity libsql move`
 
 Calls `POST /api/trpc/libsql.move`.
 
 ```bash
-aether-mailer libsql move --libsqlId <value> --targetEnvironmentId <value> [options]
+aether-identity libsql move --libsqlId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -80,12 +80,12 @@ aether-mailer libsql move --libsqlId <value> --targetEnvironmentId <value> [opti
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql one`
+### `aether-identity libsql one`
 
 Calls `GET /api/trpc/libsql.one`.
 
 ```bash
-aether-mailer libsql one --libsqlId <value> [options]
+aether-identity libsql one --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -93,12 +93,12 @@ aether-mailer libsql one --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql read-logs`
+### `aether-identity libsql read-logs`
 
 Calls `GET /api/trpc/libsql.readLogs`.
 
 ```bash
-aether-mailer libsql read-logs --libsqlId <value> [options]
+aether-identity libsql read-logs --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -109,12 +109,12 @@ aether-mailer libsql read-logs --libsqlId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql rebuild`
+### `aether-identity libsql rebuild`
 
 Calls `POST /api/trpc/libsql.rebuild`.
 
 ```bash
-aether-mailer libsql rebuild --libsqlId <value> [options]
+aether-identity libsql rebuild --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -122,12 +122,12 @@ aether-mailer libsql rebuild --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql reload`
+### `aether-identity libsql reload`
 
 Calls `POST /api/trpc/libsql.reload`.
 
 ```bash
-aether-mailer libsql reload --libsqlId <value> --appName <value> [options]
+aether-identity libsql reload --libsqlId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -136,12 +136,12 @@ aether-mailer libsql reload --libsqlId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql remove`
+### `aether-identity libsql remove`
 
 Calls `POST /api/trpc/libsql.remove`.
 
 ```bash
-aether-mailer libsql remove --libsqlId <value> [options]
+aether-identity libsql remove --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -149,12 +149,12 @@ aether-mailer libsql remove --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql save-environment`
+### `aether-identity libsql save-environment`
 
 Calls `POST /api/trpc/libsql.saveEnvironment`.
 
 ```bash
-aether-mailer libsql save-environment --libsqlId <value> --env <value> [options]
+aether-identity libsql save-environment --libsqlId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -163,12 +163,12 @@ aether-mailer libsql save-environment --libsqlId <value> --env <value> [options]
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql save-external-ports`
+### `aether-identity libsql save-external-ports`
 
 Calls `POST /api/trpc/libsql.saveExternalPorts`.
 
 ```bash
-aether-mailer libsql save-external-ports --libsqlId <value> [options]
+aether-identity libsql save-external-ports --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -179,12 +179,12 @@ aether-mailer libsql save-external-ports --libsqlId <value> [options]
 | `--externalAdminPort <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql start`
+### `aether-identity libsql start`
 
 Calls `POST /api/trpc/libsql.start`.
 
 ```bash
-aether-mailer libsql start --libsqlId <value> [options]
+aether-identity libsql start --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -192,12 +192,12 @@ aether-mailer libsql start --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql stop`
+### `aether-identity libsql stop`
 
 Calls `POST /api/trpc/libsql.stop`.
 
 ```bash
-aether-mailer libsql stop --libsqlId <value> [options]
+aether-identity libsql stop --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -205,12 +205,12 @@ aether-mailer libsql stop --libsqlId <value> [options]
 | `--libsqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer libsql update`
+### `aether-identity libsql update`
 
 Calls `POST /api/trpc/libsql.update`.
 
 ```bash
-aether-mailer libsql update --libsqlId <value> [options]
+aether-identity libsql update --libsqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -248,8 +248,8 @@ aether-mailer libsql update --libsqlId <value> [options]
 | `--endpointSpecSwarm <json>` | object | No | — |
 | `--replicas <value>` | number | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAetherIdentityNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherIdentityNetwork` | boolean | No | — |
 | `--createdAt <value>` | string | No | — |
 | `--environmentId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |

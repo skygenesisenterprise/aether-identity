@@ -5,11 +5,11 @@ name: Docker Publish
 #   GitHub Actions -> Buildx -> GHCR -> cosign (keyless)
 #
 # Publishing is tag-only. Each package has its own `v<major>.<minor>.<patch>`
-# tag suffix (for example, `v1.2.3-cloud` publishes only `aether-mailer-cloud`).
+# tag suffix (for example, `v1.2.3-cloud` publishes only `aether-identity`).
 #
-# Every suffix also publishes a GitHub Release, titled `aether-mailer {Suffix}
-# v{major}.{minor}.{patch}` (`aether-mailer App v1.2.3`, `aether-mailer Cloud v1.2.3`,
-# `aether-mailer Console v1.2.3`, `aether-mailer Status v1.2.3`, `aether-mailer MCP v1.2.3`, ...),
+# Every suffix also publishes a GitHub Release, titled `aether-identity {Suffix}
+# v{major}.{minor}.{patch}` (`aether-identity App v1.2.3`, `Aether Identity v1.2.3`,
+# `aether-identity Console v1.2.3`, `aether-identity Status v1.2.3`, `aether-identity MCP v1.2.3`, ...),
 # so a release always reads the same way whatever image it advertises. The
 # suffix label and the assets a release carries come from the catalog in
 # `select`, which is the single place to add an image.
@@ -60,7 +60,7 @@ env:
 
 jobs:
   # The pushed tag selects exactly one image (`v1.0.2-app` publishes only
-  # `aether-mailer`). The matrix is filtered here rather than letting every job
+  # `aether-identity`). The matrix is filtered here rather than letting every job
   # disable itself, so a tag push shows a single job in the run instead of
   # seven, six of them no-ops.
   select:
@@ -94,87 +94,87 @@ jobs:
           # and adding its suffix to the tag filters above.
           #
           # `release_name` is the label the GitHub Release is titled with
-          # (`aether-mailer {release_name} {version}`) and `release_assets` says
+          # (`aether-identity {release_name} {version}`) and `release_assets` says
           # whether that release carries the install scripts.
           #
           # `platforms` defaults to linux/amd64,linux/arm64 when omitted.
           read -r -d '' CATALOG <<'JSON' || true
           [
             {
-              "image": "aether-mailer",
+              "image": "aether-identity",
               "file": "./Dockerfile",
               "target": "selfhosted",
               "platforms": "linux/amd64",
               "tag_suffix": "-app",
-              "description": "aether-mailer self-hosted (dashboard, server and build tooling)",
+              "description": "aether-identity self-hosted (dashboard, server and build tooling)",
               "release_name": "App",
               "release_assets": true
             },
             {
-              "image": "aether-mailer-cloud",
+              "image": "aether-identity",
               "file": "./Dockerfile",
               "target": "cloud",
               "tag_suffix": "-cloud",
-              "description": "aether-mailer Cloud (dashboard + server)",
+              "description": "Aether Identity (dashboard + server)",
               "release_name": "Cloud",
               "release_assets": true
             },
             {
-              "image": "aether-mailer-console",
+              "image": "aether-identity-console",
               "file": "./Dockerfile",
               "target": "console",
               "tag_suffix": "-console",
-              "description": "aether-mailer Console (instance and fleet management)",
+              "description": "aether-identity Console (instance and fleet management)",
               "release_name": "Console",
               "release_assets": true
             },
             {
-              "image": "aether-mailer-status",
+              "image": "aether-identity-status",
               "file": "./Dockerfile",
               "target": "status",
               "tag_suffix": "-status",
-              "description": "aether-mailer Status (status page, incidents and uptime history)",
+              "description": "aether-identity Status (status page, incidents and uptime history)",
               "release_name": "Status",
               "release_assets": false
             },
             {
-              "image": "aether-mailer-mcp",
+              "image": "aether-identity-mcp",
               "file": "./packages/mcp/Dockerfile",
               "tag_suffix": "-mcp",
-              "description": "aether-mailer MCP server",
+              "description": "aether-identity MCP server",
               "release_name": "MCP",
               "release_assets": false
             },
             {
-              "image": "aether-mailer-github",
+              "image": "aether-identity-github",
               "file": "./packages/github/Dockerfile",
               "tag_suffix": "-github",
-              "description": "aether-mailer GitHub integration",
+              "description": "aether-identity GitHub integration",
               "release_name": "GitHub",
               "release_assets": false
             },
             {
-              "image": "aether-mailer-website",
+              "image": "aether-identity-website",
               "file": "./web/Dockerfile.website",
               "platforms": "linux/amd64",
               "tag_suffix": "-website",
-              "description": "aether-mailer official website",
+              "description": "aether-identity official website",
               "release_name": "Website",
               "release_assets": false
             },
             {
-              "image": "aether-mailer-docs",
+              "image": "aether-identity-docs",
               "file": "./web/Dockerfile.docs",
               "tag_suffix": "-docs",
-              "description": "aether-mailer documentation",
+              "description": "aether-identity documentation",
               "release_name": "Docs",
               "release_assets": false
             },
             {
-              "image": "aether-mailer-templates",
+              "image": "aether-identity-templates",
               "file": "./templates/Dockerfile",
               "tag_suffix": "-templates",
-              "description": "aether-mailer templates gallery",
+              "description": "aether-identity templates gallery",
               "release_name": "Templates",
               "release_assets": false
             }
@@ -198,7 +198,7 @@ jobs:
           # The release fields are for the `release` job only: the build matrix
           # does not need them.
           echo "matrix=$(jq -c 'map(del(.release_name, .release_assets))' <<< "$selected")" >> "$GITHUB_OUTPUT"
-          echo "release_title=aether-mailer $release_name $version" >> "$GITHUB_OUTPUT"
+          echo "release_title=aether-identity $release_name $version" >> "$GITHUB_OUTPUT"
           echo "release_assets=$(jq -r '.[0].release_assets' <<< "$selected")" >> "$GITHUB_OUTPUT"
 
           # The self-hosted release is the one a running server and install.sh
@@ -357,8 +357,8 @@ jobs:
             exit 0
           fi
 
-          cp install.sh install-aether-mailer.sh
-          chmod +x install.sh install-aether-mailer.sh install.ps1
+          cp install.sh install-aether-identity.sh
+          chmod +x install.sh install-aether-identity.sh install.ps1
           echo "enabled=true" >> "$GITHUB_OUTPUT"
 
       # Idempotent: re-running the workflow updates the existing release instead
@@ -378,5 +378,5 @@ jobs:
           # publishes no file instead of failing on an unmatched glob.
           files: |
             ${{ steps.assets.outputs.enabled == 'true' && 'install.sh' || '' }}
-            ${{ steps.assets.outputs.enabled == 'true' && 'install-aether-mailer.sh' || '' }}
+            ${{ steps.assets.outputs.enabled == 'true' && 'install-aether-identity.sh' || '' }}
             ${{ steps.assets.outputs.enabled == 'true' && 'install.ps1' || '' }}

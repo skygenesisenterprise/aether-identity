@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Button } from "@aether-mailer/react";
+import { Button } from "@aether-identity/react";
 import {
 	Form,
 	FormControl,

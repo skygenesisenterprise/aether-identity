@@ -4,7 +4,7 @@ import { filteredListBody, refusalFor } from '../api-refusals'
 import { WWW_AUTHENTICATE_META_KEY, type ScopeChallenge } from '../scope-challenge'
 import type { FormatToolResult } from '../truncate'
 
-/** One AetherMailer API request a direct tool sent, and AetherMailer's answer. */
+/** One AetherIdentity API request a direct tool sent, and AetherIdentity's answer. */
 export interface ApiCall {
   /** The request method, upper case. */
   readonly method: string
@@ -14,24 +14,24 @@ export interface ApiCall {
   readonly template: string
   /** The permissions the endpoint accepts, from its tool entry. */
   readonly permissions: readonly string[] | undefined
-  /** The HTTP status AetherMailer returned. */
+  /** The HTTP status AetherIdentity returned. */
   readonly status: number
   /** The parsed JSON body, or the text of any other body. */
   readonly body: unknown
 }
 
 /**
- * The tool result for a direct tool's AetherMailer API request, shared by the
+ * The tool result for a direct tool's AetherIdentity API request, shared by the
  * endpoint tools (`?codemode=false`) and the forge tools
  * (`?codemode=false`).
  *
- * A refusal, including a list AetherMailer emptied by permission (see
+ * A refusal, including a list AetherIdentity emptied by permission (see
  * `refusalFor`), is an error naming the method, path and status, explained,
  * and asks for a step-up when a missing OAuth scope would let it through. One
  * refused request changed nothing, so the client can retry the call after
  * stepping up. Other failures are errors; anything else is the formatted body.
  *
- * @param call - The request and AetherMailer's answer.
+ * @param call - The request and AetherIdentity's answer.
  * @param notes - Extra guidance for an error, such as an unknown-account hint.
  * @returns The tool result.
  */
@@ -50,7 +50,7 @@ export function apiCallResult(
   if (ok && !refusal) return { content: [{ type: 'text', text: formatResult(call.body) }] }
 
   const text = [
-    `AetherMailer API error: ${call.method} ${call.path} returned HTTP ${refusal?.status ?? call.status}.`,
+    `AetherIdentity API error: ${call.method} ${call.path} returned HTTP ${refusal?.status ?? call.status}.`,
     formatResult(refusal?.filtered ? filteredListBody() : call.body),
     refusal?.hint,
     ...notes

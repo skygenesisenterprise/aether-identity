@@ -1,7 +1,7 @@
 import { exec, execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import util from "node:util";
-import { findServerById } from "@aether-mailer/server/services/server";
+import { findServerById } from "@aether-identity/server/services/server";
 import { Client, type SFTPWrapper } from "ssh2";
 import { ExecError } from "./ExecError";
 import { remoteWriteCapabilities } from "./remote-sftp";
@@ -244,8 +244,8 @@ export const execAsyncRemote = async (
 						`Technical details: ${technicalDetail}`,
 						"",
 						"💡 Hints:",
-						"  • Check that the SSH key you added in Aether Mailer is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
-						"  • Try generating a new SSH key in Aether Mailer and add only the public key to the server, then try again.",
+						"  • Check that the SSH key you added in Aether Identity is the same one installed on the server (e.g. in ~/.ssh/authorized_keys).",
+						"  • Try generating a new SSH key in Aether Identity and add only the public key to the server, then try again.",
 						"  • Make sure to follow the instructions on the Setup Server Button on the SSH Keys tab and then click on deployments tab and check the logs for more details.",
 					].join("\n");
 					onData?.(friendlyMessage);

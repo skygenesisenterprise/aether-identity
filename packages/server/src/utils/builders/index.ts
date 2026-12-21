@@ -1,6 +1,6 @@
-import { resolveServiceNetworks } from "@aether-mailer/server/services/network";
-import { findRegistryByIdWithCredentials } from "@aether-mailer/server/services/registry";
-import type { InferResultType } from "@aether-mailer/server/types/with";
+import { resolveServiceNetworks } from "@aether-identity/server/services/network";
+import { findRegistryByIdWithCredentials } from "@aether-identity/server/services/registry";
+import type { InferResultType } from "@aether-identity/server/types/with";
 import type { CreateServiceOptions } from "dockerode";
 import { getRegistryTag, uploadImageRemoteCommand } from "../cluster/upload";
 import {

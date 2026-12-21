@@ -1,4 +1,4 @@
-import type { gitProvider } from "@aether-mailer/server/db/schema";
+import type { gitProvider } from "@aether-identity/server/db/schema";
 import { azureDevOpsGitProviderAdapter } from "./azure-devops";
 import { bitbucketGitProviderAdapter } from "./bitbucket";
 import { bitbucketDataCenterGitProviderAdapter } from "./bitbucket-datacenter";

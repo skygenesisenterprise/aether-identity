@@ -1,6 +1,6 @@
 import type { TlsTrustPolicy, TlsVerificationContext } from "../utils/tls/runtime-probe.js";
 /**
- * Authorized ingress addresses are derived from Aether Mailer's own managed server
+ * Authorized ingress addresses are derived from Aether Identity's own managed server
  * configuration and administrator-provided bindings. Never from a DNS result
  * alone: a private DNS answer is not an access authorization.
  */

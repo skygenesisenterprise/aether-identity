@@ -18,7 +18,7 @@ const secretFile = (config, ref) => {
  * Swarm secrets and configs are metadata-only through the Docker API: the
  * engine never returns their value. Listing them still lets the Console
  * discover the names a cluster exposes, while values are read from the files
- * mounted into the Aether Mailer container.
+ * mounted into the Aether Identity container.
  */
 const listSwarmEntries = async () => {
     const entries = [];
@@ -57,7 +57,7 @@ const readMountDirectory = async (config) => {
     }
     catch (error) {
         throw new Error(`Docker secrets: cannot read "${config.mountPath}" (${errorMessage(error)}). ` +
-            `Mount the secrets directory into the Aether Mailer service, e.g. ` +
+            `Mount the secrets directory into the Aether Identity service, e.g. ` +
             `docker service update --mount-add type=bind,source=/run/secrets,target=/run/secrets <service>.`);
     }
 };
@@ -86,7 +86,7 @@ const collectSecretRecords = async (config) => {
             name: entry.name,
             source: entry.source,
             resolvable: false,
-            detail: "Not mounted in the Aether Mailer container",
+            detail: "Not mounted in the Aether Identity container",
         });
     }
     return [...records.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -97,12 +97,12 @@ const pingDocker = async () => {
     }
     catch (error) {
         throw new Error(`Docker secrets: the Docker daemon is unreachable (${errorMessage(error)}). ` +
-            `Mount /var/run/docker.sock into the Aether Mailer service so it can discover cluster secrets.`);
+            `Mount /var/run/docker.sock into the Aether Identity service so it can discover cluster secrets.`);
     }
 };
 /**
  * Reads Docker/Swarm secrets (or any directory of secret files, such as a
- * bind-mounted folder of Docker configs) reachable by the Aether Mailer agent. The
+ * bind-mounted folder of Docker configs) reachable by the Aether Identity agent. The
  * Docker socket is used to discover the Swarm secrets and configs of the
  * cluster; their values come from the mounted files, since Docker never exposes
  * them through its API.
@@ -130,8 +130,8 @@ export const dockerClient = {
                 }
                 const swarmNames = await listSwarmNames();
                 if (swarmNames.includes(ref)) {
-                    throw new Error(`Docker secrets: "${ref}" exists in the Swarm but is not mounted in the Aether Mailer container. ` +
-                        `Add it to the Aether Mailer service with ` +
+                    throw new Error(`Docker secrets: "${ref}" exists in the Swarm but is not mounted in the Aether Identity container. ` +
+                        `Add it to the Aether Identity service with ` +
                         `docker service update --secret-add source=${ref},target=/run/secrets/${ref} <service>.`);
                 }
                 throw new Error(`Docker secrets: secret "${ref}" not found in ${config.mountPath}`);

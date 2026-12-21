@@ -6,8 +6,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 )
 
 // Handler is an interface providing a generic mechanism for handling HTTP requests.
@@ -167,7 +167,7 @@ type ResponseMessage struct {
 	Message string `json:"message"`
 }
 
-// Response implements the AetherMailer standard for API
+// Response implements the AetherIdentity standard for API
 // responses.
 type Response struct {
 	Success  bool              `json:"success"`

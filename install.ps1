@@ -1,18 +1,18 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Installs or updates Aether Mailer on Windows Server 2022/2025/2026.
+    Installs or updates Aether Identity on Windows Server 2022/2025/2026.
 
 .DESCRIPTION
     This is the complete Windows Server installer, fully implemented in
     PowerShell. It does not delegate to install.sh: the Linux installer and
     this script are two independent entry points that share the same install
-    contract (Swarm services aether-mailer / aether-mailer-api / aether-mailer-postgres, overlay
-    network aether-mailer-network, Traefik container aether-mailer-traefik, config under
-    /etc/aether-mailer inside the Linux runtime). The client and API services run the
-    SAME single aether-mailer image; self and cloud are runtime editions, not images.
+    contract (Swarm services aether-identity / aether-identity-api / aether-identity-postgres, overlay
+    network aether-identity-network, Traefik container aether-identity-traefik, config under
+    /etc/aether-identity inside the Linux runtime). The client and API services run the
+    SAME single aether-identity image; self and cloud are runtime editions, not images.
 
-    Aether Mailer's application, database and proxy images are Linux images. On
+    Aether Identity's application, database and proxy images are Linux images. On
     Windows Server they run as Linux containers inside WSL2, which provides a
     real Linux Docker engine with Swarm support. This script owns the whole
     Windows host story:
@@ -23,26 +23,26 @@
       4. configures mirrored networking so ports 80/443/3000/4000 are reachable
          from the LAN directly (no WSL2 NAT port-forwarding juggling),
       5. installs the Docker engine inside WSL if it is missing,
-      6. opens the Windows firewall for the Aether Mailer ports,
-      7. provisions the Aether Mailer stack (Swarm, secrets, client/api services,
+      6. opens the Windows firewall for the Aether Identity ports,
+      7. provisions the Aether Identity stack (Swarm, secrets, client/api services,
          Traefik, instance identity PKI) directly through the Docker engine,
-      8. installs the official CLI with `npm i -g @aether-mailer/cli`.
+      8. installs the official CLI with `npm i -g @aether-identity/cli`.
 
     Native Windows containers are deliberately not supported: the published
-    Aether Mailer images (ghcr.io/skygenesisenterprise/aether-mailer) target Linux.
+    Aether Identity images (ghcr.io/skygenesisenterprise/aether-identity) target Linux.
 
     The Dokploy migration is not offered on Windows Server: Dokploy itself
     does not run there, so no migration source can exist on this host.
 
 .PARAMETER Product
-    Aether Mailer edition to install: self (default) or cloud. Both use the SAME
+    Aether Identity edition to install: self (default) or cloud. Both use the SAME
     single image; only runtime environment differs. Cloud requires
-    AETHER_MAILER_ENTITLEMENT in the environment (or AETHER_MAILER_ENTITLEMENT_FILE) plus
-    AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE, and fails closed without a valid
+    AETHER_IDENTITY_ENTITLEMENT in the environment (or AETHER_IDENTITY_ENTITLEMENT_FILE) plus
+    AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE, and fails closed without a valid
     signature.
 
 .PARAMETER Action
-    Install (default) or Update an existing Aether Mailer installation.
+    Install (default) or Update an existing Aether Identity installation.
 
 .PARAMETER WslDistro
     WSL distribution name to use/create. Defaults to "Ubuntu".
@@ -66,11 +66,11 @@
 
 .EXAMPLE
     .\install.ps1 -Product cloud
-    Cloud install with the entitlement taken from AETHER_MAILER_ENTITLEMENT.
+    Cloud install with the entitlement taken from AETHER_IDENTITY_ENTITLEMENT.
 
 .EXAMPLE
     .\install.ps1 -Action Update
-    Update an existing Aether Mailer installation.
+    Update an existing Aether Identity installation.
 #>
 [CmdletBinding()]
 param(
@@ -97,38 +97,38 @@ $ProgressPreference = 'SilentlyContinue'
 
 # Contract shared with install.sh. Every path below lives inside the WSL
 # distribution: the Docker engine only sees Linux paths.
-$script:AetherMailerConfigDir = '/etc/aether-mailer'
-$script:IdentityDir = "$script:AetherMailerConfigDir/identity"
-$script:NetworkName = 'aether-mailer-network'
+$script:AetherIdentityConfigDir = '/etc/aether-identity'
+$script:IdentityDir = "$script:AetherIdentityConfigDir/identity"
+$script:NetworkName = 'aether-identity-network'
 $script:TraefikImage = 'traefik:v3.6.25'
 $script:PostgresImage = 'postgres:16'
 $script:RequiredPorts = @(80, 443, 3000, 4000)
 
 # One image for both editions; the flavour is set at runtime. Override with
-# AETHER_MAILER_IMAGE, or with AETHER_MAILER_REGISTRY when only the prefix changes.
-if ($env:AETHER_MAILER_IMAGE) {
-    $script:AetherMailerImage = $env:AETHER_MAILER_IMAGE
+# AETHER_IDENTITY_IMAGE, or with AETHER_IDENTITY_REGISTRY when only the prefix changes.
+if ($env:AETHER_IDENTITY_IMAGE) {
+    $script:AetherIdentityImage = $env:AETHER_IDENTITY_IMAGE
 }
-elseif ($env:AETHER_MAILER_REGISTRY) {
-    $script:AetherMailerImage = "$($env:AETHER_MAILER_REGISTRY)/aether-mailer"
+elseif ($env:AETHER_IDENTITY_REGISTRY) {
+    $script:AetherIdentityImage = "$($env:AETHER_IDENTITY_REGISTRY)/aether-identity"
 }
 else {
-    $script:AetherMailerImage = 'ghcr.io/skygenesisenterprise/aether-mailer'
+    $script:AetherIdentityImage = 'ghcr.io/skygenesisenterprise/aether-identity'
 }
 
 # docker-publish.yml rewrites the marker below in the install.ps1 release asset
 # so a script downloaded from a release pins that exact release. The canonical
 # script (including the website copy) leaves it empty and discovers the newest
 # platform release at run time.
-# __AETHER_MAILER_RELEASE_PIN__
+# __AETHER_IDENTITY_RELEASE_PIN__
 
-# Official CLI settings. Installation always uses `npm i -g @aether-mailer/cli`
-# (optionally pinned to AETHER_MAILER_CLI_VERSION) inside the same WSL runtime.
-$script:CliPackage = if ($env:AETHER_MAILER_CLI_PACKAGE) { $env:AETHER_MAILER_CLI_PACKAGE } else { '@aether-mailer/cli' }
-$script:CliVersion = if ($env:AETHER_MAILER_CLI_VERSION) { $env:AETHER_MAILER_CLI_VERSION } else { 'latest' }
-$script:CliHome = if ($env:AETHER_MAILER_CLI_HOME) { $env:AETHER_MAILER_CLI_HOME } else { '/usr/local/lib/aether-mailer-cli' }
-$script:CliBin = if ($env:AETHER_MAILER_CLI_BIN) { $env:AETHER_MAILER_CLI_BIN } else { '/usr/local/bin/aether-mailer' }
-$script:CliNodeVersion = if ($env:AETHER_MAILER_CLI_NODE_VERSION) { $env:AETHER_MAILER_CLI_NODE_VERSION } else { '24.4.0' }
+# Official CLI settings. Installation always uses `npm i -g @aether-identity/cli`
+# (optionally pinned to AETHER_IDENTITY_CLI_VERSION) inside the same WSL runtime.
+$script:CliPackage = if ($env:AETHER_IDENTITY_CLI_PACKAGE) { $env:AETHER_IDENTITY_CLI_PACKAGE } else { '@aether-identity/cli' }
+$script:CliVersion = if ($env:AETHER_IDENTITY_CLI_VERSION) { $env:AETHER_IDENTITY_CLI_VERSION } else { 'latest' }
+$script:CliHome = if ($env:AETHER_IDENTITY_CLI_HOME) { $env:AETHER_IDENTITY_CLI_HOME } else { '/usr/local/lib/aether-identity-cli' }
+$script:CliBin = if ($env:AETHER_IDENTITY_CLI_BIN) { $env:AETHER_IDENTITY_CLI_BIN } else { '/usr/local/bin/aether-identity' }
+$script:CliNodeVersion = if ($env:AETHER_IDENTITY_CLI_NODE_VERSION) { $env:AETHER_IDENTITY_CLI_NODE_VERSION } else { '24.4.0' }
 
 # --- Host prerequisites -----------------------------------------------------
 
@@ -154,7 +154,7 @@ function Assert-SupportedWindows {
         throw "Windows build $build is not supported. Windows Server 2022 (build $minimumBuild) or later is required."
     }
     if ($os.ProductType -eq 1) {
-        Write-Warning 'This host is not a Windows Server edition. Client Windows may work for testing, but Aether Mailer on Windows Server is the supported configuration.'
+        Write-Warning 'This host is not a Windows Server edition. Client Windows may work for testing, but Aether Identity on Windows Server is the supported configuration.'
     }
 }
 
@@ -213,14 +213,14 @@ function Install-WslDistro {
 
 function Set-WslMirroredNetworking {
     # Mirrored networking makes WSL bound ports (80/443/3000) reachable on the
-    # host's own addresses, which is what a LAN-facing Aether Mailer server needs.
+    # host's own addresses, which is what a LAN-facing Aether Identity server needs.
     $wslConfig = Join-Path $env:USERPROFILE '.wslconfig'
     $block = @('[wsl2]', 'networkingMode=mirrored', 'dnsTunneling=true', 'autoProxy=true')
 
     if (Test-Path $wslConfig) {
         $current = Get-Content -Path $wslConfig -Raw -ErrorAction SilentlyContinue
         if ($current -match 'networkingMode\s*=\s*mirrored') { return }
-        Write-Warning ".wslconfig exists but does not set networkingMode=mirrored; appending the Aether Mailer block."
+        Write-Warning ".wslconfig exists but does not set networkingMode=mirrored; appending the Aether Identity block."
         Add-Content -Path $wslConfig -Value "`n$($block -join "`n")"
         & wsl.exe --shutdown | Out-Null
         return
@@ -232,7 +232,7 @@ function Set-WslMirroredNetworking {
 }
 
 # Runs a shell command as root inside the WSL distribution. All Docker and
-# filesystem operations on the Aether Mailer stack go through this single gateway.
+# filesystem operations on the Aether Identity stack go through this single gateway.
 function Invoke-WslRoot {
     param(
         [Parameter(Mandatory)][string]$Command
@@ -318,21 +318,21 @@ exit 1
     "$script:CliHome/bin"
 }
 
-function Install-AetherMailerCli {
+function Install-AetherIdentityCli {
     if ($script:CliPackage -notmatch '^@[^/]+/[^/]+$') {
-        throw "Invalid AETHER_MAILER_CLI_PACKAGE '$script:CliPackage'."
+        throw "Invalid AETHER_IDENTITY_CLI_PACKAGE '$script:CliPackage'."
     }
     if ($script:CliVersion -notmatch '^[A-Za-z0-9._-]+$') {
-        throw "Invalid AETHER_MAILER_CLI_VERSION '$script:CliVersion'."
+        throw "Invalid AETHER_IDENTITY_CLI_VERSION '$script:CliVersion'."
     }
 
     $nodeDir = (Invoke-WslRootCapture -Command 'dirname "$(command -v node)"').Output -join ''
     if (-not (Test-WslCliRuntime)) { $nodeDir = Ensure-WslCliRuntime }
     $nodeDir = $nodeDir.Trim()
-    if (-not $nodeDir) { throw 'Could not locate the Node.js runtime used for the Aether Mailer CLI.' }
+    if (-not $nodeDir) { throw 'Could not locate the Node.js runtime used for the Aether Identity CLI.' }
 
     $spec = "$script:CliPackage@$script:CliVersion"
-    Write-Host "Installing or updating the official Aether Mailer CLI: npm i -g $spec"
+    Write-Host "Installing or updating the official Aether Identity CLI: npm i -g $spec"
     Invoke-WslRoot -Command @"
 set -e
 export PATH='$nodeDir:`$PATH'
@@ -342,16 +342,16 @@ npm i -g '$spec'
     $shimProbe = Invoke-WslRootCapture -Command @"
 set -e
 export PATH='$nodeDir:`$PATH'
-command -v aether-mailer 2>/dev/null || printf '%s/bin/aether-mailer' "`$(npm root -g 2>/dev/null)"
+command -v aether-identity 2>/dev/null || printf '%s/bin/aether-identity' "`$(npm root -g 2>/dev/null)"
 "@
     $shim = ($shimProbe.Output -join '').Trim()
     if (-not $shim -or -not (Invoke-WslRootCapture -Command "[ -e '$shim' ]").ExitCodeOk) {
-        throw 'The Aether Mailer CLI was installed but its executable was not found.'
+        throw 'The Aether Identity CLI was installed but its executable was not found.'
     }
 
     $launcher = @"
 #!/bin/sh
-# Managed by the Aether Mailer installer. Updated on every server update.
+# Managed by the Aether Identity installer. Updated on every server update.
 PATH='$nodeDir:`$PATH'
 export PATH
 exec '$shim' "`$@"
@@ -360,18 +360,18 @@ exec '$shim' "`$@"
     Invoke-WslRoot -Command "printf '%s' '$encoded' | base64 -d > '$script:CliBin' && chmod 755 '$script:CliBin'"
 
     $version = Invoke-WslRootCapture -Command "'$script:CliBin' --version 2>/dev/null"
-    Write-Host "Aether Mailer CLI ready: $(($version.Output -join '').Trim())"
+    Write-Host "Aether Identity CLI ready: $(($version.Output -join '').Trim())"
 }
 
 # --- Windows firewall -------------------------------------------------------
 
-function Ensure-AetherMailerFirewallRules {
+function Ensure-AetherIdentityFirewallRules {
     $rules = @(
-        @{ Name = 'AetherMailer-HTTP';       Port = 80;   Proto = 'TCP' },
-        @{ Name = 'AetherMailer-HTTPS';      Port = 443;  Proto = 'TCP' },
-        @{ Name = 'AetherMailer-HTTPS-UDP';  Port = 443;  Proto = 'UDP' },
-        @{ Name = 'AetherMailer-Panel';      Port = 3000; Proto = 'TCP' },
-        @{ Name = 'AetherMailer-API';        Port = 4000; Proto = 'TCP' }
+        @{ Name = 'AetherIdentity-HTTP';       Port = 80;   Proto = 'TCP' },
+        @{ Name = 'AetherIdentity-HTTPS';      Port = 443;  Proto = 'TCP' },
+        @{ Name = 'AetherIdentity-HTTPS-UDP';  Port = 443;  Proto = 'UDP' },
+        @{ Name = 'AetherIdentity-Panel';      Port = 3000; Proto = 'TCP' },
+        @{ Name = 'AetherIdentity-API';        Port = 4000; Proto = 'TCP' }
     )
     foreach ($rule in $rules) {
         if ($null -eq (Get-NetFirewallRule -DisplayName $rule.Name -ErrorAction SilentlyContinue)) {
@@ -406,13 +406,13 @@ function New-HexSecret {
 
 function Resolve-Product {
     $resolved = $Product
-    if ($env:AETHER_MAILER_PRODUCT) { $resolved = $env:AETHER_MAILER_PRODUCT.ToLowerInvariant() }
-    elseif ($env:AETHER_MAILER_FLAVOR) {
-        switch ($env:AETHER_MAILER_FLAVOR.ToLowerInvariant()) {
+    if ($env:AETHER_IDENTITY_PRODUCT) { $resolved = $env:AETHER_IDENTITY_PRODUCT.ToLowerInvariant() }
+    elseif ($env:AETHER_IDENTITY_FLAVOR) {
+        switch ($env:AETHER_IDENTITY_FLAVOR.ToLowerInvariant()) {
             'self' { $resolved = 'self' }
             'selfhosted' { $resolved = 'self' }
             'cloud' { $resolved = 'cloud' }
-            default { $resolved = $env:AETHER_MAILER_FLAVOR.ToLowerInvariant() }
+            default { $resolved = $env:AETHER_IDENTITY_FLAVOR.ToLowerInvariant() }
         }
     }
     elseif ($env:IS_CLOUD -eq 'true') { $resolved = 'cloud' }
@@ -425,26 +425,26 @@ function Resolve-Product {
     }
 }
 
-function Set-AetherMailerEditionEnvironment {
-    # `self` maps to AETHER_MAILER_FLAVOR=selfhosted; `cloud` maps to cloud. Both run
+function Set-AetherIdentityEditionEnvironment {
+    # `self` maps to AETHER_IDENTITY_FLAVOR=selfhosted; `cloud` maps to cloud. Both run
     # the same image, so this environment is the only edition selector.
     if ($script:Product -eq 'self') {
-        $env:AETHER_MAILER_FLAVOR = 'selfhosted'
+        $env:AETHER_IDENTITY_FLAVOR = 'selfhosted'
         $env:IS_CLOUD = 'false'
     }
     else {
-        $env:AETHER_MAILER_FLAVOR = 'cloud'
+        $env:AETHER_IDENTITY_FLAVOR = 'cloud'
         $env:IS_CLOUD = 'true'
     }
-    $env:AETHER_MAILER_PRODUCT = $script:Product
+    $env:AETHER_IDENTITY_PRODUCT = $script:Product
 }
 
-function Get-AetherMailerProductEnv {
-    "-e AETHER_MAILER_PRODUCT=$script:Product -e AETHER_MAILER_FLAVOR=$env:AETHER_MAILER_FLAVOR -e IS_CLOUD=$env:IS_CLOUD -e AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE=$script:IdentityDir/entitlement-ca.pub"
+function Get-AetherIdentityProductEnv {
+    "-e AETHER_IDENTITY_PRODUCT=$script:Product -e AETHER_IDENTITY_FLAVOR=$env:AETHER_IDENTITY_FLAVOR -e IS_CLOUD=$env:IS_CLOUD -e AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE=$script:IdentityDir/entitlement-ca.pub"
 }
 
 function Test-AllowUnlicensedDev {
-    switch ($env:AETHER_MAILER_ALLOW_UNLICENSED_DEV) {
+    switch ($env:AETHER_IDENTITY_ALLOW_UNLICENSED_DEV) {
         '1' { }
         'true' { }
         'yes' { }
@@ -453,13 +453,13 @@ function Test-AllowUnlicensedDev {
     $env:NODE_ENV -ne 'production'
 }
 
-# Verifies the compact entitlement token against the Aether Mailer public key using
+# Verifies the compact entitlement token against the Aether Identity public key using
 # openssl inside the WSL runtime (offline verification, same format as
-# install.sh: aether-mailer-entitlement-v1.<payload>.<signature>).
+# install.sh: aether-identity-entitlement-v1.<payload>.<signature>).
 function Test-EntitlementToken {
     param([Parameter(Mandatory)][string]$Token)
 
-    $publicKey = $env:AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE
+    $publicKey = $env:AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE
     if (-not $publicKey) { $publicKey = "$script:IdentityDir/entitlement-ca.pub" }
 
     if (-not (Test-Path -LiteralPath (Convert-WslPathForHostProbe $publicKey))) {
@@ -467,12 +467,12 @@ function Test-EntitlementToken {
         # Windows filesystem when the path is not a Windows path.
         $exists = Invoke-WslRootCapture -Command "[ -f '$publicKey' ]"
         if (-not $exists.ExitCodeOk) {
-            throw "Aether Mailer entitlement public key not found at $publicKey. Set AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE to the Aether Mailer signing public key."
+            throw "Aether Identity entitlement public key not found at $publicKey. Set AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE to the Aether Identity signing public key."
         }
     }
 
     $parts = $Token.Split('.')
-    if ($parts.Count -ne 3 -or $parts[0] -ne 'aether-mailer-entitlement-v1') {
+    if ($parts.Count -ne 3 -or $parts[0] -ne 'aether-identity-entitlement-v1') {
         throw 'The entitlement token is malformed or has an unknown version.'
     }
     $payloadB64 = $parts[1]
@@ -487,8 +487,8 @@ function Test-EntitlementToken {
         }
         $Data
     }
-    $payloadPath = '/tmp/aether-mailer-entitlement-payload.json'
-    $signaturePath = '/tmp/aether-mailer-entitlement-signature.bin'
+    $payloadPath = '/tmp/aether-identity-entitlement-payload.json'
+    $signaturePath = '/tmp/aether-identity-entitlement-signature.bin'
     $payloadB64Std = & $b64urlToB64 $payloadB64
     $signatureB64Std = & $b64urlToB64 $signatureB64
 
@@ -502,8 +502,8 @@ rm -f '$payloadPath' '$signaturePath'
     $check.ExitCodeOk
 }
 
-# Windows paths are never used for the Aether Mailer config: everything lives inside
-# WSL. This helper exists so a Windows-style AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE
+# Windows paths are never used for the Aether Identity config: everything lives inside
+# WSL. This helper exists so a Windows-style AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE
 # can still be probed from PowerShell.
 function Convert-WslPathForHostProbe {
     param([Parameter(Mandatory)][string]$Path)
@@ -532,23 +532,23 @@ function Assert-RequiredPorts {
     }
     foreach ($port in $script:RequiredPorts) {
         if (Test-PortListeningInWsl -Port $port) {
-            $ownedByAether Mailer = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^aether-mailer' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
-            if ($ownedByAether Mailer) {
-                Write-Host "Port $port is served by the existing Aether Mailer installation (reusing it)."
+            $ownedByAether Identity = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^aether-identity' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
+            if ($ownedByAether Identity) {
+                Write-Host "Port $port is served by the existing Aether Identity installation (reusing it)."
                 continue
             }
-            throw "Port $port is already in use inside the WSL runtime. Aether Mailer requires ports 80, 443, 3000 and 4000. Stop the conflicting service and re-run."
+            throw "Port $port is already in use inside the WSL runtime. Aether Identity requires ports 80, 443, 3000 and 4000. Stop the conflicting service and re-run."
         }
     }
 }
 
 function Assert-SwarmSafeToInstall {
     $state = (Invoke-WslRootCapture -Command "docker info --format '{{.Swarm.LocalNodeState}}' 2>/dev/null").Output -join ''
-    $installed = Test-AetherMailerInstalled
+    $installed = Test-AetherIdentityInstalled
     if ($state -eq 'active' -and -not $installed) {
         throw @'
 An active Docker Swarm was detected inside the WSL runtime, and it was not
-created by Aether Mailer. This installer refuses to leave or modify it. If you
+created by Aether Identity. This installer refuses to leave or modify it. If you
 really intend to replace it, run inside WSL:
   docker swarm leave --force
 then re-run this installer.
@@ -556,10 +556,10 @@ then re-run this installer.
     }
 }
 
-function Test-AetherMailerInstalled {
-    $svc = Invoke-WslRootCapture -Command "docker service ls --format '{{.Name}}' 2>/dev/null | grep -qE '^(aether-mailer|aether-mailer-api)$'"
+function Test-AetherIdentityInstalled {
+    $svc = Invoke-WslRootCapture -Command "docker service ls --format '{{.Name}}' 2>/dev/null | grep -qE '^(aether-identity|aether-identity-api)$'"
     if ($svc.ExitCodeOk) { return $true }
-    $ctr = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^(aether-mailer|aether-mailer-api)$'"
+    $ctr = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^(aether-identity|aether-identity-api)$'"
     $ctr.ExitCodeOk
 }
 
@@ -567,9 +567,9 @@ function Assert-NoDokploy {
     # Dokploy does not run on Windows Server, but a leftover Linux runtime
     # inside WSL could theoretically hold one. Migration is Linux-only: fail
     # closed instead of guessing.
-    $found = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null | grep -i 'dokploy' | grep -vi 'aether-mailer' | grep -q ."
+    $found = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null | grep -i 'dokploy' | grep -vi 'aether-identity' | grep -q ."
     if ($found.ExitCodeOk) {
-        throw 'A Dokploy installation was detected inside the WSL runtime. The Dokploy -> Aether Mailer migration is only supported on Linux (install.sh). Stop or remove Dokploy, or migrate on a Linux host first.'
+        throw 'A Dokploy installation was detected inside the WSL runtime. The Dokploy -> Aether Identity migration is only supported on Linux (install.sh). Stop or remove Dokploy, or migrate on a Linux host first.'
     }
 }
 
@@ -592,12 +592,12 @@ function Show-SystemPreflight {
 # --- Version / image resolution ---------------------------------------------
 
 function Get-LatestVersion {
-    $version = $env:AETHER_MAILER_VERSION
+    $version = $env:AETHER_IDENTITY_VERSION
 
     if (-not $version) {
         Write-Host 'Detecting latest stable platform release from GitHub...'
         try {
-            $repo = if ($env:AETHER_MAILER_GITHUB_REPOSITORY) { $env:AETHER_MAILER_GITHUB_REPOSITORY } else { 'skygenesisenterprise/aether-mailer' }
+            $repo = if ($env:AETHER_IDENTITY_GITHUB_REPOSITORY) { $env:AETHER_IDENTITY_GITHUB_REPOSITORY } else { 'skygenesisenterprise/aether-identity' }
             $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100" -TimeoutSec 10
             # Browser, desktop and editor releases share this repository; only
             # the bare platform tag maps to the server image.
@@ -625,7 +625,7 @@ function Resolve-DockerImage {
     # Historical `-app` / `-cloud` tags are normalised away: self and cloud
     # share one image and one release line.
     $Tag = $Tag -replace '-(app|cloud)$', ''
-    '{0}:{1}' -f $script:AetherMailerImage, $Tag
+    '{0}:{1}' -f $script:AetherIdentityImage, $Tag
 }
 
 # --- Stack provisioning -----------------------------------------------------
@@ -652,18 +652,18 @@ function Initialize-Swarm {
 function Ensure-ConfigDir {
     Invoke-WslRoot -Command @"
 set -e
-if [ -e '$script:AetherMailerConfigDir' ] && [ ! -d '$script:AetherMailerConfigDir' ]; then
-    echo "Error: $script:AetherMailerConfigDir exists but is not a directory" >&2
+if [ -e '$script:AetherIdentityConfigDir' ] && [ ! -d '$script:AetherIdentityConfigDir' ]; then
+    echo "Error: $script:AetherIdentityConfigDir exists but is not a directory" >&2
     exit 1
 fi
-mkdir -p '$script:AetherMailerConfigDir/identity' '$script:AetherMailerConfigDir/traefik/dynamic'
-chmod 700 '$script:AetherMailerConfigDir'
+mkdir -p '$script:AetherIdentityConfigDir/identity' '$script:AetherIdentityConfigDir/traefik/dynamic'
+chmod 700 '$script:AetherIdentityConfigDir'
 
 # Traefik was previously started with config files that the installer never
 # created. Generate a minimal, idempotent defaults file; existing admin config
 # is never overwritten.
-if [ ! -f '$script:AetherMailerConfigDir/traefik/traefik.yml' ]; then
-    cat > '$script:AetherMailerConfigDir/traefik/traefik.yml' <<'TRAEFIK'
+if [ ! -f '$script:AetherIdentityConfigDir/traefik/traefik.yml' ]; then
+    cat > '$script:AetherIdentityConfigDir/traefik/traefik.yml' <<'TRAEFIK'
 api:
   dashboard: true
 entryPoints:
@@ -675,14 +675,14 @@ providers:
   docker:
     endpoint: "unix:///var/run/docker.sock"
     swarmMode: true
-    network: aether-mailer-network
+    network: aether-identity-network
     exposedByDefault: false
   file:
-    directory: /etc/aether-mailer/traefik/dynamic
+    directory: /etc/aether-identity/traefik/dynamic
     watch: true
 TRAEFIK
 fi
-echo 'Config directory ready: $script:AetherMailerConfigDir (mode 700)'
+echo 'Config directory ready: $script:AetherIdentityConfigDir (mode 700)'
 "@
 }
 
@@ -714,14 +714,14 @@ chmod 600 "`$dir/instance.key"
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "`$dir/ca.key" >/dev/null 2>&1
 chmod 600 "`$dir/ca.key"
 openssl req -x509 -new -key "`$dir/ca.key" -sha256 -days 3650 \
-    -subj '/O=Aether Mailer/CN=Aether Mailer Local Instance Root CA' \
+    -subj '/O=Aether Identity/CN=Aether Identity Local Instance Root CA' \
     -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' \
     -addext 'keyUsage=critical,keyCertSign,cRLSign' \
     -out "`$dir/ca.crt" >/dev/null 2>&1
 chmod 644 "`$dir/ca.crt"
 
 openssl req -new -key "`$dir/instance.key" \
-    -subj '/O=Aether Mailer/CN=aether-mailer-instance-'"`$instance_id" \
+    -subj '/O=Aether Identity/CN=aether-identity-instance-'"`$instance_id" \
     -out "`$dir/instance.csr" >/dev/null 2>&1
 
 extfile=`$(mktemp)
@@ -765,7 +765,7 @@ echo "Instance identity created for product '`$product' at `$dir"
 }
 
 function Install-EntitlementPublicKey {
-    $source = $env:AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE
+    $source = $env:AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE
     if (-not $source) { return }
 
     $target = "$script:IdentityDir/entitlement-ca.pub"
@@ -779,7 +779,7 @@ function Install-EntitlementPublicKey {
     if ($source -ne $target) {
         $copy = Invoke-WslRootCapture -Command "cp '$source' '$target' && chmod 644 '$target'"
         if (-not $copy.ExitCodeOk) {
-            throw "AETHER_MAILER_ENTITLEMENT_PUBLIC_KEY_FILE points to an unreadable key: $source"
+            throw "AETHER_IDENTITY_ENTITLEMENT_PUBLIC_KEY_FILE points to an unreadable key: $source"
         }
     }
 }
@@ -790,12 +790,12 @@ function Install-Entitlement {
         return
     }
 
-    $token = $env:AETHER_MAILER_ENTITLEMENT
-    if (-not $token -and $env:AETHER_MAILER_ENTITLEMENT_FILE -and (Test-Path $env:AETHER_MAILER_ENTITLEMENT_FILE)) {
-        $token = (Get-Content -Path $env:AETHER_MAILER_ENTITLEMENT_FILE -Raw).Trim()
+    $token = $env:AETHER_IDENTITY_ENTITLEMENT
+    if (-not $token -and $env:AETHER_IDENTITY_ENTITLEMENT_FILE -and (Test-Path $env:AETHER_IDENTITY_ENTITLEMENT_FILE)) {
+        $token = (Get-Content -Path $env:AETHER_IDENTITY_ENTITLEMENT_FILE -Raw).Trim()
     }
     if (-not $token) {
-        throw "Product '$script:Product' requires a signed entitlement. Provide AETHER_MAILER_ENTITLEMENT (token) or AETHER_MAILER_ENTITLEMENT_FILE."
+        throw "Product '$script:Product' requires a signed entitlement. Provide AETHER_IDENTITY_ENTITLEMENT (token) or AETHER_IDENTITY_ENTITLEMENT_FILE."
     }
     if (-not (Test-EntitlementToken -Token $token)) {
         throw "Refusing to install a protected product without a valid entitlement."
@@ -890,80 +890,80 @@ exit 1
 }
 
 function New-PostgresService {
-    if (Test-ServiceExists -Service 'aether-mailer-postgres') {
-        Write-Host "Service 'aether-mailer-postgres' already exists; leaving it untouched."
+    if (Test-ServiceExists -Service 'aether-identity-postgres') {
+        Write-Host "Service 'aether-identity-postgres' already exists; leaving it untouched."
         return
     }
     $create = Invoke-WslRootCapture -Command @"
 docker service create \
-    --name aether-mailer-postgres \
+    --name aether-identity-postgres \
     --constraint 'node.role==manager' \
     --network $script:NetworkName \
-    --env POSTGRES_USER=aether-mailer \
-    --env POSTGRES_DB=aether-mailer \
-    --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
+    --env POSTGRES_USER=aether-identity \
+    --env POSTGRES_DB=aether-identity \
+    --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
     --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    --mount type=volume,source=aether-mailer-postgres,target=/var/lib/postgresql/data \
+    --mount type=volume,source=aether-identity-postgres,target=/var/lib/postgresql/data \
     $script:PostgresImage >/dev/null 2>&1
 "@
     if (-not $create.ExitCodeOk) {
-        throw "Failed to create the 'aether-mailer-postgres' service."
+        throw "Failed to create the 'aether-identity-postgres' service."
     }
-    Write-Host "Created service 'aether-mailer-postgres'."
+    Write-Host "Created service 'aether-identity-postgres'."
 }
 
-# Both roles run the SAME image. AETHER_MAILER_ROLE selects the runtime role; the
+# Both roles run the SAME image. AETHER_IDENTITY_ROLE selects the runtime role; the
 # self/cloud edition is passed as environment to both services.
 function New-ApiService {
     param(
         [Parameter(Mandatory)][string]$Image,
         [Parameter(Mandatory)][string]$ReleaseTag
     )
-    if (Test-ServiceExists -Service 'aether-mailer-api') {
-        Write-Host "Service 'aether-mailer-api' already exists; leaving it untouched."
+    if (Test-ServiceExists -Service 'aether-identity-api') {
+        Write-Host "Service 'aether-identity-api' already exists; leaving it untouched."
         return
     }
 
-    $productEnv = Get-AetherMailerProductEnv
+    $productEnv = Get-AetherIdentityProductEnv
     $create = Invoke-WslRootCapture -Command @"
 docker service create \
-    --name aether-mailer-api \
+    --name aether-identity-api \
     --replicas 1 \
     --network $script:NetworkName \
     --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-    --mount type=bind,source=$script:AetherMailerConfigDir,target=/etc/aether-mailer \
-    --mount type=volume,source=aether-mailer,target=/root/.docker \
-    --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
-    --secret source=aether-mailer_auth_secret,target=/run/secrets/aether-mailer_auth_secret \
+    --mount type=bind,source=$script:AetherIdentityConfigDir,target=/etc/aether-identity \
+    --mount type=volume,source=aether-identity,target=/root/.docker \
+    --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
+    --secret source=aether-identity_auth_secret,target=/run/secrets/aether-identity_auth_secret \
     --publish published=4000,target=4000,mode=host \
     --update-parallelism 1 \
     --update-order stop-first \
     --constraint 'node.role == manager' \
     $productEnv \
     -e RELEASE_TAG=$ReleaseTag \
-    -e AETHER_MAILER_ROLE=api \
-    -e AETHER_MAILER_RUN_MIGRATIONS=1 \
-    -e AETHER_MAILER_TEMPLATES_DIR=/app/templates/blueprints \
-    -e 'AETHER_MAILER_PUBLIC_DNS=$Env:AETHER_MAILER_PUBLIC_DNS' \
-    -e 'AETHER_MAILER_PRIVATE_DNS=$Env:AETHER_MAILER_PRIVATE_DNS' \
-    -e 'AETHER_MAILER_DNS_UPSTREAM=$Env:AETHER_MAILER_DNS_UPSTREAM' \
-    -e 'AETHER_MAILER_ACME_STAGING=$Env:AETHER_MAILER_ACME_STAGING' \
-    -e 'AETHER_MAILER_HTTP01=$Env:AETHER_MAILER_HTTP01' \
-    -e 'AETHER_MAILER_DNS01_HOSTS=$Env:AETHER_MAILER_DNS01_HOSTS' \
-    -e 'AETHER_MAILER_INGRESS_ADDRESSES=$Env:AETHER_MAILER_INGRESS_ADDRESSES' \
-    -e 'AETHER_MAILER_LOCAL_INGRESS_ADDRESSES=$Env:AETHER_MAILER_LOCAL_INGRESS_ADDRESSES' \
-    -e 'AETHER_MAILER_CUSTOM_CA_PEM=$Env:AETHER_MAILER_CUSTOM_CA_PEM' \
-    -e 'AETHER_MAILER_TLS_VERIFY_INTERVAL_MS=$Env:AETHER_MAILER_TLS_VERIFY_INTERVAL_MS' \
-    -e 'AETHER_MAILER_TLS_DEGRADED_RETRY_MS=$Env:AETHER_MAILER_TLS_DEGRADED_RETRY_MS' \
-    -e 'AETHER_MAILER_TRAEFIK_CONVERGE_MS=$Env:AETHER_MAILER_TRAEFIK_CONVERGE_MS' \
+    -e AETHER_IDENTITY_ROLE=api \
+    -e AETHER_IDENTITY_RUN_MIGRATIONS=1 \
+    -e AETHER_IDENTITY_TEMPLATES_DIR=/app/templates/blueprints \
+    -e 'AETHER_IDENTITY_PUBLIC_DNS=$Env:AETHER_IDENTITY_PUBLIC_DNS' \
+    -e 'AETHER_IDENTITY_PRIVATE_DNS=$Env:AETHER_IDENTITY_PRIVATE_DNS' \
+    -e 'AETHER_IDENTITY_DNS_UPSTREAM=$Env:AETHER_IDENTITY_DNS_UPSTREAM' \
+    -e 'AETHER_IDENTITY_ACME_STAGING=$Env:AETHER_IDENTITY_ACME_STAGING' \
+    -e 'AETHER_IDENTITY_HTTP01=$Env:AETHER_IDENTITY_HTTP01' \
+    -e 'AETHER_IDENTITY_DNS01_HOSTS=$Env:AETHER_IDENTITY_DNS01_HOSTS' \
+    -e 'AETHER_IDENTITY_INGRESS_ADDRESSES=$Env:AETHER_IDENTITY_INGRESS_ADDRESSES' \
+    -e 'AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES=$Env:AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES' \
+    -e 'AETHER_IDENTITY_CUSTOM_CA_PEM=$Env:AETHER_IDENTITY_CUSTOM_CA_PEM' \
+    -e 'AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS=$Env:AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS' \
+    -e 'AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS=$Env:AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS' \
+    -e 'AETHER_IDENTITY_TRAEFIK_CONVERGE_MS=$Env:AETHER_IDENTITY_TRAEFIK_CONVERGE_MS' \
     -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-mailer_auth_secret \
+    -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-identity_auth_secret \
     '$Image' >/dev/null 2>&1
 "@
     if (-not $create.ExitCodeOk) {
-        throw "Failed to create the 'aether-mailer-api' service."
+        throw "Failed to create the 'aether-identity-api' service."
     }
-    Write-Host "Created service 'aether-mailer-api'."
+    Write-Host "Created service 'aether-identity-api'."
 }
 
 function New-ClientService {
@@ -971,41 +971,41 @@ function New-ClientService {
         [Parameter(Mandatory)][string]$Image,
         [Parameter(Mandatory)][string]$ReleaseTag
     )
-    if (Test-ServiceExists -Service 'aether-mailer') {
-        Write-Host "Service 'aether-mailer' already exists; leaving it untouched."
+    if (Test-ServiceExists -Service 'aether-identity') {
+        Write-Host "Service 'aether-identity' already exists; leaving it untouched."
         return
     }
 
-    $productEnv = Get-AetherMailerProductEnv
+    $productEnv = Get-AetherIdentityProductEnv
     $create = Invoke-WslRootCapture -Command @"
 docker service create \
-    --name aether-mailer \
+    --name aether-identity \
     --replicas 1 \
     --network $script:NetworkName \
-    --secret source=aether-mailer_postgres_password,target=/run/secrets/postgres_password \
-    --secret source=aether-mailer_auth_secret,target=/run/secrets/aether-mailer_auth_secret \
+    --secret source=aether-identity_postgres_password,target=/run/secrets/postgres_password \
+    --secret source=aether-identity_auth_secret,target=/run/secrets/aether-identity_auth_secret \
     --publish published=3000,target=3000,mode=host \
     --update-parallelism 1 \
     --update-order stop-first \
     --constraint 'node.role == manager' \
     $productEnv \
     -e RELEASE_TAG=$ReleaseTag \
-    -e AETHER_MAILER_ROLE=client \
-    -e API_INTERNAL_URL=http://aether-mailer-api:4000 \
+    -e AETHER_IDENTITY_ROLE=client \
+    -e API_INTERNAL_URL=http://aether-identity-api:4000 \
     -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-mailer_auth_secret \
+    -e BETTER_AUTH_SECRET_FILE=/run/secrets/aether-identity_auth_secret \
     '$Image' >/dev/null 2>&1
 "@
     if (-not $create.ExitCodeOk) {
-        throw "Failed to create the 'aether-mailer' (client) service."
+        throw "Failed to create the 'aether-identity' (client) service."
     }
-    Write-Host "Created service 'aether-mailer' (client)."
+    Write-Host "Created service 'aether-identity' (client)."
 }
 
 function Ensure-TraefikContainer {
-    $exists = Invoke-WslRootCapture -Command 'docker inspect aether-mailer-traefik >/dev/null 2>&1'
+    $exists = Invoke-WslRootCapture -Command 'docker inspect aether-identity-traefik >/dev/null 2>&1'
     if ($exists.ExitCodeOk) {
-        Write-Host "Container 'aether-mailer-traefik' already exists; leaving it untouched."
+        Write-Host "Container 'aether-identity-traefik' already exists; leaving it untouched."
         return
     }
 
@@ -1020,11 +1020,11 @@ function Ensure-TraefikContainer {
 
     $run = Invoke-WslRootCapture -Command @"
 docker run -d \
-    --name aether-mailer-traefik \
+    --name aether-identity-traefik \
     --restart always \
     --network $script:NetworkName \
-    -v '$script:AetherMailerConfigDir/traefik/traefik.yml:/etc/traefik/traefik.yml' \
-    -v '$script:AetherMailerConfigDir/traefik/dynamic:/etc/aether-mailer/traefik/dynamic' \
+    -v '$script:AetherIdentityConfigDir/traefik/traefik.yml:/etc/traefik/traefik.yml' \
+    -v '$script:AetherIdentityConfigDir/traefik/dynamic:/etc/aether-identity/traefik/dynamic' \
     -v /var/run/docker.sock:/var/run/docker.sock:ro \
     -p 80:80/tcp \
     -p 443:443/tcp \
@@ -1032,7 +1032,7 @@ docker run -d \
     '$script:TraefikImage' >/dev/null 2>&1
 "@
     if (-not $run.ExitCodeOk) {
-        throw "Failed to start the Traefik container with $script:TraefikImage. Inspect with: docker logs aether-mailer-traefik"
+        throw "Failed to start the Traefik container with $script:TraefikImage. Inspect with: docker logs aether-identity-traefik"
     }
     Write-Host "Started Traefik container ($script:TraefikImage)."
 }
@@ -1045,7 +1045,7 @@ function Wait-RequiredPortsFree {
         $busy = $false
         foreach ($port in $script:RequiredPorts) {
             if (Test-PortListeningInWsl -Port $port) {
-                $owned = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^aether-mailer' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
+                $owned = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^aether-identity' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
                 if (-not $owned) { $busy = $true }
             }
         }
@@ -1069,7 +1069,7 @@ function Show-AccessSummary {
     }
     $privateIp = Get-PrivateIpInWsl
     Write-Host ''
-    Write-Host 'Aether Mailer is installed and the client/API services are running.' -ForegroundColor Green
+    Write-Host 'Aether Identity is installed and the client/API services are running.' -ForegroundColor Green
     Write-Host "Please go to http://${publicIp}:3000" -ForegroundColor Yellow
     if ($privateIp -and $privateIp -ne $publicIp) {
         Write-Host "If you are on the same local network, use http://${privateIp}:3000" -ForegroundColor Yellow
@@ -1092,7 +1092,7 @@ function Invoke-Install {
 
     $versionTag = Get-LatestVersion
     $dockerImage = Resolve-DockerImage -Tag $versionTag
-    Write-Host "Installing Aether Mailer version: $versionTag (image: $dockerImage)"
+    Write-Host "Installing Aether Identity version: $versionTag (image: $dockerImage)"
 
     $swarmState = (Invoke-WslRootCapture -Command "docker info --format '{{.Swarm.LocalNodeState}}' 2>/dev/null").Output -join ''
     if ($swarmState -ne 'active') {
@@ -1104,51 +1104,51 @@ function Invoke-Install {
     Install-Identity
 
     $postgresPassword = New-RandomPassword
-    Ensure-DockerSecret -Name 'aether-mailer_postgres_password' -Value $postgresPassword
+    Ensure-DockerSecret -Name 'aether-identity_postgres_password' -Value $postgresPassword
     $authSecret = New-HexSecret -Bytes 32
-    Ensure-DockerSecret -Name 'aether-mailer_auth_secret' -Value $authSecret
+    Ensure-DockerSecret -Name 'aether-identity_auth_secret' -Value $authSecret
     Write-Host 'Secure database credentials and auth secret stored as Docker Secrets.'
 
     New-PostgresService
-    Write-Host "Waiting for the 'aether-mailer-postgres' service to converge (up to 120s)..."
-    if (-not (Wait-ServiceConvergence -Service 'aether-mailer-postgres' -TimeoutSeconds 120)) {
-        Invoke-WslRoot -Command 'docker service ps aether-mailer-postgres --no-trunc >&2 || true'
-        throw "The 'aether-mailer-postgres' service did not converge."
+    Write-Host "Waiting for the 'aether-identity-postgres' service to converge (up to 120s)..."
+    if (-not (Wait-ServiceConvergence -Service 'aether-identity-postgres' -TimeoutSeconds 120)) {
+        Invoke-WslRoot -Command 'docker service ps aether-identity-postgres --no-trunc >&2 || true'
+        throw "The 'aether-identity-postgres' service did not converge."
     }
 
     New-ApiService -Image $dockerImage -ReleaseTag $versionTag
-    Write-Host "Waiting for the 'aether-mailer-api' service to converge (up to 180s)..."
-    if (-not (Wait-ServiceConvergence -Service 'aether-mailer-api' -TimeoutSeconds 180)) {
-        Invoke-WslRoot -Command 'docker service ps aether-mailer-api --no-trunc >&2 || true'
-        throw "The 'aether-mailer-api' service did not converge within the timeout. Diagnose with: docker service ps aether-mailer-api"
+    Write-Host "Waiting for the 'aether-identity-api' service to converge (up to 180s)..."
+    if (-not (Wait-ServiceConvergence -Service 'aether-identity-api' -TimeoutSeconds 180)) {
+        Invoke-WslRoot -Command 'docker service ps aether-identity-api --no-trunc >&2 || true'
+        throw "The 'aether-identity-api' service did not converge within the timeout. Diagnose with: docker service ps aether-identity-api"
     }
-    Write-Host "Service 'aether-mailer-api' converged."
+    Write-Host "Service 'aether-identity-api' converged."
 
     New-ClientService -Image $dockerImage -ReleaseTag $versionTag
-    Write-Host "Waiting for the 'aether-mailer' (client) service to converge (up to 180s)..."
-    if (-not (Wait-ServiceConvergence -Service 'aether-mailer' -TimeoutSeconds 180)) {
-        Invoke-WslRoot -Command 'docker service ps aether-mailer --no-trunc >&2 || true'
-        throw "The 'aether-mailer' client service did not converge within the timeout. Diagnose with: docker service ps aether-mailer"
+    Write-Host "Waiting for the 'aether-identity' (client) service to converge (up to 180s)..."
+    if (-not (Wait-ServiceConvergence -Service 'aether-identity' -TimeoutSeconds 180)) {
+        Invoke-WslRoot -Command 'docker service ps aether-identity --no-trunc >&2 || true'
+        throw "The 'aether-identity' client service did not converge within the timeout. Diagnose with: docker service ps aether-identity"
     }
-    Write-Host "Service 'aether-mailer' (client) converged."
+    Write-Host "Service 'aether-identity' (client) converged."
 
     Ensure-TraefikContainer
-    try { Install-AetherMailerCli }
-    catch { Write-Warning "The official Aether Mailer CLI could not be installed: $($_.Exception.Message)" }
+    try { Install-AetherIdentityCli }
+    catch { Write-Warning "The official Aether Identity CLI could not be installed: $($_.Exception.Message)" }
     Show-AccessSummary
 }
 
 function Invoke-Update {
-    if (-not (Test-AetherMailerInstalled)) {
-        throw 'No existing Aether Mailer installation was found inside the WSL runtime. Run the installer without -Action Update to install it first.'
+    if (-not (Test-AetherIdentityInstalled)) {
+        throw 'No existing Aether Identity installation was found inside the WSL runtime. Run the installer without -Action Update to install it first.'
     }
-    if (-not (Test-ServiceExists -Service 'aether-mailer')) {
-        throw "The 'aether-mailer' service is missing, so it cannot be updated. Repair or reinstall it manually."
+    if (-not (Test-ServiceExists -Service 'aether-identity')) {
+        throw "The 'aether-identity' service is missing, so it cannot be updated. Repair or reinstall it manually."
     }
 
     $versionTag = Get-LatestVersion
     $dockerImage = Resolve-DockerImage -Tag $versionTag
-    Write-Host "Preparing to update Aether Mailer to version: $versionTag (image: $dockerImage)"
+    Write-Host "Preparing to update Aether Identity to version: $versionTag (image: $dockerImage)"
     Write-Host 'Existing service configuration, secrets, volumes and mounts are preserved.'
 
     $pull = Invoke-WslRootCapture -Command "docker pull '$dockerImage' >/dev/null 2>&1"
@@ -1158,15 +1158,15 @@ function Invoke-Update {
 
     # Old installs had a single service. Give it the client role and create the
     # API role from the same image; both editions stay runtime-only.
-    if (-not (Test-ServiceExists -Service 'aether-mailer-api')) {
-        Write-Host "Creating the 'aether-mailer-api' role (same image, AETHER_MAILER_ROLE=api)..."
+    if (-not (Test-ServiceExists -Service 'aether-identity-api')) {
+        Write-Host "Creating the 'aether-identity-api' role (same image, AETHER_IDENTITY_ROLE=api)..."
         New-ApiService -Image $dockerImage -ReleaseTag $versionTag
-        $productEnv = Get-AetherMailerProductEnv
-        $roleEnv = "$productEnv -e AETHER_MAILER_ROLE=client -e API_INTERNAL_URL=http://aether-mailer-api:4000"
-        Invoke-WslRoot -Command "docker service update $roleEnv aether-mailer >/dev/null 2>&1 || true"
+        $productEnv = Get-AetherIdentityProductEnv
+        $roleEnv = "$productEnv -e AETHER_IDENTITY_ROLE=client -e API_INTERNAL_URL=http://aether-identity-api:4000"
+        Invoke-WslRoot -Command "docker service update $roleEnv aether-identity >/dev/null 2>&1 || true"
     }
 
-    $services = @('aether-mailer-api', 'aether-mailer')
+    $services = @('aether-identity-api', 'aether-identity')
     foreach ($service in $services) {
         # Keep the deployed channel in sync with the image: update detection and
         # the CLI both read RELEASE_TAG from the running service.
@@ -1178,25 +1178,25 @@ function Invoke-Update {
 
     # Propagate adaptive DNS / ACME settings only when the operator supplied
     # them; an admin-tuned service spec is left untouched otherwise.
-    foreach ($dnsEnvName in @('AETHER_MAILER_PUBLIC_DNS', 'AETHER_MAILER_PRIVATE_DNS', 'AETHER_MAILER_DNS_UPSTREAM', 'AETHER_MAILER_ACME_STAGING', 'AETHER_MAILER_HTTP01', 'AETHER_MAILER_DNS01_HOSTS', 'AETHER_MAILER_INGRESS_ADDRESSES', 'AETHER_MAILER_LOCAL_INGRESS_ADDRESSES', 'AETHER_MAILER_CUSTOM_CA_PEM', 'AETHER_MAILER_TLS_VERIFY_INTERVAL_MS', 'AETHER_MAILER_TLS_DEGRADED_RETRY_MS', 'AETHER_MAILER_TRAEFIK_CONVERGE_MS')) {
+    foreach ($dnsEnvName in @('AETHER_IDENTITY_PUBLIC_DNS', 'AETHER_IDENTITY_PRIVATE_DNS', 'AETHER_IDENTITY_DNS_UPSTREAM', 'AETHER_IDENTITY_ACME_STAGING', 'AETHER_IDENTITY_HTTP01', 'AETHER_IDENTITY_DNS01_HOSTS', 'AETHER_IDENTITY_INGRESS_ADDRESSES', 'AETHER_IDENTITY_LOCAL_INGRESS_ADDRESSES', 'AETHER_IDENTITY_CUSTOM_CA_PEM', 'AETHER_IDENTITY_TLS_VERIFY_INTERVAL_MS', 'AETHER_IDENTITY_TLS_DEGRADED_RETRY_MS', 'AETHER_IDENTITY_TRAEFIK_CONVERGE_MS')) {
         $dnsEnvValue = [Environment]::GetEnvironmentVariable($dnsEnvName)
         if ([string]::IsNullOrEmpty($dnsEnvValue)) { continue }
-        Invoke-WslRoot -Command "docker service update --env-add '$dnsEnvName=$dnsEnvValue' aether-mailer-api >/dev/null 2>&1 || true"
+        Invoke-WslRoot -Command "docker service update --env-add '$dnsEnvName=$dnsEnvValue' aether-identity-api >/dev/null 2>&1 || true"
     }
 
-    Write-Host "Waiting for the 'aether-mailer-api' and 'aether-mailer' services to converge (up to 180s)..."
-    if ((Wait-ServiceConvergence -Service 'aether-mailer-api' -TimeoutSeconds 180) -and
-        (Wait-ServiceConvergence -Service 'aether-mailer' -TimeoutSeconds 180)) {
-        Write-Host "Aether Mailer has been updated to version: $versionTag."
-        try { Install-AetherMailerCli }
-        catch { Write-Warning "The official Aether Mailer CLI could not be refreshed: $($_.Exception.Message)" }
+    Write-Host "Waiting for the 'aether-identity-api' and 'aether-identity' services to converge (up to 180s)..."
+    if ((Wait-ServiceConvergence -Service 'aether-identity-api' -TimeoutSeconds 180) -and
+        (Wait-ServiceConvergence -Service 'aether-identity' -TimeoutSeconds 180)) {
+        Write-Host "Aether Identity has been updated to version: $versionTag."
+        try { Install-AetherIdentityCli }
+        catch { Write-Warning "The official Aether Identity CLI could not be refreshed: $($_.Exception.Message)" }
     }
     else {
-        Invoke-WslRoot -Command 'docker service ps aether-mailer-api --no-trunc >&2 || true'
-        Invoke-WslRoot -Command 'docker service ps aether-mailer --no-trunc >&2 || true'
+        Invoke-WslRoot -Command 'docker service ps aether-identity-api --no-trunc >&2 || true'
+        Invoke-WslRoot -Command 'docker service ps aether-identity --no-trunc >&2 || true'
         throw @'
 The update did not converge to a running state within the timeout.
-Recovery: docker service rollback aether-mailer-api and docker service rollback aether-mailer
+Recovery: docker service rollback aether-identity-api and docker service rollback aether-identity
 Note: an image rollback does not undo database schema migrations; check the
 release notes if the new version changed the schema.
 '@
@@ -1210,7 +1210,7 @@ function main {
     Assert-SupportedWindows
 
     $script:Product = Resolve-Product
-    Set-AetherMailerEditionEnvironment
+    Set-AetherIdentityEditionEnvironment
 
     if (-not (Test-WslCliAvailable)) {
         Enable-WslHostFeatures
@@ -1221,7 +1221,7 @@ function main {
 
     Install-WslDistro -Name $WslDistro
     Set-WslMirroredNetworking
-    Ensure-AetherMailerFirewallRules
+    Ensure-AetherIdentityFirewallRules
     Ensure-WslDocker
 
     if ($Action -eq 'Update') {

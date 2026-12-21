@@ -1,7 +1,7 @@
 import {
 	validateBuildServer,
 	validateDeploymentTarget,
-} from "@aether-mailer/server/services/deployment-target";
+} from "@aether-identity/server/services/deployment-target";
 import { TRPCError } from "@trpc/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -10,7 +10,7 @@ const { mockFindServerById, mockGetAccessibleServerIds } = vi.hoisted(() => ({
 	mockGetAccessibleServerIds: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/server/services/server", () => ({
+vi.mock("@aether-identity/server/services/server", () => ({
 	findServerById: mockFindServerById,
 	getAccessibleServerIds: mockGetAccessibleServerIds,
 }));

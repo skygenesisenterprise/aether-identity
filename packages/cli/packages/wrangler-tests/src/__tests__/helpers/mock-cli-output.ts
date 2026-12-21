@@ -1,6 +1,6 @@
 import * as util from "node:util";
-import * as streams from "@aether-mailer/cli-shared-helpers/streams";
-import { normalizeString } from "@aether-mailer/workers-utils/test-helpers";
+import * as streams from "@aether-identity/cli-shared-helpers/streams";
+import { normalizeString } from "@aether-identity/workers-utils/test-helpers";
 import { afterEach, beforeEach, vi } from "vite-plus/test";
 import type { MockInstance } from "vite-plus/test";
 

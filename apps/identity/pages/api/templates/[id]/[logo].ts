@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
-import { TEMPLATES_BASE_URL } from "@zenthcloud/server/templates/github";
+import { TEMPLATES_BASE_URL } from "@aether-identity/server/templates/github";
 import {
 	getLocalBlueprintsDir,
 	getLocalTemplateLogoPath,
-} from "@zenthcloud/server/templates/local";
+} from "@aether-identity/server/templates/local";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 /**

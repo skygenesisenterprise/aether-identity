@@ -3,7 +3,7 @@ import {
 	mockConsoleMethods,
 	runInTempDir,
 	seed,
-} from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createMockDeployContext } from "../helpers/mock-deploy-context.js";
@@ -34,8 +34,8 @@ describe("cf workers triggers deploy", () => {
 	const std = mockConsoleMethods();
 
 	beforeEach(async () => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-api-token");
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", ACCOUNT_ID);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-api-token");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", ACCOUNT_ID);
 		mockDefaultHandlers();
 		await seedBuildDelegate();
 	});
@@ -50,12 +50,12 @@ describe("cf workers triggers deploy", () => {
 		async ({ flags }) => {
 			const requests = recordRequests();
 			await seed({
-				".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-				".aether-mailer/output/v0/workers/default/worker.config.json":
+				".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+				".aether-identity/output/v0/workers/default/worker.config.json":
 					workerConfig({
 						triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 					}),
-				".aether-mailer/output/v0/workers/default/bundle/index.js":
+				".aether-identity/output/v0/workers/default/bundle/index.js":
 					"export default { fetch() { return new Response('ok'); } }",
 			});
 
@@ -128,13 +128,13 @@ describe("cf workers triggers deploy", () => {
 			)
 		);
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -152,15 +152,15 @@ describe("cf workers triggers deploy", () => {
 	});
 
 	it("loads dotenv values after the delegated build", async () => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", undefined);
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", undefined);
 		let valueDuringApiRequest: string | undefined;
 		let authorizationDuringApiRequest: string | null = null;
 		msw.use(
 			http.put(
 				"*/accounts/:accountId/workers/scripts/:scriptName/schedules",
 				({ request }) => {
-					valueDuringApiRequest = process.env.AETHER_MAILER_ACCOUNT_ID;
+					valueDuringApiRequest = process.env.AETHER_IDENTITY_ACCOUNT_ID;
 					authorizationDuringApiRequest = request.headers.get("authorization");
 					return HttpResponse.json(createFetchResult({ schedules: [] }));
 				},
@@ -169,14 +169,14 @@ describe("cf workers triggers deploy", () => {
 		);
 		await seed({
 			".env": [
-				"AETHER_MAILER_API_TOKEN=file-token",
-				`AETHER_MAILER_ACCOUNT_ID=${ACCOUNT_ID}`,
+				"AETHER_IDENTITY_API_TOKEN=file-token",
+				`AETHER_IDENTITY_ACCOUNT_ID=${ACCOUNT_ID}`,
 			].join("\n"),
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -186,7 +186,7 @@ describe("cf workers triggers deploy", () => {
 		expect(readBuildDelegateEnvironment()).toBe("");
 		expect(valueDuringApiRequest).toBe(ACCOUNT_ID);
 		expect(authorizationDuringApiRequest).toBe("Bearer file-token");
-		expect(process.env.AETHER_MAILER_ACCOUNT_ID).toBeUndefined();
+		expect(process.env.AETHER_IDENTITY_ACCOUNT_ID).toBeUndefined();
 	});
 
 	it("skips the build and deploys existing triggers with --prebuilt", async () => {
@@ -204,15 +204,15 @@ describe("cf workers triggers deploy", () => {
 			)
 		);
 		await seed({
-			"aether-mailer.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			"aether-identity.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				accountId: "built-account",
 				complianceRegion: "fedramp-high",
 			}),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -240,17 +240,17 @@ describe("cf workers triggers deploy", () => {
 				}
 			)
 		);
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", "env-account");
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", "env-account");
 		await seed({
-			"aether-mailer.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			"aether-identity.config.ts": `export default () => { throw new Error("Project config should not be reevaluated"); };`,
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				complianceRegion: "fedramp-high",
 				buildContext: { isPreview: false, mode: "staging" },
 			}),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -281,17 +281,17 @@ describe("cf workers triggers deploy", () => {
 			)
 		);
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
-			".aether-mailer/output/v0/workers/api/worker.config.json": workerConfig({
+			".aether-identity/output/v0/workers/api/worker.config.json": workerConfig({
 				name: "api",
 				triggers: [{ type: "scheduled", schedule: "0 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/api/bundle/index.js":
+			".aether-identity/output/v0/workers/api/bundle/index.js":
 				"export default { fetch() { return new Response('api'); } }",
 		});
 
@@ -322,13 +322,13 @@ describe("cf workers triggers deploy", () => {
 			)
 		);
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: false, mode: "production" },
 			}),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 
@@ -343,12 +343,12 @@ describe("cf workers triggers deploy", () => {
 
 	it("rejects Preview Build Output", async () => {
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig({
 				buildContext: { isPreview: true, mode: "staging" },
 			}),
-			".aether-mailer/output/v0/workers/default/worker.config.json":
+			".aether-identity/output/v0/workers/default/worker.config.json":
 				workerConfig(),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default {};",
 		});
 
@@ -361,15 +361,15 @@ describe("cf workers triggers deploy", () => {
 	});
 
 	it("makes no API requests and needs no credentials during a dry run", async () => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", undefined);
-		vi.stubEnv("AETHER_MAILER_ACCOUNT_ID", undefined);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", undefined);
+		vi.stubEnv("AETHER_IDENTITY_ACCOUNT_ID", undefined);
 		const requests = recordRequests();
 		await seed({
-			".aether-mailer/output/v0/config.json": buildOutputRootConfig(),
-			".aether-mailer/output/v0/workers/default/worker.config.json": workerConfig({
+			".aether-identity/output/v0/config.json": buildOutputRootConfig(),
+			".aether-identity/output/v0/workers/default/worker.config.json": workerConfig({
 				triggers: [{ type: "scheduled", schedule: "*/5 * * * *" }],
 			}),
-			".aether-mailer/output/v0/workers/default/bundle/index.js":
+			".aether-identity/output/v0/workers/default/bundle/index.js":
 				"export default { fetch() { return new Response('ok'); } }",
 		});
 

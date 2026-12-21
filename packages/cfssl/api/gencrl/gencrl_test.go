@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api"
 )
 
 const (

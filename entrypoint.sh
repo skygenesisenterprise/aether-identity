@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Aether Mailer container entrypoint — the single place that decides how a container
+# Aether Identity container entrypoint — the single place that decides how a container
 # starts. Every target of the root Dockerfile calls this script, and the role is
-# selected by AETHER_MAILER_ROLE (or by the first argument, which is how the one-shot
+# selected by AETHER_IDENTITY_ROLE (or by the first argument, which is how the one-shot
 # `migrate` job asks for the migrations):
 #
 #   api       backend: identity, wait for PostgreSQL, optionally migrate,
@@ -22,17 +22,17 @@
 #   6. exec the server
 #
 # Escape hatches:
-#   AETHER_MAILER_ROLE=api|client|migrate|status  select the role explicitly
-#   AETHER_MAILER_MODE=development                force dev mode
-#   AETHER_MAILER_SKIP_IDENTITY=1                 skip the identity bootstrap
-#   AETHER_MAILER_SKIP_DB_WAIT=1                  skip the wait-for-postgres step
-#   AETHER_MAILER_SKIP_MIGRATIONS=1               skip migrations
-#   AETHER_MAILER_RUN_MIGRATIONS=1                migrate before starting the API
-#   AETHER_MAILER_COMMAND="<cmd>"                 run an arbitrary command instead
+#   AETHER_IDENTITY_ROLE=api|client|migrate|status  select the role explicitly
+#   AETHER_IDENTITY_MODE=development                force dev mode
+#   AETHER_IDENTITY_SKIP_IDENTITY=1                 skip the identity bootstrap
+#   AETHER_IDENTITY_SKIP_DB_WAIT=1                  skip the wait-for-postgres step
+#   AETHER_IDENTITY_SKIP_MIGRATIONS=1               skip migrations
+#   AETHER_IDENTITY_RUN_MIGRATIONS=1                migrate before starting the API
+#   AETHER_IDENTITY_COMMAND="<cmd>"                 run an arbitrary command instead
 #   <entrypoint> shell                      drop into a bash shell
 set -euo pipefail
 
-ROLE="${1:-${AETHER_MAILER_ROLE:-api}}"
+ROLE="${1:-${AETHER_IDENTITY_ROLE:-api}}"
 case "$ROLE" in
 api | client | migrate | status | healthcheck) ;;
 *)
@@ -40,7 +40,7 @@ api | client | migrate | status | healthcheck) ;;
 	;;
 esac
 
-MODE="${AETHER_MAILER_MODE:-${NODE_ENV:-production}}"
+MODE="${AETHER_IDENTITY_MODE:-${NODE_ENV:-production}}"
 case "$MODE" in
 dev | development) MODE="development" ;;
 prod | production) MODE="production" ;;
@@ -49,17 +49,17 @@ prod | production) MODE="production" ;;
 	;;
 esac
 
-log() { printf '[aether-mailer] %s\n' "$*"; }
+log() { printf '[aether-identity] %s\n' "$*"; }
 
 # --- Healthcheck ------------------------------------------------------------
 # One image serves every role, so the Docker HEALTHCHECK cannot hard-code a
 # single path: it asks the entrypoint, which probes the *container* role
-# (AETHER_MAILER_ROLE) on its own port. Exits 0 when the app answers.
+# (AETHER_IDENTITY_ROLE) on its own port. Exits 0 when the app answers.
 if [ "$ROLE" = "healthcheck" ]; then
-	probe_role="${AETHER_MAILER_ROLE:-api}"
+	probe_role="${AETHER_IDENTITY_ROLE:-api}"
 	case "$probe_role" in
 	client)
-		# Aether Mailer has no /login route: `/` is the login/onboarding page (and may
+		# Aether Identity has no /login route: `/` is the login/onboarding page (and may
 		# redirect to /dashboard/home or /register), so accept any non-5xx reply.
 		probe="http://127.0.0.1:${PORT:-3000}/"
 		exec node -e 'fetch(process.argv[1]).then((r) => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))' "$probe"
@@ -78,16 +78,16 @@ fi
 if [ "${1:-}" = "shell" ] || [ "${2:-}" = "shell" ]; then
 	exec bash
 fi
-if [ -n "${AETHER_MAILER_COMMAND:-}" ]; then
-	log "running custom command: ${AETHER_MAILER_COMMAND}"
-	exec bash -lc "${AETHER_MAILER_COMMAND}"
+if [ -n "${AETHER_IDENTITY_COMMAND:-}" ]; then
+	log "running custom command: ${AETHER_IDENTITY_COMMAND}"
+	exec bash -lc "${AETHER_IDENTITY_COMMAND}"
 fi
 
-# The api role needs root (/etc/aether-mailer, Docker socket). The client role does
+# The api role needs root (/etc/aether-identity, Docker socket). The client role does
 # not: drop to the unprivileged user created in the platform image when present.
 run_unprivileged() {
-	if [ "$(id -u)" = "0" ] && id -u aether-mailer >/dev/null 2>&1 && command -v gosu >/dev/null 2>&1; then
-		exec gosu aether-mailer "$@"
+	if [ "$(id -u)" = "0" ] && id -u aether-identity >/dev/null 2>&1 && command -v gosu >/dev/null 2>&1; then
+		exec gosu aether-identity "$@"
 	fi
 	exec "$@"
 }
@@ -99,7 +99,7 @@ if [ "$ROLE" = "status" ]; then
 	STATUS_CONTAINER_PORT="${PORT:-4100}"
 	if [ "$MODE" = "development" ]; then
 		log "role: status (development, port ${STATUS_CONTAINER_PORT})"
-		cd "${AETHER_MAILER_STATUS_APP_DIR:-./apps/status}" || exit 1
+		cd "${AETHER_IDENTITY_STATUS_APP_DIR:-./apps/status}" || exit 1
 		exec pnpm exec next dev -p "${STATUS_CONTAINER_PORT}" -H "${HOST:-${HOSTNAME:-0.0.0.0}}"
 	fi
 	log "role: status (production, port ${STATUS_CONTAINER_PORT}, dir: $(pwd))"
@@ -115,11 +115,11 @@ if [ "$ROLE" = "client" ]; then
 	CLIENT_BIND_HOST="${HOST:-${HOSTNAME:-0.0.0.0}}"
 	if [ "$MODE" = "development" ]; then
 		log "role: client (development, port ${CLIENT_CONTAINER_PORT})"
-		if [ -d ./apps/aether-mailer ]; then
-			cd apps/aether-mailer
+		if [ -d ./apps/identity ]; then
+			cd apps/identity
 		fi
 		# Webpack, not Turbopack: the console imports server-only modules
-		# (@aether-mailer/server, @aether-mailer/status) from getServerSideProps pages, which
+		# (@aether-identity/server, @aether-identity/status) from getServerSideProps pages, which
 		# Turbopack 16 tries to bundle into the client graph (node:fs panic).
 		run_unprivileged pnpm exec next dev --webpack -p "${CLIENT_CONTAINER_PORT}" -H "${CLIENT_BIND_HOST}"
 	fi
@@ -128,11 +128,11 @@ if [ "$ROLE" = "client" ]; then
 fi
 
 # --- Locate the backend application ----------------------------------------
-if [ -n "${AETHER_MAILER_APP_DIR:-}" ]; then
-	cd "${AETHER_MAILER_APP_DIR}"
-elif [ ! -f "./dist/server.mjs" ] && [ -f "./apps/aether-mailer/package.json" ]; then
-	# Dev image: we are at the monorepo root, the app lives in apps/aether-mailer.
-	cd apps/aether-mailer
+if [ -n "${AETHER_IDENTITY_APP_DIR:-}" ]; then
+	cd "${AETHER_IDENTITY_APP_DIR}"
+elif [ ! -f "./dist/server.mjs" ] && [ -f "./apps/identity/package.json" ]; then
+	# Dev image: we are at the monorepo root, the app lives in apps/identity.
+	cd apps/identity
 fi
 
 if [ "$MODE" = "development" ]; then
@@ -155,12 +155,12 @@ fi
 # Self-hosted generates it locally, cloud verifies a signed entitlement.
 # install.sh doubles as a library here, so the container and the host installer
 # share one implementation and can never drift.
-if [ "${AETHER_MAILER_SKIP_IDENTITY:-0}" != "1" ]; then
-	if [ -f /usr/local/bin/aether-mailer-install.sh ]; then
-		log "bootstrapping the instance identity (product: ${AETHER_MAILER_PRODUCT:-self})..."
-		export AETHER_MAILER_SOURCE_ONLY=1
+if [ "${AETHER_IDENTITY_SKIP_IDENTITY:-0}" != "1" ]; then
+	if [ -f /usr/local/bin/aether-identity-install.sh ]; then
+		log "bootstrapping the instance identity (product: ${AETHER_IDENTITY_PRODUCT:-self})..."
+		export AETHER_IDENTITY_SOURCE_ONLY=1
 		# shellcheck source=/dev/null
-		source /usr/local/bin/aether-mailer-install.sh
+		source /usr/local/bin/aether-identity-install.sh
 		bootstrap_identity
 	else
 		log "identity bootstrap library not found, skipping"
@@ -168,7 +168,7 @@ if [ "${AETHER_MAILER_SKIP_IDENTITY:-0}" != "1" ]; then
 fi
 
 # --- Wait for PostgreSQL ---------------------------------------------------
-if [ "${AETHER_MAILER_SKIP_DB_WAIT:-0}" != "1" ]; then
+if [ "${AETHER_IDENTITY_SKIP_DB_WAIT:-0}" != "1" ]; then
 	if [ -f "${SCRIPT_DIR}/wait-for-postgres.${SCRIPT_EXT}" ]; then
 		log "waiting for the database to accept connections..."
 		"${RUNNER[@]}" "${SCRIPT_DIR}/wait-for-postgres.${SCRIPT_EXT}"
@@ -176,18 +176,18 @@ if [ "${AETHER_MAILER_SKIP_DB_WAIT:-0}" != "1" ]; then
 		log "wait-for-postgres script not found, skipping"
 	fi
 else
-	log "database wait disabled (AETHER_MAILER_SKIP_DB_WAIT=1)"
+	log "database wait disabled (AETHER_IDENTITY_SKIP_DB_WAIT=1)"
 fi
 
 # --- Migrations ------------------------------------------------------------
 # Only the `migrate` job and an explicitly opted-in API run them: two API
 # replicas must never race on the same schema.
 RUN_MIGRATIONS="0"
-if [ "$ROLE" = "migrate" ] || [ "${AETHER_MAILER_RUN_MIGRATIONS:-0}" = "1" ]; then
+if [ "$ROLE" = "migrate" ] || [ "${AETHER_IDENTITY_RUN_MIGRATIONS:-0}" = "1" ]; then
 	RUN_MIGRATIONS="1"
 fi
 
-if [ "$RUN_MIGRATIONS" = "1" ] && [ "${AETHER_MAILER_SKIP_MIGRATIONS:-0}" != "1" ]; then
+if [ "$RUN_MIGRATIONS" = "1" ] && [ "${AETHER_IDENTITY_SKIP_MIGRATIONS:-0}" != "1" ]; then
 	if [ -f "${SCRIPT_DIR}/migration.${SCRIPT_EXT}" ]; then
 		log "applying database migrations..."
 		"${RUNNER[@]}" "${SCRIPT_DIR}/migration.${SCRIPT_EXT}"
@@ -203,5 +203,5 @@ if [ "$ROLE" = "migrate" ]; then
 fi
 
 # --- Start -----------------------------------------------------------------
-log "starting Aether Mailer (${ROLE})..."
+log "starting Aether Identity (${ROLE})..."
 exec "${SERVER_CMD[@]}"

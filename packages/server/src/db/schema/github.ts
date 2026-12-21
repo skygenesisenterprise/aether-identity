@@ -24,7 +24,7 @@ export const github = pgTable("github", {
 	githubInstallationSuspendedAt: text("githubInstallationSuspendedAt"),
 	githubUrl: text("githubUrl").default("https://github.com").notNull(),
 	/**
-	 * `official` for the public Aether Mailer App, authorised through the device flow
+	 * `official` for the public Aether Identity App, authorised through the device flow
 	 * with the user's own GitHub account. `custom` keeps the
 	 * bring-your-own-app manifest flow.
 	 */
@@ -170,7 +170,7 @@ export const apiCreateGithub = z.object({
 		.optional(),
 	gitProviderId: z.string().optional(),
 	name: z.string().min(1),
-	/** `official` installs the public Aether Mailer App; `custom` creates one. */
+	/** `official` installs the public Aether Identity App; `custom` creates one. */
 	githubAppMode: z.enum(["official", "custom"]).optional(),
 });
 

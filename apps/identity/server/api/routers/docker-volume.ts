@@ -8,7 +8,7 @@ import {
 	readVolumeFile,
 	removeVolume,
 	writeVolumeFile,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";

@@ -38,7 +38,7 @@ diskTotal=$(df -B1 / 2>/dev/null | awk 'NR==2{print $2}'); [ -z "$diskTotal" ] &
 diskUsed=$(df -B1 / 2>/dev/null | awk 'NR==2{print $3}'); [ -z "$diskUsed" ] && diskUsed=0
 
 networkCount=$(docker network ls -q 2>/dev/null | wc -l | tr -d ' ')
-# /etc/docker/daemon.json isn't mounted into the aether-mailer container (only docker.sock is), so read
+# /etc/docker/daemon.json isn't mounted into the aether-identity container (only docker.sock is), so read
 # the effective config over the socket instead of the file.
 daemonConfigB64=$(docker info --format '{{json .DefaultAddressPools}}' 2>/dev/null | base64 2>/dev/null | tr -d '\\n')
 
@@ -79,7 +79,7 @@ export const getSubnetCapacity = (subnet) => {
         return 0;
     return 2 ** hostBits - 2;
 };
-// Includes reserved networks like aether-mailer-network, which are excluded from the `network` table/UI.
+// Includes reserved networks like aether-identity-network, which are excluded from the `network` table/UI.
 const getNetworksIpUsage = async (serverId) => {
     const docker = await getRemoteDocker(serverId);
     const dockerNetworks = (await docker.listNetworks());

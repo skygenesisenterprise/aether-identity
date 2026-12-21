@@ -3,8 +3,8 @@ import {
 	getBitbucketHeaders,
 	IS_CLOUD,
 	shouldDeploy,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { applications } from "@/server/db/schema";

@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { server, setupMsw, TEST_BASE_URL } from "../helpers/msw.js";
@@ -13,7 +13,7 @@ describe("API command project config loading", () => {
 
 	it("does not load project config when account ID and compliance region are in the environment", async () => {
 		await writeFile(
-			"aether-mailer.config.ts",
+			"aether-identity.config.ts",
 			`import "a-package-that-does-not-exist"; export default {};`
 		);
 		vi.spyOn(console, "log").mockImplementation(() => undefined);
@@ -31,10 +31,10 @@ describe("API command project config loading", () => {
 		const result = await runCf(
 			["workers", "scripts", "search", "--name", "x"],
 			{
-				AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-				AETHER_MAILER_API_TOKEN: "test-token",
-				AETHER_MAILER_ACCOUNT_ID: "account-1",
-				AETHER_MAILER_COMPLIANCE_REGION: "public",
+				AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+				AETHER_IDENTITY_API_TOKEN: "test-token",
+				AETHER_IDENTITY_ACCOUNT_ID: "account-1",
+				AETHER_IDENTITY_COMPLIANCE_REGION: "public",
 			}
 		);
 

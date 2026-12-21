@@ -74,8 +74,8 @@ export const tls$$certificates$$and$$hostnames_sslpost: JSONObject = {
       ],
       "type": "string"
     },
-    "aether-mailer_branding": {
-      "description": "Whether or not to add AetherMailer Branding for the order.  This will add a subdomain of sni.aether-mailerssl.com as the Common Name if set to true.",
+    "aether-identity_branding": {
+      "description": "Whether or not to add AetherIdentity Branding for the order.  This will add a subdomain of sni.aether-identityssl.com as the Common Name if set to true.",
       "type": "boolean"
     },
     "custom_cert_bundle": {

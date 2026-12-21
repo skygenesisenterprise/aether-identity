@@ -1,51 +1,51 @@
 ---
 title: "SSH keys"
-description: "SSH keys used to reach servers and clone private repositories. Generated from the `aether-mailer` command surface."
+description: "SSH keys used to reach servers and clone private repositories. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 SSH keys used to reach servers and clone private repositories.
 
-`aether-mailer ssh-key` exposes **7 commands**. They map one-to-one onto the `ssh-key.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity ssh-key` exposes **7 commands**. They map one-to-one onto the `ssh-key.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer ssh-key --help` to list these commands in your terminal, or
-	`aether-mailer ssh-key <command> --help` for a single command.
+	Run `aether-identity ssh-key --help` to list these commands in your terminal, or
+	`aether-identity ssh-key <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer ssh-key all`
+### `aether-identity ssh-key all`
 
 Calls `GET /api/trpc/sshKey.all`.
 
 ```bash
-aether-mailer ssh-key all [options]
+aether-identity ssh-key all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key all-for-apps`
+### `aether-identity ssh-key all-for-apps`
 
 Calls `GET /api/trpc/sshKey.allForApps`.
 
 ```bash
-aether-mailer ssh-key all-for-apps [options]
+aether-identity ssh-key all-for-apps [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key create`
+### `aether-identity ssh-key create`
 
 Calls `POST /api/trpc/sshKey.create`.
 
 ```bash
-aether-mailer ssh-key create --name <value> --privateKey <value> --publicKey <value> --organizationId <value> [options]
+aether-identity ssh-key create --name <value> --privateKey <value> --publicKey <value> --organizationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -57,12 +57,12 @@ aether-mailer ssh-key create --name <value> --privateKey <value> --publicKey <va
 | `--organizationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key generate`
+### `aether-identity ssh-key generate`
 
 Calls `POST /api/trpc/sshKey.generate`.
 
 ```bash
-aether-mailer ssh-key generate [options]
+aether-identity ssh-key generate [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -70,12 +70,12 @@ aether-mailer ssh-key generate [options]
 | `--type <value>` | string | No | `rsa`, `ed25519` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key one`
+### `aether-identity ssh-key one`
 
 Calls `GET /api/trpc/sshKey.one`.
 
 ```bash
-aether-mailer ssh-key one --sshKeyId <value> [options]
+aether-identity ssh-key one --sshKeyId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -83,12 +83,12 @@ aether-mailer ssh-key one --sshKeyId <value> [options]
 | `--sshKeyId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key remove`
+### `aether-identity ssh-key remove`
 
 Calls `POST /api/trpc/sshKey.remove`.
 
 ```bash
-aether-mailer ssh-key remove --sshKeyId <value> [options]
+aether-identity ssh-key remove --sshKeyId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -96,12 +96,12 @@ aether-mailer ssh-key remove --sshKeyId <value> [options]
 | `--sshKeyId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ssh-key update`
+### `aether-identity ssh-key update`
 
 Calls `POST /api/trpc/sshKey.update`.
 
 ```bash
-aether-mailer ssh-key update --sshKeyId <value> [options]
+aether-identity ssh-key update --sshKeyId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

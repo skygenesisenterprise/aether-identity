@@ -13,7 +13,7 @@ export const TRAEFIK_VERSION = process.env.TRAEFIK_VERSION || "3.6.25";
 export const initializeStandaloneTraefik = async ({ env, serverId, additionalPorts = [], } = {}) => {
     const { MAIN_TRAEFIK_PATH, DYNAMIC_TRAEFIK_PATH } = paths(!!serverId);
     const imageName = `traefik:v${TRAEFIK_VERSION}`;
-    const containerName = "aether-mailer-traefik";
+    const containerName = "aether-identity-traefik";
     const exposedPorts = {
         [`${TRAEFIK_PORT}/tcp`]: {},
         [`${TRAEFIK_SSL_PORT}/tcp`]: {},
@@ -42,7 +42,7 @@ export const initializeStandaloneTraefik = async ({ env, serverId, additionalPor
         Image: imageName,
         NetworkingConfig: {
             EndpointsConfig: {
-                "aether-mailer-network": {},
+                "aether-identity-network": {},
             },
         },
         ExposedPorts: exposedPorts,
@@ -52,7 +52,7 @@ export const initializeStandaloneTraefik = async ({ env, serverId, additionalPor
             },
             Binds: [
                 `${MAIN_TRAEFIK_PATH}/traefik.yml:/etc/traefik/traefik.yml`,
-                `${DYNAMIC_TRAEFIK_PATH}:/etc/aether-mailer/traefik/dynamic`,
+                `${DYNAMIC_TRAEFIK_PATH}:/etc/aether-identity/traefik/dynamic`,
                 "/var/run/docker.sock:/var/run/docker.sock",
             ],
             PortBindings: portBindings,
@@ -89,7 +89,7 @@ export const initializeStandaloneTraefik = async ({ env, serverId, additionalPor
 export const initializeTraefikService = async ({ env, additionalPorts = [], serverId, }) => {
     const { MAIN_TRAEFIK_PATH, DYNAMIC_TRAEFIK_PATH } = paths(!!serverId);
     const imageName = `traefik:v${TRAEFIK_VERSION}`;
-    const appName = "aether-mailer-traefik";
+    const appName = "aether-identity-traefik";
     const settings = {
         Name: appName,
         TaskTemplate: {
@@ -105,7 +105,7 @@ export const initializeTraefikService = async ({ env, additionalPorts = [], serv
                     {
                         Type: "bind",
                         Source: DYNAMIC_TRAEFIK_PATH,
-                        Target: "/etc/aether-mailer/traefik/dynamic",
+                        Target: "/etc/aether-identity/traefik/dynamic",
                     },
                     {
                         Type: "bind",
@@ -114,7 +114,7 @@ export const initializeTraefikService = async ({ env, additionalPorts = [], serv
                     },
                 ],
             },
-            Networks: [{ Target: "aether-mailer-network" }],
+            Networks: [{ Target: "aether-identity-network" }],
             Placement: {
                 Constraints: ["node.role==manager"],
             },
@@ -176,12 +176,12 @@ export const initializeTraefikService = async ({ env, additionalPorts = [], serv
 };
 export const createDefaultServerTraefikConfig = () => {
     const { DYNAMIC_TRAEFIK_PATH } = paths();
-    const configFilePath = path.join(DYNAMIC_TRAEFIK_PATH, "aether-mailer.yml");
+    const configFilePath = path.join(DYNAMIC_TRAEFIK_PATH, "aether-identity.yml");
     if (existsSync(configFilePath)) {
         console.log("Default traefik config already exists");
         return;
     }
-    const appName = "aether-mailer";
+    const appName = "aether-identity";
     const serviceURLDefault = `http://${appName}:3000`;
     const config = {
         http: {
@@ -226,11 +226,11 @@ export const getDefaultTraefikConfig = () => {
                     docker: {
                         exposedByDefault: false,
                         watch: true,
-                        network: "aether-mailer-network",
+                        network: "aether-identity-network",
                     },
                 }),
             file: {
-                directory: "/etc/aether-mailer/traefik/dynamic",
+                directory: "/etc/aether-identity/traefik/dynamic",
                 watch: true,
             },
         },
@@ -258,7 +258,7 @@ export const getDefaultTraefikConfig = () => {
             certificatesResolvers: {
                 letsencrypt: {
                     acme: {
-                        storage: "/etc/aether-mailer/traefik/dynamic/acme.json",
+                        storage: "/etc/aether-identity/traefik/dynamic/acme.json",
                         httpChallenge: {
                             entryPoint: "web",
                         },
@@ -280,10 +280,10 @@ export const getDefaultServerTraefikConfig = () => {
             docker: {
                 exposedByDefault: false,
                 watch: true,
-                network: "aether-mailer-network",
+                network: "aether-identity-network",
             },
             file: {
-                directory: "/etc/aether-mailer/traefik/dynamic",
+                directory: "/etc/aether-identity/traefik/dynamic",
                 watch: true,
             },
         },
@@ -308,7 +308,7 @@ export const getDefaultServerTraefikConfig = () => {
         certificatesResolvers: {
             letsencrypt: {
                 acme: {
-                    storage: "/etc/aether-mailer/traefik/dynamic/acme.json",
+                    storage: "/etc/aether-identity/traefik/dynamic/acme.json",
                     httpChallenge: {
                         entryPoint: "web",
                     },

@@ -1,4 +1,4 @@
-import { DurableObject } from "aether-mailer:workers";
+import { DurableObject } from "aether-identity:workers";
 
 interface Env {
 	CONTAINER: DurableObjectNamespace<ContainerDO>;

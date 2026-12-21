@@ -29,7 +29,7 @@ import { challengeAdapter, challengeTarget, cleanupReceipts } from "./dns-challe
 import { buildTlsVerificationContext } from "./tls-verification";
 import { domainTarget, effectiveEmail, nativeRoutes, traefikOwns } from "./tls-plan";
 
-const directory=()=>process.env.AETHER_MAILER_ACME_STAGING==="true" ? acme.directory.letsencrypt.staging : acme.directory.letsencrypt.production;
+const directory=()=>process.env.AETHER_IDENTITY_ACME_STAGING==="true" ? acme.directory.letsencrypt.staging : acme.directory.letsencrypt.production;
 const hash=(...fields:unknown[])=>createHash("sha256").update(JSON.stringify(fields)).digest("hex");
 const key=(p:TlsPlan)=>hash(directory(),p.organizationId,p.serverId,p.hostname);
 interface Account {accountKey:string;accountUrl?:string;email:string}

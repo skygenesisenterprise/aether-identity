@@ -1,20 +1,20 @@
 import { findServerById } from "../services/server.js";
 import { getWebServerSettings } from "../services/web-server-settings.js";
-import { getAetherMailerImageTag } from "../services/settings.js";
+import { getAetherIdentityImageTag } from "../services/settings.js";
 import { isManagedCloud } from "../services/instance-identity.js";
 import { pullImage, pullRemoteImage } from "../utils/docker/utils.js";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync.js";
 import { getRemoteDocker } from "../utils/servers/remote-docker.js";
 const getMonitoringImage = () => {
-    let imageName = "aether-mailer/monitoring:latest";
-    if ((getAetherMailerImageTag() !== "latest" ||
+    let imageName = "aether-identity/monitoring:latest";
+    if ((getAetherIdentityImageTag() !== "latest" ||
         process.env.NODE_ENV === "development") &&
         !isManagedCloud()) {
-        imageName = "aether-mailer/monitoring:canary";
+        imageName = "aether-identity/monitoring:canary";
     }
     return imageName;
 };
-// Swarm tasks are aether-mailer-monitoring.<slot>.<id>, so this only matches the
+// Swarm tasks are aether-identity-monitoring.<slot>.<id>, so this only matches the
 // pre-v0.30.0 standalone container. A cleanup failure must not block the deploy.
 const removeLegacyContainer = async (docker, serviceName) => {
     try {
@@ -52,7 +52,7 @@ const deployMonitoringService = async (docker, serviceName, settings) => {
 };
 export const setupMonitoring = async (serverId) => {
     const server = await findServerById(serverId);
-    const serviceName = "aether-mailer-monitoring";
+    const serviceName = "aether-identity-monitoring";
     const imageName = getMonitoringImage();
     const settings = {
         Name: serviceName,
@@ -87,7 +87,7 @@ export const setupMonitoring = async (serverId) => {
                     },
                     {
                         Type: "bind",
-                        Source: "/etc/aether-mailer/monitoring/monitoring.db",
+                        Source: "/etc/aether-identity/monitoring/monitoring.db",
                         Target: "/app/monitoring.db",
                     },
                 ],
@@ -104,13 +104,13 @@ export const setupMonitoring = async (serverId) => {
         },
     };
     const docker = await getRemoteDocker(serverId);
-    await execAsyncRemote(serverId, "mkdir -p /etc/aether-mailer/monitoring && touch /etc/aether-mailer/monitoring/monitoring.db");
+    await execAsyncRemote(serverId, "mkdir -p /etc/aether-identity/monitoring && touch /etc/aether-identity/monitoring/monitoring.db");
     await pullRemoteImage(imageName, serverId);
     await deployMonitoringService(docker, serviceName, settings);
 };
 export const setupWebMonitoring = async () => {
     const webServerSettings = await getWebServerSettings();
-    const serviceName = "aether-mailer-monitoring";
+    const serviceName = "aether-identity-monitoring";
     const imageName = getMonitoringImage();
     const port = webServerSettings?.metricsConfig?.server?.port;
     const settings = {
@@ -148,7 +148,7 @@ export const setupWebMonitoring = async () => {
                     },
                     {
                         Type: "bind",
-                        Source: "/etc/aether-mailer/monitoring/monitoring.db",
+                        Source: "/etc/aether-identity/monitoring/monitoring.db",
                         Target: "/app/monitoring.db",
                     },
                 ],
@@ -174,7 +174,7 @@ export const setupWebMonitoring = async () => {
         },
     };
     const docker = await getRemoteDocker();
-    await execAsync("mkdir -p /etc/aether-mailer/monitoring && touch /etc/aether-mailer/monitoring/monitoring.db");
+    await execAsync("mkdir -p /etc/aether-identity/monitoring && touch /etc/aether-identity/monitoring/monitoring.db");
     await pullImage(imageName);
     await deployMonitoringService(docker, serviceName, settings);
 };

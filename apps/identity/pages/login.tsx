@@ -17,14 +17,14 @@ import {
 	Link as KumoLink,
 	LayerCard,
 	Text,
-} from "@zenthcloud/react";
+} from "@aether-identity/react";
 import {
 	getWebServerSettings,
 	IS_CLOUD,
 	isAdminPresent,
-} from "@zenthcloud/server";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
-import { readOnboardingStatus } from "@zenthcloud/server/services/onboarding";
+} from "@aether-identity/server";
+import { validateRequest } from "@aether-identity/server/lib/auth";
+import { readOnboardingStatus } from "@aether-identity/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -49,7 +49,7 @@ const LoginSchema = z.object({
 type LoginForm = z.infer<typeof LoginSchema>;
 
 /** Stored locally so the next visit can prefill the account that was used. */
-const SAVED_LOGIN_KEY = "zenthcloud.saved-login";
+const SAVED_LOGIN_KEY = "aether-identity.saved-login";
 const LOGIN_PATH = "/login";
 /** The second factor lives on its own page; login only hands the challenge over. */
 const TWO_FACTOR_PATH = "/two-factor";
@@ -570,7 +570,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						<AuthLink href="/reset-password">Reset it</AuthLink>
 					) : (
 						<AuthLink
-							href="https://docs.zenthcloud.com/docs/core/reset-password"
+							href="https://github.com/skygenesisenterprise/aether-identity/blob/master/docs/content/docs/core/reset-password.mdx"
 							external
 						>
 							Reset it
@@ -584,16 +584,16 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				as="p"
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
-				By continuing, you agree to the ZenthCloud{" "}
-				<AuthLink href="https://zenthcloud.com/legal/terms" external inline>
+				By continuing, you agree to the Aether Identity{" "}
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Terms of Service
 				</AuthLink>
 				,{" "}
-				<AuthLink href="https://zenthcloud.com/legal/privacy" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Privacy Policy
 				</AuthLink>{" "}
 				and{" "}
-				<AuthLink href="https://zenthcloud.com/legal/cookies" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Cookie Policy
 				</AuthLink>
 				.
@@ -607,7 +607,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>ZenthCloud Dashbord | Manage Your Account</title>
+				<title>Aether Identity Dashbord | Manage Your Account</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -639,7 +639,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						as="h1"
 						DANGEROUS_className="text-center text-[1.75rem] leading-9 tracking-[-0.02em]"
 					>
-						Sign in to ZenthCloud
+						Sign in to Aether Identity
 					</Text>
 
 					{error && (

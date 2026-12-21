@@ -4,7 +4,7 @@ import type { z } from "zod";
 /**
  * CI/CD API services.
  *
- * The point of this module is that a CI client never has to know how Aether Mailer
+ * The point of this module is that a CI client never has to know how Aether Identity
  * stores projects: it sends names (or ids) plus the CI metadata and gets back a
  * deployment it can poll and link to. Everything touching the `cicd_deployment`
  * table lives here so the dashboard and the public API cannot drift apart.
@@ -16,10 +16,10 @@ import type { z } from "zod";
 export declare const CICD_GITHUB_STATUSES: readonly ["queued", "in_progress", "success", "failure", "error", "inactive"];
 export type CicdGithubStatus = (typeof CICD_GITHUB_STATUSES)[number];
 /**
- * Maps a Aether Mailer deployment state onto a GitHub deployment state.
+ * Maps a Aether Identity deployment state onto a GitHub deployment state.
  *
  * - `done` → `success`: the container is up.
- * - `error` → `failure`: the build or the container startup failed. Aether Mailer has
+ * - `error` → `failure`: the build or the container startup failed. Aether Identity has
  *   a single error state, so a request rejected by the API is reported by the
  *   client itself (no deployment is created) and never reaches this mapping.
  * - `cancelled` → `inactive`: the workflow was cancelled and the deployment was
@@ -29,7 +29,7 @@ export type CicdGithubStatus = (typeof CICD_GITHUB_STATUSES)[number];
 export declare const toGithubDeploymentStatus: (status: "running" | "done" | "error" | "cancelled" | null | undefined) => CicdGithubStatus;
 /**
  * Reported for a deployment that exists but has not been picked up by a worker
- * yet. Distinct from `toGithubDeploymentStatus` because a Aether Mailer deployment row
+ * yet. Distinct from `toGithubDeploymentStatus` because a Aether Identity deployment row
  * says `running` from the moment it is created.
  */
 export declare const QUEUED_GITHUB_STATUS: CicdGithubStatus;
@@ -47,7 +47,7 @@ export interface CicdTarget {
     /** `owner/repository` of the application, when it is deployed from Git. */
     repository: string | null;
     serverId: string | null;
-    /** Deep link to the application page in the Aether Mailer dashboard. */
+    /** Deep link to the application page in the Aether Identity dashboard. */
     dashboardUrl: string;
     /** Public URL of the application, when it has a domain. */
     environmentUrl: string | null;
@@ -73,7 +73,7 @@ export declare const resolveCicdTarget: (input: {
     application: string;
 }) => Promise<CicdTarget>;
 /**
- * Creates the `cicd_deployment` row that ties a Aether Mailer deployment to the CI run
+ * Creates the `cicd_deployment` row that ties a Aether Identity deployment to the CI run
  * that requested it.
  *
  * Idempotent on `(provider, externalId)`: a retried request returns the existing
@@ -161,7 +161,7 @@ export declare const findCicdDeploymentsByProject: (projectId: string, limit?: n
     workflowRunUrl: string | null;
 }[]>;
 /**
- * Everything a CI client needs to report on a deployment: the Aether Mailer state, the
+ * Everything a CI client needs to report on a deployment: the Aether Identity state, the
  * GitHub state to publish, and the links between both systems.
  */
 export declare const getCicdDeploymentView: (deploymentId: string) => Promise<{

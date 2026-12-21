@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli/genkey"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli/genkey"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
 )
 
 // main defines the newkey usage and registers all defined commands and flags.

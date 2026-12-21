@@ -1,10 +1,10 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreatePreviewDeployment,
 	deployments,
 	organization,
 	previewDeployments,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import type { z } from "zod";
@@ -164,7 +164,7 @@ export const createPreviewDeployment = async (
 		owner: application?.owner || "",
 		repo: application?.repository || "",
 		issue_number: Number.parseInt(schema.pullRequestNumber),
-		body: `### Aether Mailer Preview Deployment\n\n${runningComment}`,
+		body: `### Aether Identity Preview Deployment\n\n${runningComment}`,
 	});
 
 	const previewDeployment = await db

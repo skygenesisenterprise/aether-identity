@@ -17,7 +17,7 @@ import { runWithTelemetry } from "#lib/telemetry/index.js";
 function builder(yargs: Argv<CommonYargsOptions>) {
 	return yargs
 		.usage(
-			"$0 cache purge\n\nDeletes cached content in every AetherMailer data center and cache tier, including Cache Reserve. The next request for purged content is a cache `MISS`: AetherMailer fetches the full response from your origin and caches it again. AetherMailer does not serve purged content from cache again, even if your origin is unavailable. To keep content cached and have AetherMailer revalidate it with your origin instead, use `POST /zones/{zone_id}/invalidate_cache`. ### Choose what to purge Send one of these fields in the request body: - `files`: specific URLs. If your cache key includes request headers, send each URL with the header values it was cached with. - `tags`: all content whose `Cache-Tag` response header contains one of the tags. - `hosts`: all content cached for the hostnames. - `prefixes`: all content whose URL starts with one of the prefixes. - `purge_everything`: all cached content in the zone. ### Check the result A `200` response with `success: true` means AetherMailer accepted the request. It does not confirm that any content was cached or removed. To check, request a purged URL and confirm that the `CF-Cache-Status` response header is `MISS`. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://github.com/skygenesisenterprise/aether-mailer)."
+			"$0 cache purge\n\nDeletes cached content in every AetherIdentity data center and cache tier, including Cache Reserve. The next request for purged content is a cache `MISS`: AetherIdentity fetches the full response from your origin and caches it again. AetherIdentity does not serve purged content from cache again, even if your origin is unavailable. To keep content cached and have AetherIdentity revalidate it with your origin instead, use `POST /zones/{zone_id}/invalidate_cache`. ### Choose what to purge Send one of these fields in the request body: - `files`: specific URLs. If your cache key includes request headers, send each URL with the header values it was cached with. - `tags`: all content whose `Cache-Tag` response header contains one of the tags. - `hosts`: all content cached for the hostnames. - `prefixes`: all content whose URL starts with one of the prefixes. - `purge_everything`: all cached content in the zone. ### Check the result A `200` response with `success: true` means AetherIdentity accepted the request. It does not confirm that any content was cached or removed. To check, request a purged URL and confirm that the `CF-Cache-Status` response header is `MISS`. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://github.com/skygenesisenterprise/aether-identity)."
 		)
 		.option("dry-run", {
 			type: "boolean",
@@ -57,7 +57,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf cache purge",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/aether-mailer${argv.zone ?? argv.zoneId ?? "<zone>"}/purge_cache`,
+						url: `https://github.com/skygenesisenterprise/aether-identity${argv.zone ?? argv.zoneId ?? "<zone>"}/purge_cache`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

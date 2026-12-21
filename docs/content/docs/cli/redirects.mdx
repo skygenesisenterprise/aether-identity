@@ -1,27 +1,27 @@
 ---
 title: "Redirects"
-description: "HTTP redirects served by Traefik for an application's domains. Generated from the `aether-mailer` command surface."
+description: "HTTP redirects served by Traefik for an application's domains. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 HTTP redirects served by Traefik for an application's domains.
 
-`aether-mailer redirects` exposes **4 commands**. They map one-to-one onto the `redirects.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity redirects` exposes **4 commands**. They map one-to-one onto the `redirects.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer redirects --help` to list these commands in your terminal, or
-	`aether-mailer redirects <command> --help` for a single command.
+	Run `aether-identity redirects --help` to list these commands in your terminal, or
+	`aether-identity redirects <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer redirects create`
+### `aether-identity redirects create`
 
 Calls `POST /api/trpc/redirects.create`.
 
 ```bash
-aether-mailer redirects create --regex <value> --replacement <value> --permanent --applicationId <value> [options]
+aether-identity redirects create --regex <value> --replacement <value> --permanent --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -32,12 +32,12 @@ aether-mailer redirects create --regex <value> --replacement <value> --permanent
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redirects delete`
+### `aether-identity redirects delete`
 
 Calls `POST /api/trpc/redirects.delete`.
 
 ```bash
-aether-mailer redirects delete --redirectId <value> [options]
+aether-identity redirects delete --redirectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ aether-mailer redirects delete --redirectId <value> [options]
 | `--redirectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redirects one`
+### `aether-identity redirects one`
 
 Calls `GET /api/trpc/redirects.one`.
 
 ```bash
-aether-mailer redirects one --redirectId <value> [options]
+aether-identity redirects one --redirectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -58,12 +58,12 @@ aether-mailer redirects one --redirectId <value> [options]
 | `--redirectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redirects update`
+### `aether-identity redirects update`
 
 Calls `POST /api/trpc/redirects.update`.
 
 ```bash
-aether-mailer redirects update --redirectId <value> --regex <value> --replacement <value> --permanent [options]
+aether-identity redirects update --redirectId <value> --regex <value> --replacement <value> --permanent [options]
 ```
 
 | Option | Type | Required | Allowed values |

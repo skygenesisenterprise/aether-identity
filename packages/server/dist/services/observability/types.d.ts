@@ -1,7 +1,7 @@
 /**
  * Phase 1 — shared observability contracts for Prometheus/Grafana.
  *
- * These types are intentionally transport-agnostic: the Aether Mailer console must
+ * These types are intentionally transport-agnostic: the Aether Identity console must
  * not be coupled to whether metrics come from the managed stack or from an
  * external Prometheus/Grafana pair. Adapters (Phase 3) implement these
  * contracts; the console (Phase 4) only consumes them.
@@ -11,7 +11,7 @@
  * - Secrets never appear in labels, queries, logs, or API views.
  * - Prometheus read paths must not depend on Grafana at runtime.
  */
-/** Stable resource identity used to join Aether Mailer objects to metric series. */
+/** Stable resource identity used to join Aether Identity objects to metric series. */
 export interface ObservableResourceRef {
     organizationId: string;
     serverId?: string;
@@ -22,10 +22,10 @@ export interface ObservableResourceRef {
     containerName?: string;
 }
 /**
- * Mastered Prometheus label set for Aether Mailer series.
+ * Mastered Prometheus label set for Aether Identity series.
  * Keep cardinality bounded: no secrets, no unbounded/free-form values.
  */
-export type ObservabilityLabelKey = "aether-mailer_org_id" | "aether-mailer_server_id" | "aether-mailer_project_id" | "aether-mailer_environment_id" | "aether-mailer_service_id" | "aether-mailer_service_type" | "aether-mailer_container_name";
+export type ObservabilityLabelKey = "aether-identity_org_id" | "aether-identity_server_id" | "aether-identity_project_id" | "aether-identity_environment_id" | "aether-identity_service_id" | "aether-identity_service_type" | "aether-identity_container_name";
 export type ObservabilityLabels = Partial<Record<ObservabilityLabelKey, string>>;
 /** Guard against secret, high-cardinality, or unbounded label keys. */
 export declare const isAllowedObservabilityLabelKey: (key: string) => boolean;

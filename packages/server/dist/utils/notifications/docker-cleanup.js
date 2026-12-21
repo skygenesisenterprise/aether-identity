@@ -5,7 +5,7 @@ import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
 import { sendCustomNotification, sendDiscordNotification, sendEmailNotification, sendGotifyNotification, sendLarkNotification, sendMattermostNotification, sendNtfyNotification, sendPushoverNotification, sendResendNotification, sendSlackNotification, sendTeamsNotification, sendTelegramNotification, } from "./utils.js";
-export const sendDockerCleanupNotifications = async (organizationId, message = "Docker cleanup for aether-mailer") => {
+export const sendDockerCleanupNotifications = async (organizationId, message = "Docker cleanup for aether-identity") => {
     const date = new Date();
     const unixDate = ~~(Number(date) / 1000);
     const notificationList = await db.query.notifications.findMany({
@@ -31,10 +31,10 @@ export const sendDockerCleanupNotifications = async (organizationId, message = "
             if (email || resend) {
                 const template = await render(DockerCleanupEmail({ message, date: date.toLocaleString() })).catch();
                 if (email) {
-                    await sendEmailNotification(email, "Docker cleanup for aether-mailer", template);
+                    await sendEmailNotification(email, "Docker cleanup for aether-identity", template);
                 }
                 if (resend) {
-                    await sendResendNotification(resend, "Docker cleanup for aether-mailer", template);
+                    await sendResendNotification(resend, "Docker cleanup for aether-identity", template);
                 }
             }
             if (discord) {
@@ -65,7 +65,7 @@ export const sendDockerCleanupNotifications = async (organizationId, message = "
                     ],
                     timestamp: date.toISOString(),
                     footer: {
-                        text: "Aether Mailer Docker Cleanup Notification",
+                        text: "Aether Identity Docker Cleanup Notification",
                     },
                 });
             }
@@ -107,7 +107,7 @@ export const sendDockerCleanupNotifications = async (organizationId, message = "
                 await sendMattermostNotification(mattermost, {
                     text: `**✅ Docker Cleanup**\n\n**Message:** ${message}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
                     channel: mattermost.channel,
-                    username: mattermost.username || "Aether Mailer",
+                    username: mattermost.username || "Aether Identity",
                 });
             }
             if (custom) {

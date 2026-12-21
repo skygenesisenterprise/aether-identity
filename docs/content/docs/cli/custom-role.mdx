@@ -1,39 +1,39 @@
 ---
 title: "Custom roles"
-description: "Organization roles built from a set of permission statements. Generated from the `aether-mailer` command surface."
+description: "Organization roles built from a set of permission statements. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Organization roles built from a set of permission statements.
 
-`aether-mailer custom-role` exposes **6 commands**. They map one-to-one onto the `custom-role.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity custom-role` exposes **6 commands**. They map one-to-one onto the `custom-role.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer custom-role --help` to list these commands in your terminal, or
-	`aether-mailer custom-role <command> --help` for a single command.
+	Run `aether-identity custom-role --help` to list these commands in your terminal, or
+	`aether-identity custom-role <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer custom-role all`
+### `aether-identity custom-role all`
 
 Calls `GET /api/trpc/customRole.all`.
 
 ```bash
-aether-mailer custom-role all [options]
+aether-identity custom-role all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer custom-role create`
+### `aether-identity custom-role create`
 
 Calls `POST /api/trpc/customRole.create`.
 
 ```bash
-aether-mailer custom-role create --roleName <value> --permissions <json> [options]
+aether-identity custom-role create --roleName <value> --permissions <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,24 +42,24 @@ aether-mailer custom-role create --roleName <value> --permissions <json> [option
 | `--permissions <json>` | object | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer custom-role get-statements`
+### `aether-identity custom-role get-statements`
 
 Calls `GET /api/trpc/customRole.getStatements`.
 
 ```bash
-aether-mailer custom-role get-statements [options]
+aether-identity custom-role get-statements [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer custom-role members-by-role`
+### `aether-identity custom-role members-by-role`
 
 Calls `GET /api/trpc/customRole.membersByRole`.
 
 ```bash
-aether-mailer custom-role members-by-role --roleName <value> [options]
+aether-identity custom-role members-by-role --roleName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -67,12 +67,12 @@ aether-mailer custom-role members-by-role --roleName <value> [options]
 | `--roleName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer custom-role remove`
+### `aether-identity custom-role remove`
 
 Calls `POST /api/trpc/customRole.remove`.
 
 ```bash
-aether-mailer custom-role remove --roleName <value> [options]
+aether-identity custom-role remove --roleName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -80,12 +80,12 @@ aether-mailer custom-role remove --roleName <value> [options]
 | `--roleName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer custom-role update`
+### `aether-identity custom-role update`
 
 Calls `POST /api/trpc/customRole.update`.
 
 ```bash
-aether-mailer custom-role update --roleName <value> --permissions <json> [options]
+aether-identity custom-role update --roleName <value> --permissions <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |

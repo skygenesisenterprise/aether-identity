@@ -129,7 +129,7 @@ export const compose = pgTable("compose", {
 			Array<{
 				serviceName: string;
 				networkIds: string[];
-				detachAetherMailerNetwork: boolean;
+				detachAetherIdentityNetwork: boolean;
 			}>
 		>()
 		.default([]),
@@ -206,7 +206,7 @@ const createSchema = createInsertSchema(compose, {
 			z.object({
 				serviceName: z.string(),
 				networkIds: z.array(z.string()),
-				detachAetherMailerNetwork: z.boolean(),
+				detachAetherIdentityNetwork: z.boolean(),
 			}),
 		)
 		.optional(),

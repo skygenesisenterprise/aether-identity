@@ -122,7 +122,7 @@
             ]),
             m('ul.nav.navbar-nav.navbar-right', [
               navLink('a', '/packages', Tformat('common.packages')),
-              m('li', m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'GitHub')),
+              m('li', m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'GitHub')),
             ])
           ])
         ])
@@ -139,7 +139,7 @@
       }, [
         m('p', [
           'Code licensed under ',
-          m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'BSD-2-Clause'),
+          m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'BSD-2-Clause'),
           '.'
         ])
       ])
@@ -226,11 +226,11 @@
     },
     view: function() {
       return appWrapper([
-        m('h1.page-header', 'CFSSL: AetherMailer\'s PKI toolkit'), m('p', [
+        m('h1.page-header', 'CFSSL: AetherIdentity\'s PKI toolkit'), m('p', [
           'See ',
-          m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'blog post'),
+          m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'blog post'),
           ' or ',
-          m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'contribute on GitHub'),
+          m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'contribute on GitHub'),
           '.'
         ])
       ]);
@@ -246,9 +246,9 @@
       return appWrapper([
         m('h1.page-header', Tformat('common.packages')),
         m('ul', [
-          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'Download binaries (GitHub)')),
-          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'Docker images')),
-          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-mailer"]', 'Install from apt or yum'))
+          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'Download binaries (GitHub)')),
+          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'Docker images')),
+          m('li', m('a[href="https://github.com/skygenesisenterprise/aether-identity"]', 'Install from apt or yum'))
         ])
       ]);
     }

@@ -74,7 +74,7 @@ export const DockerConsole = () => {
 			list.push({
 				id: "local",
 				serverId: undefined,
-				serverName: "Aether Mailer instance",
+				serverName: "Aether Identity instance",
 				local: true,
 			});
 		}
@@ -150,7 +150,7 @@ export const DockerConsole = () => {
 									<SelectItem value="all">All engines</SelectItem>
 									{isCloud === false && (
 										<SelectItem value="local">
-											Aether Mailer instance (Local)
+											Aether Identity instance (Local)
 										</SelectItem>
 									)}
 									{servers?.map((server) => (
@@ -185,7 +185,7 @@ export const DockerConsole = () => {
 					<ConsoleEmpty
 						icon={ServerIcon}
 						title="No Docker Engine available"
-						description="Add a server to connect Aether Mailer to a Docker Engine."
+						description="Add a server to connect Aether Identity to a Docker Engine."
 					>
 						{canCreateServer && (
 							<Button asChild>
@@ -202,12 +202,12 @@ export const DockerConsole = () => {
 								value={servers?.length ?? 0}
 								detail={
 									isCloud === false
-										? "Includes the local Aether Mailer engine"
+										? "Includes the local Aether Identity engine"
 										: "All engines are remote"
 								}
 							/>
 							<SummaryMetric
-								label="Aether Mailer instance"
+								label="Aether Identity instance"
 								value={isCloud === false ? "Local" : "Remote"}
 								detail={
 									isCloud === false
@@ -221,7 +221,7 @@ export const DockerConsole = () => {
 									selectedTarget === "all"
 										? "All engines"
 										: selectedTarget === "local"
-											? "Aether Mailer instance"
+											? "Aether Identity instance"
 											: (selectedServer?.name ?? "Docker Engine")
 								}
 								detail={

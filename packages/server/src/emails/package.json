@@ -1,5 +1,5 @@
 {
-	"name": "@aether-mailer/emails",
+	"name": "@aether-identity/emails",
 	"version": "0.0.19",
 	"private": true,
 	"type": "module",

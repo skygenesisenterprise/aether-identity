@@ -6,8 +6,8 @@
 import { relative } from "node:path";
 import * as clack from "@clack/prompts";
 import {
-	AETHER_MAILER_CONFIG_FILENAME,
-	findAetherMailerConfig,
+	AETHER_IDENTITY_CONFIG_FILENAME,
+	findAetherIdentityConfig,
 } from "../project-settings.js";
 import { wrapPlain } from "../ui/blocks.js";
 import { GUIDE_WIDTH } from "../ui/log.js";
@@ -24,10 +24,10 @@ export function printAccountConfigHint(
 ): void {
 	const { cwd = process.cwd(), output = process.stderr } = options;
 	const columns = options.columns ?? (output.columns || 80);
-	const configPath = findAetherMailerConfig(cwd);
+	const configPath = findAetherIdentityConfig(cwd);
 	const target = configPath
 		? relative(cwd, configPath)
-		: AETHER_MAILER_CONFIG_FILENAME;
+		: AETHER_IDENTITY_CONFIG_FILENAME;
 
 	const sentence = configPath
 		? `To make this the project's default account, add accountId to ${target}:`

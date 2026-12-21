@@ -106,7 +106,7 @@ export const getContainersByAppNameMatch = async (appName, appType, serverId) =>
 };
 const getStackTaskContainers = async (appName, serverId) => {
     try {
-        const divider = "__AETHER_MAILER_DIVIDER__";
+        const divider = "__AETHER_IDENTITY_DIVIDER__";
         const tasksCommand = `docker stack ps ${appName} --no-trunc --filter "desired-state=running" --format 'TASK : {{.ID}} | Name: {{.Name}} | Node: {{.Node}} | CurrentState: {{.CurrentState}} | Error: {{.Error}}'`;
         const inspectCommand = `docker stack ps ${appName} -q --no-trunc --filter "desired-state=running" | xargs -r docker inspect --format '{{if .Status.ContainerStatus}}TASK : {{.ID}} | ContainerId: {{.Status.ContainerStatus.ContainerID}}{{end}}' 2>/dev/null`;
         const command = `${tasksCommand} && echo "${divider}" && (${inspectCommand} || true)`;
@@ -486,7 +486,7 @@ export const getNodeApplications = async (serverId) => {
             .trim()
             .split("\n")
             .map((line) => JSON.parse(line))
-            .filter((service) => !service.Name.startsWith("aether-mailer-"));
+            .filter((service) => !service.Name.startsWith("aether-identity-"));
         return appArray;
     }
     catch (error) {
@@ -569,7 +569,7 @@ export const uploadFileToContainer = async (containerId, fileBuffer, fileName, d
         ? destinationPath
         : `/${destinationPath}`;
     const base64Content = fileBuffer.toString("base64");
-    const tempFileName = `aether-mailer-upload-${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+    const tempFileName = `aether-identity-upload-${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
     const tempPath = `/tmp/${tempFileName}`;
     const command = `echo '${base64Content}' | base64 -d > "${tempPath}" && docker cp "${tempPath}" "${containerId}:${normalizedPath}" ; rm -f "${tempPath}"`;
     try {
@@ -585,7 +585,7 @@ export const uploadFileToContainer = async (containerId, fileBuffer, fileName, d
     }
 };
 export const CONTAINER_FILE_SIZE_LIMIT = 512 * 1024;
-const NO_SHELL_UTILITIES_ERROR = "This container image has no shell utilities and its filesystem is not accessible from the Aether Mailer host.";
+const NO_SHELL_UTILITIES_ERROR = "This container image has no shell utilities and its filesystem is not accessible from the Aether Identity host.";
 const isMissingBinaryError = (error) => error instanceof ExecError &&
     (error.exitCode === 126 ||
         error.exitCode === 127 ||
@@ -640,7 +640,7 @@ export const writeContainerFile = async (containerId, filePath, content, serverI
     if (base64Content.length > CONTAINER_FILE_SIZE_LIMIT * 2) {
         throw new Error("File is too large to save from the editor (max 512KB)");
     }
-    const tempPath = `/tmp/aether-mailer-edit-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const tempPath = `/tmp/aether-identity-edit-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const command = `printf '%s' ${quote([base64Content])} | base64 -d > ${quote([tempPath])} && docker cp ${quote([tempPath])} ${quote([`${containerId}:${filePath}`])}; status=$?; rm -f ${quote([tempPath])}; exit $status`;
     if (serverId) {
         await execAsyncRemote(serverId, command);

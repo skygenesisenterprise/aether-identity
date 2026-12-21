@@ -181,7 +181,7 @@ describe("hand-written command metadata", () => {
 				name: "allowed-mail",
 				type: "string",
 				required: false,
-				description: expect.stringContaining("aether-mailerd 2026.9.2 or later"),
+				description: expect.stringContaining("aether-identityd 2026.9.2 or later"),
 			})
 		);
 	});
@@ -399,7 +399,7 @@ describe("hand-written-only command metadata", () => {
 			type: "string",
 			required: false,
 			default: "info",
-			description: "aether-mailerd log level",
+			description: "aether-identityd log level",
 			enum: [
 				"trace",
 				"debug",

@@ -2,7 +2,7 @@
  * Normalized Git provider contract.
  *
  * GitHub, GitLab, Bitbucket and Gitea each speak a different dialect, but the
- * rest of Aether Mailer must not: an Application only needs to know that a source
+ * rest of Aether Identity must not: an Application only needs to know that a source
  * repository can be listed, searched, cloned and pinned to a ref. This module is
  * the single place where that translation is described, mirroring the DNS
  * provider adapters in `utils/dns`, so provider differences stay contained in
@@ -122,9 +122,9 @@ export const classifyGitProviderFailure = (message) => {
 /** Message shown when the credentials are incomplete. */
 export const gitProviderAuthorizationMessages = {
     github: "Install the GitHub App on the account or organization whose repositories should be deployable.",
-    gitlab: "Authorize Aether Mailer again to grant access to your GitLab projects.",
+    gitlab: "Authorize Aether Identity again to grant access to your GitLab projects.",
     bitbucket: "Add an Atlassian API token (and account email) to reach the workspace repositories.",
-    gitea: "Authorize Aether Mailer again to grant access to your Gitea instance.",
+    gitea: "Authorize Aether Identity again to grant access to your Gitea instance.",
     forgejo: "Add a Forgejo access token whose scopes cover the repositories to deploy.",
     codeberg: "Add a Codeberg access token whose scopes cover the repositories to deploy.",
     azuredevops: "Add an Azure DevOps personal access token with Code (read) scope.",

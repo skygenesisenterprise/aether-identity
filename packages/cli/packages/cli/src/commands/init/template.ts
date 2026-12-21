@@ -1,7 +1,7 @@
 import type { PackageManager } from "./workers.js";
 
 export const WORKER_TEMPLATE_DEV_DEPENDENCIES = {
-	"@aether-mailer/vite-plugin": "beta",
+	"@aether-identity/vite-plugin": "beta",
 	typescript: "^7.0.2",
 	vite: "^8.3.0",
 } as const;
@@ -18,7 +18,7 @@ export function renderWorkerTemplate(
 ): Record<string, string> {
 	return {
 		".gitignore": renderGitignore(),
-		"aether-mailer.config.ts": renderAetherMailerConfig(options),
+		"aether-identity.config.ts": renderAetherIdentityConfig(options),
 		"package.json": renderPackageJson(options),
 		...(options.packageManager === "pnpm"
 			? { "pnpm-workspace.yaml": renderPnpmWorkspace() }
@@ -43,7 +43,7 @@ export function cfDependencyRange(version: string): string {
 		: "latest";
 }
 
-function renderAetherMailerConfig(options: WorkerTemplateOptions): string {
+function renderAetherIdentityConfig(options: WorkerTemplateOptions): string {
 	return `import { bindings, defineConfig } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
@@ -61,17 +61,17 @@ export default defineConfig({
 }
 
 function renderViteConfig(): string {
-	return `import { aether-mailer } from "@aether-mailer/vite-plugin";
+	return `import { aether-identity } from "@aether-identity/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-	plugins: [aether-mailer()],
+	plugins: [aether-identity()],
 });
 `;
 }
 
 function renderEntrypoint(): string {
-	return `import { env } from "aether-mailer:workers";
+	return `import { env } from "aether-identity:workers";
 
 export default {
 	fetch() {
@@ -93,8 +93,8 @@ function renderPackageJson(options: WorkerTemplateOptions): string {
 			typecheck: "cf workers types && tsc",
 		},
 		devDependencies: {
-			"@aether-mailer/vite-plugin":
-				WORKER_TEMPLATE_DEV_DEPENDENCIES["@aether-mailer/vite-plugin"],
+			"@aether-identity/vite-plugin":
+				WORKER_TEMPLATE_DEV_DEPENDENCIES["@aether-identity/vite-plugin"],
 			cf: cfDependencyRange(options.cfVersion),
 			typescript: WORKER_TEMPLATE_DEV_DEPENDENCIES.typescript,
 			vite: WORKER_TEMPLATE_DEV_DEPENDENCIES.vite,
@@ -118,7 +118,7 @@ function renderTsconfig(): string {
 			verbatimModuleSyntax: true,
 			skipLibCheck: true,
 		},
-		include: ["src", "aether-mailer.config.ts", ".aether-mailer/types"],
+		include: ["src", "aether-identity.config.ts", ".aether-identity/types"],
 	};
 	return `${JSON.stringify(tsconfig, null, "\t")}\n`;
 }
@@ -126,7 +126,7 @@ function renderTsconfig(): string {
 function renderGitignore(): string {
 	return `node_modules/
 dist/
-.aether-mailer/
+.aether-identity/
 .wrangler/
 .dev.vars*
 !.dev.vars.example

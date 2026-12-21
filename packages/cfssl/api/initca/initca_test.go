@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
 )
 
 func csrData(t *testing.T) *bytes.Reader {
@@ -17,12 +17,12 @@ func csrData(t *testing.T) *bytes.Reader {
 				C:  "US",
 				ST: "California",
 				L:  "San Francisco",
-				O:  "AetherMailer",
+				O:  "AetherIdentity",
 				OU: "Systems Engineering",
 			},
 		},
-		CN:         "aether-mailer.com",
-		Hosts:      []string{"aether-mailer.com"},
+		CN:         "aether-identity.com",
+		Hosts:      []string{"aether-identity.com"},
 		KeyRequest: csr.NewKeyRequest(),
 	}
 	csrBytes, err := json.Marshal(req)

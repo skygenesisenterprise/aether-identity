@@ -42,7 +42,7 @@ export interface DnsClient<C extends DnsProviderConfig = DnsProviderConfig> {
 }
 /**
  * Providers fall into three categories. The UI groups providers by them and
- * the rest of Aether Mailer never has to know which concrete product sits behind an
+ * the rest of Aether Identity never has to know which concrete product sits behind an
  * adapter.
  */
 export type DnsProviderCategory = "managed" | "self-hosted" | "internal";

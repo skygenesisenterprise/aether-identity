@@ -318,7 +318,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "#com.aether-mailer.api.account.share.read"
+            "#com.aether-identity.api.account.share.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -529,8 +529,8 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "#com.aether-mailer.api.account.share.list",
-            "#com.aether-mailer.api.account.share.read"
+            "#com.aether-identity.api.account.share.list",
+            "#com.aether-identity.api.account.share.read"
           ]
         },
         "x-cfPlanAvailability": {

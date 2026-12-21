@@ -56,7 +56,7 @@ const WelcomeIntro = ({ onNext }: { onNext: () => void }) => (
 				Welcome
 			</span>
 			<h1 className="text-xl font-semibold tracking-tight">
-				Welcome to Aether Mailer Cloud
+				Welcome to Aether Identity
 			</h1>
 			<p className="text-muted-foreground leading-relaxed">
 				Thanks for subscribing — you're all set up. Next, connect a server so
@@ -125,7 +125,7 @@ const CompleteIntro = ({ onFinish }: { onFinish: () => void }) => {
 					Go to dashboard
 				</Button>
 				<Link
-					href="https://aether-mailer.com/invite/GUkDugVh34"
+					href="https://aether-identity.com/invite/GUkDugVh34"
 					target="_blank"
 					className="text-sm text-muted-foreground hover:text-foreground transition-colors"
 				>

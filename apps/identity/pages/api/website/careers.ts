@@ -1,4 +1,4 @@
-import { validateRequest } from "@zenthcloud/server";
+import { validateRequest } from "@aether-identity/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createJob } from "@/lib/ghost-admin";
 

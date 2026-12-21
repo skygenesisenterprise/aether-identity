@@ -1,12 +1,12 @@
 ---
 title: Domains
-description: This section outlines how to configure domains for your applications in Aether Mailer, ensuring that your applications are accessible via custom URLs.
+description: This section outlines how to configure domains for your applications in Aether Identity, ensuring that your applications are accessible via custom URLs.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Link } from 'next/link';
 
-Aether Mailer Provide 2 ways to add a domain to your service:
+Aether Identity Provide 2 ways to add a domain to your service:
 
 1. **Free Domains** from Traefik.me
 2. **Buy a domain** from one of the providers above
@@ -16,7 +16,7 @@ Aether Mailer Provide 2 ways to add a domain to your service:
    you can [Create a certificate](/docs/core/certificates#traefikme-https-setup) and use it in the domain settings.
 </Callout>
 
-If you don't have a domain, you can use our integrated free domains from Traefik.me in the Aether Mailer panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers above.
+If you don't have a domain, you can use our integrated free domains from Traefik.me in the Aether Identity panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers above.
 
 Domains are supported for:
 
@@ -25,13 +25,13 @@ Domains are supported for:
 
 ## How Domains Are Managed
 
-Aether Mailer handles domains differently depending on whether you're using Applications or Docker Compose:
+Aether Identity handles domains differently depending on whether you're using Applications or Docker Compose:
 
 ### Applications
 
-For **Applications**, Aether Mailer creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
+For **Applications**, Aether Identity creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
 
-- **Traefik File System**: Accessible through the Aether Mailer UI
+- **Traefik File System**: Accessible through the Aether Identity UI
 - **Advanced Settings**: Scroll to the bottom of the Advanced tab to view the Traefik configuration
 
 Each domain configuration follows this structure:
@@ -39,33 +39,33 @@ Each domain configuration follows this structure:
 ```yaml
 http:
   routers:
-    aether-mailer-app-name-router-1:
+    aether-identity-app-name-router-1:
       rule: Host(`your-domain.com`)
-      service: aether-mailer-app-name-service-1
+      service: aether-identity-app-name-service-1
       middlewares:
         - redirect-to-https
       entryPoints:
         - web
-    aether-mailer-app-name-router-websecure-1:
+    aether-identity-app-name-router-websecure-1:
       rule: Host(`your-domain.com`)
-      service: aether-mailer-app-name-service-1
+      service: aether-identity-app-name-service-1
       middlewares: []
       entryPoints:
         - websecure
       tls:
         certResolver: letsencrypt
   services:
-    aether-mailer-app-name-service-1:
+    aether-identity-app-name-service-1:
       loadBalancer:
         servers:
-          - url: http://aether-mailer-app-name:3000
+          - url: http://aether-identity-app-name:3000
         passHostHeader: true
 ```
 
 **Key Points for Applications:**
 
 - **No Redeployment Required**: Changes to domains take effect immediately without needing to redeploy your application
-- **Hot Reload**: Aether Mailer uses Traefik's [File Provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/others/file/) which supports hot reloading, so configuration changes are applied automatically
+- **Hot Reload**: Aether Identity uses Traefik's [File Provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/others/file/) which supports hot reloading, so configuration changes are applied automatically
 - **Troubleshooting**: If you make changes and your domain doesn't work, check the Traefik logs for any errors. The logs should provide helpful information about what might be wrong
 
 ### Docker Compose
@@ -86,7 +86,7 @@ For **Docker Compose**, domains are managed using [Traefik Docker Labels](https:
 
 We recommend this if you want to have a HTTPS domain, you need to buy a domain from one of the providers above.
 
-- [AetherMailer](https://github.com/skygenesisenterprise/aether-mailer)
+- [AetherIdentity](https://github.com/skygenesisenterprise/aether-identity)
 - [Porkbun](https://porkbun.com/)
 - [Namecheap](https://www.namecheap.com/domains/)
 - [Name.com](https://www.name.com/)
@@ -97,7 +97,7 @@ We recommend this if you want to have a HTTPS domain, you need to buy a domain f
 
 Associate custom domains with your application to make it accessible over the internet.
 
-- **Host**: The domain name that you want to link to your application (e.g., `api.aether-mailer.com`).
+- **Host**: The domain name that you want to link to your application (e.g., `api.aether-identity.com`).
 - **Path**: The specific path within the domain where the application should be accessible.
 - **Internal Path**: The internal path where your application expects to receive requests.
 - **Strip Path**: Removes the **Path** from the request before forwarding to the application.
@@ -113,7 +113,7 @@ Proper domain configuration is crucial for the accessibility and security of you
 
 ### Understanding Internal Path and Strip Path
 
-Aether Mailer uses Traefik middlewares to modify request paths before they reach your application. These powerful tools allow you to create flexible routing configurations that match your application's expected URL structure.
+Aether Identity uses Traefik middlewares to modify request paths before they reach your application. These powerful tools allow you to create flexible routing configurations that match your application's expected URL structure.
 
 <Callout type="warn">
 **Warning: Potential Redirect Issues**
@@ -126,10 +126,10 @@ When using Internal Path and Strip Path middlewares, ensure your application is 
 The Internal Path middleware adds a prefix to the request path before forwarding it to your container. This is useful when your application expects all requests to start with a specific base path.
 
 **Example:**
-- Domain: `api.aether-mailer.com`
+- Domain: `api.aether-identity.com`
 - Path: `/v1`
 - Internal Path: `/backend/api`
-- Request: `api.aether-mailer.com/v1/users`
+- Request: `api.aether-identity.com/v1/users`
 - Forwarded to container as: `/backend/api/users`
 
 In this example, the middleware adds `/backend/api` to the beginning of the request path, which is helpful when your application is structured to expect requests at a specific internal directory.
@@ -139,10 +139,10 @@ In this example, the middleware adds `/backend/api` to the beginning of the requ
 The Strip Path middleware removes a specified path prefix from the request before forwarding it to your container. This is perfect when you want to organize your public URLs with prefixes but your application expects clean, unprefixed paths.
 
 **Example:**
-- Domain: `app.aether-mailer.com`
+- Domain: `app.aether-identity.com`
 - Path: `/dashboard`
 - Strip Path: Enabled
-- Request: `app.aether-mailer.com/dashboard/settings`
+- Request: `app.aether-identity.com/dashboard/settings`
 - Forwarded to container as: `/settings`
 
 Here, the middleware removes the `/dashboard` prefix, so your application receives the request as if it was made directly to `/settings`.
@@ -152,11 +152,11 @@ Here, the middleware removes the `/dashboard` prefix, so your application receiv
 You can combine both middlewares to create sophisticated routing scenarios. When both are enabled, Strip Path is applied first, then Internal Path is added.
 
 **Example:**
-- Domain: `service.aether-mailer.com`
+- Domain: `service.aether-identity.com`
 - Path: `/public`
 - Strip Path: Enabled
 - Internal Path: `/app/v2`
-- Request: `service.aether-mailer.com/public/api/users`
+- Request: `service.aether-identity.com/public/api/users`
 - Processing:
   1. Strip Path removes `/public`: `/api/users`
   2. Internal Path adds `/app/v2`: `/app/v2/api/users`
@@ -195,8 +195,8 @@ For example, if your domain is `example.com`, you can add a CNAME record to your
 - NAME: www
 - VALUE: example.com
 
-Create the domain in aether-mailer, using the host `www.example.com`
+Create the domain in aether-identity, using the host `www.example.com`
 
-Now in aether-mailer, you can go to application -> advanced -> redirects (Select the preset www to non-www) and click on save.
+Now in aether-identity, you can go to application -> advanced -> redirects (Select the preset www to non-www) and click on save.
 
 now everytime you access `www.example.com` it will redirect to `example.com`

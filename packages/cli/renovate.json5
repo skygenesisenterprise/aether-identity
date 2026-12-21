@@ -31,16 +31,16 @@
 		{
 			description: "Update packages published from workers-sdk together",
 			matchPackageNames: [
-				"@aether-mailer/autoconfig",
-				"@aether-mailer/build-output-utils",
-				"@aether-mailer/cli-shared-helpers",
-				"@aether-mailer/codemods",
-				"@aether-mailer/config",
-				"@aether-mailer/containers-shared",
-				"@aether-mailer/deploy-helpers",
-				"@aether-mailer/runtime-types",
-				"@aether-mailer/workers-auth",
-				"@aether-mailer/workers-utils",
+				"@aether-identity/autoconfig",
+				"@aether-identity/build-output-utils",
+				"@aether-identity/cli-shared-helpers",
+				"@aether-identity/codemods",
+				"@aether-identity/config",
+				"@aether-identity/containers-shared",
+				"@aether-identity/deploy-helpers",
+				"@aether-identity/runtime-types",
+				"@aether-identity/workers-auth",
+				"@aether-identity/workers-utils",
 				"miniflare",
 			],
 			enabled: true,
@@ -58,8 +58,8 @@
 		{
 			description: "Update workers-sdk dependencies used only by tests and fixtures together",
 			matchPackageNames: [
-				"@aether-mailer/vite-plugin",
-				"@aether-mailer/workers-types",
+				"@aether-identity/vite-plugin",
+				"@aether-identity/workers-types",
 				"wrangler",
 			],
 			groupName: "workers-sdk derived test and fixture dependencies",
@@ -74,7 +74,7 @@
 		},
 		{
 			description: "Follow the Vite plugin's beta release",
-			matchPackageNames: ["@aether-mailer/vite-plugin"],
+			matchPackageNames: ["@aether-identity/vite-plugin"],
 			followTag: "beta",
 		},
 		{
@@ -86,7 +86,7 @@
 		{
 			description: "Update the Forge build, then regenerate the commands from the pinned OpenAPI release (scripts/update-openapi.ts moves that pin)",
 			matchManagers: ["custom.regex"],
-			matchDepNames: ["@aether-mailer/forge"],
+			matchDepNames: ["@aether-identity/forge"],
 			groupName: "Forge",
 			groupSlug: "forge",
 			minimumReleaseAge: "0 minutes",
@@ -114,16 +114,16 @@
 	customManagers: [
 		{
 			customType: "regex",
-			description: "Track the newest @aether-mailer/forge build published from Forge's main branch",
+			description: "Track the newest @aether-identity/forge build published from Forge's main branch",
 			managerFilePatterns: ["/^packages/cli/package\\.json$/"],
 			matchStrings: [
-				'"@aether-mailer/forge": "https://pkg\\.pr\\.new/aether-mailer/forge/@aether-mailer/forge@(?<currentDigest>[0-9a-f]{40})"',
+				'"@aether-identity/forge": "https://pkg\\.pr\\.new/aether-identity/forge/@aether-identity/forge@(?<currentDigest>[0-9a-f]{40})"',
 			],
-			depNameTemplate: "@aether-mailer/forge",
+			depNameTemplate: "@aether-identity/forge",
 			currentValueTemplate: "main",
 			datasourceTemplate: "custom.forge-main",
 			versioningTemplate: "exact",
-			autoReplaceStringTemplate: '"@aether-mailer/forge": "https://github.com/skygenesisenterprise/aether-mailer{{{newDigest}}}"',
+			autoReplaceStringTemplate: '"@aether-identity/forge": "https://github.com/skygenesisenterprise/aether-identity{{{newDigest}}}"',
 		},
 	],
 	// Reports one release whose digest is the commit to pin, as pkg.pr.new builds
@@ -132,9 +132,9 @@
 		"forge-main": {
 			// Forge's main pushes only publish when the package's inputs change, so
 			// follow successful publish runs rather than the head of main.
-			defaultRegistryUrlTemplate: "https://github.com/skygenesisenterprise/aether-mailer",
+			defaultRegistryUrlTemplate: "https://github.com/skygenesisenterprise/aether-identity",
 			transformTemplates: [
-				'$count(workflow_runs) > 0 ? {"releases": [{"version": "main", "digest": workflow_runs[0].head_sha, "releaseTimestamp": workflow_runs[0].updated_at, "sourceUrl": "https://github.com/skygenesisenterprise/aether-mailer"}], "sourceUrl": "https://github.com/skygenesisenterprise/aether-mailer"} : {"releases": []}',
+				'$count(workflow_runs) > 0 ? {"releases": [{"version": "main", "digest": workflow_runs[0].head_sha, "releaseTimestamp": workflow_runs[0].updated_at, "sourceUrl": "https://github.com/skygenesisenterprise/aether-identity"}], "sourceUrl": "https://github.com/skygenesisenterprise/aether-identity"} : {"releases": []}',
 			],
 		},
 	},

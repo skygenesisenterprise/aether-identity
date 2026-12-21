@@ -1,27 +1,27 @@
 ---
 title: "Domains"
-description: "Attach domains to applications and Compose stacks, and generate or validate them. Generated from the `aether-mailer` command surface."
+description: "Attach domains to applications and Compose stacks, and generate or validate them. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Attach domains to applications and Compose stacks, and generate or validate them.
 
-`aether-mailer domain` exposes **11 commands**. They map one-to-one onto the `domain.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity domain` exposes **11 commands**. They map one-to-one onto the `domain.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer domain --help` to list these commands in your terminal, or
-	`aether-mailer domain <command> --help` for a single command.
+	Run `aether-identity domain --help` to list these commands in your terminal, or
+	`aether-identity domain <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer domain by-application-id`
+### `aether-identity domain by-application-id`
 
 Calls `GET /api/trpc/domain.byApplicationId`.
 
 ```bash
-aether-mailer domain by-application-id --applicationId <value> [options]
+aether-identity domain by-application-id --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer domain by-application-id --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain by-compose-id`
+### `aether-identity domain by-compose-id`
 
 Calls `GET /api/trpc/domain.byComposeId`.
 
 ```bash
-aether-mailer domain by-compose-id --composeId <value> [options]
+aether-identity domain by-compose-id --composeId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer domain by-compose-id --composeId <value> [options]
 | `--composeId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain can-generate-traefik-me-domains`
+### `aether-identity domain can-generate-traefik-me-domains`
 
 Calls `GET /api/trpc/domain.canGenerateTraefikMeDomains`.
 
 ```bash
-aether-mailer domain can-generate-traefik-me-domains --serverId <value> [options]
+aether-identity domain can-generate-traefik-me-domains --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer domain can-generate-traefik-me-domains --serverId <value> [options
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain create`
+### `aether-identity domain create`
 
 Calls `POST /api/trpc/domain.create`.
 
 ```bash
-aether-mailer domain create --host <value> [options]
+aether-identity domain create --host <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -86,12 +86,12 @@ aether-mailer domain create --host <value> [options]
 | `--no-forwardAuthEnabled` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain delete`
+### `aether-identity domain delete`
 
 Calls `POST /api/trpc/domain.delete`.
 
 ```bash
-aether-mailer domain delete --domainId <value> [options]
+aether-identity domain delete --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -99,12 +99,12 @@ aether-mailer domain delete --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain generate-domain`
+### `aether-identity domain generate-domain`
 
 Calls `POST /api/trpc/domain.generateDomain`.
 
 ```bash
-aether-mailer domain generate-domain --appName <value> [options]
+aether-identity domain generate-domain --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -113,24 +113,24 @@ aether-mailer domain generate-domain --appName <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain internal-dns`
+### `aether-identity domain internal-dns`
 
 Calls `GET /api/trpc/domain.internalDns`.
 
 ```bash
-aether-mailer domain internal-dns [options]
+aether-identity domain internal-dns [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain one`
+### `aether-identity domain one`
 
 Calls `GET /api/trpc/domain.one`.
 
 ```bash
-aether-mailer domain one --domainId <value> [options]
+aether-identity domain one --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -138,12 +138,12 @@ aether-mailer domain one --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain toggle-enable`
+### `aether-identity domain toggle-enable`
 
 Calls `POST /api/trpc/domain.toggleEnable`.
 
 ```bash
-aether-mailer domain toggle-enable --domainId <value> [options]
+aether-identity domain toggle-enable --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -151,12 +151,12 @@ aether-mailer domain toggle-enable --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain update`
+### `aether-identity domain update`
 
 Calls `POST /api/trpc/domain.update`.
 
 ```bash
-aether-mailer domain update --host <value> --domainId <value> [options]
+aether-identity domain update --host <value> --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -182,12 +182,12 @@ aether-mailer domain update --host <value> --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer domain validate-domain`
+### `aether-identity domain validate-domain`
 
 Calls `POST /api/trpc/domain.validateDomain`.
 
 ```bash
-aether-mailer domain validate-domain --domain <value> [options]
+aether-identity domain validate-domain --domain <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

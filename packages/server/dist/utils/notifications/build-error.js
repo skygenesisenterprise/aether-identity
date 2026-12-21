@@ -43,10 +43,10 @@ export const sendBuildErrorNotifications = async ({ projectName, applicationName
                     date: date.toLocaleString(),
                 })).catch();
                 if (email) {
-                    await sendEmailNotification(email, "Build failed for aether-mailer", template);
+                    await sendEmailNotification(email, "Build failed for aether-identity", template);
                 }
                 if (resend) {
-                    await sendResendNotification(resend, "Build failed for aether-mailer", template);
+                    await sendResendNotification(resend, "Build failed for aether-identity", template);
                 }
             }
             if (discord) {
@@ -98,7 +98,7 @@ export const sendBuildErrorNotifications = async ({ projectName, applicationName
                     ],
                     timestamp: date.toISOString(),
                     footer: {
-                        text: "Aether Mailer Build Notification",
+                        text: "Aether Identity Build Notification",
                     },
                 });
             }
@@ -190,7 +190,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
                     channel: mattermost.channel,
-                    username: mattermost.username || "Aether Mailer Bot",
+                    username: mattermost.username || "Aether Identity Bot",
                 });
             }
             if (custom) {

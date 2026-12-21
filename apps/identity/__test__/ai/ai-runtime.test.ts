@@ -4,13 +4,13 @@ import {
 	getCapabilityWarnings,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@aether-mailer/server/utils/ai/contracts";
-import { toAiSettingView } from "@aether-mailer/server/services/ai";
+} from "@aether-identity/server/utils/ai/contracts";
+import { toAiSettingView } from "@aether-identity/server/services/ai";
 import {
 	AiRuntimeError,
 	normalizeAiError,
 	validateAiEndpointUrl,
-} from "@aether-mailer/server/utils/ai/runtime";
+} from "@aether-identity/server/utils/ai/runtime";
 
 describe("resolveAiProviderId", () => {
 	it("resolves known provider hostnames", () => {

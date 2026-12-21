@@ -15,7 +15,7 @@ import { withTraefikLock } from "../utils/traefik/lock.js";
 /** Days before expiration at which a certificate is considered expiring. */
 export const CERTIFICATE_EXPIRING_DAYS = 30;
 /**
- * Derives the lifecycle state Aether Mailer displays. Mirrors the states of issue #59:
+ * Derives the lifecycle state Aether Identity displays. Mirrors the states of issue #59:
  * a certificate without validity dates cannot be judged yet, so it stays
  * `pending` until its metadata has been extracted.
  */
@@ -43,7 +43,7 @@ export const toPublicCertificate = (certificate) => {
     };
 };
 /**
- * Extracts the metadata Aether Mailer persists alongside the PEM so the inventory can
+ * Extracts the metadata Aether Identity persists alongside the PEM so the inventory can
  * show issuer, SANs and expiration without re-parsing on every read.
  */
 const certificateMetadata = (certificateData) => {
@@ -97,7 +97,7 @@ export const findResolverUsage = async (resolver) => {
     });
     if (settings?.certificateType === "custom" &&
         settings.customCertResolver === resolver) {
-        inUse.push({ domainId: "control-plane", host: "aether-mailer dashboard" });
+        inUse.push({ domainId: "control-plane", host: "aether-identity dashboard" });
     }
     return inUse;
 };
@@ -150,7 +150,7 @@ export const findTlsPlanCertificateUsage = async (certificate) => {
     const authRows = await db.query.forwardAuthSettings.findMany({ columns: { authDomain: true, tlsPlan: true } });
     return [
         ...domainRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.host })),
-        ...settingsRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.host ?? "aether-mailer dashboard" })),
+        ...settingsRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.host ?? "aether-identity dashboard" })),
         ...authRows.filter((row) => matches(row.tlsPlan)).map((row) => ({ host: row.authDomain })),
     ];
 };

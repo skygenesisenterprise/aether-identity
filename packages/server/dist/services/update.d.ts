@@ -1,5 +1,5 @@
 /**
- * Aether Mailer update detection and availability.
+ * Aether Identity update detection and availability.
  *
  * A GitHub release is *not* automatically an installable update: a release can
  * exist while the artifacts the installer needs are still being published. This
@@ -12,17 +12,17 @@
  * The backend is the single source of truth: the frontend never talks to GitHub
  * directly, it reads the status computed here.
  */
-/** Repository publishing the Aether Mailer releases. */
-export declare const AETHER_MAILER_GITHUB_REPOSITORY = "skygenesisenterprise/aether-mailer";
+/** Repository publishing the Aether Identity releases. */
+export declare const AETHER_IDENTITY_GITHUB_REPOSITORY = "skygenesisenterprise/aether-identity";
 /**
  * Self-hosted image published by .github/workflows/docker-publish.yml. Releases
  * are consumed from the GitHub Releases API, images from the GitHub Container
  * Registry, so no Docker Hub credential is involved anymore.
  */
-export declare const AETHER_MAILER_IMAGE = "ghcr.io/skygenesisenterprise/aether-mailer";
+export declare const AETHER_IDENTITY_IMAGE = "ghcr.io/skygenesisenterprise/aether-identity";
 /**
  * Assets an installation needs to be able to run. `docker-publish.yml` copies
- * `install.sh` to `install-aether-mailer.sh` and publishes both; `install.sh` is the
+ * `install.sh` to `install-aether-identity.sh` and publishes both; `install.sh` is the
  * canonical one the documentation points to, so it is what we require.
  */
 export declare const REQUIRED_RELEASE_ASSETS: readonly ["install.sh"];
@@ -61,10 +61,10 @@ export interface IUpdateStatusData extends IUpdateData {
 }
 /**
  * Returns the tag the running image was deployed with. The Swarm installer sets
- * `RELEASE_TAG`; the Compose stack sets `AETHER_MAILER_VERSION`. `latest` is the
+ * `RELEASE_TAG`; the Compose stack sets `AETHER_IDENTITY_VERSION`. `latest` is the
  * fallback for local builds.
  */
-export declare const getAetherMailerImageTag: () => string;
+export declare const getAetherIdentityImageTag: () => string;
 /**
  * Normalize any version-ish string into a clean semver version (`1.0.1`).
  * GitHub tags (`v1.0.1-app`), installer names (`release-v1.0.1`) and bare
@@ -121,9 +121,9 @@ export declare const getUpdateData: (currentVersion: string, channel?: string) =
 export declare const isUpdateInstallable: (status: IUpdateStatusData) => boolean;
 /**
  * Applies a release to the Swarm services created by install.sh. Both roles must
- * move together: `aether-mailer-api` owns migrations, credentials and workers while
- * `aether-mailer` is the client, so updating only one of them leaves a mixed stack.
+ * move together: `aether-identity-api` owns migrations, credentials and workers while
+ * `aether-identity` is the client, so updating only one of them leaves a mixed stack.
  * The image is pulled first: a registry failure must leave the running version
  * untouched.
  */
-export declare const updateAetherMailerServices: (rawTag: string) => Promise<void>;
+export declare const updateAetherIdentityServices: (rawTag: string) => Promise<void>;

@@ -1,18 +1,18 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@aether-identity/server/db";
 import {
 	type apiCreateDnsProvider,
 	type DnsProviderConfig,
 	dnsProvider,
 	dnsProviderTypes,
-} from "@aether-mailer/server/db/schema";
-import type { DnsRecordInput } from "@aether-mailer/server/utils/dns";
+} from "@aether-identity/server/db/schema";
+import type { DnsRecordInput } from "@aether-identity/server/utils/dns";
 import {
 	getDnsCapabilities,
 	getDnsClient,
 	getDnsProviderCategory,
 	parseZoneFile,
 	serializeZoneFile,
-} from "@aether-mailer/server/utils/dns";
+} from "@aether-identity/server/utils/dns";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
@@ -44,7 +44,7 @@ const SENSITIVE_FIELDS: Record<DnsProviderConfig["providerType"], string[]> = {
 	coredns: ["password"],
 	unbound: [],
 	custom: ["apiToken"],
-	"aether-mailer-internal": [],
+	"aether-identity-internal": [],
 };
 
 export const maskDnsProviderConfig = (
@@ -215,7 +215,7 @@ const withAdapterScope = (
 	config: DnsProviderConfig,
 	provider?: Pick<DnsProvider, "dnsProviderId" | "organizationId">,
 ) =>
-	config.providerType === "aether-mailer-internal"
+	config.providerType === "aether-identity-internal"
 		? {
 				...config,
 				dnsProviderId: provider?.dnsProviderId ?? "",

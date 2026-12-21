@@ -93,7 +93,7 @@ const registry = [
 		kind: "root",
 		dryRun: "preview",
 		command: "build",
-		describe: "Build a project for AetherMailer",
+		describe: "Build a project for AetherIdentity",
 		dir: "build",
 	},
 	{
@@ -108,28 +108,28 @@ const registry = [
 		dryRun: "native",
 		command: "deploy [directory]",
 		describe:
-			"Deploy a Worker, static site, or full-stack application to AetherMailer",
+			"Deploy a Worker, static site, or full-stack application to AetherIdentity",
 		dir: "deploy",
 	},
 	{
 		kind: "root",
 		dryRun: "preview",
 		command: "dev [implArgs..]",
-		describe: "Run the project's AetherMailer dev server",
+		describe: "Run the project's AetherIdentity dev server",
 		dir: "dev",
 	},
 	{
 		kind: "root",
 		dryRun: "preview",
 		command: "docs",
-		describe: "Search live AetherMailer documentation",
+		describe: "Search live AetherIdentity documentation",
 		dir: "docs",
 	},
 	{
 		kind: "root",
 		dryRun: "preview",
 		command: "init [directory]",
-		describe: "Create a new AetherMailer project or set up an existing one",
+		describe: "Create a new AetherIdentity project or set up an existing one",
 		dir: "init",
 	},
 	{

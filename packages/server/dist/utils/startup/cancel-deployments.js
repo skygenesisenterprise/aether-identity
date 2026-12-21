@@ -15,7 +15,7 @@ export const initCancelDeployments = async () => {
             .where(eq(deployments.status, "running"));
         const deploymentIdsToCancel = runningDeployments
             .filter((deployment) => !deployment.scheduleId ||
-            deployment.scheduleType === "aether-mailer-server")
+            deployment.scheduleType === "aether-identity-server")
             .map((deployment) => deployment.deploymentId);
         if (deploymentIdsToCancel.length === 0) {
             console.log("Cancelled 0 deployments");

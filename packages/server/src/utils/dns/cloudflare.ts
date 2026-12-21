@@ -1,7 +1,7 @@
 import {
 	type cloudflareDnsConfigSchema,
 	proxiableDnsRecordTypes,
-} from "@aether-mailer/server/db/schema";
+} from "@aether-identity/server/db/schema";
 import type { z } from "zod";
 import { type DnsClient, dnsFetch } from "./types";
 

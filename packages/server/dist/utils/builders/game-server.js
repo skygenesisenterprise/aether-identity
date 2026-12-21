@@ -43,7 +43,7 @@ export const getGameServerDeployCommand = ({ gameServer, template, ports, }) => 
         "--restart",
         "unless-stopped",
         "--label",
-        `aether-mailer.game-server=${gameServer.gameServerId}`,
+        `aether-identity.game-server=${gameServer.gameServerId}`,
         "--env-file",
         envPath,
         "--volume",

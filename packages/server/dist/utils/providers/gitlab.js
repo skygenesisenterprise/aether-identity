@@ -12,7 +12,7 @@ export const refreshGitlabToken = async (gitlabProviderId) => {
         currentTime + safetyMargin < gitlabProvider.expiresAt) {
         return;
     }
-    // Use internal URL for token refresh when GitLab is on same instance as Aether Mailer
+    // Use internal URL for token refresh when GitLab is on same instance as Aether Identity
     const baseUrl = gitlabProvider.gitlabInternalUrl || gitlabProvider.gitlabUrl;
     const response = await fetch(`${baseUrl}/oauth/token`, {
         method: "POST",
@@ -212,7 +212,7 @@ export const validateGitlabProvider = async (gitlabProvider) => {
  * Shared request helper for the GitLab adapter.
  *
  * The internal URL is preferred when present: for a self-hosted GitLab running
- * next to Aether Mailer it avoids a round trip through the public hostname, and it is
+ * next to Aether Identity it avoids a round trip through the public hostname, and it is
  * what token refresh already uses.
  */
 const gitlabApiBase = (gitlabProvider) => (gitlabProvider.gitlabInternalUrl || gitlabProvider.gitlabUrl).replace(/\/+$/, "");

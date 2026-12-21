@@ -60,7 +60,7 @@ export const mariadb = pgTable("mariadb", {
         onDelete: "cascade",
     }),
     networkIds: text("networkIds").array().default([]),
-    detachAetherMailerNetwork: boolean("detachAetherMailerNetwork")
+    detachAetherIdentityNetwork: boolean("detachAetherIdentityNetwork")
         .notNull()
         .default(false),
 });
@@ -122,7 +122,7 @@ const createSchema = createInsertSchema(mariadb, {
     endpointSpecSwarm: EndpointSpecSwarmSchema.nullable(),
     ulimitsSwarm: UlimitsSwarmSchema.nullable(),
     networkIds: z.array(z.string()).optional(),
-    detachAetherMailerNetwork: z.boolean().optional(),
+    detachAetherIdentityNetwork: z.boolean().optional(),
 });
 export const apiCreateMariaDB = createSchema.pick({
     name: true,

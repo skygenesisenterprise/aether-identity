@@ -20,7 +20,7 @@ import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { parse } from "yaml";
 import { encodeBase64 } from "../utils/docker/utils.js";
-import { getAetherMailerUrl } from "./admin.js";
+import { getAetherIdentityUrl } from "./admin.js";
 import { createDeploymentCompose, updateDeployment, updateDeploymentStatus, } from "./deployment.js";
 import { generateApplyPatchesCommand } from "./patch.js";
 import { validUniqueServerAppName } from "./project.js";
@@ -188,7 +188,7 @@ export const updateCompose = async (composeId, composeData) => {
 };
 export const deployCompose = async ({ composeId, titleLog = "Manual deployment", descriptionLog = "", freshVolumes = false, }) => {
     const compose = await findComposeById(composeId);
-    const buildLink = `${await getAetherMailerUrl()}/dashboard/project/${compose.environment.projectId}/environment/${compose.environmentId}/services/compose/${compose.composeId}?tab=deployments`;
+    const buildLink = `${await getAetherIdentityUrl()}/dashboard/project/${compose.environment.projectId}/environment/${compose.environmentId}/services/compose/${compose.composeId}?tab=deployments`;
     const deployment = await createDeploymentCompose({
         composeId: composeId,
         title: titleLog,
@@ -405,7 +405,7 @@ export const removeCompose = async (compose, deleteVolumes) => {
         const projectPath = join(COMPOSE_PATH, compose.appName);
         if (compose.composeType === "stack") {
             const command = `
-			docker network disconnect ${compose.appName} aether-mailer-traefik;
+			docker network disconnect ${compose.appName} aether-identity-traefik;
 			docker stack rm ${compose.appName};
 			rm -rf ${projectPath}`;
             if (compose.serverId) {
@@ -417,7 +417,7 @@ export const removeCompose = async (compose, deleteVolumes) => {
         }
         else {
             const command = `
-			docker network disconnect ${compose.appName} aether-mailer-traefik;
+			docker network disconnect ${compose.appName} aether-identity-traefik;
 			env -i PATH="$PATH" docker compose -p ${compose.appName} down ${deleteVolumes ? "--volumes" : ""};
 			rm -rf ${projectPath}`;
             if (compose.serverId) {

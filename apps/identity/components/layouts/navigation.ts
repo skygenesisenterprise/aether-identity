@@ -56,8 +56,8 @@ type PermissionsOutput =
 /**
  * Deployment environments a navigation node can target.
  *
- * - `self`    self-hosted AetherMailer
- * - `cloud`   managed AetherMailer Cloud
+ * - `self`    self-hosted AetherIdentity
+ * - `cloud`   managed Aether Identity
  * - `console` platform operator console
  */
 export type NavigationEnvironment = "self" | "cloud" | "console";
@@ -732,12 +732,12 @@ type ExternalNavigationDestination = {
 const EXTERNAL_DESTINATIONS = {
 	documentation: {
 		label: "Documentation",
-		href: "https://docs.aether-mailer.com/docs/core",
+		href: "https://docs.aether-identity.com/docs/core",
 		icon: BookIcon,
 	},
 	support: {
 		label: "Support",
-		href: "https://aether-mailer.com/community",
+		href: "https://aether-identity.com/community",
 		icon: CircleHelp,
 	},
 } satisfies Record<string, ExternalNavigationDestination>;

@@ -1,4 +1,4 @@
-import type { Redirect } from "@aether-mailer/server/services/redirect";
+import type { Redirect } from "@aether-identity/server/services/redirect";
 import type { ApplicationNested } from "../builders";
 import {
 	loadOrCreateConfig,

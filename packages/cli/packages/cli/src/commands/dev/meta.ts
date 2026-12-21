@@ -6,7 +6,7 @@ export default [
 		name: "dev",
 		fullPath: ["dev"],
 		category: "action",
-		description: "Run the project's AetherMailer dev server",
+		description: "Run the project's AetherIdentity dev server",
 		usage: "cf dev [implArgs..]",
 		arguments: [
 			{

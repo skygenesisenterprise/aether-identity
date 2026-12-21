@@ -115,7 +115,7 @@ export const HandleBlog = () => {
 				<DialogHeader>
 					<DialogTitle>New Blog Post</DialogTitle>
 					<DialogDescription>
-						Write an article and publish it to the Aether Mailer website.
+						Write an article and publish it to the Aether Identity website.
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -135,7 +135,7 @@ export const HandleBlog = () => {
 									<FormLabel>Title</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g., Introducing Aether Mailer Cloud"
+											placeholder="e.g., Introducing Aether Identity"
 											{...field}
 										/>
 									</FormControl>

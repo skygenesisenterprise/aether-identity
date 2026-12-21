@@ -270,7 +270,7 @@ export const createOciRegistryAdapter = (input) => {
                 message: result.message,
                 remediation: status === "misconfigured"
                     ? "Verify the username and password (or secret reference) and that the account may read this registry."
-                    : "Verify the endpoint, that the Aether Mailer server can reach it, and its TLS certificate.",
+                    : "Verify the endpoint, that the Aether Identity server can reach it, and its TLS certificate.",
             };
         }
         // A reachable endpoint is only "connected" once the catalogue is readable;

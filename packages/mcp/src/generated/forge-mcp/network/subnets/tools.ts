@@ -30,7 +30,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "AetherMailer account ID",
+              "description": "AetherIdentity account ID",
               "type": "string"
             }
           },
@@ -94,7 +94,7 @@ export const tools: readonly Tool[] = [
             "subnet_types": {
               "description": "If set, the types of subnets to include, separated by comma.",
               "enum": [
-                "aether-mailer_source",
+                "aether-identity_source",
                 "initial_resolved_ip",
                 "warp"
               ],
@@ -147,8 +147,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "AetherMailer One Networks Write",
-          "AetherMailer One Networks Read"
+          "AetherIdentity One Networks Write",
+          "AetherIdentity One Networks Read"
         ]
       },
       responses: {

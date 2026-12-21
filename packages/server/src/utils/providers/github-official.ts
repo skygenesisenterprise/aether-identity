@@ -1,7 +1,7 @@
 import { TRPCError } from "@trpc/server";
 
 /**
- * Official public Aether Mailer GitHub App (#165).
+ * Official public Aether Identity GitHub App (#165).
  *
  * The app is registered once, under `skygenesisenterprise`. Its slug, app id and
  * client id are public identifiers: they appear in the installation URL and in
@@ -10,10 +10,10 @@ import { TRPCError } from "@trpc/server";
  *
  * Each instance authenticates directly against github.com with the device
  * flow, using the public client id only. No shared secret, no callback URL and
- * no centralized Aether Mailer service take part in the flow.
+ * no centralized Aether Identity service take part in the flow.
  */
 export const OFFICIAL_GITHUB_APP = {
-	slug: "aether-mailer",
+	slug: "aether-identity",
 	appId: 6197887,
 	clientId: "Iv23liJtpQnzN0XXm3uy",
 	owner: "skygenesisenterprise",
@@ -33,12 +33,12 @@ type Env = Record<string, string | undefined>;
  * arbitrary path on github.com.
  */
 export const getOfficialGithubAppSlug = (env: Env = process.env): string => {
-	const slug = env.AETHER_MAILER_GITHUB_APP_SLUG?.trim() || OFFICIAL_GITHUB_APP.slug;
+	const slug = env.AETHER_IDENTITY_GITHUB_APP_SLUG?.trim() || OFFICIAL_GITHUB_APP.slug;
 
 	if (!SLUG_PATTERN.test(slug)) {
 		throw new TRPCError({
 			code: "INTERNAL_SERVER_ERROR",
-			message: "AETHER_MAILER_GITHUB_APP_SLUG must be a GitHub App slug",
+			message: "AETHER_IDENTITY_GITHUB_APP_SLUG must be a GitHub App slug",
 		});
 	}
 
@@ -95,7 +95,7 @@ export const resolveGithubAppMode = (options: {
  *
  * `accountId` is the numeric id of a GitHub user or organization. When it is
  * known, the install page opens on that account instead of asking which one to
- * use, so a user who already typed the organization in Aether Mailer does not pick it
+ * use, so a user who already typed the organization in Aether Identity does not pick it
  * twice. GitHub reads `suggested_target_id` on the `/permissions` variant of the
  * page; that page still lets the user choose the repositories.
  */

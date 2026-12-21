@@ -14,7 +14,7 @@ export interface PublicWhitelabelingConfig {
  * Public whitelabeling config for unauthenticated contexts (login page, SSR
  * document shell). No active organization/session is available here.
  *
- * Whitelabeling is a self-hosted-only feature; Aether Mailer Cloud has a fixed brand
+ * Whitelabeling is a self-hosted-only feature; Aether Identity has a fixed brand
  * and therefore returns null.
  */
 export declare const getPublicWhitelabelingConfig: () => Promise<PublicWhitelabelingConfig | null>;

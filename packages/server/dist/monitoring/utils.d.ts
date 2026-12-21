@@ -13,7 +13,7 @@ export declare const recordAdvancedStats: (stats: Container, appName: string, op
 }) => Promise<void>;
 /**
  * Get host system statistics using node-os-utils
- * This is used when monitoring "aether-mailer" to show host stats instead of container stats
+ * This is used when monitoring "aether-identity" to show host stats instead of container stats
  */
 export declare const getHostSystemStats: () => Promise<Container>;
 export declare const getAdvancedStats: (appName: string) => Promise<{

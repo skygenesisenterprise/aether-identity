@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getGlobalConfigPath } from "@aether-mailer/workers-utils";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { getGlobalConfigPath } from "@aether-identity/workers-utils";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { readState, updateState } from "../../../lib/state.js";
 import {

@@ -68,8 +68,8 @@ export declare const findNotificationById: (notificationId: string) => Promise<{
     name: string;
     notificationId: string;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";
-    aether-mailerBackup: boolean;
-    aether-mailerRestart: boolean;
+    aether-identityBackup: boolean;
+    aether-identityRestart: boolean;
     ntfy: {
         accessToken: string | null;
         ntfyId: string;
@@ -131,8 +131,8 @@ export declare const removeNotificationById: (notificationId: string) => Promise
     name: string;
     notificationId: string;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";
-    aether-mailerBackup: boolean;
-    aether-mailerRestart: boolean;
+    aether-identityBackup: boolean;
+    aether-identityRestart: boolean;
     ntfyId: string | null;
     organizationId: string;
     pushoverId: string | null;
@@ -154,8 +154,8 @@ export declare const updateNotificationById: (notificationId: string, notificati
     appBuildError: boolean;
     databaseBackup: boolean;
     volumeBackup: boolean;
-    aether-mailerRestart: boolean;
-    aether-mailerBackup: boolean;
+    aether-identityRestart: boolean;
+    aether-identityBackup: boolean;
     dockerCleanup: boolean;
     serverThreshold: boolean;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";

@@ -3,14 +3,14 @@ import {
 	getGatewayErrorPageConfig,
 	renderGatewayErrorPage,
 	safeHttpUrl,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import { describe, expect, test } from "vitest";
 
 const config = getGatewayErrorPageConfig({
-	AETHER_MAILER_GATEWAY_BRAND_NAME: "Acme Cloud",
-	AETHER_MAILER_GATEWAY_DOCS_URL: "https://docs.example.com/",
-	AETHER_MAILER_GATEWAY_STATUS_URL: "https://status.example.com",
-	AETHER_MAILER_GATEWAY_SUPPORT_URL: "https://support.example.com",
+	AETHER_IDENTITY_GATEWAY_BRAND_NAME: "Acme Cloud",
+	AETHER_IDENTITY_GATEWAY_DOCS_URL: "https://docs.example.com/",
+	AETHER_IDENTITY_GATEWAY_STATUS_URL: "https://status.example.com",
+	AETHER_IDENTITY_GATEWAY_SUPPORT_URL: "https://support.example.com",
 	IS_CLOUD: "true",
 });
 
@@ -44,7 +44,7 @@ describe("getGatewayErrorPageConfig", () => {
 
 	test("falls back to safe defaults", () => {
 		const fallback = getGatewayErrorPageConfig({});
-		expect(fallback.brandName).toBe("AetherMailer");
+		expect(fallback.brandName).toBe("AetherIdentity");
 		expect(fallback.docsUrl).toBeNull();
 		expect(fallback.statusUrl).toBeNull();
 		expect(fallback.supportUrl).toBeNull();
@@ -54,8 +54,8 @@ describe("getGatewayErrorPageConfig", () => {
 
 	test("rejects invalid links and locales", () => {
 		const invalid = getGatewayErrorPageConfig({
-			AETHER_MAILER_GATEWAY_DOCS_URL: "javascript:alert(1)",
-			AETHER_MAILER_GATEWAY_LOCALE: "<script>",
+			AETHER_IDENTITY_GATEWAY_DOCS_URL: "javascript:alert(1)",
+			AETHER_IDENTITY_GATEWAY_LOCALE: "<script>",
 		});
 		expect(invalid.docsUrl).toBeNull();
 		expect(invalid.locale).toBe("en");
@@ -63,7 +63,7 @@ describe("getGatewayErrorPageConfig", () => {
 
 	test("caps the brand name length", () => {
 		const longBrand = getGatewayErrorPageConfig({
-			AETHER_MAILER_GATEWAY_BRAND_NAME: "a".repeat(200),
+			AETHER_IDENTITY_GATEWAY_BRAND_NAME: "a".repeat(200),
 		});
 		expect(longBrand.brandName).toHaveLength(64);
 	});

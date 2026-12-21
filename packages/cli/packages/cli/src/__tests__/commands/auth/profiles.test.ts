@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import {
 	createCfProfileStore,
 	writeAuthConfigFile,
-} from "@aether-mailer/workers-auth/cf";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+} from "@aether-identity/workers-auth/cf";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { mockOutputStreams } from "../../helpers/capture-output.js";
@@ -34,7 +34,7 @@ describe("cf auth profiles", () => {
 	beforeEach(() => {
 		server.use(
 			http.post(
-				"https://github.com/skygenesisenterprise/aether-mailer",
+				"https://github.com/skygenesisenterprise/aether-identity",
 				() => new HttpResponse("")
 			)
 		);
@@ -87,7 +87,7 @@ describe("cf auth profiles", () => {
 		createProfile("work", token);
 
 		await runCf(["zones", "list", "--profile", "work"], {
-			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
+			AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
 		});
 
 		expect(std.err).toBe("");
@@ -110,7 +110,7 @@ describe("cf auth profiles", () => {
 		);
 
 		await runCf(["zones", "list"], {
-			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
+			AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
 		});
 
 		expect(std.err).toBe("");
@@ -186,7 +186,7 @@ describe("cf auth profiles", () => {
 
 		await expect(
 			runCf(["auth", "activate", "work"], {
-				AETHER_MAILER_API_TOKEN: "env-token",
+				AETHER_IDENTITY_API_TOKEN: "env-token",
 			})
 		).rejects.toThrow(/Cannot manage auth profiles/);
 		expect(
@@ -218,7 +218,7 @@ describe("cf auth profiles", () => {
 			   cf auth create work
 
 			●  You are already logged in.
-			│  Config file: <cwd>/home/.config/aether-mailer/config/default.json
+			│  Config file: <cwd>/home/.config/aether-identity/config/default.json
 			│  Token expires: 1/1/2999, 12:00:00 AM
 			│  Run cf auth login --force to re-authenticate, or cf auth logout to log out."
 		`);

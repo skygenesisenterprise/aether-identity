@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes the navigation (meta.json) for the new Aether Mailer-native taxonomy.
+# Writes the navigation (meta.json) for the new Aether Identity-native taxonomy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cd content/docs
@@ -8,9 +8,9 @@ w() { mkdir -p "$(dirname "$1")"; cat > "$1"; }
 
 w meta.json <<'JSON'
 {
-	"title": "Aether Mailer Documentation",
+	"title": "Aether Identity Documentation",
 	"pages": [
-		"---Discover Aether Mailer---",
+		"---Discover Aether Identity---",
 		"discover",
 		"---Get started---",
 		"get-started",
@@ -22,7 +22,7 @@ w meta.json <<'JSON'
 		"operate",
 		"---Develop & integrate---",
 		"develop",
-		"---Aether Mailer Cloud---",
+		"---Aether Identity---",
 		"cloud",
 		"---Security---",
 		"security",
@@ -36,8 +36,8 @@ JSON
 
 w discover/meta.json <<'JSON'
 {
-	"title": "Discover Aether Mailer",
-	"description": "What Aether Mailer is, the problems it solves, and the model behind the platform.",
+	"title": "Discover Aether Identity",
+	"description": "What Aether Identity is, the problems it solves, and the model behind the platform.",
 	"icon": "Compass",
 	"pages": [
 		"index",
@@ -106,7 +106,7 @@ JSON
 w applications/sources/meta.json <<'JSON'
 {
 	"title": "Sources & providers",
-	"description": "Where Aether Mailer pulls code and images from.",
+	"description": "Where Aether Identity pulls code and images from.",
 	"pages": ["index", "github", "gitlab", "bitbucket", "gitea", "docker"]
 }
 JSON
@@ -138,7 +138,7 @@ w applications/domains/meta.json <<'JSON'
 {
 	"title": "Domains",
 	"description": "Route traffic to your services and terminate TLS.",
-	"pages": ["index", "generated", "aether-mailer", "others"]
+	"pages": ["index", "generated", "aether-identity", "others"]
 }
 JSON
 
@@ -177,7 +177,7 @@ JSON
 w infrastructure/dns-providers/meta.json <<'JSON'
 {
 	"title": "DNS providers",
-	"pages": ["index", "aether-mailer", "route53"]
+	"pages": ["index", "aether-identity", "route53"]
 }
 JSON
 
@@ -193,7 +193,7 @@ w infrastructure/object-storage/meta.json <<'JSON'
 {
 	"title": "Object storage (S3)",
 	"description": "S3-compatible destinations for database and volume backups.",
-	"pages": ["index", "aws-s3", "aether-mailer-r2", "backblaze-b2", "cloud-storage", "actions"]
+	"pages": ["index", "aws-s3", "aether-identity-r2", "backblaze-b2", "cloud-storage", "actions"]
 }
 JSON
 
@@ -270,14 +270,14 @@ JSON
 w operate/guides/meta.json <<'JSON'
 {
 	"title": "Guides",
-	"pages": ["production-hardening", "aether-mailer-tunnels", "tailscale"]
+	"pages": ["production-hardening", "aether-identity-tunnels", "tailscale"]
 }
 JSON
 
 w develop/meta.json <<'JSON'
 {
 	"title": "Develop & integrate",
-	"description": "CLI, API, SDK, MCP and editor integrations for automating Aether Mailer.",
+	"description": "CLI, API, SDK, MCP and editor integrations for automating Aether Identity.",
 	"icon": "Code",
 	"pages": [
 		"index",
@@ -295,7 +295,7 @@ JSON
 w develop/cli/meta.json <<'JSON'
 {
 	"title": "CLI",
-	"description": "Command-line interface for managing Aether Mailer from your terminal.",
+	"description": "Command-line interface for managing Aether Identity from your terminal.",
 	"icon": "SquareTerminal",
 	"pages": ["---Get started---", "index", "authentication", "---Commands---", "project", "application", "databases", "enviroment"]
 }
@@ -304,7 +304,7 @@ JSON
 w develop/examples/meta.json <<'JSON'
 {
 	"title": "Examples",
-	"description": "Application blueprints you can deploy on Aether Mailer.",
+	"description": "Application blueprints you can deploy on Aether Identity.",
 	"pages": [
 		"nextjs",
 		"vite-react",
@@ -329,7 +329,7 @@ JSON
 
 w cloud/meta.json <<'JSON'
 {
-	"title": "Aether Mailer Cloud",
+	"title": "Aether Identity",
 	"description": "The managed control plane: onboarding, plans and how it differs from Self-Hosted.",
 	"icon": "Cloud",
 	"pages": ["index", "onboarding", "plans", "editions"]
@@ -356,7 +356,7 @@ JSON
 w migration/meta.json <<'JSON'
 {
 	"title": "Migration & compatibility",
-	"description": "Moving to Aether Mailer from Dokploy, and what compatibility to expect.",
+	"description": "Moving to Aether Identity from Dokploy, and what compatibility to expect.",
 	"icon": "GitMerge",
 	"pages": ["index", "from-dokploy", "compatibility"]
 }
@@ -374,7 +374,7 @@ JSON
 w reference/api/meta.json <<'JSON'
 {
 	"title": "API reference",
-	"description": "REST endpoints exposed by the Aether Mailer control plane.",
+	"description": "REST endpoints exposed by the Aether Identity control plane.",
 	"icon": "Code",
 	"pages": ["index", "..."]
 }

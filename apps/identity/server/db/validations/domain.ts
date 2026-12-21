@@ -1,7 +1,7 @@
 import {
 	INVALID_HOSTNAME_MESSAGE,
 	VALID_HOSTNAME_REGEX,
-} from "@aether-mailer/server/utils/hostname-validation";
+} from "@aether-identity/server/utils/hostname-validation";
 import { z } from "zod";
 
 export const domain = z

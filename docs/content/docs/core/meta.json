@@ -1,6 +1,6 @@
 {
 	"title": "Core",
-	"description": "Everything about deploying and operating Aether Mailer.",
+	"description": "Everything about deploying and operating Aether Identity.",
 	"icon": "Package",
 	"root": true,
 	"pages": [
@@ -89,7 +89,7 @@
 		"(Notifications)",
 		"---Guides & troubleshooting---",
 		"production-hardening",
-		"aether-mailer-tunnels",
+		"aether-identity-tunnels",
 		"tailscale",
 		"volumes-mounts",
 		"networking",

@@ -23,7 +23,7 @@ vi.mock("@clack/prompts", () => ({
 	text: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/workers-auth/cf", () => ({
+vi.mock("@aether-identity/workers-auth/cf", () => ({
 	createCfAuth: (context: CapturedAuthContext) => {
 		testState.context = context;
 		return {};

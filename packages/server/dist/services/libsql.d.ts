@@ -11,7 +11,7 @@ export declare const createLibsql: (input: z.infer<typeof apiCreateLibsql>) => P
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     enableNamespaces: boolean;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -121,7 +121,7 @@ export declare const findLibsqlById: (libsqlId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     enableNamespaces: boolean;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -193,7 +193,7 @@ export declare const findLibsqlById: (libsqlId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -261,7 +261,7 @@ export declare const updateLibsqlById: (libsqlId: string, libsqlData: Partial<Li
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     replicas: number;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     createdAt: string;
     environmentId: string;
     serverId: string | null;
@@ -276,7 +276,7 @@ export declare const removeLibsqlById: (libsqlId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     enableNamespaces: boolean;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -337,7 +337,7 @@ export declare const findLibsqlByBackupId: (backupId: string) => Promise<{
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     replicas: number;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     createdAt: string;
     environmentId: string;
     serverId: string | null;
@@ -424,7 +424,7 @@ export declare const deployLibsql: (libsqlId: string, onData?: (data: any) => vo
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     enableNamespaces: boolean;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -496,7 +496,7 @@ export declare const deployLibsql: (libsqlId: string, onData?: (data: any) => vo
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

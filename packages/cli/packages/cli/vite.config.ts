@@ -79,7 +79,7 @@ export default defineConfig({
 		server: {
 			deps: {
 				// Native loading of workers-auth would bypass the Undici alias.
-				inline: ["@aether-mailer/workers-utils", "@aether-mailer/workers-auth"],
+				inline: ["@aether-identity/workers-utils", "@aether-identity/workers-auth"],
 			},
 		},
 	},

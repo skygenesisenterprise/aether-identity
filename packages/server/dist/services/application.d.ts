@@ -31,7 +31,7 @@ export declare const createApplication: (input: z.infer<typeof apiCreateApplicat
     customGitSSHKeyId: string | null;
     customGitUrl: string | null;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerBuildStage: string | null;
     dockerContextPath: string | null;
     dockerImage: string | null;
@@ -181,7 +181,7 @@ export declare const findApplicationById: (applicationId: string) => Promise<{
         volumeBackupId: string | null;
     }[];
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerBuildStage: string | null;
     dockerContextPath: string | null;
     dockerImage: string | null;
@@ -432,7 +432,7 @@ export declare const findApplicationById: (applicationId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -502,7 +502,7 @@ export declare const findApplicationByName: (appName: string) => Promise<{
     customGitSSHKeyId: string | null;
     customGitUrl: string | null;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerBuildStage: string | null;
     dockerContextPath: string | null;
     dockerImage: string | null;
@@ -677,7 +677,7 @@ export declare const updateApplication: (applicationId: string, applicationData:
     buildServerId: string | null;
     buildRegistryId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     isolatedNetwork: boolean;
 } | undefined>;
 export declare const updateApplicationStatus: (applicationId: string, applicationStatus: Application["applicationStatus"]) => Promise<{
@@ -781,7 +781,7 @@ export declare const updateApplicationStatus: (applicationId: string, applicatio
     buildServerId: string | null;
     buildRegistryId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     isolatedNetwork: boolean;
 }[]>;
 export declare const deployApplication: ({ applicationId, titleLog, descriptionLog, deploymentId, commitSha, }: {

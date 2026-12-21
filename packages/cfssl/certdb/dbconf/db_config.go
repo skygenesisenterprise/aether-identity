@@ -5,8 +5,8 @@ import (
 	"errors"
 	"os"
 
-	cferr "github.com/skygenesisenterprise/aether-mailer/cfssl/errors"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
+	cferr "github.com/skygenesisenterprise/aether-identity/cfssl/errors"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
 
 	"github.com/jmoiron/sqlx"
 )

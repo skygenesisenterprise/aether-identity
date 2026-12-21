@@ -1,4 +1,4 @@
-import type { TrafficStatusClass } from "@aether-mailer/server/db/schema/traffic";
+import type { TrafficStatusClass } from "@aether-identity/server/db/schema/traffic";
 import {
 	bucketStartFor,
 	DEFAULT_BUCKET_SECONDS,

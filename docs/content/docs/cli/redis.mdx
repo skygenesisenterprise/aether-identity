@@ -1,27 +1,27 @@
 ---
 title: "Redis"
-description: "Provision and operate Redis instances, including backups and external ports. Generated from the `aether-mailer` command surface."
+description: "Provision and operate Redis instances, including backups and external ports. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate Redis instances, including backups and external ports.
 
-`aether-mailer redis` exposes **16 commands**. They map one-to-one onto the `redis.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity redis` exposes **16 commands**. They map one-to-one onto the `redis.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer redis --help` to list these commands in your terminal, or
-	`aether-mailer redis <command> --help` for a single command.
+	Run `aether-identity redis --help` to list these commands in your terminal, or
+	`aether-identity redis <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer redis change-password`
+### `aether-identity redis change-password`
 
 Calls `POST /api/trpc/redis.changePassword`.
 
 ```bash
-aether-mailer redis change-password --redisId <value> --password <value> [options]
+aether-identity redis change-password --redisId <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -30,12 +30,12 @@ aether-mailer redis change-password --redisId <value> --password <value> [option
 | `--password <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis change-status`
+### `aether-identity redis change-status`
 
 Calls `POST /api/trpc/redis.changeStatus`.
 
 ```bash
-aether-mailer redis change-status --redisId <value> --applicationStatus <value> [options]
+aether-identity redis change-status --redisId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ aether-mailer redis change-status --redisId <value> --applicationStatus <value> 
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis create`
+### `aether-identity redis create`
 
 Calls `POST /api/trpc/redis.create`.
 
 ```bash
-aether-mailer redis create --name <value> --databasePassword <value> --environmentId <value> [options]
+aether-identity redis create --name <value> --databasePassword <value> --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -63,12 +63,12 @@ aether-mailer redis create --name <value> --databasePassword <value> --environme
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis deploy`
+### `aether-identity redis deploy`
 
 Calls `POST /api/trpc/redis.deploy`.
 
 ```bash
-aether-mailer redis deploy --redisId <value> [options]
+aether-identity redis deploy --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -76,12 +76,12 @@ aether-mailer redis deploy --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis move`
+### `aether-identity redis move`
 
 Calls `POST /api/trpc/redis.move`.
 
 ```bash
-aether-mailer redis move --redisId <value> --targetEnvironmentId <value> [options]
+aether-identity redis move --redisId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -90,12 +90,12 @@ aether-mailer redis move --redisId <value> --targetEnvironmentId <value> [option
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis one`
+### `aether-identity redis one`
 
 Calls `GET /api/trpc/redis.one`.
 
 ```bash
-aether-mailer redis one --redisId <value> [options]
+aether-identity redis one --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -103,12 +103,12 @@ aether-mailer redis one --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis read-logs`
+### `aether-identity redis read-logs`
 
 Calls `GET /api/trpc/redis.readLogs`.
 
 ```bash
-aether-mailer redis read-logs --redisId <value> [options]
+aether-identity redis read-logs --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -119,12 +119,12 @@ aether-mailer redis read-logs --redisId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis rebuild`
+### `aether-identity redis rebuild`
 
 Calls `POST /api/trpc/redis.rebuild`.
 
 ```bash
-aether-mailer redis rebuild --redisId <value> [options]
+aether-identity redis rebuild --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -132,12 +132,12 @@ aether-mailer redis rebuild --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis reload`
+### `aether-identity redis reload`
 
 Calls `POST /api/trpc/redis.reload`.
 
 ```bash
-aether-mailer redis reload --redisId <value> --appName <value> [options]
+aether-identity redis reload --redisId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -146,12 +146,12 @@ aether-mailer redis reload --redisId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis remove`
+### `aether-identity redis remove`
 
 Calls `POST /api/trpc/redis.remove`.
 
 ```bash
-aether-mailer redis remove --redisId <value> [options]
+aether-identity redis remove --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -159,12 +159,12 @@ aether-mailer redis remove --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis save-environment`
+### `aether-identity redis save-environment`
 
 Calls `POST /api/trpc/redis.saveEnvironment`.
 
 ```bash
-aether-mailer redis save-environment --redisId <value> --env <value> [options]
+aether-identity redis save-environment --redisId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -173,12 +173,12 @@ aether-mailer redis save-environment --redisId <value> --env <value> [options]
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis save-external-port`
+### `aether-identity redis save-external-port`
 
 Calls `POST /api/trpc/redis.saveExternalPort`.
 
 ```bash
-aether-mailer redis save-external-port --redisId <value> --externalPort <value> [options]
+aether-identity redis save-external-port --redisId <value> --externalPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -187,12 +187,12 @@ aether-mailer redis save-external-port --redisId <value> --externalPort <value> 
 | `--externalPort <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis search`
+### `aether-identity redis search`
 
 Calls `GET /api/trpc/redis.search`.
 
 ```bash
-aether-mailer redis search [options]
+aether-identity redis search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -207,12 +207,12 @@ aether-mailer redis search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis start`
+### `aether-identity redis start`
 
 Calls `POST /api/trpc/redis.start`.
 
 ```bash
-aether-mailer redis start --redisId <value> [options]
+aether-identity redis start --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -220,12 +220,12 @@ aether-mailer redis start --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis stop`
+### `aether-identity redis stop`
 
 Calls `POST /api/trpc/redis.stop`.
 
 ```bash
-aether-mailer redis stop --redisId <value> [options]
+aether-identity redis stop --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -233,12 +233,12 @@ aether-mailer redis stop --redisId <value> [options]
 | `--redisId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer redis update`
+### `aether-identity redis update`
 
 Calls `POST /api/trpc/redis.update`.
 
 ```bash
-aether-mailer redis update --redisId <value> [options]
+aether-identity redis update --redisId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -273,6 +273,6 @@ aether-mailer redis update --redisId <value> [options]
 | `--replicas <value>` | number | No | — |
 | `--environmentId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAetherIdentityNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherIdentityNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |

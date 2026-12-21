@@ -1,7 +1,7 @@
 import type { DnsRecord, DnsRecordInput } from "./types.js";
 /**
  * Minimal RFC 1035 zone-file support, shared by the import and export tRPC
- * endpoints. It intentionally covers the record types Aether Mailer manages and the
+ * endpoints. It intentionally covers the record types Aether Identity manages and the
  * syntax the common providers emit; anything else (SOA, DNSSEC inline data,
  * `$INCLUDE`) is skipped rather than rejected.
  */

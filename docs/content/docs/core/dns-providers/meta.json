@@ -1,4 +1,4 @@
 {
 	"title": "DNS Providers",
-	"pages": ["index", "aether-mailer", "route53"]
+	"pages": ["index", "aether-identity", "route53"]
 }

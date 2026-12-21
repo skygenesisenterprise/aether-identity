@@ -235,8 +235,8 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
-	// Cloud: show only if there are remote servers (no aether-mailer option)
-	// Self-hosted: show only if there are remote servers (aether-mailer is default, hide if no remote servers)
+	// Cloud: show only if there are remote servers (no aether-identity option)
+	// Self-hosted: show only if there are remote servers (aether-identity is default, hide if no remote servers)
 	const shouldShowServerDropdown = hasServers;
 
 	const form = useForm({
@@ -273,7 +273,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 			name: data.name,
 			appName: data.appName,
 			dockerImage: defaultDockerImage,
-			serverId: data.serverId === "aether-mailer" ? undefined : data.serverId,
+			serverId: data.serverId === "aether-identity" ? undefined : data.serverId,
 			environmentId,
 			description: data.description,
 		};
@@ -287,7 +287,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 				databasePassword: data.databasePassword,
 				databaseUser:
 					data.databaseUser || databasesUserDefaultPlaceholder[data.type],
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 			});
 		} else if (data.type === "mariadb") {
 			promise = mariadbMutation.mutateAsync({
@@ -297,7 +297,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 				databaseName: data.databaseName || "mariadb",
 				databaseUser:
 					data.databaseUser || databasesUserDefaultPlaceholder[data.type],
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 			});
 		} else if (data.type === "mongo") {
 			promise = mongoMutation.mutateAsync({
@@ -305,7 +305,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 				databasePassword: data.databasePassword,
 				databaseUser:
 					data.databaseUser || databasesUserDefaultPlaceholder[data.type],
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 				replicaSets: data.replicaSets,
 			});
 		} else if (data.type === "mysql") {
@@ -315,7 +315,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 				databaseName: data.databaseName || "mysql",
 				databaseUser:
 					data.databaseUser || databasesUserDefaultPlaceholder[data.type],
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 				databaseRootPassword: data.databaseRootPassword || "",
 			});
 		} else if (data.type === "postgres") {
@@ -325,13 +325,13 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 				databaseName: data.databaseName || "postgres",
 				databaseUser:
 					data.databaseUser || databasesUserDefaultPlaceholder[data.type],
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 			});
 		} else if (data.type === "redis") {
 			promise = redisMutation.mutateAsync({
 				...commonParams,
 				databasePassword: data.databasePassword,
-				serverId: data.serverId === "aether-mailer" ? null : data.serverId,
+				serverId: data.serverId === "aether-identity" ? null : data.serverId,
 			});
 		}
 
@@ -474,22 +474,22 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 													onValueChange={field.onChange}
 													defaultValue={
 														field.value ||
-														(showLocalOption ? "aether-mailer" : undefined)
+														(showLocalOption ? "aether-identity" : undefined)
 													}
 												>
 													<SelectTrigger>
 														<SelectValue
 															placeholder={
-																showLocalOption ? "aether-mailer" : "Select a Server"
+																showLocalOption ? "aether-identity" : "Select a Server"
 															}
 														/>
 													</SelectTrigger>
 													<SelectContent>
 														<SelectGroup>
 															{showLocalOption && (
-																<SelectItem value="aether-mailer">
+																<SelectItem value="aether-identity">
 																	<span className="flex items-center gap-2 justify-between w-full">
-																		<span>aether-mailer</span>
+																		<span>aether-identity</span>
 																		<span className="text-muted-foreground text-xs self-center">
 																			Default
 																		</span>

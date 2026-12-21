@@ -134,7 +134,7 @@ const StaticHeader = ({ title }: { title: string }) => (
 	<span className="text-xs font-medium text-muted-foreground">{title}</span>
 );
 
-/** AetherMailer-style relative owner name (`@` for the apex). */
+/** AetherIdentity-style relative owner name (`@` for the apex). */
 const relativeName = (name: string, zoneName: string) => {
 	if (!zoneName) return name;
 	if (name === zoneName || name === "@") return "@";
@@ -177,7 +177,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 	);
 
 	const zoneName = zones?.find((zone) => zone.id === zoneId)?.name ?? "";
-	const isAetherMailer = provider?.providerType === "aether-mailer";
+	const isAetherIdentity = provider?.providerType === "aether-identity";
 	const canWrite = !!permissions?.dnsProvider.update;
 	const canDelete = !!permissions?.dnsProvider.delete;
 
@@ -300,7 +300,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 					</span>
 				),
 			},
-			...(isAetherMailer
+			...(isAetherIdentity
 				? [
 						{
 							accessorKey: "proxied",
@@ -404,7 +404,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 								<Tooltip>
 									<DialogAction
 										title="Delete Record"
-										description={`Delete the ${record.type} record "${record.name}"? This removes it from the DNS provider, not just from Aether Mailer.`}
+										description={`Delete the ${record.type} record "${record.name}"? This removes it from the DNS provider, not just from Aether Identity.`}
 										type="destructive"
 										onClick={() => handleDelete(record)}
 									>
@@ -428,11 +428,11 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 				},
 			},
 		],
-		[canWrite, canDelete, deletingId, editing?.id, isAetherMailer, zoneName],
+		[canWrite, canDelete, deletingId, editing?.id, isAetherIdentity, zoneName],
 	);
 
 	const visibleDisplayColumns = DISPLAY_COLUMNS.filter(
-		(column) => column.id !== "proxied" || isAetherMailer,
+		(column) => column.id !== "proxied" || isAetherIdentity,
 	);
 
 	const pageCount = Math.max(

@@ -22,7 +22,7 @@ export declare const createSchedule: (input: z.infer<typeof createScheduleSchema
     name: string;
     organizationId: string | null;
     scheduleId: string;
-    scheduleType: "application" | "compose" | "aether-mailer-server" | "server";
+    scheduleType: "application" | "compose" | "aether-identity-server" | "server";
     script: string | null;
     serverId: string | null;
     serviceName: string | null;
@@ -128,7 +128,7 @@ export declare const findScheduleById: (scheduleId: string) => Promise<{
         serviceNetworks: {
             serviceName: string;
             networkIds: string[];
-            detachAetherMailerNetwork: boolean;
+            detachAetherIdentityNetwork: boolean;
         }[] | null;
         sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
         suffix: string;
@@ -143,7 +143,7 @@ export declare const findScheduleById: (scheduleId: string) => Promise<{
     name: string;
     organizationId: string | null;
     scheduleId: string;
-    scheduleType: "application" | "compose" | "aether-mailer-server" | "server";
+    scheduleType: "application" | "compose" | "aether-identity-server" | "server";
     script: string | null;
     server: {
         appName: string;
@@ -155,7 +155,7 @@ export declare const findScheduleById: (scheduleId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -209,7 +209,7 @@ export declare const updateSchedule: (input: z.infer<typeof updateScheduleSchema
     appName: string;
     serviceName: string | null;
     shellType: "bash" | "sh";
-    scheduleType: "application" | "compose" | "aether-mailer-server" | "server";
+    scheduleType: "application" | "compose" | "aether-identity-server" | "server";
     command: string;
     script: string | null;
     applicationId: string | null;

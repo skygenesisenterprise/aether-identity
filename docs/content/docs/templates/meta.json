@@ -1,6 +1,6 @@
 {
 	"title": "Templates",
-	"description": "Blueprints and application examples you can deploy on Aether Mailer.",
+	"description": "Blueprints and application examples you can deploy on Aether Identity.",
 	"icon": "LayoutTemplate",
 	"root": true,
 	"pages": [

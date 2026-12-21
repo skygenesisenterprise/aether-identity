@@ -18,8 +18,8 @@ import (
 	"github.com/shirou/gopsutil/v3/mem"
 	"github.com/shirou/gopsutil/v3/net"
 
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/config"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/database"
+	"github.com/skygenesisenterprise/aether-identity/apps/monitoring/config"
+	"github.com/skygenesisenterprise/aether-identity/apps/monitoring/database"
 )
 
 type SystemMetrics struct {

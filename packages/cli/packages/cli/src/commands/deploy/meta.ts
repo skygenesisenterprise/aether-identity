@@ -8,7 +8,7 @@ export default [
 		fullPath: ["deploy"],
 		category: "action",
 		description:
-			"Deploy a Worker, static site, or full-stack application to AetherMailer",
+			"Deploy a Worker, static site, or full-stack application to AetherIdentity",
 		usage: "cf deploy [directory] [options]",
 		search: {
 			keywords: [

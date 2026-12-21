@@ -1,9 +1,9 @@
-import { getRedis, IS_CLOUD, isRedisEnabled } from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+import { getRedis, IS_CLOUD, isRedisEnabled } from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
+} from "@aether-identity/server/utils/process/execAsync";
 import { BullMqQueue } from "./bullmq-queue";
 import { resolveBuildsConcurrency } from "./concurrency";
 import { processDeploymentJob } from "./deployments-queue";
@@ -106,7 +106,7 @@ const createBullMqQueue = (): DeploymentQueue => {
 // (relative import in server.ts vs `@/` alias in the routers); without this the
 // worker and the `add()` calls would land on different queue instances.
 const globalForQueue = globalThis as unknown as {
-	__aetherMailerDeploymentQueue?: DeploymentQueue;
+	__aetherIdentityDeploymentQueue?: DeploymentQueue;
 };
 
 // Managed Cloud production delegates deployments to an external service, so
@@ -114,15 +114,15 @@ const globalForQueue = globalThis as unknown as {
 // with IS_CLOUD=true — a real local worker processes deployments. Without
 // this, Deploy would acknowledge the queued job and never run anything.
 const useNoopQueue = IS_CLOUD && process.env.NODE_ENV === "production";
-if (!globalForQueue.__aetherMailerDeploymentQueue) {
-	globalForQueue.__aetherMailerDeploymentQueue = !useNoopQueue
+if (!globalForQueue.__aetherIdentityDeploymentQueue) {
+	globalForQueue.__aetherIdentityDeploymentQueue = !useNoopQueue
 		? isRedisEnabled()
 			? createBullMqQueue()
 			: createInMemoryQueue()
 		: createNoopQueue();
 }
 
-const myQueue: DeploymentQueue = globalForQueue.__aetherMailerDeploymentQueue;
+const myQueue: DeploymentQueue = globalForQueue.__aetherIdentityDeploymentQueue;
 
 /** Start processing jobs. Called once on server startup (self-hosted). */
 export const startDeploymentWorker = () => myQueue.run();

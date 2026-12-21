@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/core"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/transport/example/exlib"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/core"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/transport/example/exlib"
 )
 
 // maclient is a mutual-authentication client, meant to demonstrate

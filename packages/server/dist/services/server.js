@@ -79,7 +79,7 @@ export const testSshConnectionWithPassword = async ({ host, port, username, pass
     return testSshConnection({ host, port, username, password });
 };
 /**
- * Installs Aether Mailer's public key on the server. Delegates to the dedicated SSH
+ * Installs Aether Identity's public key on the server. Delegates to the dedicated SSH
  * provisioning layer, which validates the account can manage its own SSH
  * configuration (root or passwordless sudo) and makes the installation
  * idempotent.

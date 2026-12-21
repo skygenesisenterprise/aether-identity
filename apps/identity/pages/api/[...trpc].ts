@@ -2,8 +2,8 @@ import {
 	OPENAPI_MAX_JSON_BODY_SIZE,
 	OPENAPI_MAX_UPLOAD_SIZE,
 	validateRequest,
-} from "@zenthcloud/server";
-import { createOpenApiNextHandler } from "@zenthcloud/trpc-openapi";
+} from "@aether-identity/server";
+import { createOpenApiNextHandler } from "@aether-identity/trpc-openapi";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { appRouter } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";

@@ -38,10 +38,10 @@ export const sendBuildSuccessNotifications = async ({ projectName, applicationNa
                     environmentName,
                 })).catch();
                 if (email) {
-                    await sendEmailNotification(email, "Build success for aether-mailer", template);
+                    await sendEmailNotification(email, "Build success for aether-identity", template);
                 }
                 if (resend) {
-                    await sendResendNotification(resend, "Build success for aether-mailer", template);
+                    await sendResendNotification(resend, "Build success for aether-identity", template);
                 }
             }
             if (discord) {
@@ -92,7 +92,7 @@ export const sendBuildSuccessNotifications = async ({ projectName, applicationNa
                     ],
                     timestamp: date.toISOString(),
                     footer: {
-                        text: "Aether Mailer Build Notification",
+                        text: "Aether Identity Build Notification",
                     },
                 });
             }
@@ -177,7 +177,7 @@ export const sendBuildSuccessNotifications = async ({ projectName, applicationNa
                 await sendMattermostNotification(mattermost, {
                     text: `**✅ Build Success**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${applicationType}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}\n\n[View Build Details](${buildLink})`,
                     channel: mattermost.channel,
-                    username: mattermost.username || "Aether Mailer",
+                    username: mattermost.username || "Aether Identity",
                 });
             }
             if (custom) {

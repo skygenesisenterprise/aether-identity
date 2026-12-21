@@ -1,12 +1,12 @@
-import type { BackupSchedule } from "@aether-mailer/server/services/backup";
+import type { BackupSchedule } from "@aether-identity/server/services/backup";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@aether-mailer/server/services/deployment";
-import { findDestinationById } from "@aether-mailer/server/services/destination";
-import { findEnvironmentById } from "@aether-mailer/server/services/environment";
-import type { MySql } from "@aether-mailer/server/services/mysql";
-import { findProjectById } from "@aether-mailer/server/services/project";
+} from "@aether-identity/server/services/deployment";
+import { findDestinationById } from "@aether-identity/server/services/destination";
+import { findEnvironmentById } from "@aether-identity/server/services/environment";
+import type { MySql } from "@aether-identity/server/services/mysql";
+import { findProjectById } from "@aether-identity/server/services/project";
 import { sendDatabaseBackupNotifications } from "../notifications/database-backup";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 import { redactBackupError } from "./redact";

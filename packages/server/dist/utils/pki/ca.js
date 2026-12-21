@@ -1,6 +1,6 @@
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
 import forge from "node-forge";
-import { INSTANCE_IDENTITY_EXTENSION_VERSION, AETHER_MAILER_IDENTITY_EXTENSION_OID, } from "./types.js";
+import { INSTANCE_IDENTITY_EXTENSION_VERSION, AETHER_IDENTITY_IDENTITY_EXTENSION_OID, } from "./types.js";
 export const DEFAULT_KEY_SIZE = 2048;
 export const DEFAULT_CA_VALIDITY_DAYS = 3650;
 export const DEFAULT_INSTANCE_VALIDITY_DAYS = 825;
@@ -94,7 +94,7 @@ const instanceExtensions = (identity, subjectAltNames, includeIdentityExtension)
     // Certificates built by the shell installer omit it and rely on identity.json.
     if (includeIdentityExtension) {
         extensions.push({
-            id: AETHER_MAILER_IDENTITY_EXTENSION_OID,
+            id: AETHER_IDENTITY_IDENTITY_EXTENSION_OID,
             critical: false,
             value: JSON.stringify(identity),
         });
@@ -120,12 +120,12 @@ const buildCertificate = (params) => {
 };
 /**
  * Creates a self-signed root certificate authority. For self-hosted this is the
- * instance's own offline trust anchor; for Aether Mailer it is the published root
+ * instance's own offline trust anchor; for Aether Identity it is the published root
  * whose private key is kept offline.
  */
 export const createRootCertificateAuthority = (options = {}) => {
-    const commonName = options.commonName ?? "Aether Mailer Local Root CA";
-    const organization = options.organization ?? "Aether Mailer";
+    const commonName = options.commonName ?? "Aether Identity Local Root CA";
+    const organization = options.organization ?? "Aether Identity";
     const { privateKey, publicKey, privateKeyPem } = generateInstanceKeyPair(options.keySize);
     const subject = [
         { name: "commonName", value: commonName },
@@ -156,8 +156,8 @@ export const createRootCertificateAuthority = (options = {}) => {
  * signs instance certificates, so it can be rotated without touching the root.
  */
 export const createIssuingCertificateAuthority = (options) => {
-    const commonName = options.commonName ?? "Aether Mailer Instance Issuing CA";
-    const organization = options.organization ?? "Aether Mailer";
+    const commonName = options.commonName ?? "Aether Identity Instance Issuing CA";
+    const organization = options.organization ?? "Aether Identity";
     const { privateKey, publicKey, privateKeyPem } = generateInstanceKeyPair(options.keySize);
     const certificate = buildCertificate({
         subject: [
@@ -199,8 +199,8 @@ export const issueInstanceCertificate = (options) => {
     };
     const certificate = buildCertificate({
         subject: [
-            { name: "commonName", value: `aether-mailer-instance-${options.instanceId}` },
-            { name: "organizationName", value: "Aether Mailer" },
+            { name: "commonName", value: `aether-identity-instance-${options.instanceId}` },
+            { name: "organizationName", value: "Aether Identity" },
             { name: "organizationalUnitName", value: options.product },
         ],
         issuerName: options.issuer.certificate.subject.attributes,

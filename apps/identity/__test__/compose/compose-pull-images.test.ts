@@ -1,4 +1,4 @@
-import { createCommand } from "@aether-mailer/server/utils/builders/compose";
+import { createCommand } from "@aether-identity/server/utils/builders/compose";
 import { describe, expect, it } from "vitest";
 
 const base = {

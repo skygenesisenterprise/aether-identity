@@ -1,27 +1,27 @@
 ---
 title: "Networks"
-description: "Docker networks: create, import, inspect and resynchronise them across servers. Generated from the `aether-mailer` command surface."
+description: "Docker networks: create, import, inspect and resynchronise them across servers. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Docker networks: create, import, inspect and resynchronise them across servers.
 
-`aether-mailer network` exposes **10 commands**. They map one-to-one onto the `network.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity network` exposes **10 commands**. They map one-to-one onto the `network.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer network --help` to list these commands in your terminal, or
-	`aether-mailer network <command> --help` for a single command.
+	Run `aether-identity network --help` to list these commands in your terminal, or
+	`aether-identity network <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer network all`
+### `aether-identity network all`
 
 Calls `GET /api/trpc/network.all`.
 
 ```bash
-aether-mailer network all [options]
+aether-identity network all [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer network all [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network create`
+### `aether-identity network create`
 
 Calls `POST /api/trpc/network.create`.
 
 ```bash
-aether-mailer network create --name <value> [options]
+aether-identity network create --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer network create --name <value> [options]
 | `--networkProviderId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network import`
+### `aether-identity network import`
 
 Calls `POST /api/trpc/network.import`.
 
 ```bash
-aether-mailer network import --names <json> [options]
+aether-identity network import --names <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -69,12 +69,12 @@ aether-mailer network import --names <json> [options]
 | `--names <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network inspect`
+### `aether-identity network inspect`
 
 Calls `GET /api/trpc/network.inspect`.
 
 ```bash
-aether-mailer network inspect --networkId <value> [options]
+aether-identity network inspect --networkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -82,12 +82,12 @@ aether-mailer network inspect --networkId <value> [options]
 | `--networkId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network inventory`
+### `aether-identity network inventory`
 
 Calls `GET /api/trpc/network.inventory`.
 
 ```bash
-aether-mailer network inventory [options]
+aether-identity network inventory [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -95,12 +95,12 @@ aether-mailer network inventory [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network networks-to-sync`
+### `aether-identity network networks-to-sync`
 
 Calls `GET /api/trpc/network.networksToSync`.
 
 ```bash
-aether-mailer network networks-to-sync [options]
+aether-identity network networks-to-sync [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -108,12 +108,12 @@ aether-mailer network networks-to-sync [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network one`
+### `aether-identity network one`
 
 Calls `GET /api/trpc/network.one`.
 
 ```bash
-aether-mailer network one --networkId <value> [options]
+aether-identity network one --networkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -121,12 +121,12 @@ aether-mailer network one --networkId <value> [options]
 | `--networkId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network recreate`
+### `aether-identity network recreate`
 
 Calls `POST /api/trpc/network.recreate`.
 
 ```bash
-aether-mailer network recreate --networkId <value> [options]
+aether-identity network recreate --networkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -134,12 +134,12 @@ aether-mailer network recreate --networkId <value> [options]
 | `--networkId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network remove`
+### `aether-identity network remove`
 
 Calls `POST /api/trpc/network.remove`.
 
 ```bash
-aether-mailer network remove --networkId <value> [options]
+aether-identity network remove --networkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -147,12 +147,12 @@ aether-mailer network remove --networkId <value> [options]
 | `--networkId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer network resync`
+### `aether-identity network resync`
 
 Calls `POST /api/trpc/network.resync`.
 
 ```bash
-aether-mailer network resync --networkId <value> [options]
+aether-identity network resync --networkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

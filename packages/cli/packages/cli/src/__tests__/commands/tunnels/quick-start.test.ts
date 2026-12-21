@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
+import { runAetherIdentityd } from "../../../commands/aether-identityd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-identityd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runAetherMailerd: vi.fn(),
+	runAetherIdentityd: vi.fn(),
 }));
 
 describe("cf tunnels quick-start", () => {
 	beforeEach(() => {
-		vi.mocked(runAetherMailerd).mockReset();
+		vi.mocked(runAetherIdentityd).mockReset();
 	});
 
-	it("forwards quick-tunnel arguments to aether-mailerd", async () => {
-		vi.mocked(runAetherMailerd).mockResolvedValueOnce(0);
+	it("forwards quick-tunnel arguments to aether-identityd", async () => {
+		vi.mocked(runAetherIdentityd).mockResolvedValueOnce(0);
 
 		const result = await runCf([
 			"tunnels",
@@ -24,7 +24,7 @@ describe("cf tunnels quick-start", () => {
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"tunnel",
 			"--url",
 			"http://localhost:3000",
@@ -60,9 +60,9 @@ describe("cf tunnels quick-start", () => {
 			recipients: ["alice@example.com"],
 		},
 	])(
-		"forwards $name unchanged to aether-mailerd",
+		"forwards $name unchanged to aether-identityd",
 		async ({ flags, recipients }) => {
-			vi.mocked(runAetherMailerd).mockResolvedValueOnce(0);
+			vi.mocked(runAetherIdentityd).mockResolvedValueOnce(0);
 
 			const result = await runCf([
 				"tunnels",
@@ -72,7 +72,7 @@ describe("cf tunnels quick-start", () => {
 			]);
 
 			expect(result.exitCode).toBe(0);
-			expect(runAetherMailerd).toHaveBeenCalledWith([
+			expect(runAetherIdentityd).toHaveBeenCalledWith([
 				"tunnel",
 				"--url",
 				"http://localhost:3000",
@@ -84,7 +84,7 @@ describe("cf tunnels quick-start", () => {
 	);
 
 	it("accepts allowed mail before the positional URL", async () => {
-		vi.mocked(runAetherMailerd).mockResolvedValueOnce(0);
+		vi.mocked(runAetherIdentityd).mockResolvedValueOnce(0);
 
 		await runCf([
 			"tunnels",
@@ -94,7 +94,7 @@ describe("cf tunnels quick-start", () => {
 			"http://localhost:3000",
 		]);
 
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"tunnel",
 			"--url",
 			"http://localhost:3000",
@@ -114,7 +114,7 @@ describe("cf tunnels quick-start", () => {
 			runCf(["tunnels", "quick-start", "http://localhost:3000", ...flags])
 		).rejects.toThrow("Not enough arguments following: allowed-mail");
 
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 
 	it("rejects local mode instead of silently ignoring it", async () => {
@@ -130,8 +130,8 @@ describe("cf tunnels quick-start", () => {
 		).rejects.toThrow("--local is not supported by cf tunnels quick-start.");
 	});
 
-	it("propagates aether-mailerd's exit code", async () => {
-		vi.mocked(runAetherMailerd).mockResolvedValueOnce(7);
+	it("propagates aether-identityd's exit code", async () => {
+		vi.mocked(runAetherIdentityd).mockResolvedValueOnce(7);
 
 		const result = await runCf([
 			"tunnels",

@@ -4,19 +4,19 @@ import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-import { setupDirectories } from "@aether-mailer/server/setup/config-paths";
-import { initializePostgres } from "@aether-mailer/server/setup/postgres-setup";
+import { setupDirectories } from "@aether-identity/server/setup/config-paths";
+import { initializePostgres } from "@aether-identity/server/setup/postgres-setup";
 import {
 	initializeNetwork,
 	initializeSwarm,
-} from "@aether-mailer/server/setup/setup";
+} from "@aether-identity/server/setup/setup";
 import {
 	createDefaultMiddlewares,
 	createDefaultServerTraefikConfig,
 	createDefaultTraefikConfig,
 	initializeStandaloneTraefik,
 	TRAEFIK_VERSION,
-} from "@aether-mailer/server/setup/traefik-setup";
+} from "@aether-identity/server/setup/traefik-setup";
 
 (async () => {
 	try {
@@ -29,9 +29,9 @@ import {
 		await execAsync(`docker pull traefik:v${TRAEFIK_VERSION}`);
 		await initializeStandaloneTraefik();
 		await initializePostgres();
-		console.log("AetherMailer setup completed");
+		console.log("AetherIdentity setup completed");
 		exit(0);
 	} catch (e) {
-		console.error("Error in aether-mailer setup", e);
+		console.error("Error in aether-identity setup", e);
 	}
 })();

@@ -1,31 +1,31 @@
 # syntax=docker/dockerfile:1
 #
-# Aether Mailer — single canonical Dockerfile for the main product.
+# Aether Identity — single canonical Dockerfile for the main product.
 #
 # Built from the repository root: the whole monorepo is one pnpm workspace with
 # a single `pnpm-lock.yaml`, so only the root context is ever used.
 #
-#   docker build -t aether-mailer .                  # the single platform image (default)
-#   docker build --target dev -t aether-mailer:dev . # same image, dev mode
+#   docker build -t aether-identity .                  # the single platform image (default)
+#   docker build --target dev -t aether-identity:dev . # same image, dev mode
 #
 # Stages / targets
 #   base           Node + pnpm toolchain
 #   dev            sources + dependencies + deployment tooling, no production build
-#   builder        installs + compiles the app, deploys a pruned /prod/aether-mailer
+#   builder        installs + compiles the app, deploys a pruned /prod/aether-identity
 #   platform       the ONE production image: client AND api (LAST => default)
 #
 # Two editions only: `self` and `cloud`. They share the SAME image — no
-# `aether-mailer-cloud` artifact. The edition is selected at runtime by AETHER_MAILER_FLAVOR
-# / AETHER_MAILER_PRODUCT / IS_CLOUD (Compose, installer or orchestrator), and so is
-# the container role (AETHER_MAILER_ROLE):
+# `aether-identity` artifact. The edition is selected at runtime by AETHER_IDENTITY_FLAVOR
+# / AETHER_IDENTITY_PRODUCT / IS_CLOUD (Compose, installer or orchestrator), and so is
+# the container role (AETHER_IDENTITY_ROLE):
 #
-#   AETHER_MAILER_ROLE=client   `next start`                     (port 3000)
-#   AETHER_MAILER_ROLE=api      `node dist/server.mjs`           (port 4000, DNS 53)
-#   AETHER_MAILER_ROLE=migrate  one-shot migrations, then exit
+#   AETHER_IDENTITY_ROLE=client   `next start`                     (port 3000)
+#   AETHER_IDENTITY_ROLE=api      `node dist/server.mjs`           (port 4000, DNS 53)
+#   AETHER_IDENTITY_ROLE=migrate  one-shot migrations, then exit
 #
-# Aether Mailer-specific requirement kept from the previous architecture: the control
+# Aether Identity-specific requirement kept from the previous architecture: the control
 # plane manages the host Docker Engine through the mounted /var/run/docker.sock
-# (not DinD) and writes instance identity + Traefik config to /etc/aether-mailer. The
+# (not DinD) and writes instance identity + Traefik config to /etc/aether-identity. The
 # `api` role therefore runs as root; the `client` role drops to an unprivileged
 # user in entrypoint.sh. The deployment tooling is installed by
 # docker/install-deploy-tooling.sh in both `dev` and `platform`, so the one image
@@ -56,7 +56,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ---------------------------------------------------------------------------
 # Development image (sources + dependencies + deployment tooling; never runs a
-# production build). Compose bind-mounts apps/aether-mailer and packages over these
+# production build). Compose bind-mounts apps/identity and packages over these
 # sources, so the dev servers always run the code from the host.
 # ---------------------------------------------------------------------------
 FROM base AS native
@@ -75,7 +75,7 @@ RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
 COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
 
 COPY . .
-RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=aether-identity-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
 
 ENV NODE_ENV=development
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -89,9 +89,9 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 # All launch logic (identity, wait for DB, migrations, server) lives here.
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-# install.sh doubles as a library (AETHER_MAILER_SOURCE_ONLY=1): the entrypoint sources
+# install.sh doubles as a library (AETHER_IDENTITY_SOURCE_ONLY=1): the entrypoint sources
 # it to bootstrap the instance identity with a single source of truth.
-COPY --chmod=0755 install.sh /usr/local/bin/aether-mailer-install.sh
+COPY --chmod=0755 install.sh /usr/local/bin/aether-identity-install.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
@@ -100,11 +100,11 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 FROM native AS builder
 # Keep the native dependency layer independent of application source edits.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-COPY apps/aether-mailer/package.json apps/aether-mailer/
+COPY apps/identity/package.json apps/identity/
 COPY packages/server/package.json packages/server/
 COPY packages/status/package.json packages/status/
 COPY packages/sdk/package.json packages/sdk/
-RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=aether-identity-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
 COPY . .
 
 # Next.js otherwise phones home during the build; disabling it removes a network
@@ -122,15 +122,15 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 # Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …), the status
 # engine used by the dashboard, then the Next build of the main app. There is no
 # standalone status page/image: everything ships in this one platform image.
-RUN pnpm --filter=@aether-mailer/server build
-RUN pnpm --filter=@aether-mailer/status build
-RUN --mount=type=cache,id=aether-mailer-next-${TARGETARCH},target=/usr/src/app/apps/aether-mailer/.next/cache \
-    pnpm --filter=./apps/aether-mailer run build
+RUN pnpm --filter=@aether-identity/server build
+RUN pnpm --filter=@aether-identity/status build
+RUN --mount=type=cache,id=aether-identity-next-${TARGETARCH},target=/usr/src/app/apps/identity/.next/cache \
+    pnpm --filter=./apps/identity run build
 
 # Pruned production deployment: package.json + the node_modules subset needed at
 # runtime, with the workspace packages resolved.
-RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store \
-    pnpm --filter=./apps/aether-mailer --prod deploy --legacy /prod/aether-mailer
+RUN --mount=type=cache,id=aether-identity-${TARGETARCH},target=/pnpm/store \
+    pnpm --filter=./apps/identity --prod deploy --legacy /prod/aether-identity
 
 # ---------------------------------------------------------------------------
 # Platform — the single image of an edition, shared by `client` and `api`.
@@ -141,8 +141,8 @@ RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store \
 #                 workers and the internal DNS server. Only this role receives
 #                 the database/Redis credentials and applies the migrations.
 #
-# Root is kept for the api role (identity + Traefik config in /etc/aether-mailer and
-# Docker socket access); entrypoint.sh drops to `aether-mailer` for the client role.
+# Root is kept for the api role (identity + Traefik config in /etc/aether-identity and
+# Docker socket access); entrypoint.sh drops to `aether-identity` for the client role.
 # ---------------------------------------------------------------------------
 FROM base AS platform
 WORKDIR /app
@@ -166,26 +166,26 @@ RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
 COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
 
 # Unprivileged user used by the client role. The api role needs root.
-RUN groupadd --system --gid 1001 aether-mailer \
-    && useradd --system --uid 1001 --gid aether-mailer --home-dir /app aether-mailer \
-    && chown aether-mailer:aether-mailer /app
+RUN groupadd --system --gid 1001 aether-identity \
+    && useradd --system --uid 1001 --gid aether-identity --home-dir /app aether-identity \
+    && chown aether-identity:aether-identity /app
 
-COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/package.json ./package.json
-COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/node_modules ./node_modules
-COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/drizzle ./drizzle
-COPY --from=builder --chown=aether-mailer:aether-mailer /usr/src/app/apps/aether-mailer/dist ./dist
-COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/next.config.mjs ./next.config.mjs
-COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/public ./public
-COPY --from=builder --chown=aether-mailer:aether-mailer /usr/src/app/apps/aether-mailer/.next ./.next
+COPY --from=builder --chown=aether-identity:aether-identity /prod/aether-identity/package.json ./package.json
+COPY --from=builder --chown=aether-identity:aether-identity /prod/aether-identity/node_modules ./node_modules
+COPY --from=builder --chown=aether-identity:aether-identity /prod/aether-identity/drizzle ./drizzle
+COPY --from=builder --chown=aether-identity:aether-identity /usr/src/app/apps/identity/dist ./dist
+COPY --from=builder --chown=aether-identity:aether-identity /prod/aether-identity/next.config.mjs ./next.config.mjs
+COPY --from=builder --chown=aether-identity:aether-identity /prod/aether-identity/public ./public
+COPY --from=builder --chown=aether-identity:aether-identity /usr/src/app/apps/identity/.next ./.next
 
-# No edition is baked in: AETHER_MAILER_FLAVOR / AETHER_MAILER_PRODUCT / IS_CLOUD come from
+# No edition is baked in: AETHER_IDENTITY_FLAVOR / AETHER_IDENTITY_PRODUCT / IS_CLOUD come from
 # the runtime environment (Compose, installer or orchestrator).
-ARG AETHER_MAILER_VERSION=dev
-ENV AETHER_MAILER_ROLE=api
-LABEL org.opencontainers.image.title="aether-mailer" \
-      org.opencontainers.image.description="Aether Mailer — dashboard, server and build tooling" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-mailer" \
-      org.opencontainers.image.version="${AETHER_MAILER_VERSION}" \
+ARG AETHER_IDENTITY_VERSION=dev
+ENV AETHER_IDENTITY_ROLE=api
+LABEL org.opencontainers.image.title="aether-identity" \
+      org.opencontainers.image.description="Aether Identity — dashboard, server and build tooling" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-identity" \
+      org.opencontainers.image.version="${AETHER_IDENTITY_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 # Client (3000), API (4000) and the internal DNS server (53/udp + 53/tcp).
@@ -197,7 +197,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 # install.sh doubles as the identity bootstrap library for the api role.
-COPY --chmod=0755 install.sh /usr/local/bin/aether-mailer-install.sh
+COPY --chmod=0755 install.sh /usr/local/bin/aether-identity-install.sh
 
 # tini reaps child processes left defunct by the server.
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

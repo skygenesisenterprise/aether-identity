@@ -1,4 +1,4 @@
-import type { NetworkProviderConfig } from "@aether-mailer/server/db/schema";
+import type { NetworkProviderConfig } from "@aether-identity/server/db/schema";
 import {
 	type NetworkCapabilityMatrix,
 	networkProviderCategory,

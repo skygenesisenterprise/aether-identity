@@ -1,27 +1,27 @@
 ---
 title: "Applications"
-description: "Create applications, connect a source, configure the build and drive the whole lifecycle. Generated from the `aether-mailer` command surface."
+description: "Create applications, connect a source, configure the build and drive the whole lifecycle. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Create applications, connect a source, configure the build and drive the whole lifecycle.
 
-`aether-mailer application` exposes **32 commands**. They map one-to-one onto the `application.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity application` exposes **32 commands**. They map one-to-one onto the `application.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer application --help` to list these commands in your terminal, or
-	`aether-mailer application <command> --help` for a single command.
+	Run `aether-identity application --help` to list these commands in your terminal, or
+	`aether-identity application <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer application cancel-deployment`
+### `aether-identity application cancel-deployment`
 
 Calls `POST /api/trpc/application.cancelDeployment`.
 
 ```bash
-aether-mailer application cancel-deployment --applicationId <value> [options]
+aether-identity application cancel-deployment --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer application cancel-deployment --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application clean-queues`
+### `aether-identity application clean-queues`
 
 Calls `POST /api/trpc/application.cleanQueues`.
 
 ```bash
-aether-mailer application clean-queues --applicationId <value> [options]
+aether-identity application clean-queues --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer application clean-queues --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application clear-deployments`
+### `aether-identity application clear-deployments`
 
 Calls `POST /api/trpc/application.clearDeployments`.
 
 ```bash
-aether-mailer application clear-deployments --applicationId <value> [options]
+aether-identity application clear-deployments --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer application clear-deployments --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application create`
+### `aether-identity application create`
 
 Calls `POST /api/trpc/application.create`.
 
 ```bash
-aether-mailer application create --name <value> --environmentId <value> [options]
+aether-identity application create --name <value> --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -73,12 +73,12 @@ aether-mailer application create --name <value> --environmentId <value> [options
 | `--sourceType <value>` | string | No | `github`, `docker`, `git`, `gitlab`, `bitbucket`, `gitea`, `drop` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application delete`
+### `aether-identity application delete`
 
 Calls `POST /api/trpc/application.delete`.
 
 ```bash
-aether-mailer application delete --applicationId <value> [options]
+aether-identity application delete --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -86,12 +86,12 @@ aether-mailer application delete --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application deploy`
+### `aether-identity application deploy`
 
 Calls `POST /api/trpc/application.deploy`.
 
 ```bash
-aether-mailer application deploy --applicationId <value> [options]
+aether-identity application deploy --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -101,12 +101,12 @@ aether-mailer application deploy --applicationId <value> [options]
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application deploy-nginx-quickstart`
+### `aether-identity application deploy-nginx-quickstart`
 
 Calls `POST /api/trpc/application.deployNginxQuickstart`.
 
 ```bash
-aether-mailer application deploy-nginx-quickstart --environmentId <value> [options]
+aether-identity application deploy-nginx-quickstart --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -115,12 +115,12 @@ aether-mailer application deploy-nginx-quickstart --environmentId <value> [optio
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application disconnect-git-provider`
+### `aether-identity application disconnect-git-provider`
 
 Calls `POST /api/trpc/application.disconnectGitProvider`.
 
 ```bash
-aether-mailer application disconnect-git-provider --applicationId <value> [options]
+aether-identity application disconnect-git-provider --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -128,24 +128,24 @@ aether-mailer application disconnect-git-provider --applicationId <value> [optio
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application drop-deployment`
+### `aether-identity application drop-deployment`
 
 Calls `POST /api/trpc/application.dropDeployment`.
 
 ```bash
-aether-mailer application drop-deployment [options]
+aether-identity application drop-deployment [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application kill-build`
+### `aether-identity application kill-build`
 
 Calls `POST /api/trpc/application.killBuild`.
 
 ```bash
-aether-mailer application kill-build --applicationId <value> [options]
+aether-identity application kill-build --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -153,12 +153,12 @@ aether-mailer application kill-build --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application mark-running`
+### `aether-identity application mark-running`
 
 Calls `POST /api/trpc/application.markRunning`.
 
 ```bash
-aether-mailer application mark-running --applicationId <value> [options]
+aether-identity application mark-running --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -166,12 +166,12 @@ aether-mailer application mark-running --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application move`
+### `aether-identity application move`
 
 Calls `POST /api/trpc/application.move`.
 
 ```bash
-aether-mailer application move --applicationId <value> --targetEnvironmentId <value> [options]
+aether-identity application move --applicationId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -180,12 +180,12 @@ aether-mailer application move --applicationId <value> --targetEnvironmentId <va
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application one`
+### `aether-identity application one`
 
 Calls `GET /api/trpc/application.one`.
 
 ```bash
-aether-mailer application one --applicationId <value> [options]
+aether-identity application one --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -193,12 +193,12 @@ aether-mailer application one --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application read-app-monitoring`
+### `aether-identity application read-app-monitoring`
 
 Calls `GET /api/trpc/application.readAppMonitoring`.
 
 ```bash
-aether-mailer application read-app-monitoring --appName <value> [options]
+aether-identity application read-app-monitoring --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -206,12 +206,12 @@ aether-mailer application read-app-monitoring --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application read-logs`
+### `aether-identity application read-logs`
 
 Calls `GET /api/trpc/application.readLogs`.
 
 ```bash
-aether-mailer application read-logs --applicationId <value> [options]
+aether-identity application read-logs --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -222,12 +222,12 @@ aether-mailer application read-logs --applicationId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application read-traefik-config`
+### `aether-identity application read-traefik-config`
 
 Calls `GET /api/trpc/application.readTraefikConfig`.
 
 ```bash
-aether-mailer application read-traefik-config --applicationId <value> [options]
+aether-identity application read-traefik-config --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -235,12 +235,12 @@ aether-mailer application read-traefik-config --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application redeploy`
+### `aether-identity application redeploy`
 
 Calls `POST /api/trpc/application.redeploy`.
 
 ```bash
-aether-mailer application redeploy --applicationId <value> [options]
+aether-identity application redeploy --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -250,12 +250,12 @@ aether-mailer application redeploy --applicationId <value> [options]
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application refresh-token`
+### `aether-identity application refresh-token`
 
 Calls `POST /api/trpc/application.refreshToken`.
 
 ```bash
-aether-mailer application refresh-token --applicationId <value> [options]
+aether-identity application refresh-token --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -263,12 +263,12 @@ aether-mailer application refresh-token --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application reload`
+### `aether-identity application reload`
 
 Calls `POST /api/trpc/application.reload`.
 
 ```bash
-aether-mailer application reload --appName <value> --applicationId <value> [options]
+aether-identity application reload --appName <value> --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -277,12 +277,12 @@ aether-mailer application reload --appName <value> --applicationId <value> [opti
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-bitbucket-provider`
+### `aether-identity application save-bitbucket-provider`
 
 Calls `POST /api/trpc/application.saveBitbucketProvider`.
 
 ```bash
-aether-mailer application save-bitbucket-provider --bitbucketBuildPath <value> --bitbucketOwner <value> --bitbucketRepository <value> --bitbucketRepositorySlug <value> --bitbucketId <value> --applicationId <value> --bitbucketBranch <value> [options]
+aether-identity application save-bitbucket-provider --bitbucketBuildPath <value> --bitbucketOwner <value> --bitbucketRepository <value> --bitbucketRepositorySlug <value> --bitbucketId <value> --applicationId <value> --bitbucketBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -299,12 +299,12 @@ aether-mailer application save-bitbucket-provider --bitbucketBuildPath <value> -
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-build-type`
+### `aether-identity application save-build-type`
 
 Calls `POST /api/trpc/application.saveBuildType`.
 
 ```bash
-aether-mailer application save-build-type --applicationId <value> --buildType <value> --dockerfile <value> --dockerContextPath <value> --dockerBuildStage <value> --herokuVersion <value> --railpackVersion <value> [options]
+aether-identity application save-build-type --applicationId <value> --buildType <value> --dockerfile <value> --dockerContextPath <value> --dockerBuildStage <value> --herokuVersion <value> --railpackVersion <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -321,12 +321,12 @@ aether-mailer application save-build-type --applicationId <value> --buildType <v
 | `--no-isStaticSpa` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-docker-provider`
+### `aether-identity application save-docker-provider`
 
 Calls `POST /api/trpc/application.saveDockerProvider`.
 
 ```bash
-aether-mailer application save-docker-provider --dockerImage <value> --applicationId <value> --username <value> --password <value> --registryUrl <value> [options]
+aether-identity application save-docker-provider --dockerImage <value> --applicationId <value> --username <value> --password <value> --registryUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -338,12 +338,12 @@ aether-mailer application save-docker-provider --dockerImage <value> --applicati
 | `--registryUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-environment`
+### `aether-identity application save-environment`
 
 Calls `POST /api/trpc/application.saveEnvironment`.
 
 ```bash
-aether-mailer application save-environment --applicationId <value> --env <value> --buildArgs <value> --buildSecrets <value> --createEnvFile [options]
+aether-identity application save-environment --applicationId <value> --env <value> --buildArgs <value> --buildSecrets <value> --createEnvFile [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -355,12 +355,12 @@ aether-mailer application save-environment --applicationId <value> --env <value>
 | `--createEnvFile [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-gitea-provider`
+### `aether-identity application save-gitea-provider`
 
 Calls `POST /api/trpc/application.saveGiteaProvider`.
 
 ```bash
-aether-mailer application save-gitea-provider --applicationId <value> --giteaBuildPath <value> --giteaOwner <value> --giteaRepository <value> --giteaId <value> --giteaBranch <value> [options]
+aether-identity application save-gitea-provider --applicationId <value> --giteaBuildPath <value> --giteaOwner <value> --giteaRepository <value> --giteaId <value> --giteaBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -376,12 +376,12 @@ aether-mailer application save-gitea-provider --applicationId <value> --giteaBui
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-github-provider`
+### `aether-identity application save-github-provider`
 
 Calls `POST /api/trpc/application.saveGithubProvider`.
 
 ```bash
-aether-mailer application save-github-provider --applicationId <value> --repository <value> --owner <value> --buildPath <value> --githubId <value> --branch <value> --triggerType <value> [options]
+aether-identity application save-github-provider --applicationId <value> --repository <value> --owner <value> --buildPath <value> --githubId <value> --branch <value> --triggerType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -398,12 +398,12 @@ aether-mailer application save-github-provider --applicationId <value> --reposit
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-gitlab-provider`
+### `aether-identity application save-gitlab-provider`
 
 Calls `POST /api/trpc/application.saveGitlabProvider`.
 
 ```bash
-aether-mailer application save-gitlab-provider --applicationId <value> --gitlabBuildPath <value> --gitlabOwner <value> --gitlabRepository <value> --gitlabId <value> --gitlabProjectId <value> --gitlabPathNamespace <value> --gitlabBranch <value> [options]
+aether-identity application save-gitlab-provider --applicationId <value> --gitlabBuildPath <value> --gitlabOwner <value> --gitlabRepository <value> --gitlabId <value> --gitlabProjectId <value> --gitlabPathNamespace <value> --gitlabBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -421,12 +421,12 @@ aether-mailer application save-gitlab-provider --applicationId <value> --gitlabB
 | `--watchPaths <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application save-git-provider`
+### `aether-identity application save-git-provider`
 
 Calls `POST /api/trpc/application.saveGitProvider`.
 
 ```bash
-aether-mailer application save-git-provider --applicationId <value> --customGitBuildPath <value> --customGitUrl <value> --watchPaths <json> --customGitBranch <value> [options]
+aether-identity application save-git-provider --applicationId <value> --customGitBuildPath <value> --customGitUrl <value> --watchPaths <json> --customGitBranch <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -441,12 +441,12 @@ aether-mailer application save-git-provider --applicationId <value> --customGitB
 | `--customGitSSHKeyId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application search`
+### `aether-identity application search`
 
 Calls `GET /api/trpc/application.search`.
 
 ```bash
-aether-mailer application search [options]
+aether-identity application search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -464,12 +464,12 @@ aether-mailer application search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application start`
+### `aether-identity application start`
 
 Calls `POST /api/trpc/application.start`.
 
 ```bash
-aether-mailer application start --applicationId <value> [options]
+aether-identity application start --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -477,12 +477,12 @@ aether-mailer application start --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application stop`
+### `aether-identity application stop`
 
 Calls `POST /api/trpc/application.stop`.
 
 ```bash
-aether-mailer application stop --applicationId <value> [options]
+aether-identity application stop --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -490,12 +490,12 @@ aether-mailer application stop --applicationId <value> [options]
 | `--applicationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application update`
+### `aether-identity application update`
 
 Calls `POST /api/trpc/application.update`.
 
 ```bash
-aether-mailer application update --applicationId <value> [options]
+aether-identity application update --applicationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -609,18 +609,18 @@ aether-mailer application update --applicationId <value> [options]
 | `--buildServerId <value>` | string | No | — |
 | `--buildRegistryId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAetherIdentityNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherIdentityNetwork` | boolean | No | — |
 | `--isolatedNetwork [boolean]` | boolean | No | — |
 | `--no-isolatedNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer application update-traefik-config`
+### `aether-identity application update-traefik-config`
 
 Calls `POST /api/trpc/application.updateTraefikConfig`.
 
 ```bash
-aether-mailer application update-traefik-config --applicationId <value> --traefikConfig <value> [options]
+aether-identity application update-traefik-config --applicationId <value> --traefikConfig <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

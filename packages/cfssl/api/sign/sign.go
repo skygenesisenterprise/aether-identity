@@ -4,10 +4,10 @@ package sign
 import (
 	"net/http"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/api/signhandler"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/log"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/universal"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/api/signhandler"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/log"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/universal"
 )
 
 // NewHandler generates a new Handler using the certificate

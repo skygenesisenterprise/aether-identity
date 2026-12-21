@@ -14,7 +14,7 @@ export declare const createPostgres: (input: z.infer<typeof apiCreatePostgres>) 
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -122,7 +122,7 @@ export declare const findPostgresById: (postgresId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -191,7 +191,7 @@ export declare const findPostgresById: (postgresId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -259,7 +259,7 @@ export declare const findPostgresByBackupId: (backupId: string) => Promise<{
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 }>;
 export declare const updatePostgresById: (postgresId: string, postgresData: Partial<Postgres>) => Promise<{
     postgresId: string;
@@ -295,7 +295,7 @@ export declare const updatePostgresById: (postgresId: string, postgresData: Part
     environmentId: string;
     serverId: string | null;
     networkIds: string[] | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
 } | undefined>;
 export declare const removePostgresById: (postgresId: string) => Promise<{
     appName: string;
@@ -309,7 +309,7 @@ export declare const removePostgresById: (postgresId: string) => Promise<{
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -417,7 +417,7 @@ export declare const deployPostgres: (postgresId: string, onData?: (data: any) =
     databasePassword: string;
     databaseUser: string;
     description: string | null;
-    detachAetherMailerNetwork: boolean;
+    detachAetherIdentityNetwork: boolean;
     dockerImage: string;
     endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
     env: string | null;
@@ -486,7 +486,7 @@ export declare const deployPostgres: (postgresId: string, onData?: (data: any) =
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;

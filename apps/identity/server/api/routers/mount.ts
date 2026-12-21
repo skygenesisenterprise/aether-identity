@@ -13,12 +13,12 @@ import {
 	findRedisById,
 	getServiceContainer,
 	updateMount,
-} from "@aether-mailer/server";
-import type { ServiceType } from "@aether-mailer/server/db/schema/mount";
+} from "@aether-identity/server";
+import type { ServiceType } from "@aether-identity/server/db/schema/mount";
 import {
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
-} from "@aether-mailer/server/services/permission";
+} from "@aether-identity/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";

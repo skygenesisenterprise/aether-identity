@@ -45,7 +45,7 @@ export const tools: readonly Tool[] = [
               "type": "array"
             },
             "botClass": {
-              "description": "Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-mailer).",
+              "description": "Filters results by bot class. Refer to [Bot classes](https://github.com/skygenesisenterprise/aether-identity).",
               "items": {
                 "enum": [
                   "LIKELY_AUTOMATED",

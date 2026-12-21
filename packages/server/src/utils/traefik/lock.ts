@@ -78,7 +78,7 @@ export interface TraefikLockHandle {
 }
 
 const redisKey = (options: TraefikLockOptions) =>
-	`aether-mailer:traefik:${options.serverId ?? "local"}:${options.resource}`;
+	`aether-identity:traefik:${options.serverId ?? "local"}:${options.resource}`;
 
 const acquireRedis = async (
 	key: string,

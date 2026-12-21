@@ -1,4 +1,4 @@
-import { normalizeString } from "@aether-mailer/workers-utils/test-helpers";
+import { normalizeString } from "@aether-identity/workers-utils/test-helpers";
 import { CliExit, runMain } from "cf";
 import { parse as parseShell } from "shell-quote";
 import { vi } from "vite-plus/test";

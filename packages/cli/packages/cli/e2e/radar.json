@@ -1816,7 +1816,7 @@
     },
     {
       "command": "cf radar search global",
-      "args": ["--query", "aether-mailer"],
+      "args": ["--query", "aether-identity"],
       "env": {
         "scope": "global"
       }

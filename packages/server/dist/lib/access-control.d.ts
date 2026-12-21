@@ -1,12 +1,12 @@
 /**
- * Aether Mailer Access Control Statements
+ * Aether Identity Access Control Statements
  *
  * Defines all resources and their possible actions across the platform.
  * The first 5 (organization, member, invitation, team, ac) are better-auth defaults
  * used internally by the organization plugin.
- * The rest are Aether Mailer-specific resources.
+ * The rest are Aether Identity-specific resources.
  *
- * Aether Mailer self-hosted exposes every resource below to every edition: access is
+ * Aether Identity self-hosted exposes every resource below to every edition: access is
  * decided by the user's role (static role or custom role), never by a license.
  */
 export declare const statements: {

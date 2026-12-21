@@ -1,7 +1,7 @@
 import {
 	deleteContainerImage,
 	parseContainerImageTag,
-} from "@aether-mailer/containers-shared";
+} from "@aether-identity/containers-shared";
 import { configureRegistryAccess } from "../context.js";
 import type { CommonYargsOptions, InferArgs } from "#lib/cli-types.js";
 import type { Argv, CommandModule } from "yargs";
@@ -28,7 +28,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 type Args = InferArgs<typeof builder>;
 const command: CommandModule<CommonYargsOptions, Args> = {
 	command: "delete <image>",
-	describe: "Delete an image tag from the AetherMailer managed registry",
+	describe: "Delete an image tag from the AetherIdentity managed registry",
 	builder,
 	async handler(argv) {
 		if (argv.local) {

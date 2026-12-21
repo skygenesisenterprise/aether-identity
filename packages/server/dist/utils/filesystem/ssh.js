@@ -4,7 +4,7 @@ export const generateSSHKey = async (type = "rsa") => {
         if (type === "rsa") {
             const keys = ssh2.utils.generateKeyPairSync("rsa", {
                 bits: 4096,
-                comment: "aether-mailer",
+                comment: "aether-identity",
             });
             return {
                 privateKey: keys.private,
@@ -12,7 +12,7 @@ export const generateSSHKey = async (type = "rsa") => {
             };
         }
         const keys = ssh2.utils.generateKeyPairSync("ed25519", {
-            comment: "aether-mailer",
+            comment: "aether-identity",
         });
         return {
             privateKey: keys.private,

@@ -1,5 +1,5 @@
-import { IS_CLOUD, shouldDeploy } from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+import { IS_CLOUD, shouldDeploy } from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { compose } from "@/server/db/schema";

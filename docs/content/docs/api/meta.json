@@ -1,6 +1,6 @@
 {
 	"title": "API",
-	"description": "RESTful API reference for programmatic access to Aether Mailer.",
+	"description": "RESTful API reference for programmatic access to Aether Identity.",
 	"icon": "Code",
 	"root": true,
 	"pages": [

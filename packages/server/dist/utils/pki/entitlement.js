@@ -1,23 +1,23 @@
 import { createPublicKey, sign, verify } from "node:crypto";
-import { INSTANCE_IDENTITY_EXTENSION_VERSION, isAetherMailerCapability, isAetherMailerProduct, } from "./types.js";
+import { INSTANCE_IDENTITY_EXTENSION_VERSION, isAetherIdentityCapability, isAetherIdentityProduct, } from "./types.js";
 /**
  * Signed entitlements.
  *
  * An entitlement answers "what is this instance authorized to use?" and is
  * deliberately *not* part of the certificate: identity and licensing must stay
- * separate. It is produced by Aether Mailer's entitlement authority and verified
- * locally against Aether Mailer's public key, so a `cloud`/`console` install cannot be
+ * separate. It is produced by Aether Identity's entitlement authority and verified
+ * locally against Aether Identity's public key, so a `cloud`/`console` install cannot be
  * unlocked by an environment variable alone.
  *
  * Token format (compact, shell-verifiable with `openssl dgst -verify`):
  *
- *   aether-mailer-entitlement-v1.<base64url(payload)>.<base64url(signature)>
+ *   aether-identity-entitlement-v1.<base64url(payload)>.<base64url(signature)>
  *
  * The signature is RSASSA-PKCS1-v1_5 over the SHA-256 digest of the exact
  * payload bytes, so any canonicalisation drift invalidates verification rather
  * than silently changing the granted capabilities.
  */
-export const ENTITLEMENT_TOKEN_PREFIX = "aether-mailer-entitlement-v1";
+export const ENTITLEMENT_TOKEN_PREFIX = "aether-identity-entitlement-v1";
 const utf8 = (value) => Buffer.from(value, "utf8");
 /** Recursively sorts object keys so the signed bytes are deterministic. */
 const stableStringify = (value) => {
@@ -64,7 +64,7 @@ export const parseEntitlementPayload = (value) => {
             reason: "The entitlement payload has no instance id",
         };
     }
-    if (typeof raw.product !== "string" || !isAetherMailerProduct(raw.product)) {
+    if (typeof raw.product !== "string" || !isAetherIdentityProduct(raw.product)) {
         return { valid: false, reason: `Unknown product: ${String(raw.product)}` };
     }
     if (!Array.isArray(raw.capabilities)) {
@@ -73,7 +73,7 @@ export const parseEntitlementPayload = (value) => {
             reason: "The entitlement payload has no capabilities",
         };
     }
-    const capabilities = raw.capabilities.filter((item) => typeof item === "string" && isAetherMailerCapability(item));
+    const capabilities = raw.capabilities.filter((item) => typeof item === "string" && isAetherIdentityCapability(item));
     if (capabilities.length !== raw.capabilities.length) {
         return {
             valid: false,
@@ -117,12 +117,12 @@ export const parseEntitlementPayload = (value) => {
             subjectKeyFingerprint: raw.subjectKeyFingerprint,
             issuedAt: raw.issuedAt,
             expiresAt: raw.expiresAt,
-            issuer: typeof raw.issuer === "string" ? raw.issuer : "Aether Mailer",
+            issuer: typeof raw.issuer === "string" ? raw.issuer : "Aether Identity",
         },
     };
 };
 /**
- * Signs an entitlement payload with an RS256 private key. Used by Aether Mailer's
+ * Signs an entitlement payload with an RS256 private key. Used by Aether Identity's
  * entitlement authority and by tests/tooling; never called by a self-hosted
  * instance.
  */
@@ -131,7 +131,7 @@ export const signEntitlement = (payload, privateKeyPem) => {
     return `${ENTITLEMENT_TOKEN_PREFIX}.${base64UrlEncode(entitlementSigningBytes(payload))}.${base64UrlEncode(signature)}`;
 };
 /**
- * Verifies an entitlement token against Aether Mailer's public key. Never throws: the
+ * Verifies an entitlement token against Aether Identity's public key. Never throws: the
  * reason is returned so the runtime can emit a precise diagnostic.
  */
 export const verifyEntitlementToken = (token, publicKeyPem) => {
@@ -165,7 +165,7 @@ export const verifyEntitlementToken = (token, publicKeyPem) => {
     catch {
         return {
             valid: false,
-            reason: "The Aether Mailer entitlement public key is invalid",
+            reason: "The Aether Identity entitlement public key is invalid",
         };
     }
     const signatureValid = verify("sha256", utf8(payloadJson), publicKey, signature);

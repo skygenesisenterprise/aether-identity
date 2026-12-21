@@ -22,7 +22,7 @@ export type TemplateProps = {
 };
 
 export const DatabaseBackupEmail = ({
-	projectName = "aether-mailer",
+	projectName = "aether-identity",
 	applicationName = "frontend",
 	databaseType = "postgres",
 	type = "success",
@@ -41,11 +41,11 @@ export const DatabaseBackupEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/apps/aether-mailer/logo.png"
+									"https://raw.githubusercontent.com/skygenesisenterprise/aether-identity/refs/heads/master/apps/identity/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Aether Mailer"
+								alt="Aether Identity"
 								className="my-0 mx-auto"
 							/>
 						</Section>

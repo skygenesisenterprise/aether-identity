@@ -1,5 +1,5 @@
-import { db } from "@aether-mailer/server/db";
-import { organization } from "@aether-mailer/server/db/schema";
+import { db } from "@aether-identity/server/db";
+import { organization } from "@aether-identity/server/db/schema";
 import { eq } from "drizzle-orm";
 
 export const getSSOProviders = async () => {

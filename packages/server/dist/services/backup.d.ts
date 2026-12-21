@@ -92,7 +92,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         serviceNetworks: {
             serviceName: string;
             networkIds: string[];
-            detachAetherMailerNetwork: boolean;
+            detachAetherIdentityNetwork: boolean;
         }[] | null;
         sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
         suffix: string;
@@ -128,7 +128,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         enableNamespaces: boolean;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -170,7 +170,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         databaseRootPassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -222,7 +222,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -261,7 +261,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         databaseRootPassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -298,7 +298,7 @@ export declare const findBackupById: (backupId: string) => Promise<{
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -435,7 +435,7 @@ export declare const findBackupsByDbId: (id: string, type: "postgres" | "mysql" 
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         enableNamespaces: boolean;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
@@ -477,7 +477,7 @@ export declare const findBackupsByDbId: (id: string, type: "postgres" | "mysql" 
         databaseRootPassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -529,7 +529,7 @@ export declare const findBackupsByDbId: (id: string, type: "postgres" | "mysql" 
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -568,7 +568,7 @@ export declare const findBackupsByDbId: (id: string, type: "postgres" | "mysql" 
         databaseRootPassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;
@@ -605,7 +605,7 @@ export declare const findBackupsByDbId: (id: string, type: "postgres" | "mysql" 
         databasePassword: string;
         databaseUser: string;
         description: string | null;
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
         dockerImage: string;
         endpointSpecSwarm: import("../db/index.js").EndpointSpecSwarm | null;
         env: string | null;

@@ -1,7 +1,7 @@
-import { db } from "@aether-mailer/server/db";
-import { notifications } from "@aether-mailer/server/db/schema";
-import DatabaseBackupEmail from "@aether-mailer/server/emails/emails/database-backup";
-import { redactSecrets } from "@aether-mailer/server/utils/security/redact";
+import { db } from "@aether-identity/server/db";
+import { notifications } from "@aether-identity/server/db/schema";
+import DatabaseBackupEmail from "@aether-identity/server/emails/emails/database-backup";
+import { redactSecrets } from "@aether-identity/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -96,7 +96,7 @@ export const sendDatabaseBackupNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Database backup for aether-mailer",
+						"Database backup for aether-identity",
 						template,
 					);
 				}
@@ -104,7 +104,7 @@ export const sendDatabaseBackupNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Database backup for aether-mailer",
+						"Database backup for aether-identity",
 						template,
 					);
 				}
@@ -169,7 +169,7 @@ export const sendDatabaseBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Aether Mailer Database Backup Notification",
+						text: "Aether Identity Database Backup Notification",
 					},
 				});
 			}
@@ -292,7 +292,7 @@ export const sendDatabaseBackupNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**${statusEmoji} Database Backup ${typeStatus}**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${databaseType}\n**Database Name:** ${databaseName}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}${errorMsg}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Aether Mailer",
+					username: mattermost.username || "Aether Identity",
 				});
 			}
 

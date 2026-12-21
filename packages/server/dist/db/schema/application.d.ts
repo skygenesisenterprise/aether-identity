@@ -1842,8 +1842,8 @@ export declare const applications: import("drizzle-orm/pg-core").PgTableWithColu
             }, {}, {}, import("drizzle-orm").ColumnBuilderExtraConfig>;
             size: undefined;
         }>;
-        detachAetherMailerNetwork: import("drizzle-orm/pg-core").PgColumn<{
-            name: "detachAetherMailerNetwork";
+        detachAetherIdentityNetwork: import("drizzle-orm/pg-core").PgColumn<{
+            name: "detachAetherIdentityNetwork";
             tableName: "application";
             dataType: "boolean";
             columnType: "PgBoolean";
@@ -2067,7 +2067,7 @@ export declare const apiUpdateApplication: z.ZodObject<{
     customGitSSHKeyId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;
     customGitUrl: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;
     description: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;
-    detachAetherMailerNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
+    detachAetherIdentityNetwork: z.ZodOptional<z.ZodOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerBuildStage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     dockerContextPath: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     dockerImage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>>;

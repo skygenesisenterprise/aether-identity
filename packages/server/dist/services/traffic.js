@@ -289,16 +289,16 @@ export const upsertTrafficSource = async (input) => {
     return updated;
 };
 /**
- * The four web properties of an SGE instance, declared with the sources Aether Mailer
+ * The four web properties of an SGE instance, declared with the sources Aether Identity
  * knows how to feed. Declaring a property only says "we watch this domain":
  * every source starts in `not-configured`, and the dashboard keeps showing the
  * absence of data until a collector actually receives something.
  */
 export const RECOMMENDED_SGE_PROPERTIES = [
-    { platform: "website", domain: "aether-mailer.com", name: "Aether Mailer Website" },
-    { platform: "docs", domain: "docs.aether-mailer.com", name: "Aether Mailer Docs" },
-    { platform: "app", domain: "app.aether-mailer.com", name: "Aether Mailer Cloud" },
-    { platform: "api", domain: "api.aether-mailer.com", name: "Aether Mailer API" },
+    { platform: "website", domain: "aether-identity.com", name: "Aether Identity Website" },
+    { platform: "docs", domain: "docs.aether-identity.com", name: "Aether Identity Docs" },
+    { platform: "app", domain: "app.aether-identity.com", name: "Aether Identity" },
+    { platform: "api", domain: "api.aether-identity.com", name: "Aether Identity API" },
 ];
 export const declareRecommendedProperties = async (organizationId) => {
     let created = 0;

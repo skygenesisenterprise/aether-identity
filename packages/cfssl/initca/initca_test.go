@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/config"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/csr"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/helpers"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer"
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/signer/local"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/config"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/csr"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/helpers"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/signer/local"
 )
 
 var validKeyParams = []csr.KeyRequest{
@@ -74,8 +74,8 @@ var invalidCryptoParams = []csr.KeyRequest{
 
 func TestInitCA(t *testing.T) {
 	var req *csr.CertificateRequest
-	hostname := "aether-mailer.com"
-	crl := "https://github.com/skygenesisenterprise/aether-mailer" // cert_uuid.crl
+	hostname := "aether-identity.com"
+	crl := "https://github.com/skygenesisenterprise/aether-identity" // cert_uuid.crl
 	for _, param := range validKeyParams {
 		for _, caconfig := range validCAConfigs {
 			req = &csr.CertificateRequest{
@@ -84,7 +84,7 @@ func TestInitCA(t *testing.T) {
 						C:  "US",
 						ST: "California",
 						L:  "San Francisco",
-						O:  "AetherMailer",
+						O:  "AetherIdentity",
 						OU: "Systems Engineering",
 					},
 				},
@@ -208,7 +208,7 @@ func TestInvalidCAConfig(t *testing.T) {
 				C:  "US",
 				ST: "California",
 				L:  "San Francisco",
-				O:  "AetherMailer",
+				O:  "AetherIdentity",
 				OU: "Systems Engineering",
 			},
 		},
@@ -225,7 +225,7 @@ func TestInvalidCAConfig(t *testing.T) {
 }
 func TestInvalidCryptoParams(t *testing.T) {
 	var req *csr.CertificateRequest
-	hostname := "aether-mailer.com"
+	hostname := "aether-identity.com"
 	for _, invalidParam := range invalidCryptoParams {
 		req = &csr.CertificateRequest{
 			Names: []csr.Name{
@@ -233,7 +233,7 @@ func TestInvalidCryptoParams(t *testing.T) {
 					C:  "US",
 					ST: "California",
 					L:  "San Francisco",
-					O:  "AetherMailer",
+					O:  "AetherIdentity",
 					OU: "Systems Engineering",
 				},
 			},
@@ -317,7 +317,7 @@ func TestRenewRSA(t *testing.T) {
 		t.Fatal("Bad Subject")
 	}
 
-	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherMailer, Inc." {
+	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherIdentity, Inc." {
 		t.Fatal("Bad Subject")
 	}
 }
@@ -354,7 +354,7 @@ func TestRenewED25519(t *testing.T) {
 		t.Fatal("Bad Subject")
 	}
 
-	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherMailer, Inc." {
+	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherIdentity, Inc." {
 		t.Fatal("Bad Subject")
 	}
 }
@@ -391,7 +391,7 @@ func TestRenewECDSA(t *testing.T) {
 		t.Fatal("Bad Subject")
 	}
 
-	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherMailer, Inc." {
+	if len(cert.Subject.Organization) != 1 || cert.Subject.Organization[0] != "AetherIdentity, Inc." {
 		t.Fatal("Bad Subject")
 	}
 }

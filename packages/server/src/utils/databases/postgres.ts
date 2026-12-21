@@ -1,4 +1,4 @@
-import type { InferResultType } from "@aether-mailer/server/types/with";
+import type { InferResultType } from "@aether-identity/server/types/with";
 import type { CreateServiceOptions } from "dockerode";
 import { resolveServiceNetworks } from "../../services/network";
 import {

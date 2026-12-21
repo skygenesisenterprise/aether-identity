@@ -11,7 +11,7 @@ export declare const createServer: (input: z.infer<typeof apiCreateServer>, orga
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -73,7 +73,7 @@ export declare const findServerById: (serverId: string) => Promise<{
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -134,7 +134,7 @@ export declare const findServersByUserId: (userId: string) => Promise<{
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -173,7 +173,7 @@ export declare const deleteServer: (serverId: string) => Promise<{
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -217,7 +217,7 @@ export declare const testSshConnectionWithPassword: ({ host, port, username, pas
     privilege: import("../index.js").SshPrivilege;
 }>;
 /**
- * Installs Aether Mailer's public key on the server. Delegates to the dedicated SSH
+ * Installs Aether Identity's public key on the server. Delegates to the dedicated SSH
  * provisioning layer, which validates the account can manage its own SSH
  * configuration (root or passwordless sudo) and makes the installation
  * idempotent.
@@ -301,7 +301,7 @@ export declare const updateServerById: (serverId: string, serverData: Partial<Se
     sshKeyId: string | null;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;
@@ -332,7 +332,7 @@ export declare const getAllServers: () => Promise<{
     ipAddress: string;
     metricsConfig: {
         server: {
-            type: "Aether Mailer" | "Remote";
+            type: "Aether Identity" | "Remote";
             refreshRate: number;
             port: number;
             token: string;

@@ -1,5 +1,5 @@
 /**
- * Map a path Aether Mailer holds inside its own container onto the path the Docker
+ * Map a path Aether Identity holds inside its own container onto the path the Docker
  * daemon resolves it to on the host.
  *
  * A bind source is resolved by the daemon, not by the process that builds the
@@ -12,7 +12,7 @@
  */
 export declare const mapPathToHostTree: (containerPath: string, basePath: string, hostBasePath: string) => string;
 /**
- * Path to give the daemon as a bind source for something Aether Mailer wrote inside
+ * Path to give the daemon as a bind source for something Aether Identity wrote inside
  * its own container. Paths outside the configuration tree are returned as they
  * are.
  */

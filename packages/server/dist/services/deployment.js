@@ -134,7 +134,7 @@ export const createDeployment = async (deployment) => {
             const command = `
 				mkdir -p ${LOGS_PATH}/${application.appName};
             	echo "Initializing deployment" >> ${logFilePath};
-			    echo "Building on ${serverId ? "Build Server" : "Aether Mailer Server"}" >> ${logFilePath};
+			    echo "Building on ${serverId ? "Build Server" : "Aether Identity Server"}" >> ${logFilePath};
 			`;
             await execAsyncRemote(server.serverId, command);
         }

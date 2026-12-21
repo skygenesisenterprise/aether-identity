@@ -1,27 +1,27 @@
 ---
 title: "Volume backups"
-description: "Back up Docker volumes on a schedule and download the resulting archives. Generated from the `aether-mailer` command surface."
+description: "Back up Docker volumes on a schedule and download the resulting archives. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Back up Docker volumes on a schedule and download the resulting archives.
 
-`aether-mailer volume-backups` exposes **6 commands**. They map one-to-one onto the `volume-backups.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity volume-backups` exposes **6 commands**. They map one-to-one onto the `volume-backups.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer volume-backups --help` to list these commands in your terminal, or
-	`aether-mailer volume-backups <command> --help` for a single command.
+	Run `aether-identity volume-backups --help` to list these commands in your terminal, or
+	`aether-identity volume-backups <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer volume-backups create`
+### `aether-identity volume-backups create`
 
 Calls `POST /api/trpc/volumeBackups.create`.
 
 ```bash
-aether-mailer volume-backups create --name <value> --volumeName <value> --prefix <value> --cronExpression <value> --destinationId <value> [options]
+aether-identity volume-backups create --name <value> --volumeName <value> --prefix <value> --cronExpression <value> --destinationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -50,12 +50,12 @@ aether-mailer volume-backups create --name <value> --volumeName <value> --prefix
 | `--destinationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer volume-backups delete`
+### `aether-identity volume-backups delete`
 
 Calls `POST /api/trpc/volumeBackups.delete`.
 
 ```bash
-aether-mailer volume-backups delete --volumeBackupId <value> [options]
+aether-identity volume-backups delete --volumeBackupId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -63,12 +63,12 @@ aether-mailer volume-backups delete --volumeBackupId <value> [options]
 | `--volumeBackupId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer volume-backups list`
+### `aether-identity volume-backups list`
 
 Calls `GET /api/trpc/volumeBackups.list`.
 
 ```bash
-aether-mailer volume-backups list --id <value> --volumeBackupType <value> [options]
+aether-identity volume-backups list --id <value> --volumeBackupType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -77,12 +77,12 @@ aether-mailer volume-backups list --id <value> --volumeBackupType <value> [optio
 | `--volumeBackupType <value>` | string | Yes | `application`, `postgres`, `mysql`, `mariadb`, `mongo`, `redis`, `compose`, `libsql` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer volume-backups one`
+### `aether-identity volume-backups one`
 
 Calls `GET /api/trpc/volumeBackups.one`.
 
 ```bash
-aether-mailer volume-backups one --volumeBackupId <value> [options]
+aether-identity volume-backups one --volumeBackupId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -90,12 +90,12 @@ aether-mailer volume-backups one --volumeBackupId <value> [options]
 | `--volumeBackupId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer volume-backups run-manually`
+### `aether-identity volume-backups run-manually`
 
 Calls `POST /api/trpc/volumeBackups.runManually`.
 
 ```bash
-aether-mailer volume-backups run-manually --volumeBackupId <value> [options]
+aether-identity volume-backups run-manually --volumeBackupId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -103,12 +103,12 @@ aether-mailer volume-backups run-manually --volumeBackupId <value> [options]
 | `--volumeBackupId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer volume-backups update`
+### `aether-identity volume-backups update`
 
 Calls `POST /api/trpc/volumeBackups.update`.
 
 ```bash
-aether-mailer volume-backups update --name <value> --volumeName <value> --prefix <value> --cronExpression <value> --destinationId <value> --volumeBackupId <value> [options]
+aether-identity volume-backups update --name <value> --volumeName <value> --prefix <value> --cronExpression <value> --destinationId <value> --volumeBackupId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

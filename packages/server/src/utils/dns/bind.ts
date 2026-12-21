@@ -1,5 +1,5 @@
-import type { bindDnsConfigSchema } from "@aether-mailer/server/db/schema";
-import { execAsyncRemote } from "@aether-mailer/server/utils/process/execAsync";
+import type { bindDnsConfigSchema } from "@aether-identity/server/db/schema";
+import { execAsyncRemote } from "@aether-identity/server/utils/process/execAsync";
 import type { z } from "zod";
 import type { DnsClient, DnsRecord, DnsZone } from "./types";
 

@@ -8,7 +8,7 @@ import type { CommandModule } from "yargs";
 
 const command: CommandModule<CommonYargsOptions> = {
 	command: "agent-readiness",
-	describe: "Agent readiness summary statistics across the AetherMailer network",
+	describe: "Agent readiness summary statistics across the AetherIdentity network",
 
 	builder: (yargs) => {
 		return yargs

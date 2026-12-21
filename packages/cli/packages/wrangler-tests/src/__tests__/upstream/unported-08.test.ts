@@ -1,4 +1,4 @@
-// Generated from aether-mailer/workers-sdk@c2bb4c815. Do not rename cases.
+// Generated from aether-identity/workers-sdk@c2bb4c815. Do not rename cases.
 import { describe, it } from "vite-plus/test";
 
 const groups = [

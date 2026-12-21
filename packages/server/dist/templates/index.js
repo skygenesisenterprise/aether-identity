@@ -54,7 +54,7 @@ export function generateJwt(options = {}) {
         typ: "JWT",
     });
     if (!payload.iss) {
-        payload.iss = "aether-mailer";
+        payload.iss = "aether-identity";
     }
     if (!payload.iat) {
         payload.iat = Math.floor(Date.now() / 1000);

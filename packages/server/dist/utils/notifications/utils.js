@@ -50,7 +50,7 @@ export const sendDiscordNotification = async (connection, embed) => {
         });
     }
     catch (err) {
-        throw new Error(`Failed to send discord notification: could not reach the webhook URL (${err instanceof Error ? err.message : "Unknown error"}). Check that the Aether Mailer server has outbound HTTPS access and that the URL is correct.`);
+        throw new Error(`Failed to send discord notification: could not reach the webhook URL (${err instanceof Error ? err.message : "Unknown error"}). Check that the Aether Identity server has outbound HTTPS access and that the URL is correct.`);
     }
     if (!response.ok) {
         let detail = "";

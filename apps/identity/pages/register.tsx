@@ -14,10 +14,10 @@ import {
 	Input,
 	Link as KumoLink,
 	Text,
-} from "@zenthcloud/react";
-import { IS_CLOUD, isAdminPresent } from "@zenthcloud/server";
-import { validateRequest } from "@zenthcloud/server/lib/auth";
-import { readOnboardingStatus } from "@zenthcloud/server/services/onboarding";
+} from "@aether-identity/react";
+import { IS_CLOUD, isAdminPresent } from "@aether-identity/server";
+import { validateRequest } from "@aether-identity/server/lib/auth";
+import { readOnboardingStatus } from "@aether-identity/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -430,16 +430,16 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				as="p"
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
-				By continuing, you agree to the ZenthCloud{" "}
-				<AuthLink href="https://zenthcloud.com/legal/terms" external inline>
+				By continuing, you agree to the Aether Identity{" "}
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Terms of Service
 				</AuthLink>
 				,{" "}
-				<AuthLink href="https://zenthcloud.com/legal/privacy" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Privacy Policy
 				</AuthLink>{" "}
 				and{" "}
-				<AuthLink href="https://zenthcloud.com/legal/cookies" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/aether-identity" external inline>
 					Cookie Policy
 				</AuthLink>
 				.
@@ -453,7 +453,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>ZenthCloud Dashboard | Manage Your Account</title>
+				<title>Aether Identity Dashboard | Manage Your Account</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -483,7 +483,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 						as="h1"
 						DANGEROUS_className="text-center text-[1.75rem] leading-9 tracking-[-0.02em]"
 					>
-						Create your ZenthCloud account
+						Create your Aether Identity account
 					</Text>
 
 					{error && (

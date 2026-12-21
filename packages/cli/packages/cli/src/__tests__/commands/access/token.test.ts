@@ -1,24 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runAetherMailerd } from "../../../commands/aether-mailerd.js";
+import { runAetherIdentityd } from "../../../commands/aether-identityd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/aether-mailerd.js", async (importOriginal) => ({
+vi.mock("../../../commands/aether-identityd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runAetherMailerd: vi.fn(),
+	runAetherIdentityd: vi.fn(),
 }));
 
 describe("cf access token", () => {
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", undefined);
-		vi.mocked(runAetherMailerd).mockReset();
-		vi.mocked(runAetherMailerd).mockResolvedValue(0);
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", undefined);
+		vi.mocked(runAetherIdentityd).mockReset();
+		vi.mocked(runAetherIdentityd).mockResolvedValue(0);
 	});
 
-	it("prints a token through aether-mailerd", async () => {
+	it("prints a token through aether-identityd", async () => {
 		const result = await runCf(["access", "token", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"token",
 			"https://app.example.com",
@@ -29,16 +29,16 @@ describe("cf access token", () => {
 		await expect(runCf(["access", "token"])).rejects.toThrow(
 			"Not enough non-option arguments"
 		);
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 
 	it("uses the FedRAMP Access flow from the compliance context", async () => {
-		vi.stubEnv("AETHER_MAILER_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("AETHER_IDENTITY_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf(["access", "token", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runAetherMailerd).toHaveBeenCalledWith([
+		expect(runAetherIdentityd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"token",
@@ -46,10 +46,10 @@ describe("cf access token", () => {
 		]);
 	});
 
-	it("rejects local mode before starting aether-mailerd", async () => {
+	it("rejects local mode before starting aether-identityd", async () => {
 		await expect(
 			runCf(["access", "token", "https://app.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access token.");
-		expect(runAetherMailerd).not.toHaveBeenCalled();
+		expect(runAetherIdentityd).not.toHaveBeenCalled();
 	});
 });

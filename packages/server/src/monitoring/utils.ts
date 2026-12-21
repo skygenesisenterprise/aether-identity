@@ -47,7 +47,7 @@ export const recordAdvancedStats = async (
 	});
 	if (aborted()) return;
 
-	if (appName === "aether-mailer") {
+	if (appName === "aether-identity") {
 		const osutils = new OSUtils();
 		const diskResult = await osutils.disk.usageByMountPoint("/");
 
@@ -70,7 +70,7 @@ export const recordAdvancedStats = async (
 
 /**
  * Get host system statistics using node-os-utils
- * This is used when monitoring "aether-mailer" to show host stats instead of container stats
+ * This is used when monitoring "aether-identity" to show host stats instead of container stats
  */
 export const getHostSystemStats = async (): Promise<Container> => {
 	const osutils = new OSUtils({
@@ -158,9 +158,9 @@ export const getHostSystemStats = async (): Promise<Container> => {
 		MemUsage: memUsageFormatted,
 		BlockIO: blockIOFormatted,
 		NetIO: netIOFormatted,
-		Container: "aether-mailer",
+		Container: "aether-identity",
 		ID: "host-system",
-		Name: "aether-mailer",
+		Name: "aether-identity",
 	};
 };
 

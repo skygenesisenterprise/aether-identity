@@ -1,4 +1,4 @@
-import { paths } from "@aether-mailer/server/constants";
+import { paths } from "@aether-identity/server/constants";
 import { relations, sql } from "drizzle-orm";
 import {
 	boolean,

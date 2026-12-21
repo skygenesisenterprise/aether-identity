@@ -2,25 +2,25 @@ import { isIP } from "node:net";
 import { cloudflareClient } from "../utils/dns/cloudflare.js";
 import { redactSecretValues } from "../utils/security/redact.js";
 /**
- * Cloudflare-side DNS bootstrap for Aether Mailer Cloud hostnames (issue https://github.com/skygenesisenterprise/aether-mailer/issues/113 §2).
+ * Cloudflare-side DNS bootstrap for Aether Identity hostnames (issue https://github.com/skygenesisenterprise/aether-identity/issues/113 §2).
  *
  * Ownership and uniqueness stay in the `cloud_domain` ledger; Cloudflare is
- * only the resolution layer. A single wildcard record (`*.aether-mailer.app`) is
+ * only the resolution layer. A single wildcard record (`*.aether-identity.app`) is
  * enough for every generated hostname, so deployments never create DNS records
  * per tenant and the zone does not become an ownership database.
  *
  * Configuration is central and optional:
  * - `CLOUDFLARE_API_TOKEN` (required to enable)
- * - `AETHER_MAILER_CLOUD_DNS_ZONE_ID` (optional; resolved from the zone list)
- * - `AETHER_MAILER_CLOUD_INGRESS_TARGET` (A/AAAA IP or CNAME target of the ingress)
- * - `AETHER_MAILER_CLOUD_DNS_PROXIED` (defaults to `true`, Cloudflare terminates TLS)
+ * - `AETHER_IDENTITY_CLOUD_DNS_ZONE_ID` (optional; resolved from the zone list)
+ * - `AETHER_IDENTITY_CLOUD_INGRESS_TARGET` (A/AAAA IP or CNAME target of the ingress)
+ * - `AETHER_IDENTITY_CLOUD_DNS_PROXIED` (defaults to `true`, Cloudflare terminates TLS)
  */
 export const CLOUDFLARE_TOKEN_ENV = "CLOUDFLARE_API_TOKEN";
-export const CLOUD_DNS_ZONE_ENV = "AETHER_MAILER_CLOUD_DNS_ZONE_ID";
-export const CLOUD_DNS_TARGET_ENV = "AETHER_MAILER_CLOUD_INGRESS_TARGET";
-export const CLOUD_DNS_PROXIED_ENV = "AETHER_MAILER_CLOUD_DNS_PROXIED";
+export const CLOUD_DNS_ZONE_ENV = "AETHER_IDENTITY_CLOUD_DNS_ZONE_ID";
+export const CLOUD_DNS_TARGET_ENV = "AETHER_IDENTITY_CLOUD_INGRESS_TARGET";
+export const CLOUD_DNS_PROXIED_ENV = "AETHER_IDENTITY_CLOUD_DNS_PROXIED";
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const RECORD_COMMENT = "Managed by Aether Mailer Cloud";
+const RECORD_COMMENT = "Managed by Aether Identity";
 const cache = new Map();
 /** Test-only hook: clears the in-memory wildcard cache. */
 export const resetCloudDnsCache = () => cache.clear();
@@ -48,7 +48,7 @@ const recordTypeFor = (target) => {
         return "AAAA";
     return "CNAME";
 };
-/** Longest matching zone for a hostname (`a.b.aether-mailer.app` → `aether-mailer.app`). */
+/** Longest matching zone for a hostname (`a.b.aether-identity.app` → `aether-identity.app`). */
 export const selectZoneId = (zones, base) => {
     const matches = zones
         .filter((zone) => base === zone.name || base.endsWith(`.${zone.name}`))
@@ -63,7 +63,7 @@ export const ensureCloudWildcardRecord = async ({ base, env = process.env, force
     if (!config) {
         return {
             status: "skipped",
-            reason: "Cloudflare DNS is not configured (CLOUDFLARE_API_TOKEN / AETHER_MAILER_CLOUD_INGRESS_TARGET)",
+            reason: "Cloudflare DNS is not configured (CLOUDFLARE_API_TOKEN / AETHER_IDENTITY_CLOUD_INGRESS_TARGET)",
         };
     }
     const cacheKey = `${base}|${config.target}|${config.proxied}|${config.zoneId ?? "auto"}`;

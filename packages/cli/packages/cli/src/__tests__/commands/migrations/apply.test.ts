@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -27,9 +27,9 @@ describe("cf d1 migrations apply", () => {
 	setupMsw();
 
 	const ENV = {
-		AETHER_MAILER_API_TOKEN: "test-token",
-		AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
-		AETHER_MAILER_ACCOUNT_ID: "test-account",
+		AETHER_IDENTITY_API_TOKEN: "test-token",
+		AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
+		AETHER_IDENTITY_ACCOUNT_ID: "test-account",
 	};
 	const ACCT = `${TEST_BASE_URL}/accounts/test-account`;
 	const DB = "38a2e1b9-3a45-4f6e-9d0c-8b7a6c5d4e3f";

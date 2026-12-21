@@ -23,10 +23,10 @@ import {
 	setupMonitoring,
 	updateServerById,
 	verifySshKeyConnection,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { findMemberByUserId } from "@aether-mailer/server/services/permission";
-import { getWebServerSettings } from "@aether-mailer/server/services/web-server-settings";
+} from "@aether-identity/server";
+import { db } from "@aether-identity/server/db";
+import { findMemberByUserId } from "@aether-identity/server/services/permission";
+import { getWebServerSettings } from "@aether-identity/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, getTableColumns, isNotNull, sql } from "drizzle-orm";
@@ -131,8 +131,8 @@ const toServerOnboardingError = (
 		code: "BAD_REQUEST",
 		message:
 			phase === "provision"
-				? "Could not connect to the server or install AetherMailer's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
-				: "AetherMailer's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
+				? "Could not connect to the server or install AetherIdentity's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
+				: "AetherIdentity's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
 		cause: error,
 	});
 };
@@ -220,7 +220,7 @@ export const serverRouter = createTRPCRouter({
 				}
 			};
 
-			// 1. Reach the server, authenticate, and install AetherMailer's public key.
+			// 1. Reach the server, authenticate, and install AetherIdentity's public key.
 			// Connectivity, authentication, authorization and host-key failures are
 			// distinguished so the error shown to the user is actionable.
 			try {
@@ -546,8 +546,8 @@ export const serverRouter = createTRPCRouter({
 				const webServerSettings = await getWebServerSettings();
 				if (webServerSettings) {
 					metricTargets.unshift({
-						serverId: "aether-mailer-instance",
-						name: "AetherMailer instance",
+						serverId: "aether-identity-instance",
+						name: "AetherIdentity instance",
 						ipAddress: webServerSettings.serverIp ?? "",
 						metricsConfig: webServerSettings.metricsConfig,
 					});
@@ -691,7 +691,7 @@ export const serverRouter = createTRPCRouter({
 						enabled: boolean;
 						version: string;
 					};
-					isAetherMailerNetworkInstalled: boolean;
+					isAetherIdentityNetworkInstalled: boolean;
 					isSwarmInstalled: boolean;
 					isMainDirectoryInstalled: boolean;
 					privilegeMode: string;

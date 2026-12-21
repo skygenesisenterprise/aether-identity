@@ -29,7 +29,7 @@ export declare const applyServiceNetworks: (result: ComposeSpecification, compos
 export declare const declareUsedNetworksInRoot: (result: ComposeSpecification, injectedNetworkNames: Set<string>) => void;
 export declare const writeComposeFile: (compose: Compose, composeSpec: ComposeSpecification) => Promise<void>;
 export declare const createDomainLabels: (appName: string, domain: Domain, entrypoint: string) => string[];
-export declare const addAetherMailerNetworkToService: (networkService: DefinitionsService["networks"], networkName?: string) => import("./types.js").ListOfStrings | {
+export declare const addAetherIdentityNetworkToService: (networkService: DefinitionsService["networks"], networkName?: string) => import("./types.js").ListOfStrings | {
     [k: string]: {
         [k: string]: unknown;
         aliases?: import("./types.js").ListOfStrings;
@@ -44,4 +44,4 @@ export declare const addAetherMailerNetworkToService: (networkService: Definitio
     } | null;
 };
 export declare const removeNetworkFromService: (service: DefinitionsService, networkName: string) => void;
-export declare const addAetherMailerNetworkToRoot: (networkRoot: PropertiesNetworks | undefined, networkName?: string) => PropertiesNetworks;
+export declare const addAetherIdentityNetworkToRoot: (networkRoot: PropertiesNetworks | undefined, networkName?: string) => PropertiesNetworks;

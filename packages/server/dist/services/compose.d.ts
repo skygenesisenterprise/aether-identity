@@ -49,7 +49,7 @@ export declare const createCompose: (input: z.infer<typeof apiCreateCompose>) =>
     serviceNetworks: {
         serviceName: string;
         networkIds: string[];
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
     }[] | null;
     sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
     suffix: string;
@@ -104,7 +104,7 @@ export declare const createComposeByTemplate: (input: typeof compose.$inferInser
     serviceNetworks: {
         serviceName: string;
         networkIds: string[];
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
     }[] | null;
     sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
     suffix: string;
@@ -373,7 +373,7 @@ export declare const findComposeById: (composeId: string) => Promise<{
         ipAddress: string;
         metricsConfig: {
             server: {
-                type: "Aether Mailer" | "Remote";
+                type: "Aether Identity" | "Remote";
                 refreshRate: number;
                 port: number;
                 token: string;
@@ -406,7 +406,7 @@ export declare const findComposeById: (composeId: string) => Promise<{
     serviceNetworks: {
         serviceName: string;
         networkIds: string[];
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
     }[] | null;
     sourceType: "bitbucket" | "git" | "gitea" | "github" | "gitlab" | "raw";
     suffix: string;
@@ -466,7 +466,7 @@ export declare const updateCompose: (composeId: string, composeData: Partial<Com
     serviceNetworks: {
         serviceName: string;
         networkIds: string[];
-        detachAetherMailerNetwork: boolean;
+        detachAetherIdentityNetwork: boolean;
     }[] | null;
 } | undefined>;
 export declare const deployCompose: ({ composeId, titleLog, descriptionLog, freshVolumes, }: {

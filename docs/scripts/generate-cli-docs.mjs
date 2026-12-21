@@ -1,5 +1,5 @@
 // Generates the CLI reference under content/docs/cli/ from the CLI itself, so
-// the documentation always mirrors the surface that `aether-mailer` ships. Every
+// the documentation always mirrors the surface that `aether-identity` ships. Every
 // command group is a page of the CLI section — siblings of "Introduction" and
 // "Authentication" — so a group can be read on its own, without a nested
 // reference folder.
@@ -36,7 +36,7 @@ const LEGACY_OUT_DIR = join(OUT_DIR, "commands");
 // Fields the section's meta.json keeps next to the generated page list.
 const SECTION_META = {
 	title: "CLI",
-	description: "Command-line interface for managing Aether Mailer from your terminal.",
+	description: "Command-line interface for managing Aether Identity from your terminal.",
 	icon: "SquareTerminal",
 	root: true,
 };
@@ -210,7 +210,7 @@ const GROUPS = {
 	"dns-provider": {
 		title: "DNS providers",
 		section: "Domains & networking",
-		blurb: "Zones and records for connected DNS providers such as AetherMailer and Route 53.",
+		blurb: "Zones and records for connected DNS providers such as AetherIdentity and Route 53.",
 	},
 	github: {
 		title: "GitHub",
@@ -327,7 +327,7 @@ const GROUPS = {
 	stripe: {
 		title: "Stripe",
 		section: "Platform",
-		blurb: "Billing for Aether Mailer Cloud: plans, invoices, checkout and the customer portal.",
+		blurb: "Billing for Aether Identity: plans, invoices, checkout and the customer portal.",
 	},
 	whitelabeling: {
 		title: "Whitelabeling",
@@ -452,7 +452,7 @@ function usageLine(group, command) {
 		// `[boolean]`), so the usage line matches `--help`.
 		.map((option) => option.flag.replace(/ \[boolean\]$/, ""));
 	const hasOptional = command.options.some((option) => !option.required);
-	const parts = [`aether-mailer ${group} ${command.action}`, ...required];
+	const parts = [`aether-identity ${group} ${command.action}`, ...required];
 	if (hasOptional) parts.push("[options]");
 	return parts.join(" ");
 }
@@ -479,7 +479,7 @@ ${rows}`;
 }
 
 function renderCommand(group, command) {
-	const heading = `### ${code(`aether-mailer ${group} ${command.action}`)}`;
+	const heading = `### ${code(`aether-identity ${group} ${command.action}`)}`;
 	const api = command.endpoint
 		? `\nCalls ${code(`${command.method} /api/trpc/${command.endpoint}`)}.\n`
 		: "";
@@ -498,18 +498,18 @@ function renderGroupPage(group) {
 
 	return `---
 title: ${JSON.stringify(meta.title)}
-description: ${JSON.stringify(`${meta.blurb} Generated from the ${code("aether-mailer")} command surface.`)}
+description: ${JSON.stringify(`${meta.blurb} Generated from the ${code("aether-identity")} command surface.`)}
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 ${meta.blurb}
 
-${code(`aether-mailer ${group.name}`)} exposes **${count} command${count === 1 ? "" : "s"}**. They map one-to-one onto the ${code(`${group.name}.*`)} API operations, so anything reachable from the dashboard is reachable from here.
+${code(`aether-identity ${group.name}`)} exposes **${count} command${count === 1 ? "" : "s"}**. They map one-to-one onto the ${code(`${group.name}.*`)} API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run ${code(`aether-mailer ${group.name} --help`)} to list these commands in your terminal, or
-	${code(`aether-mailer ${group.name} <command> --help`)} for a single command.
+	Run ${code(`aether-identity ${group.name} --help`)} to list these commands in your terminal, or
+	${code(`aether-identity ${group.name} <command> --help`)} for a single command.
 </Callout>
 
 ## Commands
@@ -528,7 +528,7 @@ function renderReferenceIndex(groups) {
 				.map(
 					(group) =>
 						`| [${GROUPS[group.name].title}](/docs/cli/${group.name}) | ${code(
-							`aether-mailer ${group.name}`,
+							`aether-identity ${group.name}`,
 						)} | ${group.commands.length} | ${GROUPS[group.name].blurb} |`,
 				)
 				.join("\n");
@@ -543,12 +543,12 @@ ${rows}`;
 	return `---
 title: Command reference
 description: ${JSON.stringify(
-		`Every group and command the Aether Mailer CLI exposes — ${groups.length} groups, ${total} commands.`,
+		`Every group and command the Aether Identity CLI exposes — ${groups.length} groups, ${total} commands.`,
 	)}
 ---
 
 This reference is generated from the CLI source (${code("packages/cli")}), so it lists exactly what
-${code(`aether-mailer ${CLI_PACKAGE.version}`)} registers with its command parser — no more, no less.
+${code(`aether-identity ${CLI_PACKAGE.version}`)} registers with its command parser — no more, no less.
 
 **${groups.length} groups · ${total} commands.**
 
@@ -557,7 +557,7 @@ their flags, required inputs and allowed values.
 
 <Callout>
 	Every command accepts ${code("--json")} to print the raw API response, and
-	${code("aether-mailer auth")} — the one command that is not part of the generated groups — is covered in
+	${code("aether-identity auth")} — the one command that is not part of the generated groups — is covered in
 	[Authentication](/docs/cli/authentication).
 </Callout>
 
@@ -567,7 +567,7 @@ ${bySection}
 
 ## Naming
 
-Groups are the first argument and commands the second: ${code("aether-mailer <group> <command>")}. Both are
+Groups are the first argument and commands the second: ${code("aether-identity <group> <command>")}. Both are
 lowercase and hyphenated, matching the API namespace they call (${code("docker-disk-usage")} →
 ${code("dockerDiskUsage.*")}).
 
@@ -577,7 +577,7 @@ when it is missing, so it always has to be provided; the others are omitted from
 leave them out, which lets the server apply its defaults.
 
 Flag names, required flags and allowed values are read from the CLI itself, so this page cannot drift
-from what ${code("aether-mailer --help")} reports.
+from what ${code("aether-identity --help")} reports.
 `;
 }
 
@@ -635,7 +635,7 @@ if (check) {
 			`CLI documentation is out of date (${problems.length} file(s)):`,
 		);
 		for (const problem of problems) console.error(`  ${problem}`);
-		console.error("Run 'pnpm --filter @aether-mailer/docs run generate:cli' and commit the result.");
+		console.error("Run 'pnpm --filter @aether-identity/docs run generate:cli' and commit the result.");
 		process.exitCode = 1;
 	} else {
 		const total = groups.reduce((sum, group) => sum + group.commands.length, 0);

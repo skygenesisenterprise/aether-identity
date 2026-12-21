@@ -1,4 +1,4 @@
-import { runInTempDir } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { captureOutput } from "../helpers/capture-output.js";
@@ -15,9 +15,9 @@ describe("Bot Management cleanup flags", () => {
 		const env = {
 			CI: "true",
 			CF_SEND_TELEMETRY: "false",
-			AETHER_MAILER_API_TOKEN: "test-token",
-			AETHER_MAILER_ACCOUNT_ID: "test-account",
-			AETHER_MAILER_API_BASE_URL: TEST_BASE_URL,
+			AETHER_IDENTITY_API_TOKEN: "test-token",
+			AETHER_IDENTITY_ACCOUNT_ID: "test-account",
+			AETHER_IDENTITY_API_BASE_URL: TEST_BASE_URL,
 		};
 		const args = [
 			"bot-management",

@@ -106,8 +106,8 @@ export declare const notifications: import("drizzle-orm/pg-core").PgTableWithCol
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
-        aether-mailerRestart: import("drizzle-orm/pg-core").PgColumn<{
-            name: "aether-mailerRestart";
+        aether-identityRestart: import("drizzle-orm/pg-core").PgColumn<{
+            name: "aether-identityRestart";
             tableName: "notification";
             dataType: "boolean";
             columnType: "PgBoolean";
@@ -123,8 +123,8 @@ export declare const notifications: import("drizzle-orm/pg-core").PgTableWithCol
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
-        aether-mailerBackup: import("drizzle-orm/pg-core").PgColumn<{
-            name: "aether-mailerBackup";
+        aether-identityBackup: import("drizzle-orm/pg-core").PgColumn<{
+            name: "aether-identityBackup";
             tableName: "notification";
             dataType: "boolean";
             columnType: "PgBoolean";
@@ -1416,8 +1416,8 @@ export declare const notificationsSchema: z.ZodObject<{
     name: z.ZodString;
     notificationId: z.ZodOptional<z.ZodString>;
     notificationType: z.ZodEnum<["slack", "telegram", "discord", "email", "resend", "gotify", "ntfy", "mattermost", "pushover", "custom", "lark", "teams"]>;
-    aether-mailerBackup: z.ZodOptional<z.ZodBoolean>;
-    aether-mailerRestart: z.ZodOptional<z.ZodBoolean>;
+    aether-identityBackup: z.ZodOptional<z.ZodBoolean>;
+    aether-identityRestart: z.ZodOptional<z.ZodBoolean>;
     ntfyId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     organizationId: z.ZodString;
     pushoverId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -1436,8 +1436,8 @@ export declare const apiCreateSlack: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1452,8 +1452,8 @@ export declare const apiUpdateSlack: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1470,8 +1470,8 @@ export declare const apiCreateTelegram: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1487,8 +1487,8 @@ export declare const apiUpdateTelegram: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1505,8 +1505,8 @@ export declare const apiCreateDiscord: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1521,8 +1521,8 @@ export declare const apiUpdateDiscord: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1542,8 +1542,8 @@ export declare const apiCreateEmail: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1562,8 +1562,8 @@ export declare const apiUpdateEmail: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1584,8 +1584,8 @@ export declare const apiCreateResend: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1601,8 +1601,8 @@ export declare const apiUpdateResend: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1621,8 +1621,8 @@ export declare const apiCreateGotify: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1639,8 +1639,8 @@ export declare const apiUpdateGotify: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1660,8 +1660,8 @@ export declare const apiCreateNtfy: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1678,8 +1678,8 @@ export declare const apiUpdateNtfy: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1698,8 +1698,8 @@ export declare const apiCreateMattermost: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1715,8 +1715,8 @@ export declare const apiUpdateMattermost: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1736,8 +1736,8 @@ export declare const apiCreateCustom: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodBoolean>;
     dockerCleanup: z.ZodOptional<z.ZodBoolean>;
     name: z.ZodString;
-    aether-mailerBackup: z.ZodOptional<z.ZodBoolean>;
-    aether-mailerRestart: z.ZodOptional<z.ZodBoolean>;
+    aether-identityBackup: z.ZodOptional<z.ZodBoolean>;
+    aether-identityRestart: z.ZodOptional<z.ZodBoolean>;
     serverThreshold: z.ZodOptional<z.ZodBoolean>;
     volumeBackup: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
@@ -1752,8 +1752,8 @@ export declare const apiUpdateCustom: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1768,8 +1768,8 @@ export declare const apiCreateLark: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1783,8 +1783,8 @@ export declare const apiUpdateLark: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1798,8 +1798,8 @@ export declare const apiCreateTeams: z.ZodObject<{
     databaseBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     dockerCleanup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     name: z.ZodNonOptional<z.ZodString>;
-    aether-mailerBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     serverThreshold: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
     volumeBackup: z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>;
 }, z.core.$strip>;
@@ -1813,8 +1813,8 @@ export declare const apiUpdateTeams: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     dockerCleanup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     name: z.ZodOptional<z.ZodNonOptional<z.ZodString>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
+    aether-identityRestart: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     serverThreshold: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
     volumeBackup: z.ZodOptional<z.ZodNonOptional<z.ZodOptional<z.ZodBoolean>>>;
 }, z.core.$strip>;
@@ -1832,8 +1832,8 @@ export declare const apiCreatePushover: z.ZodObject<{
     databaseBackup: z.ZodOptional<z.ZodBoolean>;
     dockerCleanup: z.ZodOptional<z.ZodBoolean>;
     name: z.ZodString;
-    aether-mailerBackup: z.ZodOptional<z.ZodBoolean>;
-    aether-mailerRestart: z.ZodOptional<z.ZodBoolean>;
+    aether-identityBackup: z.ZodOptional<z.ZodBoolean>;
+    aether-identityRestart: z.ZodOptional<z.ZodBoolean>;
     serverThreshold: z.ZodOptional<z.ZodBoolean>;
     volumeBackup: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
@@ -1848,9 +1848,9 @@ export declare const apiUpdatePushover: z.ZodObject<{
     expire: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     appBuildError: z.ZodOptional<z.ZodBoolean>;
     databaseBackup: z.ZodOptional<z.ZodBoolean>;
-    aether-mailerBackup: z.ZodOptional<z.ZodBoolean>;
+    aether-identityBackup: z.ZodOptional<z.ZodBoolean>;
     volumeBackup: z.ZodOptional<z.ZodBoolean>;
-    aether-mailerRestart: z.ZodOptional<z.ZodBoolean>;
+    aether-identityRestart: z.ZodOptional<z.ZodBoolean>;
     name: z.ZodOptional<z.ZodString>;
     appDeploy: z.ZodOptional<z.ZodBoolean>;
     dockerCleanup: z.ZodOptional<z.ZodBoolean>;
@@ -1896,8 +1896,8 @@ export declare const apiSendTest: z.ZodObject<{
     name: z.ZodOptional<z.ZodString>;
     notificationId: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     notificationType: z.ZodOptional<z.ZodEnum<["slack", "telegram", "discord", "email", "resend", "gotify", "ntfy", "mattermost", "pushover", "custom", "lark", "teams"]>>;
-    aether-mailerBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
-    aether-mailerRestart: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityBackup: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
+    aether-identityRestart: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
     ntfyId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     organizationId: z.ZodOptional<z.ZodString>;
     pushoverId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;

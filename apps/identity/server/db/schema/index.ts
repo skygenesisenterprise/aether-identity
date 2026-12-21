@@ -1,1 +1,1 @@
-export * from "@aether-mailer/server/db/schema";
+export * from "@aether-identity/server/db/schema";

@@ -4,7 +4,7 @@ const MAX_MEMORY_KEYS = 10_000;
 export const createRateLimiter = (options) => {
     const now = options.now ?? (() => Date.now());
     const windows = new Map();
-    const redisKey = (key) => `aether-mailer:ratelimit:${options.namespace}:${key}`;
+    const redisKey = (key) => `aether-identity:ratelimit:${options.namespace}:${key}`;
     const pruneExpired = () => {
         const current = now();
         for (const [key, window] of windows) {

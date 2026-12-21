@@ -1,7 +1,7 @@
 {
-	"name": "@aether-mailer/status",
+	"name": "@aether-identity/status",
 	"version": "0.1.0",
-	"description": "AetherMailer Status — independent status page platform engine for the aether-mailer and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
+	"description": "AetherIdentity Status — independent status page platform engine for the aether-identity and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
 	"type": "module",
 	"license": "Apache-2.0",
 	"private": false,
@@ -17,12 +17,12 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skygenesisenterprise/aether-mailer.git",
+		"url": "https://github.com/skygenesisenterprise/aether-identity.git",
 		"directory": "packages/status"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-mailer/tree/master/packages/status#readme",
+	"homepage": "https://github.com/skygenesisenterprise/aether-identity/tree/master/packages/status#readme",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
+		"url": "https://github.com/skygenesisenterprise/aether-identity/issues"
 	},
 	"publishConfig": {
 		"access": "public"

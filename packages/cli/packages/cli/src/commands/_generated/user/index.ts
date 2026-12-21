@@ -20,7 +20,7 @@ import type { CommandModule } from "yargs";
 const command: CommandModule<CommonYargsOptions> = {
 	command: "user",
 	describe:
-		"Your AetherMailer user profile, invitations, organizations, billing, and personal API tokens",
+		"Your AetherIdentity user profile, invitations, organizations, billing, and personal API tokens",
 
 	builder: (yargs) => {
 		return yargs

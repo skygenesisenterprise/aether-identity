@@ -1,4 +1,4 @@
-import { getDomainRequirements } from "@aether-mailer/server";
+import { getDomainRequirements } from "@aether-identity/server";
 import { describe, expect, it } from "vitest";
 
 describe("getDomainRequirements", () => {
@@ -6,8 +6,8 @@ describe("getDomainRequirements", () => {
 		["api.example.com", "public", true, true],
 		["app.localhost", "localhost", false, false],
 		["api.lan", "lan", false, false],
-		["gitlab.aether-mailer.local", "local", false, false],
-		["aether-mailer.local", "local", false, false],
+		["gitlab.aether-identity.local", "local", false, false],
+		["aether-identity.local", "local", false, false],
 		["app.home.arpa", "custom", false, false],
 		["service.internal.example", "custom", false, false],
 		["notlocalhost.com", "public", true, true],

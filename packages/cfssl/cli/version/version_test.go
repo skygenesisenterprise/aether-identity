@@ -3,7 +3,7 @@ package version
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/aether-mailer/cfssl/cli"
+	"github.com/skygenesisenterprise/aether-identity/cfssl/cli"
 )
 
 func TestVersionMain(t *testing.T) {

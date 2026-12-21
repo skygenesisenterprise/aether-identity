@@ -4,7 +4,7 @@ const CATEGORY_MESSAGES = {
     timeout: "The SSH connection timed out. The server may be slow, offline, or unreachable from this instance. Try again or increase the timeout.",
     authentication: "SSH authentication failed. The username or password was rejected. Verify the credentials and that password authentication is enabled for this account.",
     "host-key": "The server presented a different SSH host key than the one previously trusted. Verify the server's identity before connecting again.",
-    authorization: "The SSH account is not allowed to install Aether Mailer's key. Use root or a non-root account with passwordless sudo access.",
+    authorization: "The SSH account is not allowed to install Aether Identity's key. Use root or a non-root account with passwordless sudo access.",
     command: "The remote command failed on the server. See the server logs for more details.",
     unknown: "Could not complete the SSH operation because of an unexpected error. Try again or check the server logs.",
 };

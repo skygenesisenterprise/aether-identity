@@ -1,51 +1,51 @@
 ---
 title: "Overview"
-description: "Aggregated counters for the dashboard: services, backups and domains. Generated from the `aether-mailer` command surface."
+description: "Aggregated counters for the dashboard: services, backups and domains. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Aggregated counters for the dashboard: services, backups and domains.
 
-`aether-mailer overview` exposes **3 commands**. They map one-to-one onto the `overview.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity overview` exposes **3 commands**. They map one-to-one onto the `overview.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer overview --help` to list these commands in your terminal, or
-	`aether-mailer overview <command> --help` for a single command.
+	Run `aether-identity overview --help` to list these commands in your terminal, or
+	`aether-identity overview <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer overview backups`
+### `aether-identity overview backups`
 
 Calls `GET /api/trpc/overview.backups`.
 
 ```bash
-aether-mailer overview backups [options]
+aether-identity overview backups [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer overview domains`
+### `aether-identity overview domains`
 
 Calls `GET /api/trpc/overview.domains`.
 
 ```bash
-aether-mailer overview domains [options]
+aether-identity overview domains [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer overview services`
+### `aether-identity overview services`
 
 Calls `GET /api/trpc/overview.services`.
 
 ```bash
-aether-mailer overview services [options]
+aether-identity overview services [options]
 ```
 
 | Option | Type | Required | Allowed values |

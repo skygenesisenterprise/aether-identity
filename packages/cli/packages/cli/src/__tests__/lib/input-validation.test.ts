@@ -1,4 +1,4 @@
-import { runInTempDir, seed } from "@aether-mailer/workers-utils/test-helpers";
+import { runInTempDir, seed } from "@aether-identity/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -52,8 +52,8 @@ describe("the API client URL-encodes positional path params", () => {
 	];
 
 	beforeEach(() => {
-		vi.stubEnv("AETHER_MAILER_API_TOKEN", "test-token");
-		vi.stubEnv("AETHER_MAILER_API_BASE_URL", TEST_BASE_URL);
+		vi.stubEnv("AETHER_IDENTITY_API_TOKEN", "test-token");
+		vi.stubEnv("AETHER_IDENTITY_API_BASE_URL", TEST_BASE_URL);
 	});
 
 	/**
@@ -69,9 +69,9 @@ describe("the API client URL-encodes positional path params", () => {
 			})
 		);
 		await runCf(["kv", "namespaces", "get", namespaceId], {
-			AETHER_MAILER_API_TOKEN: "test-token",
-			AETHER_MAILER_BASE_URL: TEST_BASE_URL,
-			AETHER_MAILER_ACCOUNT_ID: SAFE_ACCOUNT,
+			AETHER_IDENTITY_API_TOKEN: "test-token",
+			AETHER_IDENTITY_BASE_URL: TEST_BASE_URL,
+			AETHER_IDENTITY_ACCOUNT_ID: SAFE_ACCOUNT,
 		});
 		if (captured === undefined) {
 			throw new Error("the client issued no request");
@@ -158,7 +158,7 @@ describe("generated enum file flags", () => {
 		errSpy.mockRestore();
 	});
 
-	const ENV = { AETHER_MAILER_ACCOUNT_ID: "test-account" };
+	const ENV = { AETHER_IDENTITY_ACCOUNT_ID: "test-account" };
 	const args = ["r2", "buckets", "create", "--name", "example", "--dry-run"];
 
 	it("validates the resolved value and passes it to the generated handler", async () => {

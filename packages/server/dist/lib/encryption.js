@@ -8,13 +8,13 @@ export const ENCRYPTION_KEY_BACKUP_FILE = "encryption.key";
 const ENCRYPTION_PREFIX = "enc:v1:";
 const IV_LENGTH = 12;
 const AUTH_TAG_LENGTH = 16;
-const deriveKey = (secret) => createHmac("sha256", secret).update("aether-mailer:db-encryption:v1").digest();
-// Dokploy (the project Aether Mailer migrates from) derived its at-rest key with a
+const deriveKey = (secret) => createHmac("sha256", secret).update("aether-identity:db-encryption:v1").digest();
+// Dokploy (the project Aether Identity migrates from) derived its at-rest key with a
 // different domain-separation tag. Keep that derivation as a decrypt-only
 // fallback so values imported from a Dokploy installation (environment
 // variables, build args/secrets, registry and git credentials, web server
 // secrets) stay readable after migration; they are lazily re-encrypted under
-// the Aether Mailer key on their next write. Encryption never uses this key.
+// the Aether Identity key on their next write. Encryption never uses this key.
 const deriveLegacyDokployKey = (secret) => createHmac("sha256", secret).update("dokploy:db-encryption:v1").digest();
 const primaryKey = deriveKey(encryptionSecret ?? betterAuthSecret);
 // Installs that adopt a dedicated ENCRYPTION_KEY still hold values encrypted

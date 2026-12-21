@@ -24,10 +24,10 @@ export type TemplateProps = {
 };
 
 export const BuildSuccessEmail = ({
-	projectName = "aether-mailer",
+	projectName = "aether-identity",
 	applicationName = "frontend",
 	applicationType = "application",
-	buildLink = "https://aether-mailer.com/projects/aether-mailer-test/applications/aether-mailer-test",
+	buildLink = "https://aether-identity.com/projects/aether-identity-test/applications/aether-identity-test",
 	date = "2023-05-01T00:00:00.000Z",
 	environmentName = "production",
 }: TemplateProps) => {
@@ -42,11 +42,11 @@ export const BuildSuccessEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/skygenesisenterprise/aether-mailer/refs/heads/master/apps/aether-mailer/logo.png"
+									"https://raw.githubusercontent.com/skygenesisenterprise/aether-identity/refs/heads/master/apps/identity/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Aether Mailer"
+								alt="Aether Identity"
 								className="my-0 mx-auto"
 							/>
 						</Section>

@@ -10,7 +10,7 @@ import {
 	initSchedules,
 	initializeSwarm,
 	initVolumeBackupsCronJobs,
-	sendAetherMailerRestartNotifications,
+	sendAetherIdentityRestartNotifications,
 	setupDirectories,
 	setupGatewayErrors,
 	startCommunitySync,
@@ -18,7 +18,7 @@ import {
 	startTrafficCollector,
 	validateInstallation,
 	writeGatewayErrorsConfig,
-} from "@aether-mailer/server";
+} from "@aether-identity/server";
 import { config } from "dotenv";
 import next from "next";
 import packageInfo from "../package.json";
@@ -37,7 +37,7 @@ const dev = process.env.NODE_ENV !== "production";
 // Initialize critical directories and Traefik config BEFORE Next.js starts.
 // This prevents race conditions with the install script and, in development,
 // makes sure the Compose-managed Traefik service has a config file to read from
-// the shared config path (AETHER_MAILER_CONFIG_PATH).
+// the shared config path (AETHER_IDENTITY_CONFIG_PATH).
 if (!IS_CLOUD) {
 	setupDirectories();
 	createDefaultTraefikConfig();
@@ -48,16 +48,16 @@ if (!IS_CLOUD) {
 
 /**
  * Deployments attach their services (and Traefik) to the shared
- * `aether-mailer-network`, so it must exist before the first deploy. Production calls
+ * `aether-identity-network`, so it must exist before the first deploy. Production calls
  * this from the bootstrap block below; development needs it too because the
  * Compose dev stack starts the app without running `pnpm setup`.
  */
-const ensureAetherMailerNetwork = async () => {
+const ensureAetherIdentityNetwork = async () => {
 	try {
 		await initializeSwarm();
 		await initializeNetwork();
 	} catch (error) {
-		console.error("Failed to initialize aether-mailer-network", error);
+		console.error("Failed to initialize aether-identity-network", error);
 	}
 };
 
@@ -107,9 +107,9 @@ const isApiRoute = (url: string | undefined) =>
 	url === "/api" || url?.startsWith("/api/") === true || url?.startsWith("/api?") === true;
 void app.prepare().then(async () => {
 	try {
-		console.log("Running AetherMailerVersion: ", packageInfo.version);
+		console.log("Running AetherIdentityVersion: ", packageInfo.version);
 		const server = http.createServer((req, res) => {
-			if (process.env.AETHER_MAILER_ROLE === "api" && !isApiRoute(req.url)) {
+			if (process.env.AETHER_IDENTITY_ROLE === "api" && !isApiRoute(req.url)) {
 				res.statusCode = 404;
 				res.setHeader("content-type", "application/json; charset=utf-8");
 				res.end(
@@ -168,8 +168,8 @@ void app.prepare().then(async () => {
 		server.listen(PORT, HOST);
 		console.log(`Server Started on: http://${HOST}:${PORT}`);
 
-		// Serves the AetherMailer Internal DNS zones to the local network and forwards
-		// everything else upstream. Disabled with AETHER_MAILER_DNS_SERVER=false.
+		// Serves the AetherIdentity Internal DNS zones to the local network and forwards
+		// everything else upstream. Disabled with AETHER_IDENTITY_DNS_SERVER=false.
 		startInternalDnsServer();
 		// Community Console: refresh the cached GitHub activity of the followed
 		// repositories. Registered in every environment so the console is never
@@ -177,7 +177,7 @@ void app.prepare().then(async () => {
 		// source is configured.
 		await startCommunitySync();
 		if (!IS_CLOUD) {
-			await ensureAetherMailerNetwork();
+			await ensureAetherIdentityNetwork();
 			await setupGatewayErrors();
 			await writeGatewayErrorsConfig();
 		}
@@ -190,7 +190,7 @@ void app.prepare().then(async () => {
 			// Traffic Manager: incremental Traefik access-log collection plus the
 			// retention job of the traffic aggregates.
 			await startTrafficCollector();
-			await sendAetherMailerRestartNotifications();
+			await sendAetherIdentityRestartNotifications();
 		}
 
 		// Same condition as the queue backend: the local worker must run

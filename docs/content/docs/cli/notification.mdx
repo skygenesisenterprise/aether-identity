@@ -1,39 +1,39 @@
 ---
 title: "Notifications"
-description: "Notification channels — Slack, Discord, Telegram, email and others — plus test deliveries. Generated from the `aether-mailer` command surface."
+description: "Notification channels — Slack, Discord, Telegram, email and others — plus test deliveries. Generated from the `aether-identity` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Notification channels — Slack, Discord, Telegram, email and others — plus test deliveries.
 
-`aether-mailer notification` exposes **41 commands**. They map one-to-one onto the `notification.*` API operations, so anything reachable from the dashboard is reachable from here.
+`aether-identity notification` exposes **41 commands**. They map one-to-one onto the `notification.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer notification --help` to list these commands in your terminal, or
-	`aether-mailer notification <command> --help` for a single command.
+	Run `aether-identity notification --help` to list these commands in your terminal, or
+	`aether-identity notification <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer notification all`
+### `aether-identity notification all`
 
 Calls `GET /api/trpc/notification.all`.
 
 ```bash
-aether-mailer notification all [options]
+aether-identity notification all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-custom`
+### `aether-identity notification create-custom`
 
 Calls `POST /api/trpc/notification.createCustom`.
 
 ```bash
-aether-mailer notification create-custom --name <value> --endpoint <value> [options]
+aether-identity notification create-custom --name <value> --endpoint <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -42,12 +42,12 @@ aether-mailer notification create-custom --name <value> --endpoint <value> [opti
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -59,21 +59,21 @@ aether-mailer notification create-custom --name <value> --endpoint <value> [opti
 | `--headers <json>` | object | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-discord`
+### `aether-identity notification create-discord`
 
 Calls `POST /api/trpc/notification.createDiscord`.
 
 ```bash
-aether-mailer notification create-discord --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> --decoration [options]
+aether-identity notification create-discord --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> --decoration [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -82,21 +82,21 @@ aether-mailer notification create-discord --appBuildError --databaseBackup --aet
 | `--decoration [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-email`
+### `aether-identity notification create-email`
 
 Calls `POST /api/trpc/notification.createEmail`.
 
 ```bash
-aether-mailer notification create-email --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --smtpServer <value> --smtpPort <value> --username <value> --password <value> --fromAddress <value> --toAddresses <json> [options]
+aether-identity notification create-email --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --smtpServer <value> --smtpPort <value> --username <value> --password <value> --fromAddress <value> --toAddresses <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -109,21 +109,21 @@ aether-mailer notification create-email --appBuildError --databaseBackup --aethe
 | `--toAddresses <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-gotify`
+### `aether-identity notification create-gotify`
 
 Calls `POST /api/trpc/notification.createGotify`.
 
 ```bash
-aether-mailer notification create-gotify --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --serverUrl <value> --appToken <value> --priority <value> --decoration [options]
+aether-identity notification create-gotify --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --serverUrl <value> --appToken <value> --priority <value> --decoration [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -134,21 +134,21 @@ aether-mailer notification create-gotify --appBuildError --databaseBackup --aeth
 | `--decoration [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-lark`
+### `aether-identity notification create-lark`
 
 Calls `POST /api/trpc/notification.createLark`.
 
 ```bash
-aether-mailer notification create-lark --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
+aether-identity notification create-lark --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -156,21 +156,21 @@ aether-mailer notification create-lark --appBuildError --databaseBackup --aether
 | `--webhookUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-mattermost`
+### `aether-identity notification create-mattermost`
 
 Calls `POST /api/trpc/notification.createMattermost`.
 
 ```bash
-aether-mailer notification create-mattermost --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
+aether-identity notification create-mattermost --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -180,21 +180,21 @@ aether-mailer notification create-mattermost --appBuildError --databaseBackup --
 | `--username <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-ntfy`
+### `aether-identity notification create-ntfy`
 
 Calls `POST /api/trpc/notification.createNtfy`.
 
 ```bash
-aether-mailer notification create-ntfy --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --serverUrl <value> --topic <value> --accessToken <value> --priority <value> [options]
+aether-identity notification create-ntfy --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --serverUrl <value> --topic <value> --accessToken <value> --priority <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -205,12 +205,12 @@ aether-mailer notification create-ntfy --appBuildError --databaseBackup --aether
 | `--priority <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-pushover`
+### `aether-identity notification create-pushover`
 
 Calls `POST /api/trpc/notification.createPushover`.
 
 ```bash
-aether-mailer notification create-pushover --name <value> --userKey <value> --apiToken <value> [options]
+aether-identity notification create-pushover --name <value> --userKey <value> --apiToken <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -219,12 +219,12 @@ aether-mailer notification create-pushover --name <value> --userKey <value> --ap
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -239,21 +239,21 @@ aether-mailer notification create-pushover --name <value> --userKey <value> --ap
 | `--expire <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-resend`
+### `aether-identity notification create-resend`
 
 Calls `POST /api/trpc/notification.createResend`.
 
 ```bash
-aether-mailer notification create-resend --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --apiKey <value> --fromAddress <value> --toAddresses <json> [options]
+aether-identity notification create-resend --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --apiKey <value> --fromAddress <value> --toAddresses <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -263,21 +263,21 @@ aether-mailer notification create-resend --appBuildError --databaseBackup --aeth
 | `--toAddresses <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-slack`
+### `aether-identity notification create-slack`
 
 Calls `POST /api/trpc/notification.createSlack`.
 
 ```bash
-aether-mailer notification create-slack --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> --channel <value> [options]
+aether-identity notification create-slack --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> --channel <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -286,21 +286,21 @@ aether-mailer notification create-slack --appBuildError --databaseBackup --aethe
 | `--channel <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-teams`
+### `aether-identity notification create-teams`
 
 Calls `POST /api/trpc/notification.createTeams`.
 
 ```bash
-aether-mailer notification create-teams --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
+aether-identity notification create-teams --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -308,21 +308,21 @@ aether-mailer notification create-teams --appBuildError --databaseBackup --aethe
 | `--webhookUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification create-telegram`
+### `aether-identity notification create-telegram`
 
 Calls `POST /api/trpc/notification.createTelegram`.
 
 ```bash
-aether-mailer notification create-telegram --appBuildError --databaseBackup --aether-mailerBackup --volumeBackup --aether-mailerRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --botToken <value> --chatId <value> --messageThreadId <value> [options]
+aether-identity notification create-telegram --appBuildError --databaseBackup --aether-identityBackup --volumeBackup --aether-identityRestart --name <value> --appDeploy --dockerCleanup --serverThreshold --botToken <value> --chatId <value> --messageThreadId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--appBuildError [boolean]` | boolean | Yes | — |
 | `--databaseBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerBackup [boolean]` | boolean | Yes | — |
+| `--aether-identityBackup [boolean]` | boolean | Yes | — |
 | `--volumeBackup [boolean]` | boolean | Yes | — |
-| `--aether-mailerRestart [boolean]` | boolean | Yes | — |
+| `--aether-identityRestart [boolean]` | boolean | Yes | — |
 | `--name <value>` | string | Yes | — |
 | `--appDeploy [boolean]` | boolean | Yes | — |
 | `--dockerCleanup [boolean]` | boolean | Yes | — |
@@ -332,24 +332,24 @@ aether-mailer notification create-telegram --appBuildError --databaseBackup --ae
 | `--messageThreadId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification get-email-providers`
+### `aether-identity notification get-email-providers`
 
 Calls `GET /api/trpc/notification.getEmailProviders`.
 
 ```bash
-aether-mailer notification get-email-providers [options]
+aether-identity notification get-email-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification one`
+### `aether-identity notification one`
 
 Calls `GET /api/trpc/notification.one`.
 
 ```bash
-aether-mailer notification one --notificationId <value> [options]
+aether-identity notification one --notificationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -357,17 +357,17 @@ aether-mailer notification one --notificationId <value> [options]
 | `--notificationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification receive-notification`
+### `aether-identity notification receive-notification`
 
 Calls `POST /api/trpc/notification.receiveNotification`.
 
 ```bash
-aether-mailer notification receive-notification --Type <value> --Value <value> --Threshold <value> --Message <value> --Timestamp <value> --Token <value> [options]
+aether-identity notification receive-notification --Type <value> --Value <value> --Threshold <value> --Message <value> --Timestamp <value> --Token <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
-| `--ServerType <value>` | string | No | `Aether Mailer`, `Remote` |
+| `--ServerType <value>` | string | No | `Aether Identity`, `Remote` |
 | `--Type <value>` | string | Yes | `Memory`, `CPU` |
 | `--Value <value>` | number | Yes | — |
 | `--Threshold <value>` | number | Yes | — |
@@ -376,12 +376,12 @@ aether-mailer notification receive-notification --Type <value> --Value <value> -
 | `--Token <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification remove`
+### `aether-identity notification remove`
 
 Calls `POST /api/trpc/notification.remove`.
 
 ```bash
-aether-mailer notification remove --notificationId <value> [options]
+aether-identity notification remove --notificationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -389,12 +389,12 @@ aether-mailer notification remove --notificationId <value> [options]
 | `--notificationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-custom-connection`
+### `aether-identity notification test-custom-connection`
 
 Calls `POST /api/trpc/notification.testCustomConnection`.
 
 ```bash
-aether-mailer notification test-custom-connection --endpoint <value> [options]
+aether-identity notification test-custom-connection --endpoint <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -403,12 +403,12 @@ aether-mailer notification test-custom-connection --endpoint <value> [options]
 | `--headers <json>` | object | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-discord-connection`
+### `aether-identity notification test-discord-connection`
 
 Calls `POST /api/trpc/notification.testDiscordConnection`.
 
 ```bash
-aether-mailer notification test-discord-connection --webhookUrl <value> [options]
+aether-identity notification test-discord-connection --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -418,12 +418,12 @@ aether-mailer notification test-discord-connection --webhookUrl <value> [options
 | `--no-decoration` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-email-connection`
+### `aether-identity notification test-email-connection`
 
 Calls `POST /api/trpc/notification.testEmailConnection`.
 
 ```bash
-aether-mailer notification test-email-connection --smtpServer <value> --smtpPort <value> --username <value> --password <value> --toAddresses <json> --fromAddress <value> [options]
+aether-identity notification test-email-connection --smtpServer <value> --smtpPort <value> --username <value> --password <value> --toAddresses <json> --fromAddress <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -436,12 +436,12 @@ aether-mailer notification test-email-connection --smtpServer <value> --smtpPort
 | `--fromAddress <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-gotify-connection`
+### `aether-identity notification test-gotify-connection`
 
 Calls `POST /api/trpc/notification.testGotifyConnection`.
 
 ```bash
-aether-mailer notification test-gotify-connection --serverUrl <value> --appToken <value> --priority <value> [options]
+aether-identity notification test-gotify-connection --serverUrl <value> --appToken <value> --priority <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -453,12 +453,12 @@ aether-mailer notification test-gotify-connection --serverUrl <value> --appToken
 | `--no-decoration` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-lark-connection`
+### `aether-identity notification test-lark-connection`
 
 Calls `POST /api/trpc/notification.testLarkConnection`.
 
 ```bash
-aether-mailer notification test-lark-connection --webhookUrl <value> [options]
+aether-identity notification test-lark-connection --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -466,12 +466,12 @@ aether-mailer notification test-lark-connection --webhookUrl <value> [options]
 | `--webhookUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-mattermost-connection`
+### `aether-identity notification test-mattermost-connection`
 
 Calls `POST /api/trpc/notification.testMattermostConnection`.
 
 ```bash
-aether-mailer notification test-mattermost-connection --webhookUrl <value> [options]
+aether-identity notification test-mattermost-connection --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -481,12 +481,12 @@ aether-mailer notification test-mattermost-connection --webhookUrl <value> [opti
 | `--username <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-ntfy-connection`
+### `aether-identity notification test-ntfy-connection`
 
 Calls `POST /api/trpc/notification.testNtfyConnection`.
 
 ```bash
-aether-mailer notification test-ntfy-connection --serverUrl <value> --topic <value> --accessToken <value> --priority <value> [options]
+aether-identity notification test-ntfy-connection --serverUrl <value> --topic <value> --accessToken <value> --priority <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -497,12 +497,12 @@ aether-mailer notification test-ntfy-connection --serverUrl <value> --topic <val
 | `--priority <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-pushover-connection`
+### `aether-identity notification test-pushover-connection`
 
 Calls `POST /api/trpc/notification.testPushoverConnection`.
 
 ```bash
-aether-mailer notification test-pushover-connection --userKey <value> --apiToken <value> --priority <value> [options]
+aether-identity notification test-pushover-connection --userKey <value> --apiToken <value> --priority <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -514,12 +514,12 @@ aether-mailer notification test-pushover-connection --userKey <value> --apiToken
 | `--expire <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-resend-connection`
+### `aether-identity notification test-resend-connection`
 
 Calls `POST /api/trpc/notification.testResendConnection`.
 
 ```bash
-aether-mailer notification test-resend-connection --apiKey <value> --fromAddress <value> --toAddresses <json> [options]
+aether-identity notification test-resend-connection --apiKey <value> --fromAddress <value> --toAddresses <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -529,12 +529,12 @@ aether-mailer notification test-resend-connection --apiKey <value> --fromAddress
 | `--toAddresses <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-slack-connection`
+### `aether-identity notification test-slack-connection`
 
 Calls `POST /api/trpc/notification.testSlackConnection`.
 
 ```bash
-aether-mailer notification test-slack-connection --webhookUrl <value> --channel <value> [options]
+aether-identity notification test-slack-connection --webhookUrl <value> --channel <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -543,12 +543,12 @@ aether-mailer notification test-slack-connection --webhookUrl <value> --channel 
 | `--channel <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-teams-connection`
+### `aether-identity notification test-teams-connection`
 
 Calls `POST /api/trpc/notification.testTeamsConnection`.
 
 ```bash
-aether-mailer notification test-teams-connection --webhookUrl <value> [options]
+aether-identity notification test-teams-connection --webhookUrl <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -556,12 +556,12 @@ aether-mailer notification test-teams-connection --webhookUrl <value> [options]
 | `--webhookUrl <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification test-telegram-connection`
+### `aether-identity notification test-telegram-connection`
 
 Calls `POST /api/trpc/notification.testTelegramConnection`.
 
 ```bash
-aether-mailer notification test-telegram-connection --botToken <value> --chatId <value> --messageThreadId <value> [options]
+aether-identity notification test-telegram-connection --botToken <value> --chatId <value> --messageThreadId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -571,12 +571,12 @@ aether-mailer notification test-telegram-connection --botToken <value> --chatId 
 | `--messageThreadId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-custom`
+### `aether-identity notification update-custom`
 
 Calls `POST /api/trpc/notification.updateCustom`.
 
 ```bash
-aether-mailer notification update-custom --notificationId <value> --customId <value> [options]
+aether-identity notification update-custom --notificationId <value> --customId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -585,12 +585,12 @@ aether-mailer notification update-custom --notificationId <value> --customId <va
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -605,12 +605,12 @@ aether-mailer notification update-custom --notificationId <value> --customId <va
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-discord`
+### `aether-identity notification update-discord`
 
 Calls `POST /api/trpc/notification.updateDiscord`.
 
 ```bash
-aether-mailer notification update-discord --notificationId <value> --discordId <value> [options]
+aether-identity notification update-discord --notificationId <value> --discordId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -619,12 +619,12 @@ aether-mailer notification update-discord --notificationId <value> --discordId <
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -640,12 +640,12 @@ aether-mailer notification update-discord --notificationId <value> --discordId <
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-email`
+### `aether-identity notification update-email`
 
 Calls `POST /api/trpc/notification.updateEmail`.
 
 ```bash
-aether-mailer notification update-email --notificationId <value> --emailId <value> [options]
+aether-identity notification update-email --notificationId <value> --emailId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -654,12 +654,12 @@ aether-mailer notification update-email --notificationId <value> --emailId <valu
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -678,12 +678,12 @@ aether-mailer notification update-email --notificationId <value> --emailId <valu
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-gotify`
+### `aether-identity notification update-gotify`
 
 Calls `POST /api/trpc/notification.updateGotify`.
 
 ```bash
-aether-mailer notification update-gotify --notificationId <value> --gotifyId <value> [options]
+aether-identity notification update-gotify --notificationId <value> --gotifyId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -692,12 +692,12 @@ aether-mailer notification update-gotify --notificationId <value> --gotifyId <va
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -715,12 +715,12 @@ aether-mailer notification update-gotify --notificationId <value> --gotifyId <va
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-lark`
+### `aether-identity notification update-lark`
 
 Calls `POST /api/trpc/notification.updateLark`.
 
 ```bash
-aether-mailer notification update-lark --notificationId <value> --larkId <value> [options]
+aether-identity notification update-lark --notificationId <value> --larkId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -729,12 +729,12 @@ aether-mailer notification update-lark --notificationId <value> --larkId <value>
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -748,12 +748,12 @@ aether-mailer notification update-lark --notificationId <value> --larkId <value>
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-mattermost`
+### `aether-identity notification update-mattermost`
 
 Calls `POST /api/trpc/notification.updateMattermost`.
 
 ```bash
-aether-mailer notification update-mattermost --notificationId <value> --mattermostId <value> [options]
+aether-identity notification update-mattermost --notificationId <value> --mattermostId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -762,12 +762,12 @@ aether-mailer notification update-mattermost --notificationId <value> --mattermo
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -783,12 +783,12 @@ aether-mailer notification update-mattermost --notificationId <value> --mattermo
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-ntfy`
+### `aether-identity notification update-ntfy`
 
 Calls `POST /api/trpc/notification.updateNtfy`.
 
 ```bash
-aether-mailer notification update-ntfy --notificationId <value> --ntfyId <value> [options]
+aether-identity notification update-ntfy --notificationId <value> --ntfyId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -797,12 +797,12 @@ aether-mailer notification update-ntfy --notificationId <value> --ntfyId <value>
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -819,12 +819,12 @@ aether-mailer notification update-ntfy --notificationId <value> --ntfyId <value>
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-pushover`
+### `aether-identity notification update-pushover`
 
 Calls `POST /api/trpc/notification.updatePushover`.
 
 ```bash
-aether-mailer notification update-pushover --notificationId <value> --pushoverId <value> [options]
+aether-identity notification update-pushover --notificationId <value> --pushoverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -841,12 +841,12 @@ aether-mailer notification update-pushover --notificationId <value> --pushoverId
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -856,12 +856,12 @@ aether-mailer notification update-pushover --notificationId <value> --pushoverId
 | `--no-serverThreshold` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-resend`
+### `aether-identity notification update-resend`
 
 Calls `POST /api/trpc/notification.updateResend`.
 
 ```bash
-aether-mailer notification update-resend --notificationId <value> --resendId <value> [options]
+aether-identity notification update-resend --notificationId <value> --resendId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -870,12 +870,12 @@ aether-mailer notification update-resend --notificationId <value> --resendId <va
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -891,12 +891,12 @@ aether-mailer notification update-resend --notificationId <value> --resendId <va
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-slack`
+### `aether-identity notification update-slack`
 
 Calls `POST /api/trpc/notification.updateSlack`.
 
 ```bash
-aether-mailer notification update-slack --notificationId <value> --slackId <value> [options]
+aether-identity notification update-slack --notificationId <value> --slackId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -905,12 +905,12 @@ aether-mailer notification update-slack --notificationId <value> --slackId <valu
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -925,12 +925,12 @@ aether-mailer notification update-slack --notificationId <value> --slackId <valu
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-teams`
+### `aether-identity notification update-teams`
 
 Calls `POST /api/trpc/notification.updateTeams`.
 
 ```bash
-aether-mailer notification update-teams --notificationId <value> --teamsId <value> [options]
+aether-identity notification update-teams --notificationId <value> --teamsId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -939,12 +939,12 @@ aether-mailer notification update-teams --notificationId <value> --teamsId <valu
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |
@@ -958,12 +958,12 @@ aether-mailer notification update-teams --notificationId <value> --teamsId <valu
 | `--organizationId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer notification update-telegram`
+### `aether-identity notification update-telegram`
 
 Calls `POST /api/trpc/notification.updateTelegram`.
 
 ```bash
-aether-mailer notification update-telegram --notificationId <value> --telegramId <value> [options]
+aether-identity notification update-telegram --notificationId <value> --telegramId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -972,12 +972,12 @@ aether-mailer notification update-telegram --notificationId <value> --telegramId
 | `--no-appBuildError` | boolean | No | — |
 | `--databaseBackup [boolean]` | boolean | No | — |
 | `--no-databaseBackup` | boolean | No | — |
-| `--aether-mailerBackup [boolean]` | boolean | No | — |
-| `--no-aether-mailerBackup` | boolean | No | — |
+| `--aether-identityBackup [boolean]` | boolean | No | — |
+| `--no-aether-identityBackup` | boolean | No | — |
 | `--volumeBackup [boolean]` | boolean | No | — |
 | `--no-volumeBackup` | boolean | No | — |
-| `--aether-mailerRestart [boolean]` | boolean | No | — |
-| `--no-aether-mailerRestart` | boolean | No | — |
+| `--aether-identityRestart [boolean]` | boolean | No | — |
+| `--no-aether-identityRestart` | boolean | No | — |
 | `--name <value>` | string | No | — |
 | `--appDeploy [boolean]` | boolean | No | — |
 | `--no-appDeploy` | boolean | No | — |

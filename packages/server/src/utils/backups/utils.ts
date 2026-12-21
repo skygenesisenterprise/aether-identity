@@ -1,6 +1,6 @@
-import { logger } from "@aether-mailer/server/lib/logger";
-import type { BackupSchedule } from "@aether-mailer/server/services/backup";
-import type { Destination } from "@aether-mailer/server/services/destination";
+import { logger } from "@aether-identity/server/lib/logger";
+import type { BackupSchedule } from "@aether-identity/server/services/backup";
+import type { Destination } from "@aether-identity/server/services/destination";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 import { quote } from "shell-quote";
 import { keepLatestNBackups } from ".";

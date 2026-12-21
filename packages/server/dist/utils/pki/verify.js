@@ -1,6 +1,6 @@
 import forge from "node-forge";
 import { certificateFingerprint, publicKeyFingerprint } from "./ca.js";
-import { INSTANCE_IDENTITY_EXPIRING_DAYS, INSTANCE_IDENTITY_EXTENSION_VERSION, INSTANCE_IDENTITY_STATUS_LABELS, isAetherMailerCapability, isAetherMailerProduct, AETHER_MAILER_IDENTITY_EXTENSION_OID, } from "./types.js";
+import { INSTANCE_IDENTITY_EXPIRING_DAYS, INSTANCE_IDENTITY_EXTENSION_VERSION, INSTANCE_IDENTITY_STATUS_LABELS, isAetherIdentityCapability, isAetherIdentityProduct, AETHER_IDENTITY_IDENTITY_EXTENSION_OID, } from "./types.js";
 /**
  * X.509 trust-chain verification for instance certificates (issue #75 §2, §6).
  *
@@ -21,13 +21,13 @@ const validateIdentityDocument = (parsed) => {
         typeof document.instanceId !== "string" ||
         !document.instanceId ||
         typeof document.product !== "string" ||
-        !isAetherMailerProduct(document.product) ||
+        !isAetherIdentityProduct(document.product) ||
         !Array.isArray(document.capabilities) ||
         typeof document.subjectKeyFingerprint !== "string" ||
         typeof document.createdAt !== "string") {
-        throw new Error("The Aether Mailer instance identity document is malformed");
+        throw new Error("The Aether Identity instance identity document is malformed");
     }
-    const capabilities = document.capabilities.filter((value) => typeof value === "string" && isAetherMailerCapability(value));
+    const capabilities = document.capabilities.filter((value) => typeof value === "string" && isAetherIdentityCapability(value));
     return {
         version: document.version,
         instanceId: document.instanceId,
@@ -38,24 +38,24 @@ const validateIdentityDocument = (parsed) => {
     };
 };
 /**
- * Extracts the Aether Mailer identity document from an instance certificate. Throws
+ * Extracts the Aether Identity identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export const parseIdentityDocument = (certificate) => {
     // @types/node-forge mistypes the `id` option as a number; at runtime forge
     // looks it up as the dotted OID string, so the cast is required.
     const extension = certificate.getExtension({
-        id: AETHER_MAILER_IDENTITY_EXTENSION_OID,
+        id: AETHER_IDENTITY_IDENTITY_EXTENSION_OID,
     });
     if (!extension || typeof extension.value !== "string") {
-        throw new Error("The certificate has no Aether Mailer instance identity extension");
+        throw new Error("The certificate has no Aether Identity instance identity extension");
     }
     let parsed;
     try {
         parsed = JSON.parse(extension.value);
     }
     catch {
-        throw new Error("The Aether Mailer instance identity extension is not valid JSON");
+        throw new Error("The Aether Identity instance identity extension is not valid JSON");
     }
     return validateIdentityDocument(parsed);
 };
@@ -66,7 +66,7 @@ export const parseIdentityDocumentJson = (raw) => {
         parsed = JSON.parse(raw);
     }
     catch {
-        throw new Error("The Aether Mailer instance identity document is not valid JSON");
+        throw new Error("The Aether Identity instance identity document is not valid JSON");
     }
     return validateIdentityDocument(parsed);
 };
