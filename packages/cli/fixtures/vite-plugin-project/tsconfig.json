@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"types": ["@aether-mailer/workers-types"],
+		"strict": true,
+		"skipLibCheck": true
+	},
+	"include": [
+		"src",
+		"aether-mailer.config.ts",
+		"vite.config.ts",
+		"worker-configuration.d.ts"
+	]
+}

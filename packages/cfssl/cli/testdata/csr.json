@@ -1,0 +1,23 @@
+{
+    "hosts": [
+        "aether-mailer.com",
+        "www.aether-mailer.com"
+    ],
+    "key": {
+        "algo": "rsa",
+        "size": 2048
+    },
+    "names": [
+        {
+            "C": "US",
+            "L": "San Francisco",
+            "O": "AetherMailer",
+            "OU": "Systems Engineering",
+            "ST": "California",
+            "OID": {
+                "1.2.3.4.5": "abc"
+            }
+        }
+    ],
+    "delegation_enabled": true
+}
