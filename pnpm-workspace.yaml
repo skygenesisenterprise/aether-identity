@@ -15,7 +15,7 @@ catalog:
   '@types/react': 18.3.5
   '@types/react-dom': 18.3.0
   '@vitest/browser-playwright': 4.1.11
-  '@vitest/ui': 4.1.11
+  '@vitest/ui': 5.1.2
   clsx: ^2.1.1
   happy-dom: ^21.0.4
   playwright: ^1.65.2
