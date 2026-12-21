@@ -7,22 +7,38 @@ packages:
   - templates/build-scripts
 
 catalog:
+  '@mdx-js/react': ^3.1.1
+  '@mdx-js/rollup': ^3.1.1
+  '@mswjs/interceptors': ^0.41.3
   '@oxlint/plugins': 1.79.0
   '@phosphor-icons/react': ^2.1.10
+  '@playwright/test': ^1.65.2
+  '@sentry/nextjs': 10.74.0
   '@tailwindcss/cli': ^4.3.3
   '@tailwindcss/vite': ^4.3.3
   '@types/node': ^24.4.0
   '@types/react': 18.3.5
   '@types/react-dom': 18.3.0
+  '@vitejs/plugin-rsc': ^0.5.38
   '@vitest/browser-playwright': 4.1.11
+  '@vitest/coverage-istanbul': 4.1.11
   '@vitest/ui': 4.1.11
   clsx: ^2.1.1
+  esbuild: 0.28.2
   happy-dom: ^21.0.4
+  jsonc-parser: 3.2.0
+  knip: ^6.16.0
+  msw: ^2.14.6
+  next: 16.3.4
+  oxc-transform-react: ^0.145.0
+  pathslash: ^0.1.0
   playwright: ^1.65.2
   react: 19.2.7
   react-dom: 19.2.7
+  sass: 1.100.0
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.3.3
+  tree-kill: 1.2.2
   tsx: ^4.22.4
   typescript: ^5.9.2
   vite: ^8.3.1
