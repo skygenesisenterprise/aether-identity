@@ -532,7 +532,7 @@ var BandwidthMeasurementEngine = class {
 	#retryTimeout;
 	#abortTimeout;
 	#throttleTimeout;
-	#minDuration = -Infinity;
+	#minDuration = -1e400;
 	#throttleMs = 0;
 	#estimatedServerTime = 0;
 	#serverTimeDelta = 0;
@@ -581,7 +581,7 @@ var BandwidthMeasurementEngine = class {
 			}
 			this.#counter = 0;
 			this.#missingEntries = 0;
-			this.#minDuration = -Infinity;
+			this.#minDuration = -1e400;
 			do
 				this.#measIdx += 1;
 			while (this.#measIdx < measurements.length && finished[measurements[this.#measIdx].dir]);
@@ -826,7 +826,7 @@ var BandwidthWithParallelLatencyEngine = class extends BandwidthMeasurementEngin
 			this.#latencyEngine = new BandwidthMeasurementEngine([{
 				dir: "down",
 				bytes: 0,
-				count: Infinity,
+				count: 1e400,
 				bypassMinDuration: true
 			}], {
 				downloadApiUrl,
@@ -1539,7 +1539,7 @@ const pausableTypes = [
 	"download",
 	"upload"
 ];
-const genMeasId = () => `${Math.round(Math.random() * 0x2386f26fc10000)}`;
+const genMeasId = () => `${Math.round(Math.random() * 1e16)}`;
 var MeasurementEngine = class {
 	constructor(userConfig = {}) {
 		const { bandwidthAbortRequestDuration, ...options } = userConfig;

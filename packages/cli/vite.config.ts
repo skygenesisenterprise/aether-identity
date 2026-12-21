@@ -2,8 +2,6 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
 	run: {
-		// Restore task ordering first; enable caching once inputs and outputs are audited.
-		cache: false,
 		tasks: {
 			"repo:types": {
 				command: "vp run -r task:check:type",

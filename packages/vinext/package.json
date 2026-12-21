@@ -21,7 +21,7 @@
     "knip": "knip",
     "changeset": "changeset",
     "prepare": "vp config",
-    "postinstall": "vp run @aether-identity/workers-response-store#build && vp run @aether-identity/cloudflare#build && vp run @aether-identity/vinext#build && vp run @aether-identity/create-vinext-app#build && node scripts/typegen-workspaces.mjs && vp run @aether-identity/apps/web#typegen"
+    "postinstall": "vp run @cloudflare/workers-response-store#build && vp run @vinext/cloudflare#build && vp run vinext#build && vp run create-vinext-app#build && node scripts/typegen-workspaces.mjs"
   },
   "dependencies": {
     "@mdx-js/react": "catalog:",

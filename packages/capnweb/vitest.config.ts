@@ -30,7 +30,7 @@ export default defineConfig({
         test: {
           name: 'workerd',
           include: ['__tests__/index.test.ts', '__tests__/workerd.test.ts'],
-          pool: '@aether-identity/vitest-pool-workers',
+          pool: '@cloudflare/vitest-pool-workers',
           poolOptions: {
             workers: {
               miniflare: {

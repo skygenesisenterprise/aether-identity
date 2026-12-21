@@ -1,12 +1,37 @@
 packages:
   - apps/*
   - packages/*
+  - packages/agents/packages/*
+  - packages/agents/agent-think
+  - packages/agents/voice-providers/*
+  - packages/forge/packages/forge
+  - packages/cli/packages/cli
+  - packages/vinext/packages/cloudflare
+  - packages/vinext/packages/vinext
+  - packages/vinext/packages/create-vinext-app
+  - packages/vinext/packages/types
+  - packages/vinext/packages/workers-response-store
+  - packages/workerd/npm/workers-types
   - web
   - web/apps/*
   - templates/app
   - templates/build-scripts
 
 catalog:
+  '@types/ua-parser-js': '*'
+  '@unpic/react': '*'
+  '@vercel/og': '*'
+  am-i-vibing: '*'
+  iconv-lite: '*'
+  ignore: '*'
+  image-size: '*'
+  ipaddr.js: '*'
+  magic-string: '*'
+  miniflare: '*'
+  react-server-dom-webpack: '*'
+  ua-parser-js: 2.0.11
+  vite-plugin-commonjs: '*'
+  web-vitals: '*'
   '@mdx-js/react': ^3.1.1
   '@mdx-js/rollup': ^3.1.1
   '@mswjs/interceptors': ^0.41.3
@@ -15,11 +40,13 @@ catalog:
   '@playwright/test': ^1.65.2
   '@sentry/nextjs': 10.74.0
   '@tailwindcss/cli': ^4.3.3
+  '@tailwindcss/postcss': ^4.3.1
   '@tailwindcss/vite': ^4.3.3
   '@types/node': ^24.4.0
   '@types/react': 18.3.5
   '@types/react-dom': 18.3.0
   '@vitejs/plugin-rsc': ^0.5.38
+  '@vitejs/plugin-react': ^6.0.3
   '@vitest/browser-playwright': 4.1.11
   '@vitest/coverage-istanbul': 4.1.11
   '@vitest/ui': 4.1.11
@@ -40,11 +67,17 @@ catalog:
   tailwindcss: ^4.3.3
   tree-kill: 1.2.2
   tsx: ^4.22.4
-  typescript: ^5.9.2
+  typescript: 7.0.2
   vite: ^8.3.1
   vite-plus: 0.3.1
   vitest: 4.1.11
   wrangler: ^4.171.1
+
+catalogs:
+  cloudflare-vite-v2:
+    '@cloudflare/vite-plugin': ^1.63.2
+    cf: ^1.2.0
+    vite: ^8.3.1
 
 allowBuilds:
   '@scarf/scarf': true
@@ -84,6 +117,16 @@ peerDependencyRules:
     - drizzle-kit
 
 permissions:
+  '@google/genai':
+    build: true
+  '@mongodb-js/zstd':
+    build: true
+  '@parcel/watcher':
+    build: true
+  '@pokusew/pcsclite':
+    build: true
+  '@sentry/cli':
+    build: true
   '@trpc/client':
     skills: [client-setup, links, superjson]
   '@trpc/next':
@@ -92,5 +135,19 @@ permissions:
     skills: [adapter-aws-lambda, adapter-express, adapter-fastify, adapter-fetch, adapter-standalone, auth, caching, error-handling, middlewares, non-json-content-types, server-setup, server-side-calls, service-oriented-architecture, subscriptions, trpc-router, validators]
   ai:
     skills: true
+  better-sqlite3:
+    build: true
   dotenv:
     skills: [dotenv, dotenvx]
+  msw:
+    build: true
+  node-liblzma:
+    build: true
+  nx:
+    build: true
+  tree-sitter-bash:
+    build: true
+  tree-sitter-powershell:
+    build: true
+  workerd:
+    build: true

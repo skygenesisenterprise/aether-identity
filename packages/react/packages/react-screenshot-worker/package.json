@@ -13,7 +13,7 @@
     "lint": "vp lint src/"
   },
   "dependencies": {
-    "@aether-identity/puppeteer": "npm:@aether-identity/puppeteer@^1.0.0",
+    "@cloudflare/puppeteer": "npm:@cloudflare/puppeteer@^1.0.0",
     "hono": "^4.13.5"
   },
   "devDependencies": {

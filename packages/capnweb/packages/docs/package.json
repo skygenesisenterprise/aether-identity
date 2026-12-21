@@ -20,7 +20,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@aether-identity/nimbus-docs": "npm:@aether-identity/nimbus-docs@^0.14.1",
+    "@cloudflare/nimbus-docs": "npm:@cloudflare/nimbus-docs@^0.14.1",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource/commit-mono": "^5.3.0",
     "@iconify-json/ph": "^1.2.0",

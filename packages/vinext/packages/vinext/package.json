@@ -251,7 +251,6 @@
     "pathslash": "catalog:",
     "react-server-dom-webpack": "catalog:",
     "ua-parser-js": "catalog:",
-    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
@@ -260,8 +259,7 @@
     "@vitejs/plugin-rsc": "^0.5.37",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-server-dom-webpack": "^19.3.1",
-    "vite": "^8.0.0"
+    "react-server-dom-webpack": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@mdx-js/rollup": {

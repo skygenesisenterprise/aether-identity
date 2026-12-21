@@ -61,7 +61,6 @@
     "cf": "catalog:cloudflare-vite-v2",
     "miniflare": "catalog:",
     "vinext": "workspace:*",
-    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {

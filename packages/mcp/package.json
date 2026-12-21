@@ -34,15 +34,15 @@
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.1",
-    "@aether-identity/workers-oauth-provider": "npm:@aether-identity/workers-oauth-provider@^1.2.3",
+    "@cloudflare/workers-oauth-provider": "npm:@cloudflare/workers-oauth-provider@^1.2.3",
     "@modelcontextprotocol/server": "2.3.1",
     "hono": "^4.13.11",
     "yaml": "^2.9.1",
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@aether-identity/forge": "https://pkg.pr.new/aether-identity/forge/@aether-identity/forge@0d1877431691b07cbe3b042a4b64cb0bd8e81c03",
-    "@aether-identity/vitest-plugin": "npm:@aether-identity/vitest-plugin@^1.4.9",
+    "@aether-identity/forge": "workspace:*",
+    "@cloudflare/vitest-plugin": "npm:@cloudflare/vitest-plugin@^1.4.9",
     "@modelcontextprotocol/client": "2.3.1",
     "@types/node": "^25.0.6",
     "msw": "^2.14.6",
@@ -51,8 +51,8 @@
     "tsx": "^4.22.4",
     "typescript": "^5.7.0",
     "vitest": "^4.1.12",
-    "workers-oauth-provider-0-10-2": "npm:@aether-identity/workers-oauth-provider@^0.10.2",
-    "workers-oauth-provider-1-1-0": "npm:@aether-identity/workers-oauth-provider@^1.1.0",
+    "workers-oauth-provider-0-10-2": "npm:@cloudflare/workers-oauth-provider@^0.10.2",
+    "workers-oauth-provider-1-1-0": "npm:@cloudflare/workers-oauth-provider@^1.1.0",
     "wrangler": "^4.154.0"
   }
 }
