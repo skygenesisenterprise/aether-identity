@@ -1,5 +1,5 @@
 {
-  "name": "@aether-identity/react",
+  "name": "@aether-identity/react-monorepo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/skygenesisenterprise/aether-identity.git"

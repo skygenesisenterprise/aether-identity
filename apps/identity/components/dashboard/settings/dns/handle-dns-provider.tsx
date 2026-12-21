@@ -79,7 +79,7 @@ const PROVIDER_TYPES = [
 type ProviderType = (typeof PROVIDER_TYPES)[number];
 
 const CATEGORY_BY_TYPE: Record<ProviderType, string> = {
-	aether-identity: "managed",
+	"aether-identity": "managed",
 	route53: "managed",
 	porkbun: "managed",
 	infomaniak: "managed",

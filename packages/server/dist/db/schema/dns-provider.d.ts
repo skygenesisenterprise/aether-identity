@@ -157,7 +157,7 @@ export declare const customDnsConfigSchema: z.ZodObject<{
     zones: z.ZodDefault<z.ZodArray<z.ZodString>>;
     allowInsecureTls: z.ZodDefault<z.ZodBoolean>;
 }, z.core.$strip>;
-export declare const aether-identityInternalDnsConfigSchema: z.ZodObject<{
+export declare const aetherIdentityInternalDnsConfigSchema: z.ZodObject<{
     providerType: z.ZodLiteral<"aether-identity-internal">;
     defaultTtl: z.ZodDefault<z.ZodNumber>;
 }, z.core.$strip>;
@@ -323,7 +323,7 @@ export declare const dnsProvider: import("drizzle-orm/pg-core").PgTableWithColum
             tableName: "dns_provider";
             dataType: "string";
             columnType: "PgEnumColumn";
-            data: "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "aether-identity-internal" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
+            data: "aether-identity-internal" | "bind" | "bunny" | "cloudflare" | "cloudns" | "coredns" | "custom" | "desec" | "digitalocean" | "gandi" | "godaddy" | "hetzner" | "infomaniak" | "linode" | "namecheap" | "ns1" | "ovh" | "porkbun" | "powerdns" | "route53" | "technitium" | "unbound" | "vultr";
             driverParam: string;
             notNull: true;
             hasDefault: false;

@@ -21,8 +21,8 @@
  * contact with Aether Identity services. `cloud` and `console` are protected products
  * that require a Aether Identity-signed entitlement.
  */
-export const aether-identityProducts = ["self", "cloud", "console"];
-export const aether-identityProductLabels = {
+export const aetherIdentityProducts = ["self", "cloud", "console"];
+export const aetherIdentityProductLabels = {
     self: "Self-hosted",
     cloud: "Aether Identity",
     console: "Aether Identity Console",
@@ -35,7 +35,7 @@ export const aether-identityProductLabels = {
  * naturally. The set is closed and validated: an unknown capability is never
  * trusted because it arrived in a token.
  */
-export const aether-identityCapabilities = [
+export const aetherIdentityCapabilities = [
     "self.hosted",
     "self.local-registry",
     "self.offline",
@@ -64,8 +64,8 @@ export const protectedProducts = [
     "cloud",
     "console",
 ];
-export const isAetherIdentityProduct = (value) => aether-identityProducts.includes(value);
-export const isAetherIdentityCapability = (value) => aether-identityCapabilities.includes(value);
+export const isAetherIdentityProduct = (value) => aetherIdentityProducts.includes(value);
+export const isAetherIdentityCapability = (value) => aetherIdentityCapabilities.includes(value);
 /**
  * Private-extension OID carrying the instance identity document in the X.509
  * certificate. The pen is a placeholder until Aether Identity's IANA PEN is assigned;
@@ -78,7 +78,7 @@ export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
 export const INSTANCE_IDENTITY_EXPIRING_DAYS = 30;
 export const TRUST_ANCHOR_LABELS = {
     local: "Local instance CA",
-    aether-identity: "Aether Identity issuing CA",
+    "aether-identity": "Aether Identity issuing CA",
 };
 export const INSTANCE_IDENTITY_STATUS_LABELS = {
     unprovisioned: "Not provisioned",

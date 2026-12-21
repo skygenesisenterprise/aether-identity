@@ -13,7 +13,7 @@ export const sendAetherIdentityBackupNotifications = async ({ type, errorMessage
     const date = new Date();
     const unixDate = ~~(Number(date) / 1000);
     const notificationList = await db.query.notifications.findMany({
-        where: eq(notifications.aether-identityBackup, true),
+        where: eq(notifications.aetherIdentityBackup, true),
         with: {
             email: true,
             discord: true,

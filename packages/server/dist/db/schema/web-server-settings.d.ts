@@ -1,4 +1,4 @@
-import type { TlsPlan } from "../../utils/tls/strategy.js";
+import type { TlsPlan } from "../../utils/tls/strategy";
 import { z } from "zod";
 export declare const webServerSettings: import("drizzle-orm/pg-core").PgTableWithColumns<{
     name: "webServerSettings";
@@ -456,7 +456,7 @@ export declare const apiUpdateWebServerSettings: z.ZodObject<{
     metricsConfig: z.ZodOptional<z.ZodObject<{
         server: z.ZodObject<{
             type: z.ZodEnum<{
-                Aether Identity: "Aether Identity";
+                "Aether Identity": "Aether Identity";
                 Remote: "Remote";
             }>;
             refreshRate: z.ZodNumber;
@@ -487,51 +487,11 @@ export declare const apiUpdateWebServerSettings: z.ZodObject<{
     createdAt: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodDate>>>;
     id: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     updatedAt: z.ZodOptional<z.ZodOptional<z.ZodDate>>;
-    whitelabelingConfig: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodType<string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | /*elided*/ any | {
+    whitelabelingConfig: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodType<string | number | boolean | (string | number | boolean | /*elided*/ any | {
         [key: string]: string | number | boolean | /*elided*/ any | /*elided*/ any | null;
     } | null)[] | {
         [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null, unknown, z.core.$ZodTypeInternals<string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | (string | number | boolean | any | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
-        [key: string]: string | number | boolean | any | any | null;
-    } | null)[] | {
+    } | null, unknown, z.core.$ZodTypeInternals<string | number | boolean | (string | number | boolean | any | {
         [key: string]: string | number | boolean | any | any | null;
     } | null)[] | {
         [key: string]: string | number | boolean | any | any | null;

@@ -1,9 +1,13 @@
 packages:
   - apps/*
   - packages/*
+  - packages/react/*
+  - packages/agents/packages/agent-core
+  - packages/server/*
   - packages/agents/packages/*
   - packages/agents/agent-think
   - packages/agents/voice-providers/*
+  - packages/react/packages/react
   - packages/forge/packages/forge
   - packages/cli/packages/cli
   - packages/vinext/packages/cloudflare

@@ -483,7 +483,9 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				<Checkbox
 					label="Save the email address and login method on this device"
 					checked={rememberDevice}
-					onCheckedChange={(checked) => setRememberDevice(checked === true)}
+					onCheckedChange={(checked: boolean | "indeterminate") =>
+						setRememberDevice(checked === true)
+					}
 				/>
 
 				<Button

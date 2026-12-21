@@ -20,7 +20,7 @@ export const SERVER_INFO: ServerInfo = { name: 'aether-identity-api', version: '
 export const USER_AGENT = 'aether-identity-mcp (+https://github.com/skygenesisenterprise/aether-identity)'
 
 /**
- * TypeScript declarations describing the `aether-identity` helper and `accountId`
+ * TypeScript declarations describing the `aetherIdentity` helper and `accountId`
  * binding available to the `execute` tool's sandboxed code. Inlined into the
  * execute tool description.
  */
@@ -50,7 +50,7 @@ interface AetherIdentityEnvelope<T = unknown> {
   result_info?: { page: number; per_page: number; total_pages: number; count: number; total_count: number };
 }
 
-declare const aether-identity: {
+declare const aetherIdentity: {
   request<T = AetherIdentityEnvelope>(options: AetherIdentityRequestOptions): Promise<T>;
 };
 

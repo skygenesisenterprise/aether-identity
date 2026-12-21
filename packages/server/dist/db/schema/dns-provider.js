@@ -211,7 +211,7 @@ export const customDnsConfigSchema = z.object({
 // ---------------------------------------------------------------------------
 // First-party provider
 // ---------------------------------------------------------------------------
-export const aether-identityInternalDnsConfigSchema = z.object({
+export const aetherIdentityInternalDnsConfigSchema = z.object({
     providerType: z.literal("aether-identity-internal"),
     defaultTtl: z.number().int().positive().default(300),
 });
@@ -238,7 +238,7 @@ export const dnsProviderConfigSchema = z.discriminatedUnion("providerType", [
     corednsDnsConfigSchema,
     unboundDnsConfigSchema,
     customDnsConfigSchema,
-    aether-identityInternalDnsConfigSchema,
+    aetherIdentityInternalDnsConfigSchema,
 ]);
 // Read legacy JSON objects, but only persist authenticated ciphertext on writes.
 const providerConfig = customType({

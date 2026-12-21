@@ -21,9 +21,9 @@
  * contact with Aether Identity services. `cloud` and `console` are protected products
  * that require a Aether Identity-signed entitlement.
  */
-export declare const aether-identityProducts: readonly ["self", "cloud", "console"];
-export type AetherIdentityProduct = (typeof aether-identityProducts)[number];
-export declare const aether-identityProductLabels: Record<AetherIdentityProduct, string>;
+export declare const aetherIdentityProducts: readonly ["self", "cloud", "console"];
+export type AetherIdentityProduct = (typeof aetherIdentityProducts)[number];
+export declare const aetherIdentityProductLabels: Record<AetherIdentityProduct, string>;
 /**
  * Capability ids, namespaced by product. Centrally evaluated by the application
  * instead of scattered `IS_CLOUD` / proprietary checks.
@@ -32,8 +32,8 @@ export declare const aether-identityProductLabels: Record<AetherIdentityProduct,
  * naturally. The set is closed and validated: an unknown capability is never
  * trusted because it arrived in a token.
  */
-export declare const aether-identityCapabilities: readonly ["self.hosted", "self.local-registry", "self.offline", "cloud.control-plane", "cloud.managed-services", "cloud.fleet", "console.instance-management", "console.fleet", "console.remote-management"];
-export type AetherIdentityCapability = (typeof aether-identityCapabilities)[number];
+export declare const aetherIdentityCapabilities: readonly ["self.hosted", "self.local-registry", "self.offline", "cloud.control-plane", "cloud.managed-services", "cloud.fleet", "console.instance-management", "console.fleet", "console.remote-management"];
+export type AetherIdentityCapability = (typeof aetherIdentityCapabilities)[number];
 /** Capabilities granted by default to each product. */
 export declare const productCapabilities: Record<AetherIdentityProduct, readonly AetherIdentityCapability[]>;
 /**

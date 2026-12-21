@@ -1,4 +1,4 @@
-import { type apiCreateCustom, type apiCreateDiscord, type apiCreateEmail, type apiCreateGotify, type apiCreateLark, type apiCreateMattermost, type apiCreateNtfy, type apiCreatePushover, type apiCreateResend, type apiCreateSlack, type apiCreateTeams, type apiCreateTelegram, type apiUpdateCustom, type apiUpdateDiscord, type apiUpdateEmail, type apiUpdateGotify, type apiUpdateLark, type apiUpdateMattermost, type apiUpdateNtfy, type apiUpdatePushover, type apiUpdateResend, type apiUpdateSlack, type apiUpdateTeams, type apiUpdateTelegram, notifications } from "../db/schema/index.js";
+import { type apiCreateCustom, type apiCreateDiscord, type apiCreateEmail, type apiCreateGotify, type apiCreateLark, type apiCreateMattermost, type apiCreateNtfy, type apiCreatePushover, type apiCreateResend, type apiCreateSlack, type apiCreateTeams, type apiCreateTelegram, type apiUpdateCustom, type apiUpdateDiscord, type apiUpdateEmail, type apiUpdateGotify, type apiUpdateLark, type apiUpdateMattermost, type apiUpdateNtfy, type apiUpdatePushover, type apiUpdateResend, type apiUpdateSlack, type apiUpdateTeams, type apiUpdateTelegram, notifications } from "../db/schema";
 import type { z } from "zod";
 export type Notification = typeof notifications.$inferSelect;
 export declare const createSlackNotification: (input: z.infer<typeof apiCreateSlack>, organizationId: string) => Promise<void>;
@@ -18,6 +18,8 @@ export declare const updateNtfyNotification: (input: z.infer<typeof apiUpdateNtf
 export declare const createCustomNotification: (input: z.infer<typeof apiCreateCustom>, organizationId: string) => Promise<void>;
 export declare const updateCustomNotification: (input: z.infer<typeof apiUpdateCustom>) => Promise<void>;
 export declare const findNotificationById: (notificationId: string) => Promise<{
+    aetherIdentityBackup: boolean;
+    aetherIdentityRestart: boolean;
     appBuildError: boolean;
     appDeploy: boolean;
     createdAt: string;
@@ -68,8 +70,6 @@ export declare const findNotificationById: (notificationId: string) => Promise<{
     name: string;
     notificationId: string;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";
-    aether-identityBackup: boolean;
-    aether-identityRestart: boolean;
     ntfy: {
         accessToken: string | null;
         ntfyId: string;
@@ -117,6 +117,8 @@ export declare const findNotificationById: (notificationId: string) => Promise<{
     volumeBackup: boolean;
 }>;
 export declare const removeNotificationById: (notificationId: string) => Promise<{
+    aetherIdentityBackup: boolean;
+    aetherIdentityRestart: boolean;
     appBuildError: boolean;
     appDeploy: boolean;
     createdAt: string;
@@ -131,8 +133,6 @@ export declare const removeNotificationById: (notificationId: string) => Promise
     name: string;
     notificationId: string;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";
-    aether-identityBackup: boolean;
-    aether-identityRestart: boolean;
     ntfyId: string | null;
     organizationId: string;
     pushoverId: string | null;
@@ -154,8 +154,8 @@ export declare const updateNotificationById: (notificationId: string, notificati
     appBuildError: boolean;
     databaseBackup: boolean;
     volumeBackup: boolean;
-    aether-identityRestart: boolean;
-    aether-identityBackup: boolean;
+    aetherIdentityRestart: boolean;
+    aetherIdentityBackup: boolean;
     dockerCleanup: boolean;
     serverThreshold: boolean;
     notificationType: "custom" | "discord" | "email" | "gotify" | "lark" | "mattermost" | "ntfy" | "pushover" | "resend" | "slack" | "teams" | "telegram";

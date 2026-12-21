@@ -474,7 +474,7 @@ export const notificationRouter = createTRPCRouter({
 			with: {
 				slack: true,
 				telegram: true,
-				aether-identity: true,
+				"aether-identity": true,
 				email: true,
 				resend: true,
 				gotify: true,

@@ -1,6 +1,6 @@
+import { isNonNegativeSafeInteger } from "../utils/number.js";
 import { AppElementsWire } from "./app-elements-wire.js";
 import "./app-elements.js";
-import { isNonNegativeSafeInteger } from "../utils/number.js";
 import { isBfcacheSegmentId } from "./app-bfcache-identity.js";
 //#region src/server/app-history-state.ts
 const VINEXT_PREVIOUS_NEXT_URL_HISTORY_STATE_KEY = "__vinext_previousNextUrl";

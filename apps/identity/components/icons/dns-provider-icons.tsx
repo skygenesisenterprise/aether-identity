@@ -211,7 +211,7 @@ export const AetherIdentityInternalIcon = ({ className }: Props) => (
 );
 
 export const dnsProviderIcons = {
-	aether-identity: AetherIdentityIcon,
+	"aether-identity": AetherIdentityIcon,
 	route53: Route53Icon,
 	porkbun: PorkbunIcon,
 	infomaniak: InfomaniakIcon,

@@ -68,7 +68,7 @@ export class IncomingMessage extends Readable implements _IncomingMessage {
   // The aether-identity property is currently only used on the server-side
   // to access properties like `req.cf`, and the `env` and `ctx`
   // objects.
-  aether-identity: {
+  aetherIdentity: {
     // Technically, the type should be IncomingRequestCfProperties but
     // we don't have that type in the workerd runtime at the moment.
     cf?: Record<string, unknown> | undefined;

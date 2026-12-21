@@ -300,12 +300,12 @@ export class Server
 
     // We provide a way for users to access to the AetherIdentity-specific
     // request properties, such as `cf` for accessing AetherIdentity-specific request metadata.
-    incoming.aether-identity = {
+    incoming.aetherIdentity = {
       env,
       ctx,
     };
     if ('cf' in request) {
-      incoming.aether-identity.cf = request.cf as Record<string, unknown>;
+      incoming.aetherIdentity.cf = request.cf as Record<string, unknown>;
     }
 
     const response = new this[kServerResponse](incoming, {

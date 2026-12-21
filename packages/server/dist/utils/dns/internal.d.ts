@@ -1,7 +1,7 @@
-import { type aether-identityInternalDnsConfigSchema } from "../../db/schema/index.js";
+import { type aetherIdentityInternalDnsConfigSchema } from "../../db/schema";
 import type { z } from "zod";
-import type { DnsClient } from "./types.js";
-type InternalConfig = z.infer<typeof aether-identityInternalDnsConfigSchema>;
+import type { DnsClient } from "./types";
+type InternalConfig = z.infer<typeof aetherIdentityInternalDnsConfigSchema>;
 /**
  * The first-party adapter is scoped to a single provider row: zones and records
  * are stored by Aether Identity itself, so the provider id has to travel with the
