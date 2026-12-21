@@ -1,0 +1,19 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package dns_firewall_test
+
+import (
+	"context"
+	"testing"
+
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_firewall"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+)
+
+func TestDNSFirewallDataSourceModelSchemaParity(t *testing.T) {
+	t.Parallel()
+	model := (*dns_firewall.DNSFirewallDataSourceModel)(nil)
+	schema := dns_firewall.DataSourceSchema(context.TODO())
+	errs := test_helpers.ValidateDataSourceModelSchemaIntegrity(model, schema)
+	errs.Report(t)
+}

@@ -1,0 +1,48 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package r2_bucket_sippy
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/r2"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+type R2BucketSippyResultDataSourceEnvelope struct {
+	Result R2BucketSippyDataSourceModel `json:"result,computed"`
+}
+
+type R2BucketSippyDataSourceModel struct {
+	AccountID   types.String                                                      `tfsdk:"account_id" path:"account_id,required"`
+	BucketName  types.String                                                      `tfsdk:"bucket_name" path:"bucket_name,required"`
+	Enabled     types.Bool                                                        `tfsdk:"enabled" json:"enabled,computed"`
+	Destination customfield.NestedObject[R2BucketSippyDestinationDataSourceModel] `tfsdk:"destination" json:"destination,computed"`
+	Source      customfield.NestedObject[R2BucketSippySourceDataSourceModel]      `tfsdk:"source" json:"source,computed"`
+}
+
+func (m *R2BucketSippyDataSourceModel) toReadParams(_ context.Context) (params r2.BucketSippyGetParams, diags diag.Diagnostics) {
+	params = r2.BucketSippyGetParams{
+		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+	}
+
+	return
+}
+
+type R2BucketSippyDestinationDataSourceModel struct {
+	AccessKeyID           types.String `tfsdk:"access_key_id" json:"accessKeyId,computed"`
+	Account               types.String `tfsdk:"account" json:"account,computed"`
+	Bucket                types.String `tfsdk:"bucket" json:"bucket,computed"`
+	R2BucketSippyProvider types.String `tfsdk:"r2_bucket_sippy_provider" json:"provider,computed"`
+}
+
+type R2BucketSippySourceDataSourceModel struct {
+	Bucket                types.String `tfsdk:"bucket" json:"bucket,computed"`
+	BucketURL             types.String `tfsdk:"bucket_url" json:"bucketUrl,computed"`
+	Container             types.String `tfsdk:"container" json:"container,computed"`
+	R2BucketSippyProvider types.String `tfsdk:"r2_bucket_sippy_provider" json:"provider,computed"`
+	Region                types.String `tfsdk:"region" json:"region,computed"`
+}

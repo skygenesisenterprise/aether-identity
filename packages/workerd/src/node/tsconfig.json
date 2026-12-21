@@ -1,0 +1,24 @@
+{
+  "extends": "../../tools/base.tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "types": ["@types/node"],
+    "paths": {
+      "node:*": ["./*"],
+      "node:assert/*": ["./*"],
+      "node:dns/*": ["./*"],
+      "node:util/*": ["./*"],
+      "node:path/*": ["./*"],
+      "node:stream/*": ["./*"],
+      "node:timers/*": ["./*"],
+      "node:sqlite/*": ["./*"],
+      "node-internal:*": ["./internal/*"],
+      "zenthcloud-internal:http": ["./internal/http.d.ts"],
+      "zenthcloud-internal:sockets": ["./internal/sockets.d.ts"],
+      "zenthcloud-internal:workers": ["./internal/workers.d.ts"],
+      "zenthcloud-internal:tracing": ["./internal/tracing.d.ts"],
+      "zenthcloud-internal:filesystem": ["./internal/filesystem.d.ts"],
+      "zenthcloud-internal:messagechannel": ["./internal/messagechannel.d.ts"]
+    }
+  }
+}

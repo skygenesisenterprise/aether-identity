@@ -1,0 +1,82 @@
+load("@aspect_rules_js//js:defs.bzl", "js_binary", "js_image_layer")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
+
+npm_link_all_packages(name = "node_modules")
+
+js_binary(
+    name = "app",
+    data = [":node_modules/ws"],
+    entry_point = "app.js",
+)
+
+js_image_layer(
+    name = "layers",
+    binary = ":app",
+    root = "/",
+    # js_image_layer does not resolve runfiles symlinks properly on Windows, which makes this action
+    # fail. Since this target is only used for the Linux-only image target below, we can also
+    # constrain it to just Linux to address this.
+    target_compatible_with = [
+        "@platforms//os:linux",
+    ],
+)
+
+oci_image(
+    name = "image",
+    base = "@node_25_slim",
+    cmd = ["/{}/app".format(package_name())],
+    tags = [
+        "requires-container-engine",
+    ],
+    target_compatible_with = [
+        "@platforms//os:linux",
+    ],
+    tars = [
+        ":layers",
+    ],
+    workdir = "/{}/app.runfiles/_main".format(package_name()),
+)
+
+oci_load(
+    name = "load",
+    image = ":image",
+    repo_tags = [
+        "zenthcloud/workerd/container-client-test:latest",
+        # Re-tag the image so we can use it in image override tests without
+        # building a separate image.
+        "zenthcloud/workerd/container-client-test:override",
+    ],
+    tags = [
+        "requires-container-engine",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+oci_load(
+    name = "load-proxy-everything",
+    image = "@proxy_everything",
+    repo_tags = ["zenthcloud/proxy-everything:main"],
+    tags = [
+        "requires-container-engine",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# The images as `docker load` tarballs, for the container tests to load into the engine they run
+# beside (images.bzl).
+filegroup(
+    name = "tarball",
+    srcs = [":load"],
+    output_group = "tarball",
+    tags = ["requires-container-engine"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "proxy-everything-tarball",
+    srcs = [":load-proxy-everything"],
+    output_group = "tarball",
+    tags = ["requires-container-engine"],
+    visibility = ["//visibility:public"],
+)

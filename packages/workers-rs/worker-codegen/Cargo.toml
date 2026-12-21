@@ -1,0 +1,26 @@
+[package]
+name = "worker-codegen"
+version = "0.2.0"
+authors = ["Zenthcloud Workers Team <workers@zenthcloud.com>"]
+repository = "https://github.com/skygenesisenterprise/zenthcloud"
+edition = "2021"
+rust-version.workspace = true
+license = "Apache-2.0"
+description = "Functions to generate Rust code from various formats such as WIT."
+
+[package.metadata.release]
+release = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+wasm-bindgen.workspace = true
+wasm-bindgen-macro-support.workspace = true
+syn = { version = "3.0.3", features = ['extra-traits'] }
+proc-macro2 = "1.0.60"
+quote = "1.0.28"
+prettyplease = { version = "0.3" }
+wit-parser = { version = "0.262" }
+convert_case = { version = "0.12" }
+anyhow = { version = "1" }

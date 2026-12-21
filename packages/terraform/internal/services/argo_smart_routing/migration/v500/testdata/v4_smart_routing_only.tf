@@ -1,0 +1,4 @@
+resource "zenthcloud_argo" "%s" {
+  zone_id        = "%s"
+  smart_routing  = "on"
+}

@@ -1,0 +1,45 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package zero_trust_access_mtls_certificate
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+type ZeroTrustAccessMTLSCertificatesResultListDataSourceEnvelope struct {
+	Result customfield.NestedObjectList[ZeroTrustAccessMTLSCertificatesResultDataSourceModel] `json:"result,computed"`
+}
+
+type ZeroTrustAccessMTLSCertificatesDataSourceModel struct {
+	AccountID types.String                                                                       `tfsdk:"account_id" path:"account_id,optional"`
+	ZoneID    types.String                                                                       `tfsdk:"zone_id" path:"zone_id,optional"`
+	MaxItems  types.Int64                                                                        `tfsdk:"max_items"`
+	Result    customfield.NestedObjectList[ZeroTrustAccessMTLSCertificatesResultDataSourceModel] `tfsdk:"result"`
+}
+
+func (m *ZeroTrustAccessMTLSCertificatesDataSourceModel) toListParams(_ context.Context) (params zero_trust.AccessCertificateListParams, diags diag.Diagnostics) {
+	params = zero_trust.AccessCertificateListParams{}
+
+	if !m.AccountID.IsNull() {
+		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+	} else {
+		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+	}
+
+	return
+}
+
+type ZeroTrustAccessMTLSCertificatesResultDataSourceModel struct {
+	ID                  types.String                   `tfsdk:"id" json:"id,computed"`
+	AssociatedHostnames customfield.List[types.String] `tfsdk:"associated_hostnames" json:"associated_hostnames,computed"`
+	ExpiresOn           timetypes.RFC3339              `tfsdk:"expires_on" json:"expires_on,computed" format:"date-time"`
+	Fingerprint         types.String                   `tfsdk:"fingerprint" json:"fingerprint,computed"`
+	Name                types.String                   `tfsdk:"name" json:"name,computed"`
+}

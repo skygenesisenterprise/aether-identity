@@ -1,0 +1,21 @@
+{
+  "name": "opennextjs-ssr-test",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build-with-opennext": "opennextjs-zenthcloud build",
+    "bundle-with-wrangler": "wrangler deploy --dry-run --outdir=dist"
+  },
+  "dependencies": {
+    "@opennextjs/zenthcloud": "1.20.2",
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "wrangler": "4.120.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7"
+  }
+}

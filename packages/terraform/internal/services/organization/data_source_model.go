@@ -1,0 +1,123 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package organization
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/organizations"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+type OrganizationResultDataSourceEnvelope struct {
+	Result OrganizationDataSourceModel `json:"result,computed"`
+}
+
+type OrganizationDataSourceModel struct {
+	ID             types.String                                                 `tfsdk:"id" path:"organization_id,computed"`
+	OrganizationID types.String                                                 `tfsdk:"organization_id" path:"organization_id,optional"`
+	CreateTime     timetypes.RFC3339                                            `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
+	Name           types.String                                                 `tfsdk:"name" json:"name,computed"`
+	Meta           customfield.NestedObject[OrganizationMetaDataSourceModel]    `tfsdk:"meta" json:"meta,computed"`
+	Parent         customfield.NestedObject[OrganizationParentDataSourceModel]  `tfsdk:"parent" json:"parent,computed"`
+	Profile        customfield.NestedObject[OrganizationProfileDataSourceModel] `tfsdk:"profile" json:"profile,computed"`
+	Filter         *OrganizationFindOneByDataSourceModel                        `tfsdk:"filter"`
+}
+
+func (m *OrganizationDataSourceModel) toListParams(_ context.Context) (params organizations.OrganizationListParams, diags diag.Diagnostics) {
+	mFilterID := []string{}
+	if m.Filter.ID != nil {
+		for _, item := range *m.Filter.ID {
+			mFilterID = append(mFilterID, item.ValueString())
+		}
+	}
+
+	params = organizations.OrganizationListParams{
+		ID: zenthcloud.F(mFilterID),
+	}
+
+	if m.Filter.Containing != nil {
+		paramsContaining := organizations.OrganizationListParamsContaining{}
+		if !m.Filter.Containing.Account.IsNull() {
+			paramsContaining.Account = zenthcloud.F(m.Filter.Containing.Account.ValueString())
+		}
+		if !m.Filter.Containing.Organization.IsNull() {
+			paramsContaining.Organization = zenthcloud.F(m.Filter.Containing.Organization.ValueString())
+		}
+		if !m.Filter.Containing.User.IsNull() {
+			paramsContaining.User = zenthcloud.F(m.Filter.Containing.User.ValueString())
+		}
+		params.Containing = zenthcloud.F(paramsContaining)
+	}
+	if m.Filter.Name != nil {
+		paramsName := organizations.OrganizationListParamsName{}
+		if !m.Filter.Name.Contains.IsNull() {
+			paramsName.Contains = zenthcloud.F(m.Filter.Name.Contains.ValueString())
+		}
+		if !m.Filter.Name.EndsWith.IsNull() {
+			paramsName.EndsWith = zenthcloud.F(m.Filter.Name.EndsWith.ValueString())
+		}
+		if !m.Filter.Name.StartsWith.IsNull() {
+			paramsName.StartsWith = zenthcloud.F(m.Filter.Name.StartsWith.ValueString())
+		}
+		params.Name = zenthcloud.F(paramsName)
+	}
+	if !m.Filter.PageSize.IsNull() {
+		params.PageSize = zenthcloud.F(m.Filter.PageSize.ValueInt64())
+	}
+	if !m.Filter.PageToken.IsNull() {
+		params.PageToken = zenthcloud.F(m.Filter.PageToken.ValueString())
+	}
+	if m.Filter.Parent != nil {
+		paramsParent := organizations.OrganizationListParamsParent{}
+		if !m.Filter.Parent.ID.IsNull() {
+			paramsParent.ID = zenthcloud.F(organizations.OrganizationListParamsParentID(m.Filter.Parent.ID.ValueString()))
+		}
+		params.Parent = zenthcloud.F(paramsParent)
+	}
+
+	return
+}
+
+type OrganizationMetaDataSourceModel struct {
+	HierarchyTags customfield.List[types.String]                                       `tfsdk:"hierarchy_tags" json:"hierarchy_tags,computed"`
+	ManagedBy     types.String                                                         `tfsdk:"managed_by" json:"managed_by,computed"`
+	TenantFlags   customfield.NestedObject[OrganizationMetaTenantFlagsDataSourceModel] `tfsdk:"tenant_flags" json:"tenant_flags,computed"`
+}
+
+type OrganizationMetaTenantFlagsDataSourceModel struct {
+	AccountCreation                      types.String `tfsdk:"account_creation" json:"account_creation,computed"`
+	AccountCreationAppliesTenantDefaults types.String `tfsdk:"account_creation_applies_tenant_defaults" json:"account_creation_applies_tenant_defaults,computed"`
+	AccountDeletion                      types.String `tfsdk:"account_deletion" json:"account_deletion,computed"`
+	AccountMigration                     types.String `tfsdk:"account_migration" json:"account_migration,computed"`
+	AccountMobility                      types.String `tfsdk:"account_mobility" json:"account_mobility,computed"`
+	EnterpriseCapability                 types.String `tfsdk:"enterprise_capability" json:"enterprise_capability,computed"`
+	MemberManagement                     types.String `tfsdk:"member_management" json:"member_management,computed"`
+	SubOrgCreation                       types.String `tfsdk:"sub_org_creation" json:"sub_org_creation,computed"`
+}
+
+type OrganizationParentDataSourceModel struct {
+	ID   types.String `tfsdk:"id" json:"id,computed"`
+	Name types.String `tfsdk:"name" json:"name,computed"`
+}
+
+type OrganizationProfileDataSourceModel struct {
+	BusinessAddress  types.String `tfsdk:"business_address" json:"business_address,computed"`
+	BusinessEmail    types.String `tfsdk:"business_email" json:"business_email,computed"`
+	BusinessName     types.String `tfsdk:"business_name" json:"business_name,computed"`
+	BusinessPhone    types.String `tfsdk:"business_phone" json:"business_phone,computed"`
+	ExternalMetadata types.String `tfsdk:"external_metadata" json:"external_metadata,computed"`
+}
+
+type OrganizationFindOneByDataSourceModel struct {
+	ID         *[]types.String                         `tfsdk:"id" query:"id,computed"`
+	Containing *OrganizationsContainingDataSourceModel `tfsdk:"containing" query:"containing,optional"`
+	Name       *OrganizationsNameDataSourceModel       `tfsdk:"name" query:"name,optional"`
+	PageSize   types.Int64                             `tfsdk:"page_size" query:"page_size,optional"`
+	PageToken  types.String                            `tfsdk:"page_token" query:"page_token,optional"`
+	Parent     *OrganizationsParentDataSourceModel     `tfsdk:"parent" query:"parent,computed"`
+}

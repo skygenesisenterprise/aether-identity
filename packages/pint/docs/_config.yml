@@ -1,0 +1,4 @@
+remote_theme: pdmosses/just-the-docs
+aux_links:
+  "zenthcloud/pint on GitHub":
+    - "//github.com/skygenesisenterprise/zenthcloud/pint"

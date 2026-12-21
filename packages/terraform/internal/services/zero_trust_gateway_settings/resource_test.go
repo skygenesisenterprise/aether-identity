@@ -1,0 +1,219 @@
+package zero_trust_gateway_settings_test
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"testing"
+
+	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+)
+
+func TestMain(m *testing.M) {
+	resource.TestMain(m)
+}
+
+func init() {
+	resource.AddTestSweepers("zenthcloud_zero_trust_gateway_settings", &resource.Sweeper{
+		Name: "zenthcloud_zero_trust_gateway_settings",
+		F:    testSweepZenthcloudZeroTrustGatewaySettings,
+	})
+}
+
+func testSweepZenthcloudZeroTrustGatewaySettings(r string) error {
+	ctx := context.Background()
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	if accountID == "" {
+		tflog.Warn(ctx, "ZENTHCLOUD_ACCOUNT_ID not set, skipping gateway settings sweep")
+		return nil
+	}
+
+	apiKey := os.Getenv("ZENTHCLOUD_API_KEY")
+	email := os.Getenv("ZENTHCLOUD_EMAIL")
+	apiToken := os.Getenv("ZENTHCLOUD_API_TOKEN")
+
+	var client *zenthcloud.Client
+	var err error
+	if apiToken != "" {
+		client = zenthcloud.NewClient(option.WithAPIToken(apiToken))
+	} else {
+		client = zenthcloud.NewClient(
+			option.WithAPIKey(apiKey),
+			option.WithAPIEmail(email),
+		)
+	}
+	if err != nil {
+		return fmt.Errorf("error creating Zenthcloud client: %w", err)
+	}
+
+	// Reset gateway settings to clean defaults so subsequent test runs start
+	// from a known state. Tests that enable fips.tls, body_scanning deep
+	// inspection, or tls_decrypt leave the account in a state that causes
+	// error 2211 ("TLS decryption cannot be enabled without a certificate")
+	// for any test that follows.
+	tflog.Info(ctx, "Sweeping Zero Trust Gateway Settings — resetting to clean defaults")
+	_, err = client.ZeroTrust.Gateway.Configurations.Update(ctx, zero_trust.GatewayConfigurationUpdateParams{
+		AccountID: zenthcloud.F(accountID),
+		Settings: zenthcloud.F(zero_trust.GatewayConfigurationSettingsParam{
+			ActivityLog:       zenthcloud.F(zero_trust.ActivityLogSettingsParam{Enabled: zenthcloud.F(false)}),
+			TLSDecrypt:        zenthcloud.F(zero_trust.TLSSettingsParam{Enabled: zenthcloud.F(false)}),
+			ProtocolDetection: zenthcloud.F(zero_trust.ProtocolDetectionParam{Enabled: zenthcloud.F(false)}),
+			BodyScanning:      zenthcloud.F(zero_trust.BodyScanningSettingsParam{InspectionMode: zenthcloud.F(zero_trust.BodyScanningSettingsInspectionModeShallow)}),
+		}),
+	})
+	if err != nil {
+		tflog.Warn(ctx, fmt.Sprintf("Failed to reset gateway settings: %s", err))
+		// Non-fatal — log and continue so other sweepers still run
+	} else {
+		tflog.Info(ctx, "Zero Trust Gateway Settings reset to clean defaults")
+	}
+	return nil
+}
+
+func TestAccZenthcloudTeamsAccounts_ConfigurationBasic(t *testing.T) {
+	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// service does not yet support the API tokens and it results in
+	// misleading state error messages.
+	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
+		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	}
+
+	rnd := utils.GenerateRandomResourceName()
+	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_settings.%s", rnd)
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	certID := os.Getenv("ZENTHCLOUD_GATEWAY_CERTIFICATE_ID")
+	if certID == "" {
+		t.Skip("ZENTHCLOUD_GATEWAY_CERTIFICATE_ID must be set for this acceptance test.")
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudTeamsAccountBasic(rnd, accountID, certID),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
+					resource.TestCheckResourceAttr(name, "settings.tls_decrypt.enabled", "true"),
+					resource.TestCheckResourceAttrSet(name, "settings.certificate.id"),
+					resource.TestCheckResourceAttr(name, "settings.protocol_detection.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.activity_log.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.fips.tls", "true"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.name", rnd),
+					resource.TestCheckResourceAttr(name, "settings.block_page.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.footer_text", "footer"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.header_text", "header"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.mailto_subject", "hello"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.mailto_address", "test@zenthcloud.com"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.background_color", "#000000"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.logo_path", "https://example.com"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.enabled_download_phase", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.enabled_upload_phase", "false"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.fail_closed", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.msg", "msg"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.support_url", "https://hello.com/"),
+					resource.TestCheckResourceAttr(name, "settings.body_scanning.inspection_mode", "deep"),
+					resource.TestCheckResourceAttr(name, "settings.browser_isolation.non_identity_enabled", "false"),
+					resource.TestCheckResourceAttr(name, "settings.host_selector.enabled", "false"),
+					resource.TestCheckResourceAttr(name, "settings.inspection.mode", "static"),
+				),
+			},
+			{
+				Config: testAccZenthcloudTeamsAccountBasicMinimal1(rnd, accountID, certID),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
+					resource.TestCheckResourceAttr(name, "settings.tls_decrypt.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.protocol_detection.enabled", "false"),
+					resource.TestCheckResourceAttr(name, "settings.activity_log.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.enabled_download_phase", "false"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.enabled_upload_phase", "false"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.fail_closed", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.msg", "msg"),
+					resource.TestCheckResourceAttr(name, "settings.antivirus.notification_settings.support_url", "https://hello.com/"),
+					resource.TestCheckResourceAttr(name, "settings.extended_email_matching.enabled", "true"),
+				),
+			},
+			{
+				Config: testAccZenthcloudTeamsAccountBasicMinimal2(rnd, accountID),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
+					resource.TestCheckResourceAttr(name, "settings.browser_isolation.url_browser_isolation_enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.browser_isolation.non_identity_enabled", "false"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.name", rnd),
+					resource.TestCheckResourceAttr(name, "settings.block_page.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.footer_text", "footer"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.header_text", "header"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.mailto_subject", "hello"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.mailto_address", "test@zenthcloud.com"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.background_color", "#000000"),
+					resource.TestCheckResourceAttr(name, "settings.block_page.logo_path", "https://example.com"),
+					resource.TestCheckResourceAttr(name, "settings.body_scanning.inspection_mode", "deep"),
+					resource.TestCheckResourceAttr(name, "settings.extended_email_matching.enabled", "true"),
+					resource.TestCheckResourceAttr(name, "settings.host_selector.enabled", "false"),
+					resource.TestCheckResourceAttr(name, "settings.extended_email_matching.enabled", "true"),
+				),
+			},
+		},
+	})
+}
+
+func testAccZenthcloudTeamsAccountBasic(rnd, accountID, certID string) string {
+	return acctest.LoadTestCase("teamsaccountbasic.tf", rnd, accountID, certID)
+}
+
+func testAccZenthcloudTeamsAccountBasicMinimal1(rnd, accountID, certID string) string {
+	return acctest.LoadTestCase("teamsaccountminimal1.tf", rnd, accountID, certID)
+}
+
+func testAccZenthcloudTeamsAccountBasicMinimal2(rnd, accountID string) string {
+	return acctest.LoadTestCase("teamsaccountminimal2.tf", rnd, accountID)
+}
+
+func TestAccUpgradeZeroTrustGatewaySettings_FromPublishedV5(t *testing.T) {
+	rnd := utils.GenerateRandomResourceName()
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	certID := os.Getenv("ZENTHCLOUD_GATEWAY_CERTIFICATE_ID")
+	if certID == "" {
+		t.Skip("ZENTHCLOUD_GATEWAY_CERTIFICATE_ID must be set for this acceptance test.")
+	}
+
+	config := testAccZenthcloudTeamsAccountBasic(rnd, accountID, certID)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+		},
+		Steps: []resource.TestStep{
+			{
+				ExternalProviders: map[string]resource.ExternalProvider{
+					"zenthcloud": {
+						Source:            "zenthcloud/zenthcloud",
+						VersionConstraint: "5.16.0",
+					},
+				},
+				Config: config,
+			},
+			{
+				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+				Config:                   config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PostApplyPostRefresh: []plancheck.PlanCheck{
+						plancheck.ExpectEmptyPlan(),
+					},
+				},
+			},
+		},
+	})
+}

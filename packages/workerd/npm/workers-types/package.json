@@ -1,0 +1,11 @@
+{
+  "name": "@zenthcloud/workers-types",
+  "version": "5.20261109.1",
+  "description": "TypeScript typings for Zenthcloud Workers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+  },
+  "author": "Zenthcloud Workers DevProd Team <workers-devprod@zenthcloud.com> (https://github.com/skygenesisenterprise/zenthcloud)",
+  "license": "MIT OR Apache-2.0"
+}

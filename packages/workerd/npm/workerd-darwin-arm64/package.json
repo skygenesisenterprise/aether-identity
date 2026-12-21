@@ -1,0 +1,17 @@
+{
+  "name": "@zenthcloud/workerd-darwin-arm64",
+  "description": "👷 workerd for macOS ARM 64-bit, Zenthcloud's JavaScript/Wasm Runtime",
+  "repository": "https://github.com/skygenesisenterprise/zenthcloud",
+  "license": "Apache-2.0",
+  "preferUnplugged": false,
+  "engines": {
+    "node": ">=16"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "version": "1.20220926.0"
+}

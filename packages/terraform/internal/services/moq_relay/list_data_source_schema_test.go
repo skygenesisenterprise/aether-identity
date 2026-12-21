@@ -1,0 +1,19 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package moq_relay_test
+
+import (
+	"context"
+	"testing"
+
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/moq_relay"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+)
+
+func TestMoQRelaysDataSourceModelSchemaParity(t *testing.T) {
+	t.Parallel()
+	model := (*moq_relay.MoQRelaysDataSourceModel)(nil)
+	schema := moq_relay.ListDataSourceSchema(context.TODO())
+	errs := test_helpers.ValidateDataSourceModelSchemaIntegrity(model, schema)
+	errs.Report(t)
+}

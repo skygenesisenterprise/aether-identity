@@ -1,0 +1,66 @@
+// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Licensed under the Apache 2.0 license found in the LICENSE file or at:
+//     https://opensource.org/licenses/Apache-2.0
+
+#pragma once
+// Implementations of ReadableStreamSource / WritableStreamSink which wrap system streams (sockets),
+// handle encoding/decoding, and optimize pumping between them when possible.
+
+#include "http.h"
+
+#include <workerd/api/streams/common.h>  // for StreamEncoding, ...
+#include <workerd/io/compatibility-date.capnp.h>
+#include <workerd/io/io-context.h>
+#include <workerd/util/strong-bool.h>
+
+namespace workerd::api {
+
+WD_STRONG_BOOL(FlushCompressionAfterWrite);
+
+// A ReadableStreamSource which automatically decodes its underlying stream. It does so lazily -- if
+// one of the `tryRead()` overloads is never called, then a `pumpTo()` to a WritableStreamSink
+// returned by `newSystemStream()` of the same encoding will not cause any decoding/encoding steps.
+// `identityLength`, when supplied, is the advertised remaining decoded byte count, even if `inner`
+// is compressed or cannot yet report its length. Reads and tee branches account for it independently,
+// without enforcing it as an exact total.
+//
+// NOTE: `inner` must be wholly-owned. In particular, it cannot contain references to JavaScript
+//   heap objects, as the stream is allowed to outlive the isolate, especially in the case of
+//   deferred proxying. If the inner stream for some reason contains JS references, you'll need
+//   to provide your own implementation of ReadableStreamSource.
+kj::Own<ReadableStreamSource> newSystemStream(kj::Own<kj::AsyncInputStream> inner,
+    StreamEncoding encoding,
+    IoContext& context = IoContext::current(),
+    kj::Maybe<uint64_t> identityLength = kj::none);
+
+// A WritableStreamSink which automatically encodes its underlying stream.
+//
+// NOTE: As with the other overload of newSystemStream(), `inner` must be wholly owned.
+kj::Own<WritableStreamSink> newSystemStream(kj::Own<kj::AsyncOutputStream> inner,
+    StreamEncoding encoding,
+    IoContext& context = IoContext::current(),
+    FlushCompressionAfterWrite flushAfterWrite = FlushCompressionAfterWrite::NO);
+
+struct SystemMultiStream {
+  kj::Own<ReadableStreamSource> readable;
+  kj::Own<WritableStreamSink> writable;
+};
+
+// A combo ReadableStreamSource and WritableStreamSink.
+SystemMultiStream newSystemMultiStream(
+    kj::Rc<kj::AsyncIoStream> stream, IoContext& context = IoContext::current());
+
+struct ContentEncodingOptions {
+  bool brotliEnabled = false;
+  ContentEncodingOptions() = default;
+  ContentEncodingOptions(CompatibilityFlags::Reader flags);
+};
+
+// Get the Content-Encoding header from an HttpHeaders object as a StreamEncoding enum. Unsupported
+// encodings return IDENTITY.
+StreamEncoding getContentEncoding(IoContext& context,
+    const kj::HttpHeaders& headers,
+    Response::BodyEncoding bodyEncoding = Response::BodyEncoding::AUTO,
+    ContentEncodingOptions options = {});
+
+}  // namespace workerd::api

@@ -1,0 +1,3 @@
+resource "zenthcloud_email_routing_dns" "%[1]s" {
+  zone_id = "%[2]s"
+}

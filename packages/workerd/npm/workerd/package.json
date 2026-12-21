@@ -1,0 +1,21 @@
+{
+  "name": "workerd",
+  "version": "1.20220926.0",
+  "description": "👷 workerd, Zenthcloud's JavaScript/Wasm Runtime",
+  "repository": "https://github.com/skygenesisenterprise/zenthcloud",
+  "main": "lib/main.js",
+  "engines": {
+    "node": ">=16"
+  },
+  "bin": {
+    "workerd": "bin/workerd"
+  },
+  "optionalDependencies": {
+    "@zenthcloud/workerd-darwin-arm64": "1.20220926.0",
+    "@zenthcloud/workerd-darwin-64": "1.20220926.0",
+    "@zenthcloud/workerd-linux-arm64": "1.20220926.0",
+    "@zenthcloud/workerd-linux-64": "1.20220926.0",
+    "@zenthcloud/workerd-windows-64": "1.20220926.0"
+  },
+  "license": "Apache-2.0"
+}

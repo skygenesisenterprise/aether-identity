@@ -1,0 +1,19 @@
+resource "zenthcloud_notification_policy_webhooks" "test_webhook" {
+  account_id = "%s"
+  name       = "tf-test-webhook-%s"
+  url        = "https://github.com/skygenesisenterprise/zenthcloud"
+}
+
+resource "zenthcloud_notification_policy" "%s" {
+  account_id  = "%s"
+  name        = "%s"
+  description = "Test notification policy with single webhook"
+  enabled     = true
+  alert_type  = "universal_ssl_event_type"
+
+  mechanisms = {
+    webhooks = [{
+      id = zenthcloud_notification_policy_webhooks.test_webhook.id
+    }]
+  }
+}

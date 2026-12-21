@@ -1,0 +1,5135 @@
+// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Licensed under the Apache 2.0 license found in the LICENSE file or at:
+//     https://opensource.org/licenses/Apache-2.0
+
+#include "standard.h"
+
+#include "readable.h"
+#include "writable.h"
+
+#include <workerd/io/features.h>
+#include <workerd/jsg/jsg.h>
+#include <workerd/util/autogate.h>
+#include <workerd/util/state-machine.h>
+#include <workerd/util/weak-refs.h>
+
+#include <kj/debug.h>
+#include <kj/vector.h>
+
+namespace workerd::api {
+
+using DefaultController = jsg::Ref<ReadableStreamDefaultController>;
+using ByobController = jsg::Ref<ReadableByteStreamController>;
+
+// Whether a pipe was started by pipeThrough(), whose pipe promise is marked as handled.
+WD_STRONG_BOOL(IsPipeThrough);
+
+namespace {
+struct ValueReadable;
+struct ByteReadable;
+}  // namespace
+
+// =======================================================================================
+// The Unlocked, Locked, ReaderLocked, and WriterLocked structs
+// are used to track the current lock status of JavaScript-backed streams.
+// All readable and writable streams begin in the Unlocked state. When a
+// reader or writer are attached, the streams will transition into the
+// ReaderLocked or WriterLocked state. When the reader is released, those
+// will transition back to Unlocked.
+//
+// When a readable is piped to a writable, both will enter the PipeLocked state.
+// (PipeLocked is defined within the ReadableLockImpl and WritableLockImpl classes
+// below) When the pipe completes, both will transition back to Unlocked.
+//
+// When a ReadableStreamJsController is tee()'d, it will enter the locked state.
+
+namespace {
+
+// A utility class used by ReadableStreamJsController
+// for implementing the reader lock in a consistent way (without duplicating any code).
+template <typename Controller>
+class ReadableLockImpl {
+ public:
+  using PipeController = ReadableStreamController::PipeController;
+  using Reader = ReadableStreamController::Reader;
+
+  bool isLockedToReader() const {
+    return !state.template is<Unlocked>();
+  }
+
+  bool lockReader(jsg::Lock& js, Controller& self, kj::Ptr<Reader> reader);
+
+  // See the comment for releaseReader in common.h for details on the use of maybeJs
+  void releaseReader(Controller& self, kj::Ptr<Reader> reader, kj::Maybe<jsg::Lock&> maybeJs);
+
+  bool lock();
+
+  void onClose(jsg::Lock& js);
+  void onError(jsg::Lock& js, jsg::JsValue reason);
+
+  kj::Maybe<kj::Ptr<PipeController>> tryPipeLock(kj::Ptr<Controller> self);
+
+  // Releases the pipe lock acquired via tryPipeLock(), destroying the PipeController.
+  // The caller must have dropped every kj::Ptr to the PipeController first. A no-op if
+  // not currently pipe-locked. If maybeError is given, the stream is canceled with that
+  // reason first.
+  void releasePipeLock(Controller& self, jsg::Lock& js, kj::Maybe<jsg::JsValue> maybeError);
+
+  void visitForGc(jsg::GcVisitor& visitor);
+
+  kj::StringPtr jsgGetMemoryName() const {
+    return "ReadableLockImpl"_kjc;
+  }
+  size_t jsgGetMemorySelfSize() const {
+    return sizeof(ReadableLockImpl);
+  }
+  void jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const {
+    KJ_SWITCH_ONEOF(state) {
+      KJ_CASE_ONEOF(locked, Locked) {}
+      KJ_CASE_ONEOF(unlocked, Unlocked) {}
+      KJ_CASE_ONEOF(pipeLocked, PipeLocked) {}
+      KJ_CASE_ONEOF(readerLocked, ReaderLocked) {
+        tracker.trackField("readerLocked", readerLocked);
+      }
+    }
+  }
+
+ private:
+  class PipeLocked final: public PipeController {
+   public:
+    static constexpr kj::StringPtr NAME KJ_UNUSED = "pipe-locked"_kj;
+    explicit PipeLocked(kj::Ptr<Controller> inner): inner(kj::mv(inner)) {}
+
+    bool isClosed() override {
+      return inner->state.template is<StreamStates::Closed>();
+    }
+
+    kj::Maybe<jsg::JsValue> tryGetErrored(jsg::Lock& js) override {
+      KJ_IF_SOME(errored, inner->state.template tryGetUnsafe<StreamStates::Errored>()) {
+        return errored.getHandle(js);
+      }
+      return kj::none;
+    }
+
+    void close(jsg::Lock& js) override {
+      inner->doClose(js);
+    }
+
+    void error(jsg::Lock& js, jsg::JsValue reason) override {
+      inner->doError(js, reason);
+    }
+
+    kj::Maybe<kj::Promise<void>> tryPumpTo(kj::Ptr<WritableStreamSink> sink, bool end) override;
+
+    jsg::Promise<ReadResult> read(jsg::Lock& js) override;
+
+    kj::Ptr<PipeController> getPtr() override {
+      return addPtrToThis();
+    }
+
+   private:
+    // The enclosing controller: this PipeLocked lives in the controller's own lock
+    // state machine, so the pointer is always valid.
+    kj::Ptr<Controller> inner;
+
+    friend Controller;
+  };
+
+  // State machine for ReadableLockImpl:
+  // All states can transition to any other state (no terminal states).
+  //   Unlocked -> Locked (lock() called for tee)
+  //   Unlocked -> ReaderLocked (lockReader() called)
+  //   Unlocked -> PipeLocked (tryPipeLock() called)
+  //   ReaderLocked -> Unlocked (releaseReader() called)
+  //   PipeLocked -> Unlocked (releasePipeLock() called)
+  //     Only the pipe machinery performs this transition, after dropping the
+  //     kj::Ptr it holds to the PipeLocked state's PipeController.
+  //   Locked -> (remains until stream is done)
+  using LockState = StateMachine<Locked, PipeLocked, ReaderLocked, Unlocked>;
+  LockState state = LockState::template create<Unlocked>();
+  friend Controller;
+};
+
+// A utility class used by WritableStreamJsController to implement the writer lock
+// mechanism. Extracted for consistency with ReadableStreamJsController and to
+// eventually allow it to be shared also with WritableStreamInternalController.
+template <typename Controller>
+class WritableLockImpl {
+ public:
+  using Writer = WritableStreamController::Writer;
+
+  bool isLockedToWriter() const;
+
+  bool lockWriter(jsg::Lock& js, Controller& self, kj::Ptr<Writer> writer);
+
+  // See the comment for releaseWriter in common.h for details on the use of maybeJs
+  void releaseWriter(Controller& self, kj::Ptr<Writer> writer, kj::Maybe<jsg::Lock&> maybeJs);
+
+  void visitForGc(jsg::GcVisitor& visitor);
+
+  bool pipeLock(WritableStream& owner,
+      jsg::Ref<ReadableStream> source,
+      PipeToOptions& options,
+      jsg::Promise<void>::Resolver resolver);
+  void releasePipeLock();
+
+  JSG_MEMORY_INFO(WritableLockImpl) {
+    KJ_SWITCH_ONEOF(state) {
+      KJ_CASE_ONEOF(unlocked, Unlocked) {}
+      KJ_CASE_ONEOF(locked, Locked) {}
+      KJ_CASE_ONEOF(writerLocked, WriterLocked) {
+        tracker.trackField("writerLocked", writerLocked);
+      }
+      KJ_CASE_ONEOF(pipeLocked, PipeLocked) {
+        tracker.trackField("pipeLocked", pipeLocked);
+      }
+    }
+  }
+
+ private:
+  struct PipeLocked {
+    static constexpr kj::StringPtr NAME KJ_UNUSED = "pipe-locked"_kj;
+    // Keeps the source ReadableStream (and therefore the PipeController that lives in
+    // its lock state) alive for the duration of the pipe, and provides the handle
+    // through which releaseSource() releases the source's pipe lock. Declared before
+    // `source` so that the kj::Ptr is destroyed first: the PipeController must not be
+    // destroyed (by the readable's death) while our pointer to it remains.
+    jsg::Ref<ReadableStream> readableStreamRef;
+    kj::Ptr<ReadableStreamController::PipeController> source;
+
+    kj::Maybe<jsg::Ref<AbortSignal>> maybeSignal;
+
+    // Settles the promise returned by pipeTo(). The pipe loop's own outcome feeds it, but when
+    // something outside the loop ends the pipe (the destination erroring or closing), shutDown()
+    // settles it directly: the loop may be waiting on a read that never completes.
+    jsg::Promise<void>::Resolver resolver;
+
+    kj::Maybe<jsg::Promise<void>> checkSignal(jsg::Lock& js, Controller& self);
+
+    // Drops our kj::Ptr to the source's PipeController, then releases the source's
+    // pipe lock through its controller, canceling the source first if maybeError is
+    // given. Returns the cancel's promise, if there was one. Idempotent: a second call is a
+    // no-op, and we never release a lock we no longer own. The write-side lock state is not
+    // affected.
+    kj::Maybe<jsg::Promise<void>> releaseSource(
+        jsg::Lock& js, kj::Maybe<jsg::JsValue> maybeError = kj::none) {
+      if (isSourceReleased()) return kj::none;
+      source = nullptr;
+      // Hold a local ref across the calls: when maybeError is given, cancel() may run the
+      // source's cancel algorithm (arbitrary user JS) synchronously. That JS may re-enter the
+      // controller and release the write-side pipe lock, destroying *this — including the
+      // readableStreamRef member — while the source's controller is still running.
+      auto readable = readableStreamRef.addRef();
+      // The source stays pipe-locked while its cancel algorithm is invoked, as the spec
+      // requires. The pipe promise may remain pending, waiting on the cancel's promise, after
+      // this function releases the source lock. Releasing without an error runs no
+      // JavaScript, so this also runs if the cancel throws (e.g. execution terminating).
+      KJ_DEFER(readable->getController().releasePipeLock(js));
+      KJ_IF_SOME(error, maybeError) {
+        return readable->getController().cancel(js, error);
+      }
+      return kj::none;
+    }
+
+    // Ends the pipe from outside the pipe loop because the destination errored or closed with
+    // `reason`: releases the source, canceling it unless preventCancel, and rejects the pipe
+    // promise. The caller then drops the write-side lock.
+    void shutDown(jsg::Lock& js, jsg::JsValue reason);
+
+    // True once releaseSource() has run. The write-side lock can outlive the source: a failed
+    // write leaves it for doError(), and an exception from the source's cancel algorithm (e.g.
+    // execution terminating) skips the caller's releasePipeLock().
+    bool isSourceReleased() const {
+      return source == nullptr;
+    }
+
+    struct Flags {
+      uint8_t preventAbort : 1 = 0;
+      uint8_t preventCancel : 1 = 0;
+      uint8_t preventClose : 1 = 0;
+      uint8_t pipeThrough : 1 = 0;
+    };
+    Flags flags{};
+
+    // Completes a signal-aborted pipe.  Deliberately static: releasing the
+    // pipe lock destroys the PipeLocked, so there is no longer a `this`.
+    static jsg::Promise<void> finishAbortedPipe(
+        jsg::Lock& js, Controller& self, jsg::JsValue reason, Flags flags);
+
+    JSG_MEMORY_INFO(PipeLocked) {
+      tracker.trackField("readableStreamRef", readableStreamRef);
+      tracker.trackField("signal", maybeSignal);
+      tracker.trackField("resolver", resolver);
+    }
+  };
+
+  // State machine for WritableLockImpl:
+  // All states can transition to any other state (no terminal states).
+  //   Unlocked -> Locked (not currently used)
+  //   Unlocked -> WriterLocked (lockWriter() called)
+  //   Unlocked -> PipeLocked (pipeLock() called)
+  //   WriterLocked -> Unlocked (releaseWriter() called)
+  //   PipeLocked -> Unlocked (releasePipeLock() called, or doClose/doError when the
+  //     controller reaches a terminal state mid-pipe; those release the source's pipe
+  //     lock via PipeLocked::releaseSource() first)
+  using LockState = StateMachine<Unlocked, Locked, WriterLocked, PipeLocked>;
+  LockState state = LockState::template create<Unlocked>();
+
+  inline kj::Maybe<PipeLocked&> tryGetPipe() {
+    KJ_IF_SOME(locked, state.template tryGetUnsafe<PipeLocked>()) {
+      return locked;
+    }
+    return kj::none;
+  }
+
+  friend Controller;
+};
+
+// ======================================================================================
+
+template <typename Controller>
+bool ReadableLockImpl<Controller>::lock() {
+  if (isLockedToReader()) {
+    return false;
+  }
+
+  state.template transitionTo<Locked>();
+  return true;
+}
+
+template <typename Controller>
+bool ReadableLockImpl<Controller>::lockReader(
+    jsg::Lock& js, Controller& self, kj::Ptr<Reader> reader) {
+  if (isLockedToReader()) {
+    return false;
+  }
+
+  auto prp = js.newPromiseAndResolver<void>();
+  prp.promise.markAsHandled(js);
+
+  auto lock = ReaderLocked(reader, kj::mv(prp.resolver));
+
+  if (self.state.template is<StreamStates::Closed>()) {
+    maybeResolvePromise(js, lock.getClosedFulfiller());
+  } else KJ_IF_SOME(errored, self.state.template tryGetUnsafe<StreamStates::Errored>()) {
+    maybeRejectPromise<void>(js, lock.getClosedFulfiller(), errored.getHandle(js));
+  }
+
+  state.template transitionTo<ReaderLocked>(kj::mv(lock));
+  reader->attach(self.addRef(), kj::mv(prp.promise));
+  return true;
+}
+
+template <typename Controller>
+void ReadableLockImpl<Controller>::releaseReader(
+    Controller& self, kj::Ptr<Reader> reader, kj::Maybe<jsg::Lock&> maybeJs) {
+  KJ_IF_SOME(stored, state.template tryGetUnsafe<ReaderLocked>()) {
+    if (maybeJs == kj::none) {
+      // Traced promise handles cannot be moved without a JSG lock.
+      stored.clear();
+      return;
+    }
+    auto locked = kj::mv(stored);
+    KJ_IF_SOME(js, maybeJs) {
+      // Callbacks may acquire another reader or a pipe; only detach this lock.
+      reader->release();
+      state.template transitionTo<Unlocked>();
+      auto reason = js.typeError("This ReadableStream reader has been released."_kj);
+      KJ_SWITCH_ONEOF(self.state) {
+        KJ_CASE_ONEOF(initial, typename Controller::Initial) {}
+        KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+        KJ_CASE_ONEOF(errored, StreamStates::Errored) {}
+        KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+          consumer->cancelPendingReads(js, reason);
+        }
+        KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+          consumer->cancelPendingReads(js, reason);
+        }
+      }
+      maybeRejectPromise<void>(js, locked.getClosedFulfiller(), reason);
+    }
+
+    locked.clear();
+  }
+}
+
+template <typename Controller>
+kj::Maybe<kj::Ptr<ReadableStreamController::PipeController>> ReadableLockImpl<
+    Controller>::tryPipeLock(kj::Ptr<Controller> self) {
+  if (isLockedToReader()) {
+    return kj::none;
+  }
+  return state.template transitionTo<PipeLocked>(kj::mv(self)).getPtr();
+}
+
+template <typename Controller>
+void ReadableLockImpl<Controller>::releasePipeLock(
+    Controller& self, jsg::Lock& js, kj::Maybe<jsg::JsValue> maybeError) {
+  if (!state.template is<PipeLocked>()) return;
+  // The transition destroys the PipeLocked (the PipeController the pipe machinery held
+  // a kj::Ptr to); the caller must have dropped all of its pointers before calling. It runs
+  // even if the cancel below throws (e.g. execution terminating): the caller has already let
+  // go of the pipe, so nothing else would ever unlock this stream.
+  KJ_DEFER((void)(state.template transitionFromTo<PipeLocked, Unlocked>()));
+  KJ_IF_SOME(error, maybeError) {
+    // Cancel returns a Promise but we do not need to propagate it. We can safely
+    // drop it on the floor here. Note that the cancel algorithm may run user JS;
+    // we remain pipe-locked while it does (matching the spec, which releases the
+    // locks only after the shutdown action completes).
+    auto promise KJ_UNUSED = self.cancel(js, error);
+  }
+}
+
+template <typename Controller>
+void ReadableLockImpl<Controller>::visitForGc(jsg::GcVisitor& visitor) {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(locked, Locked) {}
+    KJ_CASE_ONEOF(locked, Unlocked) {}
+    KJ_CASE_ONEOF(locked, PipeLocked) {}
+    KJ_CASE_ONEOF(locked, ReaderLocked) {
+      visitor.visit(locked);
+    }
+  }
+}
+
+template <typename Controller>
+void ReadableLockImpl<Controller>::onClose(jsg::Lock& js) {
+  KJ_IF_SOME(locked, state.template tryGetUnsafe<ReaderLocked>()) {
+    try {
+      maybeResolvePromise(js, locked.getClosedFulfiller());
+    } catch (jsg::JsExceptionThrown&) {
+      // Resolving the promise could end up throwing an exception in some cases,
+      // causing a jsg::JsExceptionThrown to be thrown. At this point, however,
+      // we are already in the process of closing the stream and an error at this
+      // point is not recoverable. Log and move on.
+      LOG_NOSENTRY(ERROR, "Error resolving ReadableStream reader closed promise");
+    };
+  }
+  // When PipeLocked, we must NOT release the lock here: the destination's pipe machinery
+  // holds a kj::Ptr to our PipeController and is responsible for releasing it (via
+  // releasePipeLock()) once it observes our closed/errored state. Tearing the
+  // PipeController down here is not allowed while that pointer remains.
+}
+
+template <typename Controller>
+void ReadableLockImpl<Controller>::onError(jsg::Lock& js, jsg::JsValue reason) {
+  KJ_IF_SOME(locked, state.template tryGetUnsafe<ReaderLocked>()) {
+    try {
+      maybeRejectPromise<void>(js, locked.getClosedFulfiller(), reason);
+    } catch (jsg::JsExceptionThrown&) {
+      // Rejecting the promise could end up throwing an exception in some cases,
+      // causing a jsg::JsExceptionThrown to be thrown. At this point, however,
+      // we are already in the process of closing the stream and an error at this
+      // point is not recoverable. Log and move on.
+      LOG_NOSENTRY(ERROR, "Error rejecting ReadableStream reader closed promise");
+    }
+  }
+  // When PipeLocked, we must NOT release the lock here: the destination's pipe machinery
+  // holds a kj::Ptr to our PipeController and is responsible for releasing it (via
+  // releasePipeLock()) once it observes our closed/errored state. Tearing the
+  // PipeController down here is not allowed while that pointer remains.
+}
+
+template <typename Controller>
+kj::Maybe<kj::Promise<void>> ReadableLockImpl<Controller>::PipeLocked::tryPumpTo(
+    kj::Ptr<WritableStreamSink> sink, bool end) {
+  // We return nullptr here because this controller does not support kj's pumpTo.
+  return kj::none;
+}
+
+template <typename Controller>
+jsg::Promise<ReadResult> ReadableLockImpl<Controller>::PipeLocked::read(jsg::Lock& js) {
+  return KJ_ASSERT_NONNULL(inner->read(js, kj::none));
+}
+
+// ======================================================================================
+
+template <typename Controller>
+bool WritableLockImpl<Controller>::isLockedToWriter() const {
+  return !state.template is<Unlocked>();
+}
+
+template <typename Controller>
+bool WritableLockImpl<Controller>::lockWriter(
+    jsg::Lock& js, Controller& self, kj::Ptr<Writer> writer) {
+  if (isLockedToWriter()) {
+    return false;
+  }
+
+  auto closedPrp = js.newPromiseAndResolver<void>();
+  closedPrp.promise.markAsHandled(js);
+  auto readyPrp = js.newPromiseAndResolver<void>();
+  readyPrp.promise.markAsHandled(js);
+
+  auto lock = WriterLocked(writer, kj::mv(closedPrp.resolver), kj::mv(readyPrp.resolver));
+
+  if (self.state.template is<StreamStates::Closed>()) {
+    maybeResolvePromise(js, lock.getClosedFulfiller());
+    maybeResolvePromise(js, lock.getReadyFulfiller());
+  } else KJ_IF_SOME(errored, self.state.template tryGetUnsafe<StreamStates::Errored>()) {
+    maybeRejectPromise<void>(js, lock.getClosedFulfiller(), errored.getHandle(js));
+    maybeRejectPromise<void>(js, lock.getReadyFulfiller(), errored.getHandle(js));
+  } else {
+    if (FeatureFlags::get(js).getWritableStreamSpecCompliantWriter()) {
+      // Per spec (SetUpWritableStreamDefaultWriter step 4), the ready promise
+      // is resolved when the stream is writable and not experiencing backpressure,
+      // regardless of whether the start algorithm has completed. The backpressure
+      // state is set synchronously during SetUpWritableStreamDefaultController.
+      KJ_IF_SOME(erroring, self.isErroring(js)) {
+        maybeRejectPromise<void>(js, lock.getReadyFulfiller(), erroring);
+      } else if (!self.hasBackpressure()) {
+        maybeResolvePromise(js, lock.getReadyFulfiller());
+      }
+    } else {
+      if (self.isStarted()) {
+        maybeResolvePromise(js, lock.getReadyFulfiller());
+      }
+    }
+  }
+
+  state.template transitionTo<WriterLocked>(kj::mv(lock));
+  writer->attach(js, self.addRef(), kj::mv(closedPrp.promise), kj::mv(readyPrp.promise));
+  return true;
+}
+
+template <typename Controller>
+void WritableLockImpl<Controller>::releaseWriter(
+    Controller& self, kj::Ptr<Writer> writer, kj::Maybe<jsg::Lock&> maybeJs) {
+  KJ_IF_SOME(stored, state.template tryGetUnsafe<WriterLocked>()) {
+    if (maybeJs == kj::none) {
+      // Traced promise handles cannot be moved without a JSG lock.
+      stored.clear();
+      return;
+    }
+    auto locked = kj::mv(stored);
+    KJ_IF_SOME(js, maybeJs) {
+      state.template transitionTo<Unlocked>();
+      KJ_SWITCH_ONEOF(self.state) {
+        KJ_CASE_ONEOF(initial, typename Controller::Initial) {}
+        KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+        KJ_CASE_ONEOF(errored, StreamStates::Errored) {}
+        KJ_CASE_ONEOF(controller, jsg::Ref<WritableStreamDefaultController>) {
+          auto ref = controller.addRef();
+          ref->cancelPendingWrites(
+              js, js.typeError("This WritableStream writer has been released."_kjc));
+        }
+      }
+
+      // Per spec (WritableStreamDefaultWriterRelease), both the ready and closed
+      // promises must be rejected when the writer is released.
+      auto releaseReason = js.typeError("This WritableStream writer has been released."_kjc);
+      if (FeatureFlags::get(js).getWritableStreamSpecCompliantWriter()) {
+        if (locked.getReadyFulfiller() != kj::none) {
+          maybeRejectPromise<void>(js, locked.getReadyFulfiller(), releaseReason);
+        } else {
+          // The ready fulfiller was already consumed (promise was resolved).
+          // Per spec (WritableStreamDefaultWriterEnsureReadyPromiseRejected),
+          // we must replace it with a new rejected promise.
+          auto prp = js.newPromiseAndResolver<void>();
+          prp.promise.markAsHandled(js);
+          prp.resolver.reject(js, releaseReason);
+          locked.setReadyFulfiller(js, prp);
+        }
+      } else {
+        maybeRejectPromise<void>(js, locked.getReadyFulfiller(), releaseReason);
+      }
+      maybeRejectPromise<void>(js, locked.getClosedFulfiller(), releaseReason);
+    }
+    locked.clear();
+  }
+}
+
+template <typename Controller>
+bool WritableLockImpl<Controller>::pipeLock(WritableStream& owner,
+    jsg::Ref<ReadableStream> source,
+    PipeToOptions& options,
+    jsg::Promise<void>::Resolver resolver) {
+  if (isLockedToWriter()) {
+    return false;
+  }
+
+  auto sourceLock = KJ_ASSERT_NONNULL(source->getController().tryPipeLock());
+
+  state.template transitionTo<PipeLocked>(PipeLocked{
+    .readableStreamRef = kj::mv(source),
+    .source = kj::mv(sourceLock),
+    .maybeSignal = kj::mv(options.signal),
+    .resolver = kj::mv(resolver),
+    .flags =
+        {
+          .preventAbort = options.preventAbort.orDefault(false),
+          .preventCancel = options.preventCancel.orDefault(false),
+          .preventClose = options.preventClose.orDefault(false),
+          .pipeThrough = options.pipeThrough,
+        },
+  });
+  return true;
+}
+
+template <typename Controller>
+void WritableLockImpl<Controller>::releasePipeLock() {
+  if (state.template is<PipeLocked>()) {
+    state.template transitionTo<Unlocked>();
+  }
+}
+
+template <typename Controller>
+void WritableLockImpl<Controller>::visitForGc(jsg::GcVisitor& visitor) {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(locked, Unlocked) {}
+    KJ_CASE_ONEOF(locked, Locked) {}
+    KJ_CASE_ONEOF(locked, WriterLocked) {
+      visitor.visit(locked);
+    }
+    KJ_CASE_ONEOF(locked, PipeLocked) {
+      visitor.visit(locked.readableStreamRef);
+      KJ_IF_SOME(signal, locked.maybeSignal) {
+        visitor.visit(signal);
+      }
+      visitor.visit(locked.resolver);
+    }
+  }
+}
+
+// Completes a pipe whose destination errored or closed with `reason`, given the promise of the
+// source's cancel, if it was canceled. Per the spec's "shutdown with an action", the pipe rejects
+// with `reason` once the cancel completes, or with the cancel's error if it fails. Without the
+// pipe_to_backward_propagation compatibility flag, the pipe rejects with `reason` right away and
+// the cancel's outcome is ignored.
+jsg::Promise<void> rejectAfterCancel(jsg::Lock& js,
+    kj::Maybe<jsg::Promise<void>> maybeCancel,
+    jsg::JsValue reason,
+    IsPipeThrough isPipeThrough) {
+  bool pipeThrough = isPipeThrough.toBool();
+  if (!FeatureFlags::get(js).getPipeToBackwardPropagation()) {
+    return rejectedMaybeHandledPromise<void>(js, reason, pipeThrough);
+  }
+  KJ_IF_SOME(cancel, maybeCancel) {
+    auto onSuccess =
+        JSG_VISITABLE_LAMBDA((reason = reason.addRef(js), pipeThrough), (reason), (jsg::Lock& js) {
+          return rejectedMaybeHandledPromise<void>(js, reason.getHandle(js), pipeThrough);
+        });
+    auto onFailure = [pipeThrough](jsg::Lock& js, jsg::Value error) {
+      return rejectedMaybeHandledPromise<void>(js, jsg::JsValue(error.getHandle(js)), pipeThrough);
+    };
+    return cancel.then(js, kj::mv(onSuccess), kj::mv(onFailure));
+  }
+  return rejectedMaybeHandledPromise<void>(js, reason, pipeThrough);
+}
+
+template <typename Controller>
+void WritableLockImpl<Controller>::PipeLocked::shutDown(jsg::Lock& js, jsg::JsValue reason) {
+  // Copy what we need first: the source's cancel algorithm can run user JS that re-enters the
+  // controller and releases the write-side pipe lock, destroying *this.
+  auto pipeResolver = resolver.addRef(js);
+  IsPipeThrough pipeThrough(flags.pipeThrough);
+  auto cancel = flags.preventCancel ? releaseSource(js) : releaseSource(js, reason);
+  if (!FeatureFlags::get(js).getPipeToBackwardPropagation()) {
+    // Without the compatibility flag, the pipe promise is left to the pipe loop, which resolves
+    // it once it notices the pipe is gone (or never, if its read never completes).
+    return;
+  }
+  // Whatever the pipe loop later produces is ignored: a promise can only be resolved once.
+  pipeResolver.resolve(js, rejectAfterCancel(js, kj::mv(cancel), reason, pipeThrough));
+}
+
+template <typename Controller>
+jsg::Promise<void> WritableLockImpl<Controller>::PipeLocked::finishAbortedPipe(
+    jsg::Lock& js, Controller& self, jsg::JsValue reason, Flags flags) {
+  if (!flags.preventAbort) {
+    return self.abort(js, reason).then(js, JSG_VISITABLE_LAMBDA((reason = reason.addRef(js), flags, ref = self.addRef()), (reason, ref), (jsg::Lock& js) {
+      return rejectedMaybeHandledPromise<void>(js, reason.getHandle(js), flags.pipeThrough);
+    }));
+  }
+  return rejectedMaybeHandledPromise<void>(js, reason, flags.pipeThrough);
+}
+
+template <typename Controller>
+kj::Maybe<jsg::Promise<void>> WritableLockImpl<Controller>::PipeLocked::checkSignal(
+    jsg::Lock& js, Controller& self) {
+  KJ_IF_SOME(signal, maybeSignal) {
+    if (signal->getAborted(js)) {
+      auto reason = signal->getReason(js);
+      // Copy the flags before calling releaseSource(): with a cancel reason it runs the
+      // source's cancel algorithm (arbitrary user JS) synchronously, and that JS may
+      // re-enter the controller and release the write-side pipe lock, destroying *this.
+      auto flagsCopy = flags;
+      if (!flagsCopy.preventCancel) {
+        releaseSource(js, reason);
+      } else {
+        releaseSource(js);
+      }
+      // *this may already have been destroyed by user JS run from releaseSource(). The rest
+      // of the work is done by a static method so the compiler enforces that we do not
+      // touch it.
+      return finishAbortedPipe(js, self, reason, flagsCopy);
+    }
+  }
+  return kj::none;
+}
+
+jsg::Promise<void> maybeRunAlgorithm(
+    jsg::Lock& js, auto& maybeAlgorithm, auto&& onSuccess, auto&& onFailure, auto&&... args) {
+  // The algorithm is a JavaScript function mapped through jsg::Function.
+  // It is expected to return a Promise mapped via jsg::Promise. If the
+  // function returns synchronously, the jsg::Promise wrapper ensures
+  // that it is properly mapped to a jsg::Promise, but if the Promise
+  // throws synchronously, we have to convert that synchronous throw
+  // into a proper rejected jsg::Promise.
+  KJ_IF_SOME(algorithm, maybeAlgorithm) {
+    // We need two layers of JSG_TRY here, unfortunately. The inner layer
+    // covers the algorithm implementation itself and is our typical error
+    // handling path. It ensures that if the algorithm throws an exception,
+    // that is properly converted in to a rejected promise that is *then*
+    // handled by the onFailure handler that is passed in. The outer JSG_TRY
+    // handles the rare and generally unexpected failure of the calls to
+    // .then() itself, which can throw JS exceptions synchronously in certain
+    // rare cases. For those we return a rejected promise but do not call the
+    // onFailure case since such errors are generally indicative of a fatal
+    // condition in the isolate (e.g. out of memory, other fatal exception, etc).
+    JSG_TRY(js) {
+      auto promise = ([&]() -> jsg::Promise<void> {
+        JSG_TRY(js) {
+          return algorithm(js, kj::fwd<decltype(args)>(args)...);
+        }
+        JSG_CATCH(exception) {
+          return js.rejectedPromise<void>(kj::mv(exception));
+        }
+      })();
+      return promise.then(js, kj::mv(onSuccess), kj::mv(onFailure));
+    }
+    JSG_CATCH(exception) {
+      return js.rejectedPromise<void>(kj::mv(exception));
+    }
+  }
+
+  // If the algorithm does not exist, we just handle it as a success and move on.
+  onSuccess(js);
+  return js.resolvedPromise();
+}
+
+jsg::Promise<void> maybeRunAlgorithmAsync(
+    jsg::Lock& js, auto& maybeAlgorithm, auto&& onSuccess, auto&& onFailure, auto&&... args) {
+  // The algorithm is a JavaScript function mapped through jsg::Function.
+  // It is expected to return a Promise mapped via jsg::Promise. If the
+  // function returns synchronously, the jsg::Promise wrapper ensures
+  // that it is properly mapped to a jsg::Promise, but if the Promise
+  // throws synchronously, we have to convert that synchronous throw
+  // into a proper rejected jsg::Promise.
+  KJ_IF_SOME(algorithm, maybeAlgorithm) {
+    // We need two layers of tryCatch here, unfortunately. The inner layer
+    // covers the algorithm implementation itself and is our typical error
+    // handling path. It ensures that if the algorithm throws an exception,
+    // that is properly converted in to a rejected promise that is *then*
+    // handled by the onFailure handler that is passed in. The outer tryCatch
+    // handles the rare and generally unexpected failure of the calls to
+    // .then() itself, which can throw JS exceptions synchronously in certain
+    // rare cases. For those we return a rejected promise but do not call the
+    // onFailure case since such errors are generally indicative of a fatal
+    // condition in the isolate (e.g. out of memory, other fatal exception, etc).
+    JSG_TRY(js) {
+      auto promise = ([&] {
+        JSG_TRY(js) {
+          return algorithm(js, kj::fwd<decltype(args)>(args)...);
+        }
+        JSG_CATCH(exception) {
+          return js.rejectedPromise<void>(kj::mv(exception));
+        };
+      })();
+      return promise.then(js, kj::mv(onSuccess), kj::mv(onFailure));
+    }
+    JSG_CATCH(exception) {
+      return js.rejectedPromise<void>(kj::mv(exception));
+    };
+  }
+
+  // If the algorithm does not exist, we handle it as a success but ensure
+  // it runs asynchronously by scheduling via a resolved promise.
+  return js.resolvedPromise().then(js, kj::mv(onSuccess));
+}
+
+int getHighWaterMark(
+    const UnderlyingSource& underlyingSource, const StreamQueuingStrategy& queuingStrategy) {
+  bool isBytes = underlyingSource.type.map([](auto& s) { return s == "bytes"; }).orDefault(false);
+  return queuingStrategy.highWaterMark.orDefault(isBytes ? 0 : 1);
+}
+
+}  // namespace
+
+// It is possible for the controller state to be released synchronously while
+// we are in the middle of a read. When that happens we need to defer the actual
+// close/error state change until the read call is complete. deferControllerStateChange
+// handles this for us by using the state machine's operation tracking to defer
+// pending close/error transitions until the read is complete.
+template <typename Controller>
+jsg::Promise<ReadResult> deferControllerStateChange(jsg::Lock& js,
+    Controller& controller,
+    kj::FunctionParam<jsg::Promise<ReadResult>()> readCallback) {
+  // Fatal errors (e.g. execution terminating) skip JSG_CATCH, so the scope ends the operation
+  // while they unwind.
+  auto operation = controller.state.scopedOperation();
+  bool endOperation = true;
+  // The readCallback and the controller.doClose(..) and controller.doError(...)
+  // methods, as well as the methods can trigger JavaScript errors to be thrown
+  // synchronously in some cases. We want to make sure non-fatal errors cause the
+  // stream to error and only fatal cases bubble up.
+  JSG_TRY(js) {
+    auto result = readCallback();
+    endOperation = false;
+
+    // Ending the operation will automatically apply any pending state if this was the last
+    // operation. Returns true if a pending state was applied.
+    if (operation.end()) {
+      // A pending state was applied. Call the appropriate callback.
+      // Skip callbacks if execution is being terminated (e.g., CPU time limit) since we can't
+      // safely execute JavaScript in that state.
+      if (!js.v8Isolate->IsExecutionTerminating()) {
+        if (controller.state.template is<StreamStates::Closed>()) {
+          controller.lock.onClose(js);
+        } else if (controller.state.template is<StreamStates::Errored>()) {
+          KJ_IF_SOME(err, controller.state.template tryGetUnsafe<StreamStates::Errored>()) {
+            controller.lock.onError(js, err.getHandle(js));
+          }
+        }
+      }
+    }
+
+    return kj::mv(result);
+  }
+  JSG_CATCH(exception) {
+    if (endOperation) {
+      // Clear any pending state since we're erroring
+      controller.state.clearPendingState();
+      (void)operation.end();
+    }
+    auto err = jsg::JsValue(exception.getHandle(js));
+    controller.doError(js, err);
+    return js.rejectedPromise<ReadResult>(err);
+  };
+}
+
+// The ReadableStreamJsController provides the implementation of custom
+// ReadableStreams backed by a user-code provided Underlying Source. The implementation
+// is fairly complicated and defined entirely by the streams specification.
+//
+// Another important thing to understand is that there are two types of JavaScript
+// backed ReadableStreams: value-oriented, and byte-oriented.
+//
+// When user code uses the `new ReadableStream(underlyingSource)` constructor, the
+// underlyingSource argument may have a `type` property, the value of which is either
+// `undefined`, the empty string, or the string value `'bytes'`. If the underlyingSource
+// argument is not given, the default value of `type` is `undefined`. If `type` is
+// `undefined` or the empty string, the ReadableStream is value-oriented. If `type` is
+// exactly equal to `'bytes'`, the ReadableStream is byte-oriented.
+//
+// For value-oriented streams, any JavaScript value can be pushed through the stream,
+// and the stream will only support use of the ReadableStreamDefaultReader to consume
+// the stream data.
+//
+// For byte-oriented streams, only byte data (as provided by `ArrayBufferView`s) can
+// be pushed through the stream. All byte-oriented streams support using both
+// ReadableStreamDefaultReader and ReadableStreamBYOBReader to consume the stream
+// data.
+//
+// When the ReadableStreamJsController::setup() method is called the type
+// of stream is determined, and the controller will create an instance of either
+// jsg::Ref<ReadableStreamDefaultController> or jsg::Ref<ReadableByteStreamController>.
+// These are the objects that are actually passed on to the user-code's Underlying Source
+// implementation.
+class ReadableStreamJsController final: public ReadableStreamController, public kj::PtrTarget {
+ public:
+  using ReadableLockImpl = ReadableLockImpl<ReadableStreamJsController>;
+
+  KJ_DISALLOW_COPY_AND_MOVE(ReadableStreamJsController);
+
+  explicit ReadableStreamJsController();
+  explicit ReadableStreamJsController(StreamStates::Closed closed);
+  explicit ReadableStreamJsController(StreamStates::Errored errored);
+  explicit ReadableStreamJsController(jsg::Lock& js, ValueReadable& consumer);
+  explicit ReadableStreamJsController(jsg::Lock& js, ByteReadable& consumer);
+
+  jsg::Ref<ReadableStream> addRef() override;
+
+  void setup(jsg::Lock& js,
+      jsg::Optional<UnderlyingSource> maybeUnderlyingSource,
+      jsg::Optional<StreamQueuingStrategy> maybeQueuingStrategy) override;
+
+  // Signals that this ReadableStream is no longer interested in the underlying
+  // data source. Whether this cancels the underlying data source also depends
+  // on whether or not there are other ReadableStreams still attached to it.
+  // This operation is terminal. Once called, even while the returned Promise
+  // is still pending, the ReadableStream will be no longer usable and any
+  // data still in the queue will be dropped. Pending read requests will be
+  // rejected if a reason is given, or resolved with no data otherwise.
+  jsg::Promise<void> cancel(jsg::Lock& js, jsg::Optional<jsg::JsValue> reason) override;
+
+  void doClose(jsg::Lock& js);
+
+  void doError(jsg::Lock& js, jsg::JsValue reason);
+
+  bool canCloseOrEnqueue();
+  bool hasBackpressure();
+
+  bool isByteOriented() const override;
+
+  bool isDisturbed() override;
+
+  bool isClosedOrErrored() const override;
+
+  bool isClosed() const override;
+
+  bool isLockedToReader() const override;
+
+  bool lockReader(jsg::Lock& js, kj::Ptr<Reader> reader) override;
+
+  kj::Maybe<jsg::JsValue> isErrored(jsg::Lock& js);
+
+  kj::Maybe<int> getDesiredSize();
+
+  jsg::Promise<void> pipeTo(
+      jsg::Lock& js, WritableStreamController& destination, PipeToOptions options) override;
+
+  kj::Promise<DeferredProxy<void>> pumpTo(
+      jsg::Lock& js, kj::Own<WritableStreamSink>, bool end) override;
+
+  kj::Maybe<jsg::Promise<ReadResult>> read(
+      jsg::Lock& js, kj::Maybe<ByobOptions> byobOptions) override;
+
+  kj::Maybe<jsg::Promise<DrainingReadResult>> drainingRead(
+      jsg::Lock& js, size_t maxRead = kj::maxValue) override;
+
+  // See the comment for releaseReader in common.h for details on the use of maybeJs
+  void releaseReader(kj::Ptr<Reader> reader, kj::Maybe<jsg::Lock&> maybeJs) override;
+
+  void setOwnerRef(kj::Weak<ReadableStream> stream) override;
+
+  Tee tee(jsg::Lock& js) override;
+
+  kj::Maybe<kj::Ptr<PipeController>> tryPipeLock() override;
+
+  void releasePipeLock(jsg::Lock& js, kj::Maybe<jsg::JsValue> maybeError = kj::none) override;
+
+  void visitForGc(jsg::GcVisitor& visitor) override;
+
+  kj::Maybe<kj::OneOf<DefaultController, ByobController>> getController();
+
+  jsg::Promise<jsg::JsRef<jsg::JsArrayBuffer>> readAllBytes(jsg::Lock& js, uint64_t limit) override;
+  jsg::Promise<kj::String> readAllText(jsg::Lock& js, uint64_t limit) override;
+
+  kj::Maybe<uint64_t> tryGetLength(StreamEncoding encoding) override;
+
+  kj::Own<ReadableStreamController> detach(jsg::Lock& js, bool ignoreDisturbed) override;
+
+  void setPendingClosure() override {
+    KJ_UNIMPLEMENTED("only implemented for WritableStreamInternalController");
+  }
+
+  kj::StringPtr jsgGetMemoryName() const override;
+  size_t jsgGetMemorySelfSize() const override;
+  void jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const override;
+
+ private:
+  kj::Weak<ReadableStream> owner;
+
+  // Initial state before setup() is called.
+  struct Initial {
+    static constexpr kj::StringPtr NAME KJ_UNUSED = "initial"_kj;
+  };
+
+  // State machine for ReadableStreamJsController:
+  // Initial is the default state before setup() is called
+  // ValueReadable and ByteReadable are the active states (stream has data)
+  // Closed and Errored are terminal states (stream is done)
+  //   Initial -> ValueReadable or ByteReadable (setup() called)
+  //   Initial -> Closed (constructed with Closed)
+  //   Initial -> Errored (constructed with Errored)
+  //   ValueReadable -> Closed (doClose() or cancel() called)
+  //   ValueReadable -> Errored (doError() called)
+  //   ByteReadable -> Closed (doClose() or cancel() called)
+  //   ByteReadable -> Errored (doError() called)
+  // Note: No single ActiveState since there are two active variants.
+  // PendingStates allows Closed/Errored transitions to be deferred during reads.
+  using State = StateMachine<TerminalStates<StreamStates::Closed>,
+      ErrorState<StreamStates::Errored>,
+      PendingStates<StreamStates::Closed, StreamStates::Errored>,
+      Initial,
+      StreamStates::Closed,
+      StreamStates::Errored,
+      kj::Own<ValueReadable>,
+      kj::Own<ByteReadable>>;
+  State state = State::create<Initial>();
+
+  kj::Maybe<uint64_t> expectedLength = kj::none;
+  bool canceling = false;
+
+  // The lock state is separate because a closed or errored stream can still be locked.
+  ReadableLockImpl lock;
+
+  bool disturbed = false;
+
+  template <typename T>
+  jsg::Promise<T> readAll(jsg::Lock& js, uint64_t limit);
+
+  friend ReadableLockImpl;
+  friend ReadableLockImpl::PipeLocked;
+  friend struct ValueReadable;
+  friend struct ByteReadable;
+
+  template <typename Controller>
+  friend jsg::Promise<ReadResult> deferControllerStateChange(jsg::Lock& js,
+      Controller& controller,
+      kj::FunctionParam<jsg::Promise<ReadResult>()> readCallback);
+};
+
+// The WritableStreamJsController provides the implementation of custom
+// WritableStream's backed by a user-code provided Underlying Sink. The implementation
+// is fairly complicated and defined entirely by the streams specification.
+class WritableStreamJsController final: public WritableStreamController {
+ public:
+  using WritableLockImpl = WritableLockImpl<WritableStreamJsController>;
+
+  using Controller = jsg::Ref<WritableStreamDefaultController>;
+
+  explicit WritableStreamJsController();
+
+  explicit WritableStreamJsController(StreamStates::Closed closed);
+
+  explicit WritableStreamJsController(StreamStates::Errored errored);
+
+  ~WritableStreamJsController() noexcept(false);
+
+  KJ_DISALLOW_COPY_AND_MOVE(WritableStreamJsController);
+
+  jsg::Promise<void> abort(jsg::Lock& js, jsg::Optional<jsg::JsValue> reason) override;
+
+  jsg::Ref<WritableStream> addRef() override;
+
+  jsg::Promise<void> close(jsg::Lock& js, bool markAsHandled = false) override;
+
+  jsg::Promise<void> flush(jsg::Lock& js, bool markAsHandled = false) override {
+    KJ_UNIMPLEMENTED("expected WritableStreamInternalController implementation to be enough");
+  }
+
+  void doClose(jsg::Lock& js);
+
+  void doError(jsg::Lock& js, jsg::JsValue reason);
+
+  // Error through the underlying controller if available, going through the proper
+  // error transition (Erroring -> Errored).
+  void errorIfNeeded(jsg::Lock& js, jsg::JsValue reason);
+
+  kj::Maybe<int> getDesiredSize() override;
+
+  kj::Maybe<jsg::JsValue> isErroring(jsg::Lock& js) override;
+  kj::Maybe<jsg::JsValue> isErroredOrErroring(jsg::Lock& js);
+
+  bool isLocked() const;
+
+  bool isLockedToWriter() const override;
+
+  bool isStarted();
+
+  bool hasBackpressure();
+
+  inline bool isWritable() const {
+    return state.isActive();
+  }
+
+  bool lockWriter(jsg::Lock& js, kj::Ptr<Writer> writer) override;
+
+  void maybeRejectReadyPromise(jsg::Lock& js, jsg::JsValue reason);
+
+  void maybeResolveReadyPromise(jsg::Lock& js);
+
+  // See the comment for releaseWriter in common.h for details on the use of maybeJs
+  void releaseWriter(kj::Ptr<Writer> writer, kj::Maybe<jsg::Lock&> maybeJs) override;
+
+  kj::Maybe<kj::Own<WritableStreamSink>> removeSink(jsg::Lock& js) override;
+  void detach(jsg::Lock& js) override;
+
+  void setOwnerRef(kj::Weak<WritableStream> stream) override;
+
+  void setup(jsg::Lock& js,
+      jsg::Optional<UnderlyingSink> maybeUnderlyingSink,
+      jsg::Optional<StreamQueuingStrategy> maybeQueuingStrategy) override;
+
+  kj::Maybe<jsg::Promise<void>> tryPipeFrom(
+      jsg::Lock& js, jsg::Ref<ReadableStream> source, PipeToOptions options) override;
+
+  void updateBackpressure(jsg::Lock& js, bool backpressure);
+
+  jsg::Promise<void> write(jsg::Lock& js, jsg::Optional<jsg::JsValue> value) override;
+
+  void visitForGc(jsg::GcVisitor& visitor) override;
+
+  bool isClosedOrClosing() override;
+  bool isErrored() override;
+
+  inline bool isByteOriented() const override {
+    return false;
+  }
+
+  void setPendingClosure() override {
+    KJ_UNIMPLEMENTED("only implemented for WritableStreamInternalController");
+  }
+
+  kj::StringPtr jsgGetMemoryName() const override;
+  size_t jsgGetMemorySelfSize() const override;
+  void jsgGetMemoryInfo(jsg::MemoryTracker& info) const override;
+
+ private:
+  jsg::Promise<void> pipeLoop(jsg::Lock& js);
+
+  kj::Weak<WritableStream> owner;
+
+  // Initial state before setup() is called.
+  struct Initial {
+    static constexpr kj::StringPtr NAME KJ_UNUSED = "initial"_kj;
+  };
+
+  // State machine for WritableStreamJsController:
+  // Initial is the default state before setup() is called
+  // Controller is the active state (stream is writable)
+  // Closed is terminal, Errored is implicitly terminal via ErrorState
+  using State = StateMachine<TerminalStates<StreamStates::Closed>,
+      ErrorState<StreamStates::Errored>,
+      ActiveState<Controller>,
+      Initial,
+      StreamStates::Closed,
+      StreamStates::Errored,
+      Controller>;
+  State state = State::create<Initial>();
+
+  WritableLockImpl lock;
+  kj::Maybe<jsg::Promise<void>> maybeAbortPromise;
+
+  friend WritableLockImpl;
+};
+
+kj::Own<ReadableStreamController> newReadableStreamJsController() {
+  return kj::heap<ReadableStreamJsController>();
+}
+
+kj::Own<WritableStreamController> newWritableStreamJsController() {
+  return kj::heap<WritableStreamJsController>();
+}
+
+template <typename Self>
+ReadableImpl<Self>::ReadableImpl(
+    UnderlyingSource underlyingSource, StreamQueuingStrategy queuingStrategy)
+    : state(State::template create<Queue>(getHighWaterMark(underlyingSource, queuingStrategy))),
+      algorithms(kj::mv(underlyingSource), kj::mv(queuingStrategy)) {}
+
+template <typename Self>
+void ReadableImpl<Self>::start(jsg::Lock& js, jsg::Ref<Self> self) {
+  KJ_ASSERT(!flags.started && !flags.starting);
+  flags.starting = true;
+
+  // Per the streams spec, the size function should be called with `undefined` as `this`,
+  // not as a method on the strategy object.
+  KJ_IF_SOME(sizeFunc, algorithms.size) {
+    sizeFunc.setReceiver(js.v8Ref(v8::Local<v8::Value>(js.undefined())));
+  }
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+        flags.started = true;
+        flags.starting = false;
+        pullIfNeeded(js, kj::mv(self));
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        flags.started = true;
+        flags.starting = false;
+        auto err = jsg::JsValue(reason.getHandle(js));
+        doError(js, err);
+      });
+
+  maybeRunAlgorithm(js, algorithms.start, kj::mv(onSuccess), kj::mv(onFailure), kj::mv(self));
+  algorithms.start = kj::none;
+}
+
+template <typename Self>
+size_t ReadableImpl<Self>::consumerCount() {
+  return state.whenActiveOr([](Queue& q) { return q.getConsumerCount(); }, size_t{0});
+}
+
+template <typename Self>
+jsg::Promise<void> ReadableImpl<Self>::cancel(
+    jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  if (state.template is<StreamStates::Closed>()) {
+    // We are already closed. There's nothing to cancel.
+    // This shouldn't happen but we handle the case anyway, just to be safe.
+    return js.resolvedPromise();
+  }
+  KJ_IF_SOME(errored, state.template tryGetUnsafe<StreamStates::Errored>()) {
+    // We are already errored. There's nothing to cancel.
+    // This shouldn't happen but we handle the case anyway, just to be safe.
+    return js.rejectedPromise<void>(errored.getHandle(js));
+  }
+
+  auto& queue = state.template getUnsafe<Queue>();
+  size_t consumerCount = queue.getConsumerCount();
+  if (consumerCount > 1) {
+    // If there is more than 1 consumer, then we just return here with an
+    // immediately resolved promise. The consumer will remove itself,
+    // canceling its interest in the underlying source but we do not yet
+    // want to cancel the underlying source since there are still other
+    // consumers that want data.
+    return js.resolvedPromise();
+  }
+
+  // Otherwise, there should be exactly one consumer at this point.
+  KJ_ASSERT(consumerCount == 1);
+  KJ_IF_SOME(pendingCancel, maybePendingCancel) {
+    // If we're already waiting for cancel to complete, just return the
+    // already existing pending promise.
+    // This shouldn't happen but we handle the case anyway, just to be safe.
+    return pendingCancel.promise.whenResolved(js);
+  }
+
+  auto prp = js.newPromiseAndResolver<void>();
+  maybePendingCancel = PendingCancel{
+    .fulfiller = kj::mv(prp.resolver),
+    .promise = kj::mv(prp.promise),
+  };
+  auto promise = KJ_ASSERT_NONNULL(maybePendingCancel).promise.whenResolved(js);
+  doCancel(js, kj::mv(self), reason);
+  return kj::mv(promise);
+}
+
+template <typename Self>
+bool ReadableImpl<Self>::canCloseOrEnqueue() {
+  return state.isActive();
+}
+
+// doCancel() is triggered by cancel() being called, which is an explicit signal from
+// the ReadableStream that we don't care about the data this controller provides any
+// more. We don't need to notify the consumers because we presume they already know
+// that they called cancel. What we do want to do here, tho, is close the implementation
+// and trigger the cancel algorithm.
+template <typename Self>
+void ReadableImpl<Self>::doCancel(jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  state.template transitionTo<StreamStates::Closed>();
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+        doClose(js);
+        KJ_IF_SOME(pendingCancel, maybePendingCancel) {
+        maybeResolvePromise(js, pendingCancel.fulfiller);
+        } else {
+        }  // Suppress compiler warning
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        // We do not call doError() here because there's really no point. Everything
+        // that cares about the state of this controller impl has signaled that it
+        // no longer cares and has gone away.
+        doClose(js);
+        KJ_IF_SOME(pendingCancel, maybePendingCancel) {
+        auto err = jsg::JsValue(reason.getHandle(js));
+        maybeRejectPromise<void>(js, pendingCancel.fulfiller, err);
+        } else {
+        }  // Suppress compiler warning
+      });
+
+  maybeRunAlgorithm(js, algorithms.cancel, kj::mv(onSuccess), kj::mv(onFailure), reason);
+}
+
+template <typename Self>
+void ReadableImpl<Self>::enqueue(jsg::Lock& js, kj::Rc<Entry> entry, jsg::Ref<Self> self) {
+  JSG_REQUIRE(canCloseOrEnqueue(), TypeError, "This ReadableStream is closed.");
+  auto& queue = state.template getUnsafe<Queue>();
+  queue.push(js, kj::mv(entry));
+  // Not a KJ_DEFER: pullIfNeeded() calls into JavaScript, which must not run while unwinding.
+  pullIfNeeded(js, kj::mv(self));
+}
+
+template <typename Self>
+void ReadableImpl<Self>::close(jsg::Lock& js) {
+  JSG_REQUIRE(canCloseOrEnqueue(), TypeError, "This ReadableStream is closed.");
+  auto& queue = state.template getUnsafe<Queue>();
+
+  if (queue.hasPartiallyFulfilledRead()) {
+    auto err = js.typeError("This ReadableStream was closed with a partial read pending.");
+    doError(js, err);
+    js.throwException(err);
+    return;
+  }
+
+  // Moving the queue preserves its native identity and owns the whole fan-out independently
+  // of this controller. Settlement can synchronously invoke another terminal operation.
+  auto closingQueue = kj::mv(queue);
+  state.template transitionTo<StreamStates::Closed>();
+  doClose(js);
+  closingQueue.close(js);
+}
+
+template <typename Self>
+void ReadableImpl<Self>::doClose(jsg::Lock& js) {
+  // The state should have already been set to closed.
+  KJ_ASSERT(state.template is<StreamStates::Closed>());
+  algorithms.clear();
+}
+
+template <typename Self>
+void ReadableImpl<Self>::doError(jsg::Lock& js, jsg::JsValue reason) {
+  // If already closed or errored, do nothing
+  if (state.isInactive()) {
+    return;
+  }
+
+  auto queue = kj::mv(state.template getUnsafe<Queue>());
+  state.template transitionTo<StreamStates::Errored>(reason.addRef(js));
+  algorithms.clear();
+  queue.error(js, reason);
+}
+
+template <typename Self>
+kj::Maybe<int> ReadableImpl<Self>::getDesiredSize() {
+  if (state.template is<StreamStates::Closed>()) {
+    return 0;
+  }
+  if (state.template is<StreamStates::Errored>()) {
+    return kj::none;
+  }
+  return state.template getUnsafe<Queue>().desiredSize();
+}
+
+// We should call pull if any of the consumers known to the queue have read requests or
+// we haven't yet signalled backpressure.
+template <typename Self>
+bool ReadableImpl<Self>::shouldCallPull() {
+  return state.whenActiveOr(
+      [this](Queue& q) { return q.wantsRead() || getDesiredSize().orDefault(0) > 0; }, false);
+}
+
+template <typename Self>
+void ReadableImpl<Self>::pullIfNeeded(jsg::Lock& js, jsg::Ref<Self> self) {
+  // Determining if we need to pull is fairly complicated. All of the following
+  // must hold true:
+  if (!shouldCallPull()) {
+    return;
+  }
+
+  if (flags.pulling) {
+    flags.pullAgain = true;
+    return;
+  }
+  KJ_ASSERT(!flags.pullAgain);
+  flags.pulling = true;
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+        flags.pulling = false;
+        if (flags.pullAgain) {
+        flags.pullAgain = false;
+        pullIfNeeded(js, kj::mv(self));
+        }
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        flags.pulling = false;
+        auto err = jsg::JsValue(reason.getHandle(js));
+        doError(js, err);
+      });
+
+  maybeRunAlgorithm(js, algorithms.pull, kj::mv(onSuccess), kj::mv(onFailure), self.addRef());
+}
+
+template <typename Self>
+void ReadableImpl<Self>::forcePullIfNeeded(jsg::Lock& js, jsg::Ref<Self> self) {
+  // Like pullIfNeeded but bypasses the shouldCallPull() check. Used for draining reads
+  // which need to pull all available data regardless of backpressure settings.
+  if (!canCloseOrEnqueue()) {
+    return;
+  }
+
+  if (flags.pulling) {
+    flags.pullAgain = true;
+    return;
+  }
+  KJ_ASSERT(!flags.pullAgain);
+  flags.pulling = true;
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+        flags.pulling = false;
+        if (flags.pullAgain) {
+        flags.pullAgain = false;
+        // After a force pull, we go back to normal pullIfNeeded behavior.
+        pullIfNeeded(js, kj::mv(self));
+        }
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        flags.pulling = false;
+        auto err = jsg::JsValue(reason.getHandle(js));
+        doError(js, err);
+      });
+
+  maybeRunAlgorithm(js, algorithms.pull, kj::mv(onSuccess), kj::mv(onFailure), self.addRef());
+}
+
+template <typename Self>
+void ReadableImpl<Self>::visitForGc(jsg::GcVisitor& visitor) {
+  state.visitForGc(visitor);
+  KJ_IF_SOME(pendingCancel, maybePendingCancel) {
+    visitor.visit(pendingCancel.fulfiller, pendingCancel.promise);
+  }
+  visitor.visit(algorithms);
+}
+
+template <typename Self>
+kj::Own<typename ReadableImpl<Self>::Consumer> ReadableImpl<Self>::getConsumer(
+    kj::Weak<ReadableImpl<Self>::StateListener> listener) {
+  auto& queue = state.template getUnsafe<Queue>();
+  return kj::heap<typename ReadableImpl<Self>::Consumer>(queue, listener);
+}
+
+// ======================================================================================
+
+template <typename Self>
+WritableImpl<Self>::WritableImpl(
+    jsg::Lock& js, kj::Weak<WritableStream> owner, jsg::Ref<AbortSignal> abortSignal)
+    : owner(kj::mv(owner)),
+      signal(kj::mv(abortSignal)) {
+  flags.pedanticWpt = FeatureFlags::get(js).getPedanticWpt();
+}
+
+template <typename Self>
+jsg::Promise<void> WritableImpl<Self>::abort(
+    jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  // Per the spec, the signal.reason should be a DOMException with name 'AbortError'
+  // when no reason is provided, but the stored error should remain as the original reason.
+  auto signalReason = [&]() -> jsg::JsValue {
+    if (reason.isUndefined() && FeatureFlags::get(js).getPedanticWpt()) {
+      auto ex = js.domException(
+          kj::str("AbortError"), kj::str("This writable stream has been aborted."), kj::none);
+      return jsg::JsValue(KJ_ASSERT_NONNULL(ex.tryGetHandle(js)));
+    }
+    return reason;
+  }();
+  signal->triggerAbort(js, signalReason);
+
+  // We have to check this again after the AbortSignal is triggered.
+  if (state.isTerminal()) {
+    return js.resolvedPromise();
+  }
+
+  KJ_IF_SOME(pendingAbort, maybePendingAbort) {
+    // Notice here that, per the spec, the reason given in this call of abort is
+    // intentionally ignored if there is already an abort pending.
+    return pendingAbort.whenResolved(js);
+  }
+
+  bool wasAlreadyErroring = false;
+  if (state.template is<StreamStates::Erroring>()) {
+    wasAlreadyErroring = true;
+    reason = js.undefined();
+  }
+
+  auto& pending = maybePendingAbort.emplace(js, reason, wasAlreadyErroring);
+  auto promise = pending.whenResolved(js);
+  // Not a KJ_DEFER: startErroring() calls into JavaScript, which can throw (e.g. when execution is
+  // terminated). A destructor that throws after the return value is constructed leaks that value.
+  if (!wasAlreadyErroring) {
+    startErroring(js, kj::mv(self), reason);
+  }
+  return kj::mv(promise);
+}
+
+template <typename Self>
+kj::Maybe<WritableStreamJsController&> WritableImpl<Self>::tryGetOwner() {
+  KJ_IF_SOME(o, owner) {
+    return static_cast<WritableStreamJsController&>(o->getController());
+  }
+  return kj::none;
+}
+
+template <typename Self>
+ssize_t WritableImpl<Self>::getDesiredSize() {
+  return highWaterMark - amountBuffered;
+}
+
+template <typename Self>
+void WritableImpl<Self>::advanceQueueIfNeeded(jsg::Lock& js, jsg::Ref<Self> self) {
+  if (!flags.started || inFlightWrite != kj::none) {
+    return;
+  }
+  KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+
+  if (state.template is<StreamStates::Erroring>()) {
+    return finishErroring(js, kj::mv(self));
+  }
+
+  if (writeRequests.empty()) {
+    if (closeRequest != kj::none) {
+      KJ_ASSERT(inFlightClose == kj::none);
+      KJ_ASSERT_NONNULL(closeRequest);
+      inFlightClose = kj::mv(closeRequest);
+
+      auto onSuccess = JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self),
+          (jsg::Lock & js) mutable { finishInFlightClose(js, kj::mv(self)); });
+
+      auto onFailure = JSG_VISITABLE_LAMBDA(
+          (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+            auto err = jsg::JsValue(reason.getHandle(js));
+            finishInFlightClose(js, kj::mv(self), err);
+          });
+
+      // Per the spec, the close algorithm should always run asynchronously, even if
+      // there's no user-provided close handler. This ensures that releaseLock() can
+      // reject the closed promise before the close completes.
+      // The original maybeRunAlgorithm would call the onSuccess continuation
+      // synchronously if algorithms.close is not specified. maybeRunAlgorithmAsync
+      // always defers to a microtask.
+      if (FeatureFlags::get(js).getPedanticWpt()) {
+        maybeRunAlgorithmAsync(js, algorithms.close, kj::mv(onSuccess), kj::mv(onFailure));
+      } else {
+        maybeRunAlgorithm(js, algorithms.close, kj::mv(onSuccess), kj::mv(onFailure));
+      }
+    }
+    return;
+  }
+
+  KJ_ASSERT(inFlightWrite == kj::none);
+  auto req = dequeueWriteRequest();
+  auto value = req.value.addRef(js);
+  auto size = req.size;
+  inFlightWrite = kj::mv(req);
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef(), size), (self), (jsg::Lock & js) mutable {
+        amountBuffered -= size;
+        finishInFlightWrite(js, self.addRef());
+        KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+        if (!isCloseQueuedOrInFlight() && isWritable()) {
+        updateBackpressure(js);
+        }
+        if (state.template is<StreamStates::Erroring>() || writeRequests.empty()) {
+        // In this case, we know advanceQueueIfNeeded won't recurse further, so we can
+        // avoid the extra microtask hop.
+        advanceQueueIfNeeded(js, kj::mv(self));
+        return js.resolvedPromise();
+        }
+        // Here, however, let's avoid potentially deep recursion by hopping to a new
+        // microtask to continue processing the queue.
+        return js.resolvedPromise().then(
+            js, JSG_VISITABLE_LAMBDA((this, self = kj::mv(self)), (self), (jsg::Lock & js) mutable {
+              if (isWritable() || state.template is<StreamStates::Erroring>()) {
+              advanceQueueIfNeeded(js, kj::mv(self));
+              }
+            }));
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef(), size), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        amountBuffered -= size;
+        auto err = jsg::JsValue(reason.getHandle(js));
+        finishInFlightWrite(js, kj::mv(self), err);
+        return js.resolvedPromise();
+      });
+
+  // Per the spec, the write algorithm should always run asynchronously, even if
+  // there's no user-provided write handler. This ensures that backpressure changes
+  // from the write don't resolve the ready promise synchronously, preserving correct
+  // microtask ordering (e.g., ready rejects before closed on releaseLock).
+  if (FeatureFlags::get(js).getPedanticWpt()) {
+    maybeRunAlgorithmAsync(js, algorithms.write, kj::mv(onSuccess), kj::mv(onFailure),
+        value.getHandle(js), self.addRef());
+  } else {
+    maybeRunAlgorithm(js, algorithms.write, kj::mv(onSuccess), kj::mv(onFailure),
+        value.getHandle(js), self.addRef());
+  }
+}
+
+template <typename Self>
+jsg::Promise<void> WritableImpl<Self>::close(jsg::Lock& js, jsg::Ref<Self> self) {
+  if (state.template is<StreamStates::Closed>()) {
+    return js.rejectedPromise<void>(js.typeError("This WritableStream has been closed."_kj));
+  }
+  KJ_IF_SOME(errored, state.template tryGetUnsafe<StreamStates::Errored>()) {
+    return js.rejectedPromise<void>(errored.getHandle(js));
+  }
+  KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+  JSG_REQUIRE(
+      !isCloseQueuedOrInFlight(), TypeError, "Cannot close a writer that is already being closed");
+  auto prp = js.newPromiseAndResolver<void>();
+  closeRequest = kj::mv(prp.resolver);
+
+  if (flags.backpressure && isWritable()) {
+    KJ_IF_SOME(owner, tryGetOwner()) {
+      owner.maybeResolveReadyPromise(js);
+    }
+  }
+
+  advanceQueueIfNeeded(js, kj::mv(self));
+
+  return kj::mv(prp.promise);
+}
+
+template <typename Self>
+void WritableImpl<Self>::dealWithRejection(
+    jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  if (isWritable()) {
+    return startErroring(js, kj::mv(self), reason);
+  }
+  KJ_ASSERT(state.template is<StreamStates::Erroring>());
+  finishErroring(js, kj::mv(self));
+}
+
+template <typename Self>
+WritableImpl<Self>::WriteRequest WritableImpl<Self>::dequeueWriteRequest() {
+  auto write = kj::mv(writeRequests.front());
+  writeRequests.pop_front();
+  return kj::mv(write);
+}
+
+template <typename Self>
+void WritableImpl<Self>::doClose(jsg::Lock& js) {
+  KJ_ASSERT(closeRequest == kj::none);
+  KJ_ASSERT(inFlightClose == kj::none);
+  KJ_ASSERT(inFlightWrite == kj::none);
+  KJ_ASSERT(maybePendingAbort == kj::none);
+  KJ_ASSERT(writeRequests.empty());
+  // State should have already been transitioned to Closed
+  KJ_ASSERT(state.template is<StreamStates::Closed>());
+  algorithms.clear();
+
+  KJ_IF_SOME(owner, tryGetOwner()) {
+    owner.doClose(js);
+  }
+}
+
+template <typename Self>
+void WritableImpl<Self>::doError(jsg::Lock& js, jsg::JsValue reason) {
+  KJ_ASSERT(closeRequest == kj::none);
+  KJ_ASSERT(inFlightClose == kj::none);
+  KJ_ASSERT(inFlightWrite == kj::none);
+  KJ_ASSERT(maybePendingAbort == kj::none);
+  KJ_ASSERT(writeRequests.empty());
+  // State should have already been transitioned to Errored
+  KJ_ASSERT(state.template is<StreamStates::Errored>());
+  algorithms.clear();
+
+  KJ_IF_SOME(owner, tryGetOwner()) {
+    owner.doError(js, reason);
+  }
+}
+
+template <typename Self>
+void WritableImpl<Self>::error(jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  if (isWritable()) {
+    algorithms.clear();
+    startErroring(js, kj::mv(self), reason);
+  }
+}
+
+template <typename Self>
+void WritableImpl<Self>::finishErroring(jsg::Lock& js, jsg::Ref<Self> self) {
+  auto erroring = kj::mv(KJ_ASSERT_NONNULL(state.template tryGetUnsafe<StreamStates::Erroring>()));
+  auto reason = erroring.reason.getHandle(js);
+  KJ_ASSERT(inFlightWrite == kj::none);
+  KJ_ASSERT(inFlightClose == kj::none);
+  state.template transitionTo<StreamStates::Errored>(kj::mv(erroring.reason));
+
+  while (!writeRequests.empty()) {
+    dequeueWriteRequest().resolver.reject(js, reason);
+  }
+  KJ_ASSERT(writeRequests.empty());
+
+  KJ_IF_SOME(pendingAbort, maybePendingAbort) {
+    if (pendingAbort.reject) {
+      pendingAbort.fail(js, reason);
+      return rejectCloseAndClosedPromiseIfNeeded(js);
+    }
+
+    auto onSuccess =
+        JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+          auto& pendingAbort = KJ_ASSERT_NONNULL(maybePendingAbort);
+          pendingAbort.reject = false;
+          pendingAbort.complete(js);
+          rejectCloseAndClosedPromiseIfNeeded(js);
+        });
+
+    auto onFailure = JSG_VISITABLE_LAMBDA(
+        (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+          auto& pendingAbort = KJ_ASSERT_NONNULL(maybePendingAbort);
+          pendingAbort.fail(js, jsg::JsValue(reason.getHandle(js)));
+          rejectCloseAndClosedPromiseIfNeeded(js);
+        });
+
+    maybeRunAlgorithm(js, algorithms.abort, kj::mv(onSuccess), kj::mv(onFailure), reason);
+    return;
+  }
+  rejectCloseAndClosedPromiseIfNeeded(js);
+}
+
+template <typename Self>
+void WritableImpl<Self>::finishInFlightClose(
+    jsg::Lock& js, jsg::Ref<Self> self, kj::Maybe<jsg::JsValue> maybeReason) {
+  algorithms.clear();
+  KJ_ASSERT_NONNULL(inFlightClose);
+  KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+
+  KJ_IF_SOME(reason, maybeReason) {
+    maybeRejectPromise<void>(js, inFlightClose, reason);
+
+    KJ_IF_SOME(pendingAbort, kj::mv(maybePendingAbort)) {
+      pendingAbort.fail(js, reason);
+    }
+
+    return dealWithRejection(js, kj::mv(self), reason);
+  }
+
+  maybeResolvePromise(js, inFlightClose);
+
+  if (state.template is<StreamStates::Erroring>()) {
+    KJ_IF_SOME(pendingAbort, kj::mv(maybePendingAbort)) {
+      pendingAbort.reject = false;
+      pendingAbort.complete(js);
+    }
+  }
+  KJ_DASSERT(maybePendingAbort == kj::none);
+
+  state.template transitionTo<StreamStates::Closed>();
+  doClose(js);
+}
+
+template <typename Self>
+void WritableImpl<Self>::finishInFlightWrite(
+    jsg::Lock& js, jsg::Ref<Self> self, kj::Maybe<jsg::JsValue> maybeReason) {
+  auto& write = KJ_ASSERT_NONNULL(inFlightWrite);
+
+  KJ_IF_SOME(reason, maybeReason) {
+    write.resolver.reject(js, reason);
+    inFlightWrite = kj::none;
+    KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+    return dealWithRejection(js, kj::mv(self), reason);
+  }
+
+  write.resolver.resolve(js);
+  inFlightWrite = kj::none;
+}
+
+template <typename Self>
+bool WritableImpl<Self>::isCloseQueuedOrInFlight() {
+  return closeRequest != kj::none || inFlightClose != kj::none;
+}
+
+template <typename Self>
+void WritableImpl<Self>::rejectCloseAndClosedPromiseIfNeeded(jsg::Lock& js) {
+  algorithms.clear();
+  auto reason =
+      KJ_ASSERT_NONNULL(state.template tryGetUnsafe<StreamStates::Errored>()).getHandle(js);
+  maybeRejectPromise<void>(js, closeRequest, reason);
+  maybePendingAbort = kj::none;
+  doError(js, reason);
+}
+
+template <typename Self>
+void WritableImpl<Self>::setup(jsg::Lock& js,
+    jsg::Ref<Self> self,
+    UnderlyingSink underlyingSink,
+    StreamQueuingStrategy queuingStrategy) {
+  KJ_ASSERT(!flags.started && !flags.starting);
+  flags.starting = true;
+
+  highWaterMark = queuingStrategy.highWaterMark.orDefault(1);
+  auto startAlgorithm = kj::mv(underlyingSink.start);
+  algorithms.write = kj::mv(underlyingSink.write);
+  algorithms.close = kj::mv(underlyingSink.close);
+  algorithms.abort = kj::mv(underlyingSink.abort);
+  algorithms.size = kj::mv(queuingStrategy.size);
+  // Per the streams spec, the size function should be called with `undefined` as `this`,
+  // not as a method on the strategy object.
+  KJ_IF_SOME(sizeFunc, algorithms.size) {
+    sizeFunc.setReceiver(js.v8Ref(v8::Local<v8::Value>(js.undefined())));
+  }
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((this, self = self.addRef()), (self), (jsg::Lock & js) mutable {
+        KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+
+        if (isWritable()) {
+        // Only resolve the ready promise if an abort is not pending.
+        // It will have been rejected already.
+        KJ_IF_SOME(owner, tryGetOwner()) {
+        owner.maybeResolveReadyPromise(js);
+        } else {
+        }  // Suppress compiler warning
+        }
+
+        flags.started = true;
+        flags.starting = false;
+        advanceQueueIfNeeded(js, kj::mv(self));
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, self = self.addRef()), (self), (jsg::Lock & js, jsg::Value reason) mutable {
+        auto handle = jsg::JsValue(reason.getHandle(js));
+        KJ_ASSERT(isWritable() || state.template is<StreamStates::Erroring>());
+        KJ_IF_SOME(owner, tryGetOwner()) {
+        owner.maybeRejectReadyPromise(js, handle);
+        } else {
+        }  // Suppress compiler warning
+        flags.started = true;
+        flags.starting = false;
+        dealWithRejection(js, kj::mv(self), handle);
+      });
+
+  flags.backpressure = getDesiredSize() <= 0;
+
+  maybeRunAlgorithm(js, startAlgorithm, kj::mv(onSuccess), kj::mv(onFailure), self.addRef());
+}
+
+template <typename Self>
+void WritableImpl<Self>::startErroring(jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue reason) {
+  KJ_ASSERT(isWritable());
+  KJ_IF_SOME(owner, tryGetOwner()) {
+    owner.maybeRejectReadyPromise(js, reason);
+  }
+  state.template transitionTo<StreamStates::Erroring>(reason.addRef(js));
+  if (inFlightWrite == kj::none && inFlightClose == kj::none && flags.started) {
+    finishErroring(js, kj::mv(self));
+  }
+}
+
+template <typename Self>
+void WritableImpl<Self>::updateBackpressure(jsg::Lock& js) {
+  KJ_ASSERT(isWritable());
+  KJ_ASSERT(!isCloseQueuedOrInFlight());
+  bool bp = getDesiredSize() <= 0;
+
+  if (bp != flags.backpressure) {
+    flags.backpressure = bp;
+    KJ_IF_SOME(owner, tryGetOwner()) {
+      owner.updateBackpressure(js, flags.backpressure);
+    }
+  }
+}
+
+template <typename Self>
+jsg::Promise<void> WritableImpl<Self>::write(
+    jsg::Lock& js, jsg::Ref<Self> self, jsg::JsValue value) {
+
+  size_t size = 1;
+  KJ_IF_SOME(sizeFunc, algorithms.size) {
+    kj::Maybe<jsg::JsRef<jsg::JsValue>> failure;
+    JSG_TRY(js) {
+      size = sizeFunc(js, value);
+    }
+    JSG_CATCH(exception) {
+      auto error = jsg::JsValue(exception.getHandle(js));
+      startErroring(js, self.addRef(), error);
+      failure = error.addRef(js);
+    }
+    KJ_IF_SOME(exception, failure) {
+      return js.rejectedPromise<void>(exception.getHandle(js));
+    }
+  }
+
+  // Per spec (WritableStreamDefaultWriterWrite step 5), after calling the size
+  // algorithm, re-check that the stream is still locked to a writer. If
+  // releaseLock() was called from within strategy.size(), the write must be
+  // rejected. This check must occur before any state checks, as the stream
+  // state may still appear writable even after the writer was released.
+  if (FeatureFlags::get(js).getWritableStreamSpecCompliantWriter()) {
+    KJ_IF_SOME(owner, tryGetOwner()) {
+      if (!owner.isLockedToWriter()) {
+        return js.rejectedPromise<void>(
+            js.typeError("This WritableStream writer has been released."_kjc));
+      }
+    }
+  }
+
+  KJ_IF_SOME(error, state.template tryGetUnsafe<StreamStates::Errored>()) {
+    return js.rejectedPromise<void>(error.getHandle(js));
+  }
+
+  if (isCloseQueuedOrInFlight() || state.template is<StreamStates::Closed>()) {
+    return js.rejectedPromise<void>(js.typeError("This ReadableStream is closed."_kj));
+  }
+
+  KJ_IF_SOME(erroring, state.template tryGetUnsafe<StreamStates::Erroring>()) {
+    return js.rejectedPromise<void>(erroring.reason.getHandle(js));
+  }
+
+  KJ_ASSERT(isWritable());
+
+  auto prp = js.newPromiseAndResolver<void>();
+  writeRequests.push_back(WriteRequest{
+    .resolver = kj::mv(prp.resolver),
+    .value = value.addRef(js),
+    .size = size,
+  });
+  amountBuffered += size;
+
+  updateBackpressure(js);
+  advanceQueueIfNeeded(js, kj::mv(self));
+  return kj::mv(prp.promise);
+}
+
+template <typename Self>
+void WritableImpl<Self>::visitForGc(jsg::GcVisitor& visitor) {
+  state.visitForGc(visitor);
+  visitor.visit(inFlightWrite, inFlightClose, closeRequest, algorithms, signal);
+  visitor.visit(maybePendingAbort);
+  visitor.visitAll(writeRequests);
+}
+
+template <typename Self>
+bool WritableImpl<Self>::isWritable() const {
+  return state.isActive();
+}
+
+template <typename Self>
+void WritableImpl<Self>::cancelPendingWrites(jsg::Lock& js, jsg::JsValue reason) {
+  // A rejection can acquire a new writer and enqueue unrelated requests.
+  kj::Vector<WriteRequest> pending(writeRequests.size());
+  while (!writeRequests.empty()) {
+    auto write = dequeueWriteRequest();
+    amountBuffered -= write.size;
+    pending.add(kj::mv(write));
+  }
+  if (isWritable() && !isCloseQueuedOrInFlight()) {
+    updateBackpressure(js);
+  }
+  for (auto& write: pending) {
+    write.resolver.reject(js, reason);
+  }
+}
+
+// ======================================================================================
+
+namespace {
+template <typename Controller, typename Queue>
+struct ReadableState {
+  Controller controller;
+  kj::Own<typename Queue::Consumer> consumer;
+  // The ReadableStreamJsController that owns the ValueReadable/ByteReadable holding
+  // this state, so the pointer is always valid while this state exists.
+  kj::Ptr<ReadableStreamJsController> owner;
+
+  ReadableState(Controller controller,
+      kj::Own<typename Queue::Consumer> consumer,
+      kj::Ptr<ReadableStreamJsController> owner)
+      : controller(kj::mv(controller)),
+        consumer(kj::mv(consumer)),
+        owner(kj::mv(owner)) {}
+
+  ReadableState(Controller controller,
+      kj::Weak<typename Queue::ConsumerImpl::StateListener> listener,
+      kj::Ptr<ReadableStreamJsController> owner)
+      : ReadableState(
+            controller.addRef(), controller->getConsumer(kj::mv(listener)), kj::mv(owner)) {}
+
+  ReadableState clone(jsg::Lock& js,
+      kj::Weak<typename Queue::ConsumerImpl::StateListener> listener,
+      kj::Ptr<ReadableStreamJsController> owner) {
+    return ReadableState(controller.addRef(), consumer->clone(js, kj::mv(listener)), kj::mv(owner));
+  }
+};
+
+struct ValueReadable final: public kj::PtrTarget,
+                            public api::ValueQueue::ConsumerImpl::StateListener {
+  using State = ReadableState<DefaultController, ValueQueue>;
+  kj::Maybe<State> state;
+  bool reading = false;
+  bool pendingCancel = false;
+
+  JSG_MEMORY_INFO(ValueReadable) {
+    KJ_IF_SOME(s, state) {
+      tracker.trackField("controller", s.controller);
+      tracker.trackField("consumer", s.consumer);
+    }
+  }
+
+  void visitForGc(jsg::GcVisitor& visitor) {
+    KJ_IF_SOME(s, state) {
+      visitor.visit(s.controller, *s.consumer);
+    }
+  }
+
+  ValueReadable(DefaultController controller, kj::Ptr<ReadableStreamJsController> owner)
+      : state(State(kj::mv(controller), addWeakToThis(), kj::mv(owner))) {}
+
+  ValueReadable(jsg::Lock& js, kj::Ptr<ReadableStreamJsController> owner, ValueReadable& other)
+      : state(KJ_ASSERT_NONNULL(other.state).clone(js, addWeakToThis(), kj::mv(owner))) {}
+
+  KJ_DISALLOW_COPY_AND_MOVE(ValueReadable);
+
+  void cancelPendingReads(jsg::Lock& js, jsg::JsValue reason) {
+    KJ_IF_SOME(s, state) {
+      s.consumer->cancelPendingReads(js, reason);
+    }
+  }
+
+  kj::Own<ValueReadable> clone(jsg::Lock& js, kj::Ptr<ReadableStreamJsController> owner) {
+    // A single ReadableStreamDefaultController can have multiple consumers.
+    // When the ValueReadable constructor is used, the new consumer is added
+    // and starts to receive new data that becomes enqueued. When clone
+    // is used, any state currently held by this consumer is copied to the
+    // new consumer.
+    return kj::heap<ValueReadable>(js, kj::mv(owner), *this);
+  }
+
+  jsg::Promise<ReadResult> read(jsg::Lock& js) {
+    KJ_IF_SOME(s, state) {
+      auto prp = js.newPromiseAndResolver<ReadResult>();
+      reading = true;
+      KJ_DEFER(reading = false);
+      s.consumer->read(js,
+          kj::heap<ValueQueue::ReadRequest>({
+            .resolver = kj::mv(prp.resolver),
+          }));
+      // reading is reset by KJ_DEFER above.
+      if (pendingCancel) {
+        // If we were canceled while reading, we need to drop our state now.
+        state = kj::none;
+        pendingCancel = false;
+      }
+      return kj::mv(prp.promise);
+    }
+
+    // We are canceled! There's nothing to do.
+    return js.resolvedPromise(ReadResult{.done = true});
+  }
+
+  jsg::Promise<DrainingReadResult> drainingRead(jsg::Lock& js, size_t maxRead) {
+    KJ_IF_SOME(s, state) {
+      // Note: We do NOT call beginOperation()/endOperation() here. The caller
+      // (ReadableStreamJsController::drainingRead) manages the operation scope
+      // around both this call and the returned promise's lifetime. If we added
+      // our own beginOperation/endOperation here, the endOperation would fire
+      // before the caller's wrapDrainingRead could set up its .then() callbacks,
+      // potentially destroying the Consumer while the returned promise still has
+      // dangling this-capturing callbacks from consumer->drainingRead().
+      return s.consumer->drainingRead(js, maxRead);
+    }
+
+    // We are canceled! Return done with empty chunks.
+    return js.resolvedPromise(DrainingReadResult{
+      .chunks = kj::Array<kj::Array<kj::byte>>(),
+      .done = true,
+    });
+  }
+
+  jsg::Promise<void> cancel(jsg::Lock& js, jsg::Optional<jsg::JsValue> maybeReason) {
+    // When a ReadableStream is canceled, the expected behavior is that the underlying
+    // controller is notified and the cancel algorithm on the underlying source is
+    // called. When there are multiple ReadableStreams sharing consumption of a
+    // controller, however, it should act as a shared pointer of sorts, canceling
+    // the underlying controller only when the last reader is canceled.
+    // Here, we rely on the controller implementing the correct behavior since it owns
+    // the queue that knows about all of the attached consumers.
+    if (pendingCancel) return js.resolvedPromise();
+    KJ_IF_SOME(s, state) {
+      // Check if there's a pending draining read before calling cancel, since cancel
+      // will resolve the pending read and we need to know if we should defer destruction.
+      bool hasPendingDrainingRead = s.consumer->hasPendingDrainingRead();
+      s.consumer->cancel(js, maybeReason);
+      auto promise = s.controller->cancel(js, maybeReason);
+      // If we're currently in a read (sync or draining), we need to wait for that to
+      // finish before dropping our state. For draining reads, the promise callbacks
+      // capture 'this' (the Consumer) to clear hasPendingDrainingRead. If we destroy
+      // the state now, those callbacks will UAF.
+      if (reading || hasPendingDrainingRead) {
+        pendingCancel = true;
+      } else {
+        state = kj::none;
+      }
+      return kj::mv(promise);
+    }
+
+    return js.resolvedPromise();
+  }
+
+  void onConsumerClose(jsg::Lock& js) override {
+    // Called by the consumer when a state change to closed happens.
+    // We need to notify the owner. Note that the owner may drop this
+    // readable in doClose so it is not safe to access anything on this
+    // after calling doClose.
+    KJ_IF_SOME(s, state) {
+      s.owner->doClose(js);
+    }
+  }
+
+  void onConsumerError(jsg::Lock& js, jsg::JsValue reason) override {
+    // Called by the consumer when a state change to errored happens.
+    // We need to notify the owner. Note that the owner may drop this
+    // readable in doClose so it is not safe to access anything on this
+    // after calling doError.
+    KJ_IF_SOME(s, state) {
+      s.owner->doError(js, reason);
+    }
+  }
+
+  bool onConsumerWantsData(jsg::Lock& js) override {
+    // Called by the consumer when it has a queued pending read and needs
+    // data to be provided to fulfill it. We need to notify the controller
+    // to initiate pulling to provide the data.
+    // Returns true if the pull completed synchronously (meaning more pumping
+    // might yield additional synchronous data), false otherwise.
+    KJ_IF_SOME(s, state) {
+      // Save a COPY of the owner Ptr before calling pull — not a reference to the
+      // member, which dies with `this`. The pull callback may trigger close/error
+      // which could destroy this ValueReadable. By running the pull as an operation, we ensure
+      // doClose/doError defers the actual destruction until after we return. The
+      // owner itself outlives us: only the owner can drop this ValueReadable. If the pull throws,
+      // the scope ends the operation as the exception unwinds.
+      auto owner = s.owner;
+      auto operation = owner->state.scopedOperation();
+
+      // For draining reads, use forcePull to bypass backpressure checks.
+      // This ensures we pull all available data regardless of highWaterMark.
+      if (s.consumer->hasPendingDrainingRead()) {
+        s.controller->forcePull(js);
+      } else {
+        s.controller->pull(js);
+      }
+
+      // Check if state is still valid BEFORE ending the operation,
+      // because that may destroy this ValueReadable if close was deferred.
+      bool result =
+          state.map([](State& s2) { return !s2.controller->isPulling(); }).orDefault(false);
+
+      // Process any deferred close/error. This may destroy this ValueReadable.
+      if (operation.end()) {
+        // A pending state was applied. Call the appropriate callback.
+        if (owner->state.template is<StreamStates::Closed>()) {
+          owner->lock.onClose(js);
+        } else if (owner->state.template is<StreamStates::Errored>()) {
+          KJ_IF_SOME(err, owner->state.template tryGetUnsafe<StreamStates::Errored>()) {
+            owner->lock.onError(js, err.getHandle(js));
+          }
+        }
+      }
+
+      return result;
+    }
+    return false;
+  }
+
+  kj::Maybe<int> getDesiredSize() {
+    KJ_IF_SOME(s, state) {
+      return s.controller->getDesiredSize();
+    }
+    return kj::none;
+  }
+
+  bool canCloseOrEnqueue() {
+    return state.map([](State& s) { return s.controller->canCloseOrEnqueue(); }).orDefault(false);
+  }
+
+  kj::Maybe<DefaultController> getControllerRef() {
+    return state.map([](State& s) { return s.controller.addRef(); });
+  }
+};
+
+struct ByteReadable final: public kj::PtrTarget,
+                           public api::ByteQueue::ConsumerImpl::StateListener {
+
+  using State = ReadableState<ByobController, ByteQueue>;
+  kj::Maybe<State> state;
+  kj::Maybe<int> autoAllocateChunkSize;
+  bool reading = false;
+  bool pendingCancel = false;
+
+  JSG_MEMORY_INFO(ByteReadable) {
+    KJ_IF_SOME(s, state) {
+      tracker.trackField("controller", s.controller);
+      tracker.trackField("consumer", s.consumer);
+    }
+  }
+
+  void visitForGc(jsg::GcVisitor& visitor) {
+    KJ_IF_SOME(s, state) {
+      visitor.visit(s.controller, *s.consumer);
+    }
+  }
+
+  ByteReadable(ByobController controller,
+      kj::Ptr<ReadableStreamJsController> owner,
+      kj::Maybe<int> autoAllocateChunkSize)
+      : state(State(kj::mv(controller), addWeakToThis(), kj::mv(owner))),
+        autoAllocateChunkSize(autoAllocateChunkSize) {}
+
+  ByteReadable(jsg::Lock& js, kj::Ptr<ReadableStreamJsController> owner, ByteReadable& other)
+      : state(KJ_ASSERT_NONNULL(other.state).clone(js, addWeakToThis(), kj::mv(owner))),
+        autoAllocateChunkSize(other.autoAllocateChunkSize) {}
+
+  KJ_DISALLOW_COPY_AND_MOVE(ByteReadable);
+
+  void cancelPendingReads(jsg::Lock& js, jsg::JsValue reason) {
+    KJ_IF_SOME(s, state) {
+      s.consumer->cancelPendingReads(js, reason);
+    }
+  }
+
+  // A single ReadableByteStreamController can have multiple consumers.
+  // When the ByteReadable constructor is used, the new consumer is added
+  // and starts to receive new data that becomes enqueued. When clone
+  // is used, any state currently held by this consumer is copied to the
+  // new consumer.
+  kj::Own<ByteReadable> clone(jsg::Lock& js, kj::Ptr<ReadableStreamJsController> owner) {
+    return kj::heap<ByteReadable>(js, kj::mv(owner), *this);
+  }
+
+  jsg::Promise<ReadResult> read(
+      jsg::Lock& js, kj::Maybe<ReadableStreamController::ByobOptions> byobOptions) {
+    KJ_IF_SOME(s, state) {
+      auto prp = js.newPromiseAndResolver<ReadResult>();
+
+      // Set reading = true to prevent cancel() from destroying the consumer
+      // while we're in the middle of a synchronous read operation. The pull()
+      // callback triggered by consumer->read() may call reader.cancel(), which
+      // would otherwise immediately set state = kj::none and free the consumer.
+      // KJ_DEFER ensures the flag is cleared even if an operation throws.
+      reading = true;
+      KJ_DEFER(reading = false);
+      KJ_IF_SOME(byob, byobOptions) {
+        auto view = byob.bufferView.getHandle(js);
+        view = view.detachAndTake(js);
+        size_t elementSize = view.getElementSize();
+        // If atLeast is not given, then by default it is the element size of the view
+        // that we were given. If atLeast is given, we make sure that it is aligned
+        // with the element size. No matter what, atLeast cannot be less than 1.
+        auto atLeast = kj::max(elementSize, byob.atLeast.orDefault(1));
+        atLeast = kj::max(1, atLeast - (atLeast % elementSize));
+        s.consumer->read(js,
+            kj::heap<ByteQueue::ReadRequest>(kj::mv(prp.resolver),
+                ByteQueue::ReadRequest::PullInto{
+                  .view = view.addRef(js),
+                  .elementSize = elementSize,
+                  .originalOffset = view.getOffset(),
+                  .atLeast = atLeast,
+                  .type = ByteQueue::ReadRequest::Type::BYOB,
+                }));
+      } else KJ_IF_SOME(chunkSize, autoAllocateChunkSize) {
+        // autoAllocateChunkSize is set, so we allocate a buffer and do a BYOB read.
+        // This makes the buffer available to the underlying source via controller.byobRequest.
+        KJ_IF_SOME(store, jsg::JsUint8Array::tryCreate(js, chunkSize)) {
+          // Ensure that the handle is created here so that the size of the buffer
+          // is accounted for in the isolate memory tracking.
+          s.consumer->read(js,
+              kj::heap<ByteQueue::ReadRequest>(kj::mv(prp.resolver),
+                  ByteQueue::ReadRequest::PullInto{
+                    .view = jsg::JsArrayBufferView(store).addRef(js),
+                    .elementSize = 1,
+                    .originalOffset = 0,
+                    .type = ByteQueue::ReadRequest::Type::BYOB,
+                  }));
+        } else {
+          prp.resolver.reject(js, js.error("Failed to allocate buffer for read."));
+        }
+      } else {
+        // autoAllocateChunkSize is not set. Per spec, we do a DEFAULT read which means
+        // the underlying source's pull method won't get a byobRequest. It must use
+        // controller.enqueue() to provide data instead.
+        constexpr size_t kDefaultReadSize = 16384;  // 16KB default buffer
+        KJ_IF_SOME(store, jsg::JsUint8Array::tryCreate(js, kDefaultReadSize)) {
+          s.consumer->read(js,
+              kj::heap<ByteQueue::ReadRequest>(kj::mv(prp.resolver),
+                  ByteQueue::ReadRequest::PullInto{
+                    .view = jsg::JsArrayBufferView(store).addRef(js),
+                    .elementSize = 1,
+                    .originalOffset = 0,
+                    .type = ByteQueue::ReadRequest::Type::DEFAULT,
+                  }));
+        } else {
+          prp.resolver.reject(js, js.error("Failed to allocate buffer for read."));
+        }
+      }
+      // reading is reset by KJ_DEFER above.
+      if (pendingCancel) {
+        // If we were canceled while reading, we need to drop our state now.
+        state = kj::none;
+        pendingCancel = false;
+      }
+
+      return kj::mv(prp.promise);
+    }
+
+    // We are canceled! There's nothing else to do.
+    KJ_IF_SOME(byob, byobOptions) {
+      // If a BYOB buffer was given, we need to give it back wrapped in a TypedArray
+      // whose size is set to zero.
+      auto view = jsg::JsArrayBufferView(byob.bufferView.getHandle(js));
+      view = view.detachAndTake(js).slice(js, 0, 0);
+      return js.resolvedPromise(ReadResult{
+        .value = jsg::JsValue(view).addRef(js),
+        .done = true,
+      });
+    } else {
+      return js.resolvedPromise(ReadResult{.done = true});
+    }
+  }
+
+  jsg::Promise<DrainingReadResult> drainingRead(jsg::Lock& js, size_t maxRead) {
+    KJ_IF_SOME(s, state) {
+      // Note: We do NOT call beginOperation()/endOperation() here. The caller
+      // (ReadableStreamJsController::drainingRead) manages the operation scope
+      // around both this call and the returned promise's lifetime. See the
+      // comment in ValueReadable::drainingRead for the detailed explanation.
+      return s.consumer->drainingRead(js, maxRead);
+    }
+
+    // We are canceled! Return done with empty chunks.
+    return js.resolvedPromise(DrainingReadResult{
+      .chunks = kj::Array<kj::Array<kj::byte>>(),
+      .done = true,
+    });
+  }
+
+  // When a ReadableStream is canceled, the expected behavior is that the underlying
+  // controller is notified and the cancel algorithm on the underlying source is
+  // called. When there are multiple ReadableStreams sharing consumption of a
+  // controller, however, it should act as a shared pointer of sorts, canceling
+  // the underlying controller only when the last reader is canceled.
+  // Here, we rely on the controller implementing the correct behavior since it owns
+  // the queue that knows about all of the attached consumers.
+  jsg::Promise<void> cancel(jsg::Lock& js, jsg::Optional<jsg::JsValue> maybeReason) {
+    if (pendingCancel) return js.resolvedPromise();
+    KJ_IF_SOME(s, state) {
+      // Check if there's a pending draining read before calling cancel, since cancel
+      // will resolve the pending read and we need to know if we should defer destruction.
+      bool hasPendingDrainingRead = s.consumer->hasPendingDrainingRead();
+      s.consumer->cancel(js, maybeReason);
+      auto promise = s.controller->cancel(js, maybeReason);
+      // If we're currently in a read (sync or draining), we need to wait for that to
+      // finish before dropping our state. For sync reads, consumer->read() is still on
+      // the call stack and will access the consumer after we return. For draining reads,
+      // the promise callbacks capture 'this' (the Consumer) to clear hasPendingDrainingRead.
+      // In either case, destroying state now would UAF.
+      if (reading || hasPendingDrainingRead) {
+        pendingCancel = true;
+      } else {
+        state = kj::none;
+      }
+      return kj::mv(promise);
+    }
+
+    return js.resolvedPromise();
+  }
+
+  void onConsumerClose(jsg::Lock& js) override {
+    // Note that the owner may drop this readable in doClose so it
+    // is not safe to access anything on this after calling doClose.
+    KJ_IF_SOME(s, state) {
+      s.owner->doClose(js);
+    }
+  }
+
+  void onConsumerError(jsg::Lock& js, jsg::JsValue reason) override {
+    // Note that the owner may drop this readable in doClose so it
+    // is not safe to access anything on this after calling doError.
+    KJ_IF_SOME(s, state) {
+      s.owner->doError(js, reason);
+    };
+  }
+
+  // Called by the consumer when it has a queued pending read and needs
+  // data to be provided to fulfill it. We need to notify the controller
+  // to initiate pulling to provide the data.
+  // Returns true if the pull completed synchronously (meaning more pumping
+  // might yield additional synchronous data), false otherwise.
+  bool onConsumerWantsData(jsg::Lock& js) override {
+    KJ_IF_SOME(s, state) {
+      // Save a COPY of the owner Ptr before calling pull — not a reference to the
+      // member, which dies with `this`. The pull callback may trigger close/error
+      // which could destroy this ByteReadable. By running the pull as an operation, we ensure
+      // doClose/doError defers the actual destruction until after we return. The
+      // owner itself outlives us: only the owner can drop this ByteReadable. If the pull throws,
+      // the scope ends the operation as the exception unwinds.
+      auto owner = s.owner;
+      auto operation = owner->state.scopedOperation();
+
+      // For draining reads, use forcePull to bypass backpressure checks.
+      // This ensures we pull all available data regardless of highWaterMark.
+      if (s.consumer->hasPendingDrainingRead()) {
+        s.controller->forcePull(js);
+      } else {
+        s.controller->pull(js);
+      }
+
+      // Check if state is still valid BEFORE ending the operation,
+      // because that may destroy this ByteReadable if close was deferred.
+      bool result =
+          state.map([](State& s2) { return !s2.controller->isPulling(); }).orDefault(false);
+
+      // Process any deferred close/error. This may destroy this ByteReadable.
+      if (operation.end()) {
+        // A pending state was applied. Call the appropriate callback.
+        if (owner->state.template is<StreamStates::Closed>()) {
+          owner->lock.onClose(js);
+        } else if (owner->state.template is<StreamStates::Errored>()) {
+          KJ_IF_SOME(err, owner->state.template tryGetUnsafe<StreamStates::Errored>()) {
+            owner->lock.onError(js, err.getHandle(js));
+          }
+        }
+      }
+
+      return result;
+    }
+    return false;
+  }
+
+  kj::Maybe<int> getDesiredSize() {
+    KJ_IF_SOME(s, state) {
+      return s.controller->getDesiredSize();
+    }
+    return kj::none;
+  }
+
+  bool canCloseOrEnqueue() {
+    return state.map([](State& s) { return s.controller->canCloseOrEnqueue(); }).orDefault(false);
+  }
+
+  kj::Maybe<ByobController> getControllerRef() {
+    return state.map([](State& state) { return state.controller.addRef(); });
+  }
+};
+}  // namespace
+
+// =======================================================================================
+
+ReadableStreamDefaultController::ReadableStreamDefaultController(
+    UnderlyingSource underlyingSource, StreamQueuingStrategy queuingStrategy)
+    : impl(kj::mv(underlyingSource), kj::mv(queuingStrategy)) {}
+
+kj::Maybe<StreamStates::Errored> ReadableStreamDefaultController::getMaybeErrorState(
+    jsg::Lock& js) {
+  KJ_IF_SOME(errored, impl.state.tryGetUnsafe<StreamStates::Errored>()) {
+    return errored.addRef(js);
+  }
+  return kj::none;
+}
+
+void ReadableStreamDefaultController::start(jsg::Lock& js) {
+  impl.start(js, JSG_THIS);
+}
+
+bool ReadableStreamDefaultController::canCloseOrEnqueue() {
+  return impl.canCloseOrEnqueue();
+}
+
+bool ReadableStreamDefaultController::hasBackpressure() {
+  return !impl.shouldCallPull();
+}
+
+kj::Maybe<int> ReadableStreamDefaultController::getDesiredSize() {
+  return impl.getDesiredSize();
+}
+
+void ReadableStreamDefaultController::visitForGc(jsg::GcVisitor& visitor) {
+  visitor.visit(impl);
+}
+
+jsg::Promise<void> ReadableStreamDefaultController::cancel(
+    jsg::Lock& js, jsg::Optional<jsg::JsValue> maybeReason) {
+  return impl.cancel(js, JSG_THIS, maybeReason.orDefault([&] { return js.undefined(); }));
+}
+
+void ReadableStreamDefaultController::close(jsg::Lock& js) {
+  impl.close(js);
+}
+
+void ReadableStreamDefaultController::enqueue(jsg::Lock& js, jsg::Optional<jsg::JsValue> chunk) {
+  // Hold a strong reference to prevent this controller from being freed if the
+  // user-provided size algorithm (below) re-enters JS and errors the controller
+  // through a side-channel (e.g. TransformStreamDefaultController::error()
+  // dropping all external jsg::Refs to this controller).
+  auto self = JSG_THIS;
+  auto value = chunk.orDefault(js.undefined());
+
+  JSG_REQUIRE(impl.canCloseOrEnqueue(), TypeError, "Unable to enqueue");
+
+  size_t size = 1;
+  bool errored = false;
+  KJ_IF_SOME(sizeFunc, impl.algorithms.size) {
+    JSG_TRY(js) {
+      size = sizeFunc(js, value);
+    }
+    JSG_CATCH(exception) {
+      impl.doError(js, jsg::JsValue(exception.getHandle(js)));
+      errored = true;
+    }
+  }
+
+  // Re-check canCloseOrEnqueue: the size callback may have errored us without
+  // throwing (e.g. by calling transformController.error()), in which case
+  // `errored` is still false but the impl state has transitioned to Errored.
+  if (!errored && impl.canCloseOrEnqueue()) {
+    impl.enqueue(js, kj::rc<ValueQueue::Entry>(value.addRef(js), size), kj::mv(self));
+  }
+}
+
+void ReadableStreamDefaultController::error(jsg::Lock& js, jsg::JsValue reason) {
+  impl.doError(js, reason);
+}
+
+// When a consumer receives a read request, but does not have the data available to
+// fulfill the request, the consumer will call pull on the controller to pull that
+// data if needed.
+void ReadableStreamDefaultController::pull(jsg::Lock& js) {
+  impl.pullIfNeeded(js, JSG_THIS);
+}
+
+void ReadableStreamDefaultController::forcePull(jsg::Lock& js) {
+  impl.forcePullIfNeeded(js, JSG_THIS);
+}
+
+kj::Own<ValueQueue::Consumer> ReadableStreamDefaultController::getConsumer(
+    kj::Weak<ValueQueue::ConsumerImpl::StateListener> stateListener) {
+  return impl.getConsumer(stateListener);
+}
+
+// ======================================================================================
+
+namespace {
+jsg::JsRef<jsg::JsUint8Array> getViewRef(jsg::Lock& js, kj::Maybe<jsg::JsUint8Array> maybeView) {
+  KJ_IF_SOME(view, maybeView) {
+    return view.addRef(js);
+  }
+  KJ_FAIL_ASSERT("BYOB read request's view is expected to be present when updating the view");
+}
+}  // namespace
+
+ReadableStreamBYOBRequest::Impl::Impl(jsg::Lock& js,
+    kj::Own<ByteQueue::ByobRequest> readRequest,
+    kj::Rc<WeakRef<ReadableByteStreamController>> controller)
+    : readRequest(kj::mv(readRequest)),
+      controller(kj::mv(controller)),
+      view(getViewRef(js, this->readRequest->getView(js))),
+      originalBufferByteLength(this->readRequest->getOriginalBufferByteLength(js)),
+      originalByteOffsetPlusBytesFilled(this->readRequest->getOriginalByteOffsetPlusBytesFilled()) {
+}
+
+void ReadableStreamBYOBRequest::Impl::updateView(jsg::Lock& js) {
+  view.getHandle(js).detachInPlace(js);
+  view = getViewRef(js, readRequest->getView(js));
+}
+
+void ReadableStreamBYOBRequest::visitForGc(jsg::GcVisitor& visitor) {
+  KJ_IF_SOME(impl, maybeImpl) {
+    visitor.visit(impl.view);
+  }
+}
+
+ReadableStreamBYOBRequest::ReadableStreamBYOBRequest(jsg::Lock& js,
+    kj::Own<ByteQueue::ByobRequest> readRequest,
+    kj::Rc<WeakRef<ReadableByteStreamController>> controller)
+    : maybeImpl(Impl(js, kj::mv(readRequest), kj::mv(controller))) {}
+
+kj::Maybe<int> ReadableStreamBYOBRequest::getAtLeast() {
+  KJ_IF_SOME(impl, maybeImpl) {
+    return impl.readRequest->getAtLeast();
+  }
+  return kj::none;
+}
+
+kj::Maybe<jsg::JsUint8Array> ReadableStreamBYOBRequest::getView(jsg::Lock& js) {
+  KJ_IF_SOME(impl, maybeImpl) {
+    return impl.view.getHandle(js);
+  }
+  return kj::none;
+}
+
+void ReadableStreamBYOBRequest::invalidate(jsg::Lock& js) {
+  KJ_IF_SOME(stored, maybeImpl) {
+    auto impl = kj::mv(stored);
+    maybeImpl = kj::none;
+    // An active response retains the native object, but not permission to reuse this handle.
+    impl.readRequest->invalidate();
+    impl.controller->runIfAlive([this](ReadableByteStreamController& controller) {
+      KJ_IF_SOME(current, controller.maybeByobRequest) {
+        if (&*current == this) controller.maybeByobRequest = kj::none;
+      }
+    });
+    // If the user code happened to have retained a reference to the view or
+    // the buffer, we need to detach it so that those references cannot be used
+    // to modify or observe modifications.
+    impl.view.getHandle(js).detachInPlace(js);
+  }
+}
+
+void ReadableStreamBYOBRequest::respond(jsg::Lock& js, int bytesWritten) {
+  auto& impl = JSG_REQUIRE_NONNULL(
+      maybeImpl, TypeError, "This ReadableStreamBYOBRequest has been invalidated.");
+  JSG_REQUIRE(
+      !impl.readRequest->isResponding(), TypeError, "A BYOB response is already in progress.");
+  JSG_REQUIRE(impl.controller->isValid(), Error, "The ReadableStreamBYOBRequest is invalid.");
+  JSG_REQUIRE(impl.view.getHandle(js).size() > 0, TypeError,
+      "Cannot respond with a zero-length or detached view");
+  auto readRequest = impl.readRequest.addRef();
+  auto weakController = impl.controller.addRef();
+  weakController->runIfAlive([&](ReadableByteStreamController& controller) {
+    auto controllerOwner = controller.getSelf();
+    if (!controller.canCloseOrEnqueue()) {
+      JSG_REQUIRE(bytesWritten == 0, TypeError,
+          "The bytesWritten must be zero after the stream is closed.");
+      KJ_ASSERT(readRequest->isInvalidated());
+      invalidate(js);
+    } else {
+      bool shouldInvalidate = false;
+      if (readRequest->isInvalidated() && controller.impl.consumerCount() >= 1) {
+        // While this particular request may be invalidated, there are still
+        // other branches we can push the data to. Forward only the first
+        // bytesWritten bytes — not the entire view — to avoid fabricating
+        // trailing zeros on the surviving branch.
+        JSG_REQUIRE(bytesWritten > 0, TypeError,
+            "The bytesWritten must be more than zero while the stream is open.");
+        auto view = impl.view.getHandle(js);
+
+        JSG_REQUIRE(static_cast<size_t>(bytesWritten) <= view.size(), RangeError,
+            kj::str("Too many bytes [", bytesWritten, "] in response to a BYOB read request."));
+
+        view = view.detachAndTake(js).slice(js, 0, bytesWritten);
+
+        auto entry = kj::rc<ByteQueue::Entry>(js, jsg::JsBufferSource(view));
+        controller.impl.enqueue(js, kj::mv(entry), controller.getSelf());
+      } else {
+        JSG_REQUIRE(bytesWritten > 0, TypeError,
+            "The bytesWritten must be more than zero while the stream is open.");
+        if (readRequest->respond(js, bytesWritten)) {
+          // The read request was fulfilled, we need to invalidate.
+          shouldInvalidate = true;
+        } else {
+          // The response did not fulfill the minimum requirements of the read.
+          // We do not want to invalidate the read request and we need to update the
+          // view so that on the next read the view will be properly adjusted.
+          KJ_IF_SOME(current, maybeImpl) {
+            if (current.readRequest.get() == readRequest.get() && !readRequest->isInvalidated()) {
+              current.updateView(js);
+            }
+          }
+        }
+      }
+      KJ_IF_SOME(current, maybeImpl) {
+        if (current.readRequest.get() == readRequest.get() && shouldInvalidate) invalidate(js);
+      }
+      controllerOwner->pull(js);
+    }
+  });
+}
+
+void ReadableStreamBYOBRequest::respondWithNewView(jsg::Lock& js, jsg::JsBufferSource view) {
+  auto& impl = JSG_REQUIRE_NONNULL(
+      maybeImpl, TypeError, "This ReadableStreamBYOBRequest has been invalidated.");
+  JSG_REQUIRE(
+      !impl.readRequest->isResponding(), TypeError, "A BYOB response is already in progress.");
+  JSG_REQUIRE(impl.controller->isValid(), Error, "The ReadableStreamBYOBRequest is invalid.");
+  auto readRequest = impl.readRequest.addRef();
+  auto weakController = impl.controller.addRef();
+  weakController->runIfAlive([&](ReadableByteStreamController& controller) {
+    auto controllerOwner = controller.getSelf();
+    if (!controller.canCloseOrEnqueue()) {
+      JSG_REQUIRE(view.size() == 0, TypeError,
+          "The view byte length must be zero after the stream is closed.");
+
+      if (FeatureFlags::get(js).getPedanticWpt()) {
+        // Per the spec, when the stream is closed:
+        // 1. The view byte length must be zero (TypeError if not)
+        // 2. The underlying buffer must not be detached (TypeError)
+        // 3. The buffer byte length must not be zero (RangeError)
+        // 4. The buffer byte length must match the original (RangeError)
+        JSG_REQUIRE(!view.isDetached(), TypeError, "The underlying ArrayBuffer has been detached.");
+
+        JSG_REQUIRE(view.isDetachable(), TypeError, "Unable to use non-detachable ArrayBuffer.");
+
+        // Use the stored values since the ByobRequest may have been invalidated during close.
+        auto actualBufferByteLength = view.underlyingArrayBufferSize(js);
+
+        JSG_REQUIRE(
+            actualBufferByteLength != 0, RangeError, "The underlying ArrayBuffer is zero-length.");
+        JSG_REQUIRE(actualBufferByteLength == impl.originalBufferByteLength, RangeError,
+            "The underlying ArrayBuffer is not the correct length.");
+        // The view's byte offset must match the original byte offset plus bytes filled.
+        auto viewByteOffset = view.getOffset();
+
+        JSG_REQUIRE(viewByteOffset == impl.originalByteOffsetPlusBytesFilled, RangeError,
+            "The view has an invalid byte offset.");
+      } else {
+        KJ_ASSERT(readRequest->isInvalidated());
+      }
+
+      invalidate(js);
+    } else {
+      bool shouldInvalidate = false;
+      if (readRequest->isInvalidated() && controller.impl.consumerCount() >= 1) {
+        // While this particular request may be invalidated, there are still
+        // other branches we can push the data to. Let's do so.
+        view = view.detachAndTake(js);
+        auto entry = kj::rc<ByteQueue::Entry>(js, view);
+        controller.impl.enqueue(js, kj::mv(entry), controller.getSelf());
+      } else {
+        JSG_REQUIRE(view.size() > 0, TypeError,
+            "The view byte length must be more than zero while the stream is open.");
+        if (readRequest->respondWithNewView(js, kj::mv(view))) {
+          // The read request was fulfilled, we need to invalidate.
+          shouldInvalidate = true;
+        } else {
+          // The response did not fulfill the minimum requirements of the read.
+          // We do not want to invalidate the read request and we need to update the
+          // view so that on the next read the view will be properly adjusted.
+          KJ_IF_SOME(current, maybeImpl) {
+            if (current.readRequest.get() == readRequest.get() && !readRequest->isInvalidated()) {
+              current.updateView(js);
+            }
+          }
+        }
+      }
+
+      KJ_IF_SOME(current, maybeImpl) {
+        if (current.readRequest.get() == readRequest.get() && shouldInvalidate) invalidate(js);
+      }
+      controllerOwner->pull(js);
+    }
+  });
+}
+
+bool ReadableStreamBYOBRequest::isPartiallyFulfilled() {
+  KJ_IF_SOME(impl, maybeImpl) {
+    return impl.readRequest->isPartiallyFulfilled();
+  }
+  return false;
+}
+
+bool ReadableStreamBYOBRequest::isResponding() const {
+  KJ_IF_SOME(impl, maybeImpl) {
+    return impl.readRequest->isResponding();
+  }
+  return false;
+}
+
+// ======================================================================================
+
+ReadableByteStreamController::ReadableByteStreamController(
+    UnderlyingSource underlyingSource, StreamQueuingStrategy queuingStrategy)
+    : weakSelf(kj::rc<WeakRef<ReadableByteStreamController>>(
+          kj::Badge<ReadableByteStreamController>{}, *this)),
+      impl(kj::mv(underlyingSource), kj::mv(queuingStrategy)) {}
+
+ReadableByteStreamController::~ReadableByteStreamController() noexcept(false) {
+  weakSelf->invalidate();
+}
+
+void ReadableByteStreamController::start(jsg::Lock& js) {
+  impl.start(js, JSG_THIS);
+}
+
+bool ReadableByteStreamController::canCloseOrEnqueue() {
+  return impl.canCloseOrEnqueue();
+}
+
+bool ReadableByteStreamController::hasBackpressure() {
+  return !impl.shouldCallPull();
+}
+
+kj::Maybe<int> ReadableByteStreamController::getDesiredSize() {
+  return impl.getDesiredSize();
+}
+
+void ReadableByteStreamController::visitForGc(jsg::GcVisitor& visitor) {
+  visitor.visit(maybeByobRequest, impl);
+}
+
+jsg::Promise<void> ReadableByteStreamController::cancel(
+    jsg::Lock& js, jsg::Optional<jsg::JsValue> maybeReason) {
+  KJ_IF_SOME(byobRequest, maybeByobRequest) {
+    if (impl.consumerCount() == 1) {
+      byobRequest->invalidate(js);
+    }
+  }
+  return impl.cancel(js, JSG_THIS, maybeReason.orDefault(js.undefined()));
+}
+
+void ReadableByteStreamController::close(jsg::Lock& js) {
+  KJ_IF_SOME(byobRequest, maybeByobRequest) {
+    JSG_REQUIRE(!byobRequest->isPartiallyFulfilled(), TypeError,
+        "This ReadableStream was closed with a partial read pending.");
+  } else if (FeatureFlags::get(js).getPedanticWpt()) {
+    // If maybeByobRequest is not set, check if there's a pending byob request.
+    // If so, materialize it before closing so it remains accessible after
+    // the state changes to Closed. This is required by the spec for proper
+    // respondWithNewView() error handling in the closed state.
+    // Only do this if the queue doesn't have a partially fulfilled read.
+    KJ_IF_SOME(queue, impl.state.tryGetUnsafe<ByteQueue>()) {
+      if (!queue.hasPartiallyFulfilledRead()) {
+        getByobRequest(js);
+      }
+    }
+  }
+  impl.close(js);
+}
+
+void ReadableByteStreamController::enqueue(jsg::Lock& js, jsg::JsBufferSource chunk) {
+  // Hold a strong reference up front. Operations below (invalidate, detach) touch
+  // the JS heap and C++ argument evaluation order is unspecified, so JSG_THIS as a
+  // function argument would not reliably precede chunk.detach(js).
+  auto self = JSG_THIS;
+
+  JSG_REQUIRE(chunk.size() > 0, TypeError, "Cannot enqueue a zero-length ArrayBuffer.");
+  JSG_REQUIRE(chunk.isDetachable(), TypeError, "The provided ArrayBuffer must be detachable.");
+  JSG_REQUIRE(impl.canCloseOrEnqueue(), TypeError, "This ReadableByteStreamController is closed.");
+
+  KJ_IF_SOME(byobRequest, maybeByobRequest) {
+    KJ_IF_SOME(view, byobRequest->getView(js)) {
+      // respondWithNewView() transfers this view before distributing the accepted response.
+      JSG_REQUIRE(view.size() > 0 || byobRequest->isResponding(), TypeError,
+          "The byobRequest.view is zero-length or was detached");
+    }
+    byobRequest->invalidate(js);
+  }
+
+  impl.enqueue(js, kj::rc<ByteQueue::Entry>(js, chunk.detachAndTake(js)), kj::mv(self));
+}
+
+void ReadableByteStreamController::error(jsg::Lock& js, jsg::JsValue reason) {
+  impl.doError(js, reason);
+}
+
+kj::Maybe<jsg::Ref<ReadableStreamBYOBRequest>> ReadableByteStreamController::getByobRequest(
+    jsg::Lock& js) {
+  auto self = JSG_THIS;
+  if (maybeByobRequest == kj::none) {
+    KJ_IF_SOME(queue, impl.state.tryGetUnsafe<ByteQueue>()) {
+      KJ_IF_SOME(pendingByob, queue.nextPendingByobReadRequest(js)) {
+        if (maybeByobRequest == kj::none) {
+          maybeByobRequest =
+              js.alloc<ReadableStreamBYOBRequest>(js, kj::mv(pendingByob), weakSelf.addRef());
+        }
+      }
+    } else {
+      return kj::none;
+    }
+  }
+
+  return self->maybeByobRequest.map(
+      [&](jsg::Ref<ReadableStreamBYOBRequest>& req) { return req.addRef(); });
+}
+
+// When a consumer receives a read request, but does not have the data available to
+// fulfill the request, the consumer will call pull on the controller to pull that
+// data if needed.
+void ReadableByteStreamController::pull(jsg::Lock& js) {
+  impl.pullIfNeeded(js, JSG_THIS);
+}
+
+void ReadableByteStreamController::forcePull(jsg::Lock& js) {
+  impl.forcePullIfNeeded(js, JSG_THIS);
+}
+
+kj::Own<ByteQueue::Consumer> ReadableByteStreamController::getConsumer(
+    kj::Weak<ByteQueue::ConsumerImpl::StateListener> stateListener) {
+  return impl.getConsumer(stateListener);
+}
+
+// ======================================================================================
+
+ReadableStreamJsController::ReadableStreamJsController() {}
+
+ReadableStreamJsController::ReadableStreamJsController(StreamStates::Closed closed) {
+  state.transitionTo<StreamStates::Closed>();
+}
+
+ReadableStreamJsController::ReadableStreamJsController(StreamStates::Errored errored) {
+  state.transitionTo<StreamStates::Errored>(kj::mv(errored));
+}
+
+ReadableStreamJsController::ReadableStreamJsController(jsg::Lock& js, ValueReadable& consumer) {
+  state.transitionTo<kj::Own<ValueReadable>>(consumer.clone(js, addPtrToThis()));
+}
+
+ReadableStreamJsController::ReadableStreamJsController(jsg::Lock& js, ByteReadable& consumer) {
+  state.transitionTo<kj::Own<ByteReadable>>(consumer.clone(js, addPtrToThis()));
+}
+
+jsg::Ref<ReadableStream> ReadableStreamJsController::addRef() {
+  return owner.assertLive().addRef();
+}
+
+jsg::Promise<void> ReadableStreamJsController::cancel(
+    jsg::Lock& js, jsg::Optional<jsg::JsValue> maybeReason) {
+  disturbed = true;
+
+  const auto doCancel = [&](auto& consumer) {
+    auto reason = maybeReason.orDefault([&] { return js.undefined(); });
+    // consumer->cancel() invokes the user's cancel callback synchronously, and that callback can
+    // reach any API that closes this stream — notably tee(). Closing destroys the consumer whose
+    // cancel() is on the stack, so run this as an operation: state transitions are queued rather
+    // than applied under us.
+    //
+    // If cancel() throws (e.g. execution terminating), the lock can't be notified, since that
+    // would call into JavaScript while unwinding. The stream still ends up closed.
+    KJ_ON_SCOPE_FAILURE(
+        if (!state.isTerminal()) { (void)state.deferTransitionTo<StreamStates::Closed>(); });
+    auto operation = state.scopedOperation();
+    auto promise = consumer->cancel(js, reason);
+    // Ending the operation applies a queued transition if there is one. Whoever applies it owes
+    // the lock the matching notification, since doClose()/doError() skip it when they defer.
+    if (operation.end()) {
+      // Skip callbacks if execution is being terminated (e.g. CPU time limit) since we can't
+      // safely execute JavaScript in that state.
+      if (!js.v8Isolate->IsExecutionTerminating()) {
+        if (state.is<StreamStates::Closed>()) {
+          lock.onClose(js);
+        } else if (state.isErrored()) {
+          lock.onError(js, state.getErrorUnsafe().getHandle(js));
+        }
+      }
+    } else {
+      // Nothing was queued, so close the stream here.
+      doClose(js);
+    }
+    return kj::mv(promise);
+  };
+
+  // Check for pending state first (deferred close/error during a read operation)
+  if (state.pendingStateIs<StreamStates::Closed>()) {
+    return js.resolvedPromise();
+  }
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    return js.rejectedPromise<void>(pendingError.getHandle(js));
+  }
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      return js.resolvedPromise();
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return js.resolvedPromise();
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.rejectedPromise<void>(errored.getHandle(js));
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      if (canceling) return js.resolvedPromise();
+      canceling = true;
+      return doCancel(consumer);
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      if (canceling) return js.resolvedPromise();
+      canceling = true;
+      return doCancel(consumer);
+    }
+  }
+
+  KJ_UNREACHABLE;
+}
+
+// Finalizes the closed state of this ReadableStream. The connection to the underlying
+// controller is released with no further action. Importantly, this method is triggered
+// by the underlying controller as a result of that controller closing or being canceled.
+// We detach ourselves from the underlying controller by releasing the ValueReadable or
+// ByteReadable in the state and changing that to closed.
+// We also clean up other state here.
+void ReadableStreamJsController::doClose(jsg::Lock& js) {
+  // If already in a terminal state, nothing to do.
+  if (state.isTerminal()) return;
+
+  // deferTransitionTo will defer if an operation is in progress, otherwise transition immediately.
+  // Returns true if transition happened immediately.
+  if (state.deferTransitionTo<StreamStates::Closed>()) {
+    lock.onClose(js);
+  }
+  // If deferred, lock.onClose will be called when the pending state is applied
+  // via applyPendingState in deferControllerStateChange.
+}
+
+// As with doClose(), doError() finalizes the error state of this ReadableStream.
+// The connection to the underlying controller is released with no further action.
+// This method is triggered by the underlying controller as a result of that controller
+// erroring. We detach ourselves from the underlying controller by releasing the ValueReadable
+// or ByteReadable in the state and changing that to errored.
+// We also clean up other state here.
+void ReadableStreamJsController::doError(jsg::Lock& js, jsg::JsValue reason) {
+  // If already in a terminal state, nothing to do.
+  if (state.isTerminal()) return;
+
+  // deferTransitionTo will defer if an operation is in progress, otherwise transition immediately.
+  // Returns true if transition happened immediately.
+  if (state.deferTransitionTo<StreamStates::Errored>(reason.addRef(js))) {
+    lock.onError(js, reason);
+  }
+  // If deferred, lock.onError will be called when the pending state is applied
+  // via applyPendingState in deferControllerStateChange.
+}
+
+bool ReadableStreamJsController::isByteOriented() const {
+  return state.is<kj::Own<ByteReadable>>();
+}
+
+bool ReadableStreamJsController::isClosedOrErrored() const {
+  // Check if we're in a terminal state or have one pending
+  return state.isTerminal() || state.hasPendingState();
+}
+
+bool ReadableStreamJsController::isClosed() const {
+  // Check current state first, then pending state
+  if (state.is<StreamStates::Closed>()) return true;
+  return state.pendingStateIs<StreamStates::Closed>();
+}
+
+bool ReadableStreamJsController::isDisturbed() {
+  return disturbed;
+}
+
+bool ReadableStreamJsController::isLockedToReader() const {
+  return lock.isLockedToReader();
+}
+
+bool ReadableStreamJsController::lockReader(jsg::Lock& js, kj::Ptr<Reader> reader) {
+  return lock.lockReader(js, *this, reader);
+}
+
+jsg::Promise<void> ReadableStreamJsController::pipeTo(
+    jsg::Lock& js, WritableStreamController& destination, PipeToOptions options) {
+  KJ_DASSERT(!isLockedToReader());
+  KJ_DASSERT(!destination.isLockedToWriter());
+
+  disturbed = true;
+  KJ_IF_SOME(promise, destination.tryPipeFrom(js, addRef(), kj::mv(options))) {
+    return kj::mv(promise);
+  }
+
+  return js.rejectedPromise<void>(
+      js.typeError("This ReadableStream cannot be piped to this WritableStream"_kj));
+}
+
+kj::Maybe<jsg::Promise<ReadResult>> ReadableStreamJsController::read(
+    jsg::Lock& js, kj::Maybe<ByobOptions> maybeByobOptions) {
+  disturbed = true;
+
+  KJ_IF_SOME(byobOptions, maybeByobOptions) {
+    byobOptions.detachBuffer = true;
+    auto view = byobOptions.bufferView.getHandle(js);
+    if (!view.isDetachable()) {
+      return js.rejectedPromise<ReadResult>(
+          js.typeError("Unabled to use non-detachable ArrayBuffer."_kj));
+    }
+
+    if (view.size() == 0) {
+      return js.rejectedPromise<ReadResult>(
+          js.typeError("Unable to use a zero-length ArrayBuffer."_kj));
+    }
+
+    // Check for pending error first (deferred error during a prior read operation)
+    KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+      return js.rejectedPromise<ReadResult>(pendingError.getHandle(js));
+    }
+
+    if (state.is<StreamStates::Closed>() || state.pendingStateIs<StreamStates::Closed>()) {
+      // If it is a BYOB read, then the spec requires that we return an empty
+      // view of the same type provided, that uses the same backing memory
+      // as that provided, but with zero-length.
+      view = view.detachAndTake(js).slice(js, 0, 0);
+      return js.resolvedPromise(ReadResult{
+        .value = jsg::JsValue(view).addRef(js),
+        .done = true,
+      });
+    }
+  }
+
+  // Check for pending state (deferred close/error during a prior read operation)
+  if (state.pendingStateIs<StreamStates::Closed>()) {
+    // The closed state for BYOB reads is handled in the maybeByobOptions check above.
+    KJ_ASSERT(maybeByobOptions == kj::none);
+    return js.resolvedPromise(ReadResult{.done = true});
+  }
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    return js.rejectedPromise<ReadResult>(pendingError.getHandle(js));
+  }
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      KJ_ASSERT(maybeByobOptions == kj::none);
+      return js.resolvedPromise(ReadResult{.done = true});
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      // The closed state for BYOB reads is handled in the maybeByobOptions check above.
+      KJ_ASSERT(maybeByobOptions == kj::none);
+      return js.resolvedPromise(ReadResult{.done = true});
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.rejectedPromise<ReadResult>(errored.getHandle(js));
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      // The ReadableStreamDefaultController does not support ByobOptions.
+      // It should never happen, but let's make sure.
+      KJ_ASSERT(maybeByobOptions == kj::none);
+      return deferControllerStateChange(js, *this, [&]() mutable { return consumer->read(js); });
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      return deferControllerStateChange(
+          js, *this, [&]() mutable { return consumer->read(js, kj::mv(maybeByobOptions)); });
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+kj::Maybe<jsg::Promise<DrainingReadResult>> ReadableStreamJsController::drainingRead(
+    jsg::Lock& js, size_t maxRead) {
+  disturbed = true;
+
+  // Check for pending state first (deferred close/error during a prior read operation)
+  if (state.pendingStateIs<StreamStates::Closed>()) {
+    return js.resolvedPromise(DrainingReadResult{
+      .chunks = kj::Array<kj::Array<kj::byte>>(),
+      .done = true,
+    });
+  }
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    return js.rejectedPromise<DrainingReadResult>(pendingError.getHandle(js));
+  }
+
+  // Like deferControllerStateChange for regular reads, we need to prevent the controller
+  // state from being destroyed while a draining read's promise callbacks are pending.
+  // The drainingRead implementation captures `this` (the Consumer) in promise lambdas to
+  // clear hasPendingDrainingRead. If the state is changed (destroying the Consumer) before
+  // those callbacks run, we get a use-after-free.
+  //
+  // CRITICAL: state.beginOperation() MUST be called BEFORE consumer->drainingRead(), not
+  // after. The consumer->drainingRead() call may trigger onConsumerWantsData -> forcePull
+  // -> close/error, which calls deferTransitionTo. If no operation is in progress at that
+  // point, the transition fires immediately, destroying the Consumer while we're still
+  // inside its method and before the returned promise's .then() callbacks are set up.
+  // The endOperation() happens in the .then() callbacks below, ensuring the deferred
+  // state change only fires after the promise resolves/rejects and the Consumer's
+  // this-capturing callbacks have already run.
+  auto wrapDrainingRead =
+      [this](jsg::Lock& js, jsg::Promise<DrainingReadResult> promise,
+          jsg::Ref<ReadableStream> ref) mutable -> jsg::Promise<DrainingReadResult> {
+    return promise.then(js,
+        JSG_VISITABLE_LAMBDA((this, ref = ref.addRef()), (ref),
+            (jsg::Lock& js, DrainingReadResult result) {
+              if (state.endOperation()) {
+              // A pending state was applied. Call the appropriate callback.
+              if (state.template is<StreamStates::Closed>()) {
+              lock.onClose(js);
+              } else if (state.template is<StreamStates::Errored>()) {
+              KJ_IF_SOME(err, state.template tryGetUnsafe<StreamStates::Errored>()) {
+              lock.onError(js, err.getHandle(js));
+              // The error was applied during this operation — the data we collected
+              // may be invalid. Discard it and propagate the error rather than
+              // silently returning possibly-corrupt data.
+              js.throwException(err.getHandle(js));
+              } else {
+              }  // Suppress compiler warning
+              }
+              }
+              return kj::mv(result);
+            }),
+        JSG_VISITABLE_LAMBDA((this, ref = ref.addRef()), (ref),
+            (jsg::Lock & js, jsg::Value exception)->DrainingReadResult {
+              state.clearPendingState();
+              (void)state.endOperation();
+              js.throwException(kj::mv(exception));
+            }));
+  };
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      return js.resolvedPromise(DrainingReadResult{
+        .chunks = kj::Array<kj::Array<kj::byte>>(),
+        .done = true,
+      });
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return js.resolvedPromise(DrainingReadResult{
+        .chunks = kj::Array<kj::Array<kj::byte>>(),
+        .done = true,
+      });
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.rejectedPromise<DrainingReadResult>(errored.getHandle(js));
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      // beginOperation MUST be before consumer->drainingRead() — see comment above.
+      state.beginOperation();
+      JSG_TRY(js) {
+        return wrapDrainingRead(js, consumer->drainingRead(js, maxRead), addRef());
+      }
+      JSG_CATCH(exception) {
+        state.clearPendingState();
+        (void)state.endOperation();
+        auto error = jsg::JsValue(exception.getHandle(js));
+        doError(js, error);
+        return js.rejectedPromise<DrainingReadResult>(error);
+      };
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      // beginOperation MUST be before consumer->drainingRead() — see comment above.
+      state.beginOperation();
+      JSG_TRY(js) {
+        return wrapDrainingRead(js, consumer->drainingRead(js, maxRead), addRef());
+      }
+      JSG_CATCH(exception) {
+        state.clearPendingState();
+        (void)state.endOperation();
+        auto error = jsg::JsValue(exception.getHandle(js));
+        doError(js, error);
+        return js.rejectedPromise<DrainingReadResult>(error);
+      };
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+void ReadableStreamJsController::releaseReader(
+    kj::Ptr<Reader> reader, kj::Maybe<jsg::Lock&> maybeJs) {
+  lock.releaseReader(*this, kj::mv(reader), maybeJs);
+}
+
+ReadableStreamController::Tee ReadableStreamJsController::tee(jsg::Lock& js) {
+  JSG_REQUIRE(!isLockedToReader(), TypeError, "This ReadableStream is locked to a reader.");
+  lock.state.transitionTo<Locked>();
+  disturbed = true;
+
+  // This will leave this stream locked, disturbed, and closed.
+
+  // The branches of a legacy stream are legacy streams by construction: they are built directly
+  // over clones of this controller's state, not through the implementation dispatch in
+  // JsReadableStream::create().
+  // NOLINTBEGIN(workerd-legacy-stream-alloc)
+
+  // Check for pending state first (deferred close/error during a prior read operation)
+  if (state.pendingStateIs<StreamStates::Closed>()) {
+    return Tee{
+      .branch1 =
+          js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+      .branch2 =
+          js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+    };
+  }
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    return Tee{
+      .branch1 =
+          js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(pendingError.addRef(js))),
+      .branch2 =
+          js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(pendingError.addRef(js))),
+    };
+  }
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      return Tee{
+        .branch1 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+        .branch2 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+      };
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return Tee{
+        .branch1 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+        .branch2 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(StreamStates::Closed())),
+      };
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return Tee{
+        .branch1 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(errored.addRef(js))),
+        .branch2 =
+            js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(errored.addRef(js))),
+      };
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      // Closing this stream destroys the consumer. tee() is reachable re-entrantly from a user
+      // pull() callback invoked while a read is in progress, and that consumer is then still on
+      // the stack in onConsumerWantsData(). deferTransitionTo() queues the transition until the
+      // enclosing operation ends; with no operation in progress it transitions immediately.
+      KJ_DEFER((void)state.deferTransitionTo<StreamStates::Closed>());
+      // We create two additional streams that clone this stream's consumer state,
+      // then close this stream's consumer.
+      return Tee{
+        .branch1 = js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(js, *consumer)),
+        .branch2 = js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(js, *consumer)),
+      };
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      // Same rationale as the ValueReadable case above.
+      KJ_DEFER((void)state.deferTransitionTo<StreamStates::Closed>());
+      // We create two additional streams that clone this stream's consumer state,
+      // then close this stream's consumer.
+      return Tee{
+        .branch1 = js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(js, *consumer)),
+        .branch2 = js.alloc<ReadableStream>(kj::heap<ReadableStreamJsController>(js, *consumer)),
+      };
+    }
+  }
+  // NOLINTEND(workerd-legacy-stream-alloc)
+  KJ_UNREACHABLE;
+}
+
+void ReadableStreamJsController::setOwnerRef(kj::Weak<ReadableStream> stream) {
+  KJ_ASSERT(owner == nullptr);
+  owner = kj::mv(stream);
+}
+
+void ReadableStreamJsController::setup(jsg::Lock& js,
+    jsg::Optional<UnderlyingSource> maybeUnderlyingSource,
+    jsg::Optional<StreamQueuingStrategy> maybeQueuingStrategy) {
+  auto underlyingSource = kj::mv(maybeUnderlyingSource).orDefault({});
+  auto queuingStrategy = kj::mv(maybeQueuingStrategy).orDefault({});
+  auto type =
+      kj::str(underlyingSource.type.map([](kj::StringPtr s) { return s; }).orDefault(""_kj));
+
+  expectedLength = underlyingSource.expectedLength;
+
+  if (type == "bytes") {
+    // Per spec, autoAllocateChunkSize should only be set if the user explicitly provides it.
+    // If not set, the underlying source's pull method won't receive a byobRequest for
+    // non-BYOB reads and must use controller.enqueue() instead.
+    //
+    // However, our original implementation always defaulted to 4096, so we need a compat flag
+    // to control this behavior. Default to legacy behavior if flags aren't available.
+    bool useSpecCompliantBehavior = false;
+    KJ_IF_SOME(flags, FeatureFlags::tryGet(js)) {
+      useSpecCompliantBehavior = flags.getNoAutoAllocateChunkSize();
+    }
+
+    kj::Maybe<int> autoAllocateChunkSize;
+    if (useSpecCompliantBehavior) {
+      // Spec-compliant: only set if user explicitly provides it
+      autoAllocateChunkSize =
+          underlyingSource.autoAllocateChunkSize.map([](int size) { return size; });
+    } else {
+      // Legacy behavior: apply a default autoAllocateChunkSize if not provided.
+      auto defaultChunkSize = UnderlyingSource::DEFAULT_AUTO_ALLOCATE_CHUNK_SIZE;
+      autoAllocateChunkSize = underlyingSource.autoAllocateChunkSize.orDefault(defaultChunkSize);
+    }
+
+    auto controller =
+        js.alloc<ReadableByteStreamController>(kj::mv(underlyingSource), kj::mv(queuingStrategy));
+
+    KJ_IF_SOME(chunkSize, autoAllocateChunkSize) {
+      JSG_REQUIRE(chunkSize > 0, TypeError, "The autoAllocateChunkSize option cannot be zero.");
+    }
+
+    // We account for the memory usage of the ByteReadable and its controller together because
+    // their lifetimes are identical (in practice) and memory accounting itself has a memory
+    // overhead. The same applies to ValueReadable below.
+    state.transitionTo<kj::Own<ByteReadable>>(
+        kj::heap<ByteReadable>(controller.addRef(), addPtrToThis(), autoAllocateChunkSize)
+            .attach(js.getExternalMemoryAdjustment(
+                sizeof(ByteReadable) + sizeof(ReadableByteStreamController))));
+    controller->start(js);
+  } else {
+    JSG_REQUIRE(
+        type == "", TypeError, kj::str("\"", type, "\" is not a valid type of ReadableStream."));
+    auto controller = js.alloc<ReadableStreamDefaultController>(
+        kj::mv(underlyingSource), kj::mv(queuingStrategy));
+    state.transitionTo<kj::Own<ValueReadable>>(
+        kj::heap<ValueReadable>(controller.addRef(), addPtrToThis())
+            .attach(js.getExternalMemoryAdjustment(
+                sizeof(ValueReadable) + sizeof(ReadableStreamDefaultController))));
+    controller->start(js);
+  }
+}
+
+kj::Maybe<kj::Ptr<ReadableStreamController::PipeController>> ReadableStreamJsController::
+    tryPipeLock() {
+  return lock.tryPipeLock(addPtrToThis());
+}
+
+void ReadableStreamJsController::releasePipeLock(
+    jsg::Lock& js, kj::Maybe<jsg::JsValue> maybeError) {
+  lock.releasePipeLock(*this, js, maybeError);
+}
+
+void ReadableStreamJsController::visitForGc(jsg::GcVisitor& visitor) {
+  // Visit pending state if it's an error (Closed has no GC-traceable content)
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    visitor.visit(pendingError);
+  }
+
+  // Note: We cannot use state.visitForGc(visitor) here because the state machine's
+  // visitForGc passes kj::Own<T>& to visitor.visit(), but GcVisitor expects T& for
+  // types with visitForGc methods. We must dereference kj::Own manually.
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {}
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+    KJ_CASE_ONEOF(error, StreamStates::Errored) {
+      visitor.visit(error);
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      visitor.visit(*consumer);
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      visitor.visit(*consumer);
+    }
+  }
+  visitor.visit(lock);
+}
+
+kj::Maybe<int> ReadableStreamJsController::getDesiredSize() {
+  // If there's a pending state transition, return none
+  if (state.hasPendingState()) {
+    return kj::none;
+  }
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      return consumer->getDesiredSize();
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      return consumer->getDesiredSize();
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+kj::Maybe<jsg::JsValue> ReadableStreamJsController::isErrored(jsg::Lock& js) {
+  // Check for pending error first
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    return pendingError.getHandle(js);
+  }
+  // Pending Closed means not errored, so we can just check current state
+  return state.tryGetUnsafe<StreamStates::Errored>().map(
+      [&](jsg::JsRef<jsg::JsValue>& reason) { return reason.getHandle(js); });
+}
+
+bool ReadableStreamJsController::canCloseOrEnqueue() {
+  // If there's a pending state transition, can't close or enqueue
+  if (state.hasPendingState()) {
+    return false;
+  }
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return false;
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return false;
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return false;
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      return consumer->canCloseOrEnqueue();
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      return consumer->canCloseOrEnqueue();
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+bool ReadableStreamJsController::hasBackpressure() {
+  KJ_IF_SOME(size, getDesiredSize()) {
+    return size <= 0;
+  }
+  return false;
+}
+
+kj::Maybe<kj::OneOf<DefaultController, ByobController>> ReadableStreamJsController::
+    getController() {
+  // If there's a pending state transition, return none
+  if (state.hasPendingState()) {
+    return kj::none;
+  }
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ValueReadable>) {
+      return consumer->getControllerRef();
+    }
+    KJ_CASE_ONEOF(consumer, kj::Own<ByteReadable>) {
+      return consumer->getControllerRef();
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+WD_STRONG_BOOL(StripBom);
+namespace {
+// Consumes all bytes from a stream, buffering in memory, with the purpose
+// of producing either a single concatenated kj::Array<byte> or kj::String.
+class AllReader final: public jsg::Wrappable {
+ public:
+  AllReader(jsg::Ref<ReadableStream> stream, uint64_t limit)
+      : state(State::create<jsg::Ref<ReadableStream>>(kj::mv(stream))),
+        limit(limit) {}
+  KJ_DISALLOW_COPY_AND_MOVE(AllReader);
+
+  jsg::Promise<jsg::JsRef<jsg::JsArrayBuffer>> allBytes(jsg::Lock& js) {
+    return loop(js).then(
+        js,
+        JSG_VISITABLE_LAMBDA(
+            (this, self = JSG_THIS), (self), (jsg::Lock & js)->jsg::JsRef<jsg::JsArrayBuffer> {
+              auto partPtrs = takeParts();
+              auto ab = jsg::JsArrayBuffer::create(js, runningTotal);
+              copyInto(ab.asArrayPtr(), partPtrs);
+              return ab.addRef(js);
+            }));
+  }
+
+  jsg::Promise<kj::String> allText(
+      jsg::Lock& js, ReadAllTextOption option = ReadAllTextOption::NULL_TERMINATE) {
+    return loop(js).then(js,
+        JSG_VISITABLE_LAMBDA((this, self = JSG_THIS, option), (self), (jsg::Lock& js) {
+          auto partPtrs = takeParts();
+          auto outputSize = runningTotal;
+          // Strip UTF-8 BOM if requested
+          bool hadBom = false;
+          if ((option & ReadAllTextOption::STRIP_BOM) && partPtrs.size() > 0 &&
+              hasUtf8Bom(partPtrs[0])) {
+          outputSize -= UTF8_BOM_SIZE;
+          hadBom = true;
+          }
+
+          JSG_REQUIRE(outputSize <= v8::String::kMaxLength, RangeError,
+              "String length exceeds v8::String::kMaxLength.");
+
+          auto out = kj::heapArray<char>(outputSize + 1);
+          copyInto(
+              out.first(out.size() - 1).asBytes(), partPtrs, hadBom ? StripBom::YES : StripBom::NO);
+          out.back() = '\0';
+          return kj::String(kj::mv(out));
+        }));
+  }
+
+  kj::StringPtr jsgGetMemoryName() const override {
+    return "AllReader"_kjc;
+  }
+
+  size_t jsgGetMemorySelfSize() const override {
+    return sizeof(AllReader);
+  }
+
+  void jsgVisitForGc(jsg::GcVisitor& visitor) override {
+    state.visitForGc(visitor);
+  }
+
+ private:
+  // State machine for AllReader:
+  // Closed is terminal, Errored is implicitly terminal via ErrorState.
+  // jsg::Ref<ReadableStream> is the active state (still reading).
+  using State = StateMachine<TerminalStates<StreamStates::Closed>,
+      ErrorState<StreamStates::Errored>,
+      ActiveState<jsg::Ref<ReadableStream>>,
+      StreamStates::Closed,
+      StreamStates::Errored,
+      jsg::Ref<ReadableStream>>;
+  State state;
+  uint64_t limit;
+  kj::Vector<kj::Array<kj::byte>> parts;
+  uint64_t runningTotal = 0;
+  bool consumed = false;
+
+  // Promise adoption can invoke JavaScript. Keep parts and accounting in this operation;
+  // completion is notification-only, and consumption requires this read to be closed.
+  jsg::Promise<void> loop(jsg::Lock& js) {
+    KJ_SWITCH_ONEOF(state) {
+      KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+        return js.resolvedPromise();
+      }
+      KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+        return js.rejectedPromise<void>(errored.getHandle(js));
+      }
+      KJ_CASE_ONEOF(readable, jsg::Ref<ReadableStream>) {
+        // Each callback retains the operation until its work finishes, independently of
+        // the returned promise. Trace shared state through one Wrappable.
+        auto onSuccess = JSG_VISITABLE_LAMBDA((this, self = JSG_THIS, readable = readable.addRef()),
+            (self, readable), (jsg::Lock & js, ReadResult result) mutable->jsg::Promise<void> {
+              if (result.done) {
+              state.template transitionTo<StreamStates::Closed>();
+              return loop(js);
+              }
+
+              // If we're not done, the result value must be interpretable as
+              // bytes for the read to make any sense.
+              auto handle = KJ_ASSERT_NONNULL(result.value).getHandle(js);
+              if (!handle.isArrayBufferView() && !handle.isArrayBuffer()) {
+              auto error = js.typeError("This ReadableStream did not return bytes.");
+              state.template transitionTo<StreamStates::Errored>(error.addRef(js));
+              return readable->getController().cancel(js, error).then(js,
+                  JSG_VISITABLE_LAMBDA(
+                      (this, self = JSG_THIS), (self), (jsg::Lock& js) { return loop(js); }));
+              }
+
+              auto bufferSource = jsg::JsBufferSource(handle);
+
+              if (bufferSource.size() == 0) {
+              // Weird but allowed, we'll skip it.
+              return loop(js);
+              }
+
+              if (bufferSource.size() > limit - runningTotal) {
+              auto error = js.typeError("Memory limit exceeded before EOF.");
+              state.template transitionTo<StreamStates::Errored>(error.addRef(js));
+              return readable->getController().cancel(js, error).then(js,
+                  JSG_VISITABLE_LAMBDA(
+                      (this, self = JSG_THIS), (self), (jsg::Lock& js) { return loop(js); }));
+              }
+
+              runningTotal += bufferSource.size();
+              // Unfortunately there is a double copy required (one here, and one
+              // in copyInto). We need to defensively copy the bufferSource because
+              // there's a chance user-code could detach, resize, or modify the
+              // underlying ArrayBuffer after we return from the read. We don't
+              // know how much data the stream will produce tho so we can't read
+              // into a pre-allocated buffer for the final result. So we have to
+              // copy once here, then copy again into the final result.
+              // TODO(perf): Later, we can try optimizing this but for now we want
+              // to be correct and safe.
+              parts.add(bufferSource.copy());
+              return loop(js);
+            });
+
+        auto onFailure = JSG_VISITABLE_LAMBDA((this, self = JSG_THIS), (self),
+            (jsg::Lock & js, jsg::Value exception)->jsg::Promise<void> {
+              // In this case the stream should already be errored.
+              auto error = jsg::JsValue(exception.getHandle(js));
+              state.template transitionTo<StreamStates::Errored>(error.addRef(js));
+              return loop(js);
+            });
+
+        return KJ_ASSERT_NONNULL(readable->getController().read(js, kj::none))
+            .then(js, kj::mv(onSuccess), kj::mv(onFailure));
+      }
+    }
+    KJ_UNREACHABLE;
+  }
+
+  kj::Array<kj::Array<kj::byte>> takeParts() {
+    JSG_REQUIRE(
+        state.is<StreamStates::Closed>() && !consumed, TypeError, "Invalid stream read result.");
+    uint64_t total = 0;
+    for (auto& part: parts) {
+      KJ_ASSERT(part.size() <= runningTotal - total);
+      total += part.size();
+    }
+    KJ_ASSERT(total == runningTotal);
+    consumed = true;
+    return parts.releaseAsArray();
+  }
+
+  void copyInto(
+      kj::ArrayPtr<byte> out, kj::ArrayPtr<kj::Array<byte>> in, StripBom stripBom = StripBom::NO) {
+    bool firstPart = true;
+    for (auto& part: in) {
+      // If requested, strip the UTF-8 BOM from the first part.
+      // stripBom will only be set to YES if the caller has already
+      // verified that the first part is non-empty and has the BOM
+      if (stripBom && firstPart) {
+        firstPart = false;
+        auto partWithoutBom = part.slice(UTF8_BOM_SIZE);
+        KJ_ASSERT(partWithoutBom.size() <= out.size());
+        out.write(partWithoutBom);
+      } else {
+        KJ_ASSERT(part.size() <= out.size());
+        out.write(part);
+      }
+    }
+    KJ_ASSERT(out.size() == 0);
+  }
+};
+
+// Hands `promise` off to a holder that outlives the caller, reporting its outcome
+// through `fulfiller`. Fulfilling or rejecting a fulfiller whose promise is already
+// gone is a no-op, so the caller is free to stop listening at any point.
+template <typename T>
+kj::Promise<void> forwardToFulfiller(
+    kj::Promise<T> promise, kj::Own<kj::PromiseFulfiller<T>> fulfiller) {
+  KJ_TRY {
+    if constexpr (jsg::isVoid<T>()) {
+      co_await promise;
+      fulfiller->fulfill();
+    } else {
+      fulfiller->fulfill(co_await promise);
+    }
+  }
+  KJ_CATCH(exception) {
+    fulfiller->reject(kj::mv(exception));
+  }
+}
+
+// Called from pumpToImpl's frame teardown when the pump is dropped before settling. The
+// isolate lock is not held there, so the cancel runs in a waitUntil task that takes ownership
+// of the reader (and through it, the stream). Using waitUntil rather than a plain task keeps
+// the IoContext alive until the cancel algorithm has run: IncomingRequest::drain() waits for
+// waitUntil tasks, but nothing waits for plain tasks once the request is done.
+//
+// The pump can be owned by the IoContext's own task sets, so the drop can happen while the
+// IoContext is being destroyed; the WeakRef is invalid by then. With no IncomingRequest left,
+// nothing would reliably run the task either. In both cases the source is left alone.
+//
+// Cancellation here is best-effort cleanup. It rejects if the source errored the stream before
+// the drop, and that must not surface as a failed waitUntil task.
+void cancelSourceOfDroppedPump(IoContext::WeakRef& contextWeakRef, kj::Own<DrainingReader> reader) {
+  if (!reader->isAttached()) return;
+  contextWeakRef.runIfAlive([&](IoContext& context) {
+    if (!context.hasCurrentIncomingRequest()) return;
+    context.addWaitUntil(
+        context
+            .run([reader = kj::mv(reader)](jsg::Lock& js) mutable -> kj::Promise<void> {
+      auto& ioContext = IoContext::current();
+      return ioContext.awaitJs(js, reader->cancel(js, kj::none)).attach(kj::mv(reader));
+    }).catch_([](kj::Exception&&) {}));
+  });
+}
+
+// pumpToImpl uses a DrainingReader to efficiently pull all synchronously available
+// data from the stream in each iteration, then writes it to the sink using vectored
+// I/O. This minimizes isolate lock acquisitions by batching: each time the lock is
+// held, the stream's internal queue is fully drained and the JS pull callback is
+// pumped synchronously as many times as possible.
+//
+// The pump loop is a kj coroutine. Dropping the returned kj::Promise drops the
+// coroutine frame, which destroys the DrainingReader (releasing the stream lock)
+// and the sink.
+// The coroutine that implements the pump loop takes ownership of the DrainingReader
+// and sink. The jsg::Ref<ReadableStream> is not passed into the coroutine because
+// jsg::Ref is disallowed in coroutine parameters; instead, the DrainingReader holds
+// a reference to the stream internally.
+//
+// Neither isolate-lock round trip below is awaited directly. A draining read runs
+// the stream's pull() callback, and pull() can abort the request, which drops the
+// pump promise from inside the very event that is delivering the read's result.
+// Destroying an event while it is firing trips "Promise callback destroyed itself".
+// Each run() is therefore handed to the IoContext's task set, and the pump awaits an
+// unrelated fulfiller. Dropping the pump then destroys only that await; the firing
+// event stays owned by the task set, which unwinds it once it is safe to.
+//
+// The consequence is that those tasks outlive the coroutine frame, so they must not
+// name anything the frame owns. The DrainingReader is reached through a kj::Weak,
+// which reports the frame's destruction rather than dangling into it.
+//
+// Dropping the pump before it settles (for example, because the client disconnected and
+// the HTTP layer dropped the response body) cancels the source with an undefined reason,
+// so that its cancel algorithm runs and it stops producing data. See
+// cancelSourceOfDroppedPump().
+kj::Promise<void> pumpToImpl(IoContext& ioContext,
+    kj::Own<DrainingReader> reader,
+    kj::Own<WritableStreamSink> sink,
+    bool end,
+    kj::CoUnwindAware = {}) {
+
+  auto pumpInvocation = KJ_CO_MAGIC kj::CURRENT_INVOCATION;
+  auto contextWeakRef = ioContext.getWeakRef();
+  KJ_DEFER(if (pumpInvocation.isCanceling()) {
+    cancelSourceOfDroppedPump(*contextWeakRef, kj::mv(reader));
+  });
+
+  bool writeFailed = false;
+
+  KJ_TRY {
+    while (true) {
+      // Perform a draining read to get all synchronously available data if possible
+      // or fall back to a regular read if not.
+      auto prp = kj::newPromiseAndFulfiller<DrainingReadResult>();
+      auto promise = ioContext.run([weakReader = reader->getWeak()](
+                                       jsg::Lock& js) mutable -> kj::Promise<DrainingReadResult> {
+        auto& ioContext = IoContext::current();
+        KJ_IF_SOME(reader, weakReader.tryGet()) {
+          // Use a 256KB limit to allow periodic yielding to the event loop,
+          // preventing a fast producer from monopolizing the thread.
+          constexpr size_t kMaxReadPerCycle = 256 * 1024;
+          return ioContext.awaitJs(js, reader.read(js, kMaxReadPerCycle));
+        } else {
+          return KJ_EXCEPTION(DISCONNECTED, "The pump was canceled.");
+        }
+      });
+      ioContext.addTask(forwardToFulfiller(kj::mv(promise), kj::mv(prp.fulfiller)));
+
+      // The read races the sink reporting that its writes can no longer succeed (for example, the
+      // peer of an RPC-transferred stream canceled it). A source that is idle would otherwise keep
+      // this pump parked indefinitely, and its cancel algorithm would run only when data finally
+      // arrived and the write failed. Losing the race throws into the catch block below, which
+      // cancels the reader with the sink's reason. The join drops whichever side lost.
+      DrainingReadResult result = co_await prp.promise.exclusiveJoin(
+          rejectWhenWriteDisconnected<DrainingReadResult>(*sink));
+
+      // Write all the chunks we received using vectored write for efficiency.
+      // Fast path: hand chunks to the sink synchronously via tryWriteSync() when it can
+      // accept data immediately, avoiding a round-trip through the KJ event loop.
+      if (result.chunks.size() > 0) {
+        auto invocation = KJ_CO_MAGIC kj::CURRENT_INVOCATION;
+        KJ_DEFER(if (invocation.isUnwinding()) { writeFailed = true; });
+        auto pieces =
+            KJ_MAP(chunk, result.chunks) -> kj::ArrayPtr<const kj::byte> { return chunk.asPtr(); };
+        if (!sink->tryWriteSync(pieces)) {
+          co_await sink->write(pieces);
+        }
+      }
+
+      // If the stream is done, end the output if needed and exit.
+      if (result.done) {
+        auto invocation = KJ_CO_MAGIC kj::CURRENT_INVOCATION;
+        KJ_DEFER(if (invocation.isUnwinding()) { writeFailed = true; });
+        if (end) {
+          co_await sink->end();
+        }
+        co_return;
+      }
+    }
+  }
+  KJ_CATCH(exception) {
+    if (!writeFailed) {
+      sink->abort(exception.clone());
+    }
+
+    auto prp = kj::newPromiseAndFulfiller<void>();
+    auto promise = ioContext.run([weakReader = reader->getWeak(), ex = exception.clone()](
+                                     jsg::Lock& js) mutable -> kj::Promise<void> {
+      auto& ioContext = IoContext::current();
+      if (weakReader.tryGet() == kj::none) {
+        return KJ_EXCEPTION(DISCONNECTED, "The pump was canceled.");
+      }
+      // Reason conversion can run JavaScript that drops the pump. Borrow only afterwards.
+      auto reason = exceptionToCancelReason(js, kj::mv(ex));
+      KJ_IF_SOME(reader, weakReader.tryGet()) {
+        return ioContext.awaitJs(js, reader.cancel(js, reason));
+      } else {
+        return KJ_EXCEPTION(DISCONNECTED, "The pump was canceled.");
+      }
+    });
+    ioContext.addTask(forwardToFulfiller(kj::mv(promise), kj::mv(prp.fulfiller)));
+
+    co_await prp.promise;
+    kj::throwException(kj::mv(exception));
+  }
+}
+}  // namespace
+
+template <typename T>
+jsg::Promise<T> ReadableStreamJsController::readAll(jsg::Lock& js, uint64_t limit) {
+  if (isLockedToReader()) {
+    return js.rejectedPromise<T>(
+        js.typeError("This ReadableStream is currently locked to a reader."));
+  }
+  disturbed = true;
+
+  bool stripBom = false;
+  KJ_IF_SOME(flags, FeatureFlags::tryGet(js)) {
+    stripBom = flags.getStripBomInReadAllText();
+  }
+
+  // This operation leaves the stream locked and disturbed. The loop will read until
+  // the stream is closed or errored. If the limit is reached, the loop will error.
+
+  const auto readAll = [this, limit, stripBom](auto& js) -> jsg::Promise<T> {
+    KJ_ASSERT(lock.lock());
+    // The AllReader will hold a traceable reference to the ReadableStream.
+    auto reader = js.template alloc<AllReader>(addRef(), limit);
+
+    if constexpr (kj::isSameType<T, jsg::JsRef<jsg::JsArrayBuffer>>()) {
+      (void)stripBom;  // Unused in this branch.
+      return reader->allBytes(js);
+    } else {
+      auto option = ReadAllTextOption::NULL_TERMINATE;
+      if (stripBom) {
+        option |= ReadAllTextOption::STRIP_BOM;
+      }
+      return reader->allText(js, option);
+    }
+  };
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      if constexpr (kj::isSameType<T, jsg::JsRef<jsg::JsArrayBuffer>>()) {
+        auto ab = jsg::JsArrayBuffer::create(js, 0);
+        return js.resolvedPromise(ab.addRef(js));
+      } else {
+        return js.resolvedPromise(T());
+      }
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      if constexpr (kj::isSameType<T, jsg::JsRef<jsg::JsArrayBuffer>>()) {
+        auto ab = jsg::JsArrayBuffer::create(js, 0);
+        return js.resolvedPromise(ab.addRef(js));
+      } else {
+        return js.resolvedPromise(T());
+      }
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.rejectedPromise<T>(errored.getHandle(js));
+    }
+    KJ_CASE_ONEOF(valueReadable, kj::Own<ValueReadable>) {
+      return readAll(js);
+    }
+    KJ_CASE_ONEOF(byteReadable, kj::Own<ByteReadable>) {
+      return readAll(js);
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+jsg::Promise<jsg::JsRef<jsg::JsArrayBuffer>> ReadableStreamJsController::readAllBytes(
+    jsg::Lock& js, uint64_t limit) {
+  return readAll<jsg::JsRef<jsg::JsArrayBuffer>>(js, limit);
+}
+
+jsg::Promise<kj::String> ReadableStreamJsController::readAllText(jsg::Lock& js, uint64_t limit) {
+  return readAll<kj::String>(js, limit);
+}
+
+kj::Own<ReadableStreamController> ReadableStreamJsController::detach(
+    jsg::Lock& js, bool ignored /* unused */) {
+  KJ_ASSERT(!isLockedToReader());
+  KJ_ASSERT(!isDisturbed());
+  KJ_ASSERT(!state.hasOperationInProgress(), "Unable to detach with read pending");
+  auto controller = kj::heap<ReadableStreamJsController>();
+  controller->expectedLength = expectedLength;
+  disturbed = true;
+
+  // Clones this streams state into a new ReadableStreamController, leaving this stream
+  // locked, disturbed, and closed.
+
+  // The controller starts in Initial state by default, so we can use regular transitionTo.
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Still in initial state, transition to closed
+      controller->state.transitionTo<StreamStates::Closed>();
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      controller->state.transitionTo<StreamStates::Closed>();
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      controller->state.transitionTo<StreamStates::Errored>(errored.addRef(js));
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ValueReadable>) {
+      KJ_ASSERT(lock.lock());
+      controller->state.transitionTo<kj::Own<ValueReadable>>(
+          readable->clone(js, controller->addPtrToThis()));
+      state.transitionTo<StreamStates::Closed>();
+      lock.onClose(js);
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ByteReadable>) {
+      KJ_ASSERT(lock.lock());
+      controller->state.transitionTo<kj::Own<ByteReadable>>(
+          readable->clone(js, controller->addPtrToThis()));
+      state.transitionTo<StreamStates::Closed>();
+      lock.onClose(js);
+    }
+  }
+
+  return kj::mv(controller);
+}
+
+kj::Maybe<uint64_t> ReadableStreamJsController::tryGetLength(StreamEncoding encoding) {
+  return expectedLength;
+}
+
+kj::Promise<DeferredProxy<void>> ReadableStreamJsController::pumpTo(
+    jsg::Lock& js, kj::Own<WritableStreamSink> sink, bool end) {
+  KJ_ASSERT(IoContext::hasCurrent(), "Unable to consume this ReadableStream outside of a request");
+  KJ_REQUIRE(!isLockedToReader(), "This ReadableStream is currently locked to a reader.");
+  disturbed = true;
+
+  // This operation will leave the ReadableStream locked and disturbed. It will consume
+  // the stream until it either closed or errors.
+  //
+  const auto handlePump = [&] {
+    auto reader = KJ_ASSERT_NONNULL(DrainingReader::create(js, *this->addRef()),
+        "Failed to create DrainingReader — stream should not be locked");
+    auto& ioContext = IoContext::current();
+    return addNoopDeferredProxy(pumpToImpl(ioContext, kj::mv(reader), kj::mv(sink), end));
+  };
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream not yet set up, treat as closed.
+      return addNoopDeferredProxy(sink->end().attach(kj::mv(sink)));
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return addNoopDeferredProxy(sink->end().attach(kj::mv(sink)));
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.exceptionToKj(errored.addRef(js));
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ValueReadable>) {
+      return handlePump();
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ByteReadable>) {
+      return handlePump();
+    }
+  }
+
+  KJ_UNREACHABLE;
+}
+
+// ======================================================================================
+
+WritableStreamDefaultController::WritableStreamDefaultController(
+    jsg::Lock& js, kj::Weak<WritableStream> owner, jsg::Ref<AbortSignal> abortSignal)
+    : impl(js, kj::mv(owner), kj::mv(abortSignal)) {}
+
+jsg::Promise<void> WritableStreamDefaultController::abort(jsg::Lock& js, jsg::JsValue reason) {
+  return impl.abort(js, JSG_THIS, reason);
+}
+
+void WritableStreamDefaultController::visitForGc(jsg::GcVisitor& visitor) {
+  visitor.visit(impl);
+}
+
+jsg::Promise<void> WritableStreamDefaultController::close(jsg::Lock& js) {
+  return impl.close(js, JSG_THIS);
+}
+
+void WritableStreamDefaultController::error(jsg::Lock& js, jsg::Optional<jsg::JsValue> reason) {
+  impl.error(js, JSG_THIS, reason.orDefault(js.undefined()));
+}
+
+kj::Maybe<ssize_t> WritableStreamDefaultController::getDesiredSize() {
+  // Per the spec, desiredSize should be null when the stream is erroring.
+  if (impl.flags.pedanticWpt && isErroring()) {
+    return kj::none;
+  }
+  return impl.getDesiredSize();
+}
+
+jsg::Ref<AbortSignal> WritableStreamDefaultController::getSignal() {
+  return impl.signal.addRef();
+}
+
+kj::Maybe<jsg::JsValue> WritableStreamDefaultController::isErroring(jsg::Lock& js) {
+  KJ_IF_SOME(erroring, impl.state.tryGetUnsafe<StreamStates::Erroring>()) {
+    return erroring.reason.getHandle(js);
+  }
+  return kj::none;
+}
+
+void WritableStreamDefaultController::setup(
+    jsg::Lock& js, UnderlyingSink underlyingSink, StreamQueuingStrategy queuingStrategy) {
+  impl.setup(js, JSG_THIS, kj::mv(underlyingSink), kj::mv(queuingStrategy));
+}
+
+jsg::Promise<void> WritableStreamDefaultController::write(jsg::Lock& js, jsg::JsValue value) {
+  return impl.write(js, JSG_THIS, value);
+}
+
+void WritableStreamDefaultController::cancelPendingWrites(jsg::Lock& js, jsg::JsValue reason) {
+  impl.cancelPendingWrites(js, reason);
+}
+
+void WritableStreamDefaultController::clearAlgorithms() {
+  impl.algorithms.clear();
+}
+
+WritableStreamDefaultController::~WritableStreamDefaultController() noexcept(false) {
+  // Clear algorithms in destructor to break circular references
+  clearAlgorithms();
+}
+
+// ======================================================================================
+WritableStreamJsController::WritableStreamJsController() {}
+
+WritableStreamJsController::~WritableStreamJsController() noexcept(false) {
+  // Clear algorithms to break circular references during destruction
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    controller->clearAlgorithms();
+  }
+  // Clear the state to break the circular reference to the controller.
+  // During destruction, we force the transition since the current state doesn't matter.
+  state.forceTransitionTo<StreamStates::Closed>();
+  // Clear any pending abort promise
+  maybeAbortPromise = kj::none;
+}
+
+WritableStreamJsController::WritableStreamJsController(StreamStates::Closed closed) {
+  state.transitionTo<StreamStates::Closed>();
+}
+
+WritableStreamJsController::WritableStreamJsController(StreamStates::Errored errored) {
+  state.transitionTo<StreamStates::Errored>(kj::mv(errored));
+}
+
+jsg::Promise<void> WritableStreamJsController::abort(
+    jsg::Lock& js, jsg::Optional<jsg::JsValue> reason) {
+  // The spec requires that if abort is called multiple times, it is supposed to return the same
+  // promise each time. That's a bit cumbersome here with jsg::Promise so we intentionally just
+  // return a continuation branch off the same promise.
+  KJ_IF_SOME(abortPromise, maybeAbortPromise) {
+    return abortPromise.whenResolved(js);
+  }
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      // Stream hasn't been set up yet - treat like closed for abort purposes
+      maybeAbortPromise = js.resolvedPromise();
+      return KJ_ASSERT_NONNULL(maybeAbortPromise).whenResolved(js);
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      maybeAbortPromise = js.resolvedPromise();
+      return KJ_ASSERT_NONNULL(maybeAbortPromise).whenResolved(js);
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      // Per the spec, if the stream is errored, we are to return a resolved promise.
+      maybeAbortPromise = js.resolvedPromise();
+      return KJ_ASSERT_NONNULL(maybeAbortPromise).whenResolved(js);
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      maybeAbortPromise = controller->abort(js, reason.orDefault(js.undefined()));
+      return KJ_ASSERT_NONNULL(maybeAbortPromise).whenResolved(js);
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+jsg::Ref<WritableStream> WritableStreamJsController::addRef() {
+  return owner.assertLive().addRef();
+}
+
+bool WritableStreamJsController::isClosedOrClosing() {
+  return state.is<StreamStates::Closed>();
+}
+
+bool WritableStreamJsController::isErrored() {
+  return state.isErrored();
+}
+
+jsg::Promise<void> WritableStreamJsController::close(jsg::Lock& js, bool markAsHandled) {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return rejectedMaybeHandledPromise<void>(
+          js, js.typeError("This WritableStream has been closed."_kj), markAsHandled);
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return rejectedMaybeHandledPromise<void>(
+          js, js.typeError("This WritableStream has been closed."_kj), markAsHandled);
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      if (FeatureFlags::get(js).getPedanticWpt()) {
+        return rejectedMaybeHandledPromise<void>(
+            js, js.typeError("This WritableStream has been errored."_kj), markAsHandled);
+      }
+      return rejectedMaybeHandledPromise<void>(js, errored.getHandle(js), markAsHandled);
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      return controller->close(js);
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+void WritableStreamJsController::doClose(jsg::Lock& js) {
+  // If already in a terminal state, nothing to do.
+  if (state.isTerminal()) return;
+
+  // Clear algorithms to break circular references before changing state
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    controller->clearAlgorithms();
+  }
+
+  state.transitionTo<StreamStates::Closed>();
+  KJ_IF_SOME(locked, lock.state.tryGetUnsafe<WriterLocked>()) {
+    maybeResolvePromise(js, locked.getClosedFulfiller());
+    maybeResolvePromise(js, locked.getReadyFulfiller());
+  } else KJ_IF_SOME(pipeLocked, lock.state.tryGetUnsafe<WritableLockImpl::PipeLocked>()) {
+    // The destination closed while a pipe holds the lock. This happens when a close was
+    // already queued or in flight when the pipe started (the pipe loop's own close only
+    // completes after the loop has released both locks). We must release the source's
+    // pipe lock here; nothing else will: the pipe loop bails out as soon as the
+    // write-side lock state is gone, and doError() never runs for a stream that reached
+    // Closed. Closing propagates backward per the spec, so cancel the source unless
+    // preventCancel. releaseSource() is idempotent, making this safe when the pipe's
+    // write-failure path already released the source (a write rejected by the queued
+    // close).
+    pipeLocked.shutDown(js, js.typeError("This destination writable stream is closed."_kj));
+    (void)lock.state.transitionFromTo<WritableLockImpl::PipeLocked, Unlocked>();
+  }
+}
+
+void WritableStreamJsController::doError(jsg::Lock& js, jsg::JsValue reason) {
+  // If already in a terminal state, nothing to do.
+  if (state.isTerminal()) return;
+
+  // Clear algorithms to break circular references before changing state
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    controller->clearAlgorithms();
+  }
+
+  state.transitionTo<StreamStates::Errored>(reason.addRef(js));
+  KJ_IF_SOME(locked, lock.state.tryGetUnsafe<WriterLocked>()) {
+    maybeRejectPromise<void>(js, locked.getClosedFulfiller(), reason);
+    maybeResolvePromise(js, locked.getReadyFulfiller());
+  } else KJ_IF_SOME(pipeLocked, lock.state.tryGetUnsafe<WritableLockImpl::PipeLocked>()) {
+    // When the writable side of a pipe errors, we need to release the source stream and
+    // settle the pipe. The pipeLoop may be waiting on a read from the source that will
+    // never complete, so we can't leave either to it.
+    pipeLocked.shutDown(js, reason);
+    (void)lock.state.transitionFromTo<WritableLockImpl::PipeLocked, Unlocked>();
+  }
+}
+
+void WritableStreamJsController::errorIfNeeded(jsg::Lock& js, jsg::JsValue reason) {
+  // Error through the underlying controller if available, which goes through the proper
+  // error transition (Erroring -> Errored). This allows close() to be called while the
+  // stream is "erroring" and reject with the stored error.
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    controller->error(js, reason);
+  }
+  // If state is not Controller (already Closed or Errored), this is a no-op.
+}
+
+kj::Maybe<int> WritableStreamJsController::getDesiredSize() {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return 0;
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return 0;
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return kj::none;
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      return controller->getDesiredSize().map([](ssize_t size) -> int { return size; });
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+kj::Maybe<jsg::JsValue> WritableStreamJsController::isErroring(jsg::Lock& js) {
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    return controller->isErroring(js);
+  }
+  return kj::none;
+}
+
+bool WritableStreamDefaultController::isErroring() const {
+  return impl.state.is<StreamStates::Erroring>();
+}
+
+kj::Maybe<jsg::JsValue> WritableStreamJsController::isErroredOrErroring(jsg::Lock& js) {
+  KJ_IF_SOME(err, state.tryGetErrorUnsafe()) {
+    return err.getHandle(js);
+  }
+  return isErroring(js);
+}
+
+bool WritableStreamJsController::isStarted() {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return false;
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return true;
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return true;
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      return controller->isStarted();
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+bool WritableStreamJsController::hasBackpressure() {
+  KJ_IF_SOME(controller, state.tryGetUnsafe<Controller>()) {
+    return controller->hasBackpressure();
+  }
+  return false;
+}
+
+bool WritableStreamJsController::isLocked() const {
+  return isLockedToWriter();
+}
+
+bool WritableStreamJsController::isLockedToWriter() const {
+  return !lock.state.is<Unlocked>();
+}
+
+bool WritableStreamJsController::lockWriter(jsg::Lock& js, kj::Ptr<Writer> writer) {
+  return lock.lockWriter(js, *this, kj::mv(writer));
+}
+
+void WritableStreamJsController::maybeRejectReadyPromise(jsg::Lock& js, jsg::JsValue reason) {
+  KJ_IF_SOME(writerLock, lock.state.tryGetUnsafe<WriterLocked>()) {
+    if (writerLock.getReadyFulfiller() != kj::none) {
+      maybeRejectPromise<void>(js, writerLock.getReadyFulfiller(), reason);
+    } else {
+      auto prp = js.newPromiseAndResolver<void>();
+      prp.promise.markAsHandled(js);
+      prp.resolver.reject(js, reason);
+      writerLock.setReadyFulfiller(js, prp);
+    }
+  }
+}
+
+void WritableStreamJsController::maybeResolveReadyPromise(jsg::Lock& js) {
+  KJ_IF_SOME(writerLock, lock.state.tryGetUnsafe<WriterLocked>()) {
+    maybeResolvePromise(js, writerLock.getReadyFulfiller());
+  }
+}
+
+void WritableStreamJsController::releaseWriter(
+    kj::Ptr<Writer> writer, kj::Maybe<jsg::Lock&> maybeJs) {
+  lock.releaseWriter(*this, kj::mv(writer), maybeJs);
+}
+
+kj::Maybe<kj::Own<WritableStreamSink>> WritableStreamJsController::removeSink(jsg::Lock& js) {
+  return kj::none;
+}
+void WritableStreamJsController::detach(jsg::Lock& js) {
+  KJ_UNIMPLEMENTED("WritableStreamJsController::detach is not implemented");
+}
+
+void WritableStreamJsController::setOwnerRef(kj::Weak<WritableStream> stream) {
+  owner = kj::mv(stream);
+}
+
+void WritableStreamJsController::setup(jsg::Lock& js,
+    jsg::Optional<UnderlyingSink> maybeUnderlyingSink,
+    jsg::Optional<StreamQueuingStrategy> maybeQueuingStrategy) {
+  auto underlyingSink = kj::mv(maybeUnderlyingSink).orDefault({});
+  auto queuingStrategy = kj::mv(maybeQueuingStrategy).orDefault({});
+
+  if (FeatureFlags::get(js).getPedanticWpt()) {
+    // Per the spec, the type property for WritableStream's underlying sink must be undefined.
+    // If it's anything else, throw a RangeError.
+    JSG_REQUIRE(underlyingSink.type == kj::none, RangeError,
+        "Invalid underlying sink type. Only undefined is valid.");
+  }
+
+  // We account for the memory usage of the WritableStreamDefaultController and AbortSignal together
+  // because their lifetimes are identical and memory accounting itself has a memory overhead.
+  auto controller = js.allocAccounted<WritableStreamDefaultController>(
+      sizeof(WritableStreamDefaultController) + sizeof(AbortSignal), js, owner,
+      js.alloc<AbortSignal>());
+  auto& controllerRef = *controller;
+  state.transitionTo<Controller>(kj::mv(controller));
+  controllerRef.setup(js, kj::mv(underlyingSink), kj::mv(queuingStrategy));
+}
+
+kj::Maybe<jsg::Promise<void>> WritableStreamJsController::tryPipeFrom(
+    jsg::Lock& js, jsg::Ref<ReadableStream> source, PipeToOptions options) {
+  // The ReadableStream source here can be either a JavaScript-backed ReadableStream
+  // or ReadableStreamSource-backed. In either case, however, this WritableStream is
+  // JavaScript-based and must use a JavaScript promise-based data flow for piping data.
+  // We'll treat all ReadableStreams as if they are JavaScript-backed.
+  //
+  // This method will return a JavaScript promise that is resolved when the pipe operation
+  // completes, or is rejected if the pipe operation is aborted or errored.
+
+  // Let's also acquire the destination pipe lock.
+  auto prp = js.newPromiseAndResolver<void>();
+  lock.pipeLock(owner.assertLive(), kj::mv(source), options, prp.resolver.addRef(js));
+
+  auto onSuccess = JSG_VISITABLE_LAMBDA((ref = addRef(), resolver = prp.resolver.addRef(js)),
+      (ref, resolver), (jsg::Lock& js) { resolver.resolve(js); });
+  auto onFailure =
+      JSG_VISITABLE_LAMBDA((ref = addRef(), resolver = kj::mv(prp.resolver)), (ref, resolver),
+          (jsg::Lock& js, jsg::Value reason) { resolver.reject(js, reason.getHandle(js)); });
+  pipeLoop(js).then(js, kj::mv(onSuccess), kj::mv(onFailure));
+  return kj::mv(prp.promise);
+}
+
+jsg::Promise<void> WritableStreamJsController::pipeLoop(jsg::Lock& js) {
+  auto maybePipeLock = lock.tryGetPipe();
+  // Whatever released the lock settled the pipe; this outcome is ignored.
+  if (maybePipeLock == kj::none) return js.resolvedPromise();
+  auto& pipeLock = KJ_REQUIRE_NONNULL(maybePipeLock);
+
+  auto preventAbort = pipeLock.flags.preventAbort;
+  auto preventCancel = pipeLock.flags.preventCancel;
+  auto preventClose = pipeLock.flags.preventClose;
+  auto pipeThrough = pipeLock.flags.pipeThrough;
+
+  if (pipeLock.isSourceReleased()) {
+    // Whatever released the source stopped the pipe; finish tearing it down.
+    auto reason = isErroredOrErroring(js).orDefault(
+        [&] { return js.typeError("This pipe's source has already been released."_kj); });
+    lock.releasePipeLock();
+    return rejectedMaybeHandledPromise<void>(js, reason, pipeThrough);
+  }
+
+  // At the start of each pipe step, we check to see if either the source or
+  // the destination has closed or errored and propagate that on to the other.
+  //
+  // In the terminal branches below, the source's pipe lock is always released via
+  // pipeLock.releaseSource() *before* lock.releasePipeLock() destroys the write-side
+  // pipe lock state (which holds our kj::Ptr to the source's PipeController and the
+  // jsg::Ref keeping the source alive).
+  KJ_IF_SOME(promise, pipeLock.checkSignal(js, *this)) {
+    // checkSignal released the source's pipe lock itself.
+    lock.releasePipeLock();
+    return kj::mv(promise);
+  }
+
+  KJ_IF_SOME(errored, pipeLock.source->tryGetErrored(js)) {
+    pipeLock.releaseSource(js);
+    lock.releasePipeLock();
+    if (!preventAbort) {
+      auto onSuccess = JSG_VISITABLE_LAMBDA(
+          (pipeThrough, reason = errored.addRef(js)), (reason), (jsg::Lock& js) {
+            return rejectedMaybeHandledPromise<void>(js, reason.getHandle(js), pipeThrough);
+          });
+      return abort(js, errored).then(js, kj::mv(onSuccess));
+    }
+    return rejectedMaybeHandledPromise<void>(js, errored, pipeThrough);
+  }
+
+  KJ_IF_SOME(errored, state.tryGetUnsafe<StreamStates::Errored>()) {
+    auto reason = errored.getHandle(js);
+    auto cancel = preventCancel ? pipeLock.releaseSource(js) : pipeLock.releaseSource(js, reason);
+    lock.releasePipeLock();
+    return rejectAfterCancel(js, kj::mv(cancel), reason, IsPipeThrough(pipeThrough));
+  }
+
+  KJ_IF_SOME(erroring, isErroring(js)) {
+    auto cancel = preventCancel ? pipeLock.releaseSource(js) : pipeLock.releaseSource(js, erroring);
+    lock.releasePipeLock();
+    return rejectAfterCancel(js, kj::mv(cancel), erroring, IsPipeThrough(pipeThrough));
+  }
+
+  if (pipeLock.source->isClosed()) {
+    pipeLock.releaseSource(js);
+    lock.releasePipeLock();
+    if (!preventClose) {
+      auto promise = close(js);
+      if (pipeThrough) {
+        promise.markAsHandled(js);
+      }
+      return kj::mv(promise);
+    }
+    return js.resolvedPromise();
+  }
+
+  if (state.is<StreamStates::Closed>()) {
+    auto reason = js.typeError("This destination writable stream is closed."_kj);
+    auto cancel = preventCancel ? pipeLock.releaseSource(js) : pipeLock.releaseSource(js, reason);
+    lock.releasePipeLock();
+    return rejectAfterCancel(js, kj::mv(cancel), reason, IsPipeThrough(pipeThrough));
+  }
+
+  // Assuming we get by that, we perform a read on the source. If the read errors,
+  // we propagate the error to the destination, depending on options and reject
+  // the pipe promise. If the read is successful then we'll get a ReadResult
+  // back. If the ReadResult indicates done, then we close the destination
+  // depending on options and resolve the pipe promise. If the ReadResult is
+  // not done, we write the value on to the destination. If the write operation
+  // fails, we reject the pipe promise and propagate the error back to the
+  // source (again, depending on options). If the write operation is successful,
+  // we call pipeLoop again to move on to the next iteration.
+
+  auto onSuccess = JSG_VISITABLE_LAMBDA((this, ref = addRef(), preventCancel, pipeThrough), (ref),
+      (jsg::Lock & js, ReadResult result) mutable->jsg::Promise<void> {
+        auto maybePipeLock = lock.tryGetPipe();
+        if (maybePipeLock == kj::none) return js.resolvedPromise();
+        auto& pipeLock = KJ_REQUIRE_NONNULL(maybePipeLock);
+
+        KJ_IF_SOME(promise, pipeLock.checkSignal(js, *this)) {
+          lock.releasePipeLock();
+          return kj::mv(promise);
+        } else {
+        }  // Trailing else() is squash compiler warning
+
+        if (result.done || pipeLock.isSourceReleased()) {
+          // We'll handle the close, or the released source, at the start of the next iteration.
+          return pipeLoop(js);
+        }
+
+        auto onSuccess = JSG_VISITABLE_LAMBDA((this, ref = addRef()),(ref) ,(jsg::Lock& js) { return pipeLoop(js); } );
+
+        auto onFailure = JSG_VISITABLE_LAMBDA((this, ref = addRef(), preventCancel, pipeThrough),(ref) ,(
+                         jsg::Lock& js, jsg::V8Ref<v8::Value> exception) mutable {
+      // The write failed. We need to release the source if the pipe lock still exists.
+      // The write-side pipe lock is left in place; doError() cleans it up when the
+      // underlying error propagates to this controller.
+      auto reason = jsg::JsValue(exception.getHandle(js));
+      kj::Maybe<jsg::Promise<void>> cancel;
+      KJ_IF_SOME(pipeLock, lock.tryGetPipe()) {
+        cancel = preventCancel ? pipeLock.releaseSource(js) : pipeLock.releaseSource(js, reason);
+      } else {} // Trailing else() to squash compiler warning
+      return rejectAfterCancel(js, kj::mv(cancel), reason, IsPipeThrough(pipeThrough));
+    } );
+
+        auto promise = write(js,
+            result.value.map([&](jsg::JsRef<jsg::JsValue>& value) { return value.getHandle(js); }));
+
+        return promise.then(js, kj::mv(onSuccess), kj::mv(onFailure));
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (this, ref = addRef()), (ref), (jsg::Lock & js, jsg::Value value) mutable {
+        // The read failed. We will handle the error at the start of the next iteration.
+        return pipeLoop(js);
+      });
+
+  // The read can run the source's pull algorithm, and that user JS can end this pipe (e.g. by
+  // erroring the destination) and drop the last reference to the source while its read is still
+  // on the stack. Keep it alive until the read returns.
+  auto sourceRef = pipeLock.readableStreamRef.addRef();
+  return pipeLock.source->read(js).then(js, kj::mv(onSuccess), kj::mv(onFailure));
+}
+
+void WritableStreamJsController::updateBackpressure(jsg::Lock& js, bool backpressure) {
+  KJ_IF_SOME(writerLock, lock.state.tryGetUnsafe<WriterLocked>()) {
+    if (backpressure) {
+      // Per the spec, when backpressure is updated and is true, we replace the existing
+      // ready promise on the writer with a new pending promise, regardless of whether
+      // the existing one is resolved or not.
+      auto prp = js.newPromiseAndResolver<void>();
+      prp.promise.markAsHandled(js);
+      return writerLock.setReadyFulfiller(js, prp);
+    }
+
+    // When backpressure is updated and is false, we resolve the ready promise on the writer
+    maybeResolvePromise(js, writerLock.getReadyFulfiller());
+  }
+}
+
+jsg::Promise<void> WritableStreamJsController::write(
+    jsg::Lock& js, jsg::Optional<jsg::JsValue> value) {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {
+      return js.rejectedPromise<void>(js.typeError("This WritableStream has been closed."_kj));
+    }
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {
+      return js.rejectedPromise<void>(js.typeError("This WritableStream has been closed."_kj));
+    }
+    KJ_CASE_ONEOF(errored, StreamStates::Errored) {
+      return js.rejectedPromise<void>(errored.getHandle(js));
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      return controller->write(js, value.orDefault(js.undefined()));
+    }
+  }
+  KJ_UNREACHABLE;
+}
+
+void WritableStreamJsController::visitForGc(jsg::GcVisitor& visitor) {
+  state.visitForGc(visitor);
+  visitor.visit(maybeAbortPromise, lock);
+}
+
+// =======================================================================================
+
+TransformStreamDefaultController::TransformStreamDefaultController(jsg::Lock& js)
+    : startPromise(js.newPromiseAndResolver<void>()) {}
+
+kj::Maybe<int> TransformStreamDefaultController::getDesiredSize(jsg::Lock& js) {
+  KJ_IF_SOME(readableController, tryGetReadableController(js)) {
+    return readableController->getDesiredSize();
+  }
+  return kj::none;
+}
+
+void TransformStreamDefaultController::enqueue(jsg::Lock& js, jsg::JsValue chunk) {
+  auto maybeReadableController = tryGetReadableController(js);
+  auto& readableController = JSG_REQUIRE_NONNULL(maybeReadableController, TypeError,
+      "The readable side of this TransformStream is no longer readable.");
+  // Keep the promoted weak reference alive because enqueue() can re-enter JS and release the
+  // readable side.
+  JSG_REQUIRE(readableController->canCloseOrEnqueue(), TypeError,
+      "The readable side of this TransformStream is no longer readable.");
+  JSG_TRY(js) {
+    readableController->enqueue(js, chunk);
+  }
+  JSG_CATCH(exception) {
+    auto error = jsg::JsValue(exception.getHandle(js));
+    errorWritableAndUnblockWrite(js, error);
+    js.throwException(error);
+  }
+
+  // If the controller was errored during the enqueue (e.g. by the size callback
+  // calling error()), skip the backpressure update — the stream is already torn down.
+  if (!readableController->canCloseOrEnqueue()) {
+    return;
+  }
+
+  bool newBackpressure = readableController->hasBackpressure();
+  if (newBackpressure != backpressure) {
+    KJ_ASSERT(newBackpressure);
+    // Unfortunately the original implementation forgot to actually set the backpressure
+    // here so the backpressure signaling failed to work correctly. This is unfortunate
+    // because applying the backpressure here could break existing code, so we need to
+    // put the fix behind a compat flag. Doh!
+    if (FeatureFlags::get(js).getFixupTransformStreamBackpressure()) {
+      setBackpressure(js, true);
+    }
+  }
+}
+
+void TransformStreamDefaultController::error(jsg::Lock& js, jsg::JsValue reason) {
+  KJ_IF_SOME(readableController, tryGetReadableController(js)) {
+    readableController->error(js, reason);
+    readable = kj::none;
+  }
+  errorWritableAndUnblockWrite(js, reason);
+}
+
+void TransformStreamDefaultController::terminate(jsg::Lock& js) {
+  KJ_IF_SOME(readableController, tryGetReadableController(js)) {
+    readableController->close(js);
+    readable = kj::none;
+  }
+  errorWritableAndUnblockWrite(js, js.typeError("The transform stream has been terminated"_kj));
+}
+
+jsg::Promise<void> TransformStreamDefaultController::write(jsg::Lock& js, jsg::JsValue chunk) {
+  KJ_IF_SOME(writable, tryGetWritable(js)) {
+    auto& writableController = kj::downcast<WritableStreamJsController>(writable->getController());
+    KJ_IF_SOME(error, writableController.isErroredOrErroring(js)) {
+      return js.rejectedPromise<void>(error);
+    }
+
+    KJ_ASSERT(writableController.isWritable());
+
+    if (backpressure) {
+      auto chunkRef = chunk.addRef(js);
+      return KJ_ASSERT_NONNULL(maybeBackpressureChange).promise.whenResolved(js).then(js,
+              JSG_VISITABLE_LAMBDA((chunkRef = kj::mv(chunkRef), ref = JSG_THIS),(ref, chunkRef),(
+                  jsg::Lock& js) mutable -> jsg::Promise<void> {
+        KJ_IF_SOME(writable, ref->tryGetWritable(js)) {
+          auto& writableController =
+              kj::downcast<WritableStreamJsController>(writable->getController());
+          KJ_IF_SOME(error, writableController.isErroring(js)) {
+            return js.rejectedPromise<void>(error);
+          } else {
+            // Else block to avert dangling else compiler warning.
+          }
+        } else {
+          // Else block to avert dangling else compiler warning.
+        }
+        return ref->performTransform(js, chunkRef.getHandle(js));
+      }));
+    }
+    return performTransform(js, chunk);
+  } else {
+    return js.rejectedPromise<void>(js.typeError("Writing to the TransformStream failed."));
+  }
+}
+
+jsg::Promise<void> TransformStreamDefaultController::abort(jsg::Lock& js, jsg::JsValue reason) {
+  if (FeatureFlags::get(js).getPedanticWpt()) {
+    // If a finish operation is already in progress, return the existing promise
+    // or handle the case where we're being called synchronously from within another
+    // finish operation.
+    if (algorithms.finishStarted) {
+      KJ_IF_SOME(finish, algorithms.maybeFinish) {
+        return finish.whenResolved(js);
+      }
+      // finishStarted is true but maybeFinish is not set yet - this means we're being
+      // called synchronously from within another finish operation (like cancel).
+      // We need to error the stream with the abort reason so that both the current
+      // operation and this abort reject with the abort reason.
+      error(js, reason);
+      return js.rejectedPromise<void>(reason);
+    }
+
+    // Mark that we're starting a finish operation before running the algorithm.
+    algorithms.finishStarted = true;
+  } else {
+    KJ_IF_SOME(finish, algorithms.maybeFinish) {
+      return finish.whenResolved(js);
+    }
+  }
+
+  return algorithms.maybeFinish
+      .emplace(maybeRunAlgorithm(js, algorithms.cancel,
+          [this, ref = JSG_THIS, reason = reason.addRef(js)](
+              jsg::Lock& js) mutable -> jsg::Promise<void> {
+    // If the readable side is errored, return a rejected promise with the stored error
+    KJ_IF_SOME(err, getReadableErrorState(js)) {
+      return js.rejectedPromise<void>(err.getHandle(js));
+    }
+    // Otherwise... error with the given reason and resolve the abort promise
+    error(js, reason.getHandle(js));
+    return js.resolvedPromise();
+  },
+          [this, ref = JSG_THIS](jsg::Lock& js, jsg::Value reason) mutable -> jsg::Promise<void> {
+    auto err = jsg::JsValue(reason.getHandle(js));
+    error(js, err);
+    return js.rejectedPromise<void>(err);
+  }, reason))
+      .whenResolved(js);
+}
+
+jsg::Promise<void> TransformStreamDefaultController::close(jsg::Lock& js) {
+  auto flags = FeatureFlags::get(js);
+  if (flags.getPedanticWpt()) {
+    // If a finish operation is already in progress (e.g., from cancel or abort),
+    // we should not run flush. Per the WHATWG streams spec, close/flush should
+    // coordinate with cancel to avoid calling both.
+    if (algorithms.finishStarted) {
+      KJ_IF_SOME(finish, algorithms.maybeFinish) {
+        return finish.whenResolved(js);
+      }
+      // finishStarted is true but maybeFinish is not set yet - this means we're being
+      // called synchronously from within another finish operation. If the stream was
+      // errored during that operation, return a rejected promise with the error.
+      KJ_IF_SOME(writable, tryGetWritable(js)) {
+        auto& writableController =
+            kj::downcast<WritableStreamJsController>(writable->getController());
+        KJ_IF_SOME(err, writableController.isErroredOrErroring(js)) {
+          return js.rejectedPromise<void>(err);
+        }
+      }
+      KJ_IF_SOME(err, getReadableErrorState(js)) {
+        return js.rejectedPromise<void>(err.getHandle(js));
+      }
+      return js.resolvedPromise();
+    }
+
+    // Mark that we're starting a finish operation before running the algorithm,
+    // since the algorithm may synchronously call other finish operations.
+    algorithms.finishStarted = true;
+  }
+
+  auto onSuccess =
+      JSG_VISITABLE_LAMBDA((ref = JSG_THIS), (ref), (jsg::Lock & js) mutable->jsg::Promise<void> {
+        // If the stream was errored during the flush algorithm (e.g., by controller.error()
+        // or by a parallel cancel() calling abort()), we should reject with that error.
+        if (FeatureFlags::get(js).getPedanticWpt()) {
+        KJ_IF_SOME(err, ref->getReadableErrorState(js)) {
+        return js.rejectedPromise<void>(err.getHandle(js));
+        } else {
+        }  // Suppress compiler warning
+        }
+        // Allows for a graceful close of the readable side. Close will
+        // complete once all of the queued data is read or the stream
+        // errors. Only close if the stream can still be closed (e.g.,
+        // it wasn't closed by a cancel operation from within flush).
+        KJ_IF_SOME(readableController, ref->tryGetReadableController(js)) {
+        if (readableController->canCloseOrEnqueue()) {
+        readableController->close(js);
+        }
+        } else {
+        }  // Suppress compiler warning
+        return js.resolvedPromise();
+      });
+
+  auto onFailure = JSG_VISITABLE_LAMBDA(
+      (ref = JSG_THIS), (ref), (jsg::Lock & js, jsg::Value reason) mutable->jsg::Promise<void> {
+        auto err = jsg::JsValue(reason.getHandle(js));
+        ref->error(js, err);
+        return js.rejectedPromise<void>(err);
+      });
+
+  if (flags.getPedanticWpt()) {
+    return algorithms.maybeFinish
+        .emplace(
+            maybeRunAlgorithm(js, algorithms.flush, kj::mv(onSuccess), kj::mv(onFailure), JSG_THIS))
+        .whenResolved(js);
+  }
+
+  return maybeRunAlgorithm(js, algorithms.flush, kj::mv(onSuccess), kj::mv(onFailure), JSG_THIS);
+}
+
+jsg::Promise<void> TransformStreamDefaultController::pull(jsg::Lock& js) {
+  KJ_ASSERT(backpressure);
+  setBackpressure(js, false);
+  return KJ_ASSERT_NONNULL(maybeBackpressureChange).promise.whenResolved(js);
+}
+
+jsg::Promise<void> TransformStreamDefaultController::cancel(jsg::Lock& js, jsg::JsValue reason) {
+  if (FeatureFlags::get(js).getPedanticWpt()) {
+    // If a finish operation is already in progress, return the existing promise
+    // or check for errors if we're being called synchronously from within another
+    // finish operation.
+    if (algorithms.finishStarted) {
+      KJ_IF_SOME(finish, algorithms.maybeFinish) {
+        return finish.whenResolved(js);
+      }
+      // finishStarted is true but maybeFinish is not set yet - check if the stream
+      // was errored during that operation.
+      KJ_IF_SOME(err, getReadableErrorState(js)) {
+        return js.rejectedPromise<void>(err.getHandle(js));
+      }
+      return js.resolvedPromise();
+    }
+
+    // Mark that we're starting a finish operation before running the algorithm.
+    algorithms.finishStarted = true;
+  }
+
+  return algorithms.maybeFinish
+      .emplace(maybeRunAlgorithm(js, algorithms.cancel,
+          [this, ref = JSG_THIS, reason = reason.addRef(js)](
+              jsg::Lock& js) mutable -> jsg::Promise<void> {
+    // If the stream was errored during the cancel algorithm (e.g., by controller.error()
+    // or by a parallel abort()), we should reject with that error.
+    if (FeatureFlags::get(js).getPedanticWpt()) {
+      KJ_IF_SOME(err, getReadableErrorState(js)) {
+        readable = kj::none;
+        errorWritableAndUnblockWrite(js, reason.getHandle(js));
+        return js.rejectedPromise<void>(err.getHandle(js));
+      }
+    }
+    readable = kj::none;
+    errorWritableAndUnblockWrite(js, reason.getHandle(js));
+    return js.resolvedPromise();
+  },
+          [this, ref = JSG_THIS](jsg::Lock& js, jsg::Value reason) mutable -> jsg::Promise<void> {
+    readable = kj::none;
+    auto error = jsg::JsValue(reason.getHandle(js));
+    errorWritableAndUnblockWrite(js, error);
+    return js.rejectedPromise<void>(error);
+  }, reason))
+      .whenResolved(js);
+}
+
+jsg::Promise<void> TransformStreamDefaultController::performTransform(
+    jsg::Lock& js, jsg::JsValue chunk) {
+  if (algorithms.transform != kj::none) {
+    return maybeRunAlgorithm(js, algorithms.transform,
+        [](jsg::Lock& js) -> jsg::Promise<void> { return js.resolvedPromise(); },
+        JSG_VISITABLE_LAMBDA((ref = JSG_THIS), (ref),
+            (jsg::Lock & js, jsg::Value reason) mutable->jsg::Promise<void> {
+              auto error = jsg::JsValue(reason.getHandle(js));
+              ref->error(js, error);
+              return js.rejectedPromise<void>(error);
+            }),
+        chunk, JSG_THIS);
+  }
+  // If we got here, there is no transform algorithm. Per the spec, the default
+  // behavior then is to just pass along the value untransformed.
+  JSG_TRY(js) {
+    enqueue(js, chunk);
+    return js.resolvedPromise();
+  }
+  JSG_CATCH(exception) {
+    return js.rejectedPromise<void>(kj::mv(exception));
+  }
+}
+
+void TransformStreamDefaultController::setBackpressure(jsg::Lock& js, bool newBackpressure) {
+  KJ_ASSERT(newBackpressure != backpressure);
+  KJ_IF_SOME(prp, maybeBackpressureChange) {
+    prp.resolver.resolve(js);
+  }
+  maybeBackpressureChange = js.newPromiseAndResolver<void>();
+  KJ_ASSERT_NONNULL(maybeBackpressureChange).promise.markAsHandled(js);
+  backpressure = newBackpressure;
+}
+
+void TransformStreamDefaultController::errorWritableAndUnblockWrite(
+    jsg::Lock& js, jsg::JsValue reason) {
+  algorithms.clear();
+  KJ_IF_SOME(writable, tryGetWritable(js)) {
+    auto& writableController = kj::downcast<WritableStreamJsController>(writable->getController());
+    if (FeatureFlags::get(js).getPedanticWpt()) {
+      // Use errorIfNeeded which goes through the proper error transition (Erroring -> Errored).
+      // This allows close() to be called while the stream is "erroring" and reject with the
+      // stored error, which is the expected behavior per the WHATWG streams spec.
+      writableController.errorIfNeeded(js, reason);
+    } else if (writableController.isWritable()) {
+      writableController.doError(js, reason);
+    }
+    this->writable = kj::none;
+  }
+  if (backpressure) {
+    setBackpressure(js, false);
+  }
+}
+
+void TransformStreamDefaultController::visitForGc(jsg::GcVisitor& visitor) {
+  KJ_IF_SOME(backpressureChange, maybeBackpressureChange) {
+    visitor.visit(backpressureChange.promise, backpressureChange.resolver);
+  }
+  visitor.visit(
+      startPromise.resolver, startPromise.promise, readableOwner, writableOwner, algorithms);
+}
+
+void TransformStreamDefaultController::init(jsg::Lock& js,
+    jsg::Ref<ReadableStream>& readable,
+    jsg::Ref<WritableStream>& writable,
+    jsg::JsRef<jsg::JsValue> readableOwner,
+    jsg::JsRef<jsg::JsValue> writableOwner,
+    jsg::Optional<Transformer> maybeTransformer) {
+  KJ_ASSERT(this->readable == kj::none);
+  KJ_ASSERT(this->writable == kj::none);
+
+  this->writable = writable.getWeakRef(js);
+  this->readableOwner = kj::mv(readableOwner);
+  this->writableOwner = kj::mv(writableOwner);
+
+  // The TransformStreamDefaultController needs to have a reference to the underlying controller
+  // and not just the readable because if the readable is teed, or passed off to source, etc,
+  // the TransformStream has to make sure that it can continue to interface with the controller
+  // to push data into it.
+  auto& readableController = static_cast<ReadableStreamJsController&>(readable->getController());
+  auto readableRef = KJ_ASSERT_NONNULL(readableController.getController());
+  this->readable = KJ_ASSERT_NONNULL(readableRef.tryGet<DefaultController>()).getWeakRef(js);
+
+  auto transformer = kj::mv(maybeTransformer).orDefault({});
+
+  // TODO(someday): The stream standard includes placeholders for supporting byte-oriented
+  // TransformStreams but does not yet define them. For now, we are limiting our implementation
+  // here to only support value-based transforms.
+  JSG_REQUIRE(transformer.readableType == kj::none, TypeError,
+      "transformer.readableType must be undefined.");
+  JSG_REQUIRE(transformer.writableType == kj::none, TypeError,
+      "transformer.writableType must be undefined.");
+
+  KJ_IF_SOME(transform, transformer.transform) {
+    algorithms.transform = kj::mv(transform);
+  }
+
+  KJ_IF_SOME(flush, transformer.flush) {
+    algorithms.flush = kj::mv(flush);
+  }
+
+  KJ_IF_SOME(cancel, transformer.cancel) {
+    algorithms.cancel = kj::mv(cancel);
+  }
+
+  setBackpressure(js, true);
+
+  maybeRunAlgorithm(js, transformer.start,
+      JSG_VISITABLE_LAMBDA((ref = JSG_THIS), (ref),
+          (jsg::Lock & js) mutable { ref->startPromise.resolver.resolve(js); }),
+      JSG_VISITABLE_LAMBDA((ref = JSG_THIS), (ref),
+          (jsg::Lock & js, jsg::Value reason) mutable {
+            ref->startPromise.resolver.reject(js, reason.getHandle(js));
+          }),
+      JSG_THIS);
+}
+
+kj::Maybe<jsg::Ref<ReadableStreamDefaultController>> TransformStreamDefaultController::
+    tryGetReadableController(jsg::Lock& js) {
+  KJ_IF_SOME(controller, readable) {
+    return controller.tryAddRef(js);
+  }
+  return kj::none;
+}
+
+kj::Maybe<jsg::Ref<WritableStream>> TransformStreamDefaultController::tryGetWritable(
+    jsg::Lock& js) {
+  KJ_IF_SOME(w, writable) {
+    return w.tryAddRef(js);
+  }
+  return kj::none;
+}
+
+kj::Maybe<jsg::JsRef<jsg::JsValue>> TransformStreamDefaultController::getReadableErrorState(
+    jsg::Lock& js) {
+  KJ_IF_SOME(controller, tryGetReadableController(js)) {
+    return controller->getMaybeErrorState(js);
+  }
+  return kj::none;
+}
+
+template <class Self>
+kj::StringPtr WritableImpl<Self>::jsgGetMemoryName() const {
+  return "WritableImpl"_kjc;
+}
+
+template <class Self>
+size_t WritableImpl<Self>::jsgGetMemorySelfSize() const {
+  return sizeof(WritableImpl<Self>);
+}
+
+template <class Self>
+void WritableImpl<Self>::jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const {
+  tracker.trackField("signal", signal);
+
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+    KJ_CASE_ONEOF(error, StreamStates::Errored) {
+      tracker.trackField("error", error);
+    }
+    KJ_CASE_ONEOF(erroring, StreamStates::Erroring) {
+      tracker.trackField("erroring", erroring.reason);
+    }
+    KJ_CASE_ONEOF(writable, Writable) {}
+  }
+
+  tracker.trackField("abortAlgorithm", algorithms.abort);
+  tracker.trackField("closeAlgorithm", algorithms.close);
+  tracker.trackField("writeAlgorithm", algorithms.write);
+  tracker.trackField("sizeAlgorithm", algorithms.size);
+
+  for (auto& request: writeRequests) {
+    tracker.trackField("pendingWrite", request);
+  }
+
+  tracker.trackField("inFlightWrite", inFlightWrite);
+  tracker.trackField("inFlightClose", inFlightClose);
+  tracker.trackField("closeRequest", closeRequest);
+  tracker.trackField("maybePendingAbort", maybePendingAbort);
+}
+
+kj::StringPtr WritableStreamJsController::jsgGetMemoryName() const {
+  return "WritableStreamJsController"_kjc;
+}
+
+size_t WritableStreamJsController::jsgGetMemorySelfSize() const {
+  return sizeof(WritableStreamJsController);
+}
+
+void WritableStreamJsController::jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {}
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+    KJ_CASE_ONEOF(error, StreamStates::Errored) {
+      tracker.trackField("error", error);
+    }
+    KJ_CASE_ONEOF(controller, Controller) {
+      tracker.trackField("controller", controller);
+    }
+  }
+  tracker.trackField("lock", lock);
+  tracker.trackField("maybeAbortPromise", maybeAbortPromise);
+}
+
+void WritableStreamDefaultController::visitForMemoryInfo(jsg::MemoryTracker& tracker) const {
+  tracker.trackField("impl", impl);
+}
+
+kj::StringPtr ReadableStreamJsController::jsgGetMemoryName() const {
+  return "ReadableStreamJsController"_kjc;
+}
+
+size_t ReadableStreamJsController::jsgGetMemorySelfSize() const {
+  return sizeof(ReadableStreamJsController);
+}
+
+void ReadableStreamJsController::jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(initial, Initial) {}
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+    KJ_CASE_ONEOF(error, StreamStates::Errored) {
+      tracker.trackField("error", error);
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ValueReadable>) {
+      tracker.trackField("readable", readable);
+    }
+    KJ_CASE_ONEOF(readable, kj::Own<ByteReadable>) {
+      tracker.trackField("readable", readable);
+    }
+  }
+
+  tracker.trackField("lock", lock);
+
+  // Track pending error state if present (Closed has no trackable content)
+  KJ_IF_SOME(pendingError, state.tryGetPendingStateUnsafe<StreamStates::Errored>()) {
+    tracker.trackField("pendingError", pendingError);
+  }
+}
+
+template <class Self>
+kj::StringPtr ReadableImpl<Self>::jsgGetMemoryName() const {
+  return "ReadableImpl"_kjc;
+}
+
+template <class Self>
+size_t ReadableImpl<Self>::jsgGetMemorySelfSize() const {
+  return sizeof(ReadableImpl);
+}
+
+template <class Self>
+void ReadableImpl<Self>::jsgGetMemoryInfo(jsg::MemoryTracker& tracker) const {
+  KJ_SWITCH_ONEOF(state) {
+    KJ_CASE_ONEOF(closed, StreamStates::Closed) {}
+    KJ_CASE_ONEOF(error, StreamStates::Errored) {
+      tracker.trackField("error", error);
+    }
+    KJ_CASE_ONEOF(queue, Queue) {
+      tracker.trackField("queue", queue);
+    }
+  }
+
+  tracker.trackField("startAlgorithm", algorithms.start);
+  tracker.trackField("pullAlgorithm", algorithms.pull);
+  tracker.trackField("cancelAlgorithm", algorithms.cancel);
+  tracker.trackField("sizeAlgorithm", algorithms.size);
+  tracker.trackField("pendingCancel", maybePendingCancel);
+}
+
+void ReadableStreamBYOBRequest::visitForMemoryInfo(jsg::MemoryTracker& tracker) const {
+  KJ_IF_SOME(impl, maybeImpl) {
+    tracker.trackField("readRequest", impl.readRequest.get());
+    tracker.trackField("view", impl.view);
+  }
+}
+
+void TransformStreamDefaultController::visitForMemoryInfo(jsg::MemoryTracker& tracker) const {
+  tracker.trackField("startPromise", startPromise);
+  tracker.trackField("maybeBackpressureChange", maybeBackpressureChange);
+  tracker.trackField("transformAlgorithm", algorithms.transform);
+  tracker.trackField("flushAlgorithm", algorithms.flush);
+  tracker.trackField("readableOwner", readableOwner);
+  tracker.trackField("writableOwner", writableOwner);
+}
+
+// ======================================================================================
+
+jsg::Ref<ReadableStream> ReadableStream::from(
+    jsg::Lock& js, jsg::AsyncGenerator<jsg::V8Ref<v8::Value>> generator) {
+
+  // clang-format off
+  return constructor(js, UnderlyingSource{
+    .pull = JSG_VISITABLE_LAMBDA((generator = generator.addRef(js)),(generator),(jsg::Lock& js, auto controller) mutable {
+      auto& c = controller.template get<DefaultController>();
+      return generator.next(js).then(js, JSG_VISITABLE_LAMBDA(
+          (controller = c.addRef(), generator = generator.addRef(js)),
+          (controller, generator),
+          (jsg::Lock& js, kj::Maybe<jsg::Value> value) mutable {
+                KJ_IF_SOME(v, value) {
+                  auto handle = v.getHandle(js);
+                  // Per the ReadableStream.from spec, if the value is a promise,
+                  // the stream should wait for it to resolve and enqueue the
+                  // resolved value...
+                  // ... yes, this means that ReadableStream.from where the inputs
+                  // are promises will be slow, but that's the spec.
+                  if (handle->IsPromise()) {
+                    return js.toPromise(handle.As<v8::Promise>()).then(js,
+                        JSG_VISITABLE_LAMBDA(
+                        (controller=controller.addRef()),
+                        (controller),
+                        (jsg::Lock& js, jsg::V8Ref<v8::Value> val) mutable {
+                      controller->enqueue(js, jsg::JsValue(val.getHandle(js)));
+                      return js.resolvedPromise();
+                    }));
+                  }
+                  controller->enqueue(js, jsg::JsValue(v.getHandle(js)));
+                } else {
+                  controller->close(js);
+                }
+                return js.resolvedPromise();
+              }),
+          JSG_VISITABLE_LAMBDA((controller = c.addRef(), generator = generator.addRef(js)),
+          (controller, generator),
+          (jsg::Lock& js, jsg::Value reason) mutable {
+                auto handle = jsg::JsValue(reason.getHandle(js));
+                controller->error(js, handle);
+                return js.rejectedPromise<void>(handle);
+              }));
+    }),
+    .cancel = JSG_VISITABLE_LAMBDA((generator = generator.addRef(js)),(generator),(jsg::Lock& js, jsg::JsValue reason) mutable {
+      return generator.return_(js, js.v8Ref<v8::Value>(reason))
+          .then(js, JSG_VISITABLE_LAMBDA((generator = generator.addRef(js)),(generator),(auto& lock, auto) {
+        // The generator might produce a value on return and might even want to continue,
+        // but the stream has been canceled at this point, so we stop here.
+      }));
+    }),
+  }, StreamQueuingStrategy{ .highWaterMark = 0 });
+  // clang-format on
+}
+
+}  // namespace workerd::api

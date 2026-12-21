@@ -1,0 +1,1847 @@
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config", "ts_project")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//:build/lint_test.bzl", "lint_test")
+load("//:build/wasm_tools_parse.bzl", "wasm_tools_parse")
+load("//:build/wd_bench.bzl", "wd_bench")
+load("//:build/wd_test.bzl", "wd_cli_test", "wd_test")
+
+wasm_tools_parse(
+    name = "compact-imports.wasm",
+    src = "compact-imports.wat",
+)
+
+wasm_tools_parse(
+    name = "js-string-builtins.wasm",
+    src = "js-string-builtins.wat",
+)
+
+wasm_tools_parse(
+    name = "wasm-source-url.wasm",
+    src = "wasm-source-url.wat",
+)
+
+exports_files(["starttls-server.pem"])
+
+wd_test(
+    src = "streams-byob-progress-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "streams-byob-progress-test.js",
+        "streams-byob-progress-worker.js",
+    ],
+)
+
+wd_test(
+    src = "streams-terminal-state-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "streams-terminal-state-test.js",
+        "streams-terminal-state-worker.js",
+    ],
+)
+
+wd_test(
+    src = "queue-backing-store-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-backing-store-test",
+    ],
+    data = ["queue-backing-store-test.js"],
+)
+
+wd_test(
+    src = "streams-consumer-reentry-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "streams-consumer-reentry-test.js",
+        "streams-consumer-reentry-worker.js",
+    ],
+)
+
+wd_test(
+    src = "streams-native-read-ownership-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-native-read-ownership-test.js"],
+)
+
+# Compile all ts test sources in one project. This is needed to work around https://github.com/aspect-build/rules_ts/issues/664 –
+# rules_ts transpiles all .ts files for each ts_project where the files are present based on the
+# tsconfig "include": ["**/*.ts"] directive, which is an issue on Windows where Bazel does not have
+# a proper sandbox, so it ends up trying to write to the same file path repeatedly.
+# This approach does not scale well if we end up adding many more TS-based wd_tests since we need to
+# transpile all TS sources before running TS-based wd-tests. At that point, we hopefully either have
+# a proper Windows sandbox and can properly define a separate ts_project for each test, or we may
+# have to put the files for a given test in a separate directory so that they are kept separate from
+# the other ts files without sandboxing.
+ts_config(
+    name = "ts_config",
+    src = "tsconfig.json",
+    deps = ["@workerd//tools:base-tsconfig"],
+)
+
+ts_project(
+    name = "ts_project",
+    srcs = glob(["*.ts"]),
+    composite = True,
+    tsconfig = ":ts_config",
+    deps = ["//src/node:node@tsproject"],
+)
+
+# Type-checks the R2 JSRPC binding contract and its test implementation against the Workers types
+# in the checked-in snapshot. Kept apart from :ts_project because the snapshot's globals conflict
+# with the DOM, WebWorker, and Node.js types that project uses.
+ts_config(
+    name = "r2_binding_service_ts_config",
+    src = "r2-binding-service/tsconfig.json",
+    deps = ["@workerd//tools:base-tsconfig"],
+)
+
+ts_project(
+    name = "r2_binding_service_ts_project",
+    srcs = glob(["r2-binding-service/*.ts"]),
+    composite = True,
+    tsconfig = ":r2_binding_service_ts_config",
+    deps = ["//types:generated_snapshot_experimental"],
+)
+
+lint_test(
+    name = "r2_binding_service",
+    srcs = glob(["r2-binding-service/*.ts"]),
+    data = ["//types:generated-snapshot/experimental/index.d.ts"],
+    eslintrc_json = "@workerd//tools:base.eslint.config.mjs",
+    no_copy_to_bin = [
+        "@workerd//tools:base.eslint.config.mjs",
+        "//types:generated-snapshot/experimental/index.d.ts",
+    ],
+    tsconfig_json = "r2-binding-service/tsconfig.json",
+)
+
+wd_test(
+    src = "exported-handler-proxy-test.wd-test",
+    data = ["exported-handler-proxy-test.js"],
+)
+
+wd_test(
+    src = "stdio-writesync-reentry-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["stdio-writesync-reentry-uaf-test.js"],
+)
+
+wd_test(
+    src = "wasm-memory-discard-test.wd-test",
+    args = ["--experimental"],
+    data = ["wasm-memory-discard-disabled-test.js"],
+)
+
+wd_test(
+    src = "do-on-hibernate-symbol-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "do-on-hibernate-symbol-test.js",
+        "do-on-hibernate-symbol-unflagged-test.js",
+    ],
+)
+
+wd_test(
+    src = "retryable-test.wd-test",
+    data = ["retryable-test.js"],
+)
+
+wd_test(
+    src = "urlpattern-regex-search-oob-test.wd-test",
+    args = ["--experimental"],
+    data = ["urlpattern-regex-search-oob-test.js"],
+)
+
+wd_test(
+    src = "messageport-postmessage-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["messageport-postmessage-uaf-test.js"],
+)
+
+wd_test(
+    src = "streams-byte-cancel-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-byte-cancel-uaf-test.js"],
+)
+
+wd_test(
+    src = "streams-byte-handlePush-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-byte-handlePush-uaf-test.js"],
+)
+
+wd_test(
+    src = "streams-internal-read-buffer-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-internal-read-buffer-gc-test.js"],
+)
+
+wd_test(
+    src = "streams-internal-drain-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-internal-drain-gc-test.js"],
+)
+
+wd_test(
+    src = "error-deser-prototype-setter-test.wd-test",
+    args = ["--experimental"],
+    data = ["error-deser-prototype-setter-test.js"],
+)
+
+wd_test(
+    src = "structuredclone-error-serialize-test.wd-test",
+    args = ["--experimental"],
+    data = ["structuredclone-error-serialize-test.js"],
+)
+
+wd_test(
+    src = "deserialize-hardening-test.wd-test",
+    args = ["--experimental"],
+    data = ["deserialize-hardening-test.js"],
+)
+
+wd_test(
+    src = "struct-prototype-pollution-test.wd-test",
+    args = ["--experimental"],
+    data = ["struct-prototype-pollution-test.js"],
+)
+
+wd_test(
+    src = "settimeout-test.wd-test",
+    args = ["--experimental"],
+    data = ["settimeout-test.js"],
+)
+
+wd_test(
+    src = "actor-alarms-delete-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-alarms-delete-test.js"],
+)
+
+wd_test(
+    src = "delete-all-deletes-alarm-test.wd-test",
+    args = ["--experimental"],
+    data = ["delete-all-deletes-alarm-test.js"],
+)
+
+wd_test(
+    src = "durable-object-offpeak-hint-test.wd-test",
+    args = ["--experimental"],
+    data = ["durable-object-offpeak-hint-test.js"],
+)
+
+wd_test(
+    src = "durable-object-snapshots-flag-test.wd-test",
+    args = ["--experimental"],
+    data = ["durable-object-snapshots-flag-test.js"],
+)
+
+# The TCP sockets of connect-handler-test and tail-worker-test, each listening on a port assigned
+# when the test runs (see listen_port_bindings in build/wd_test.bzl).
+CONNECT_HANDLER_PORT_BINDINGS = {
+    "connect-endpoint": "CONNECT_ENDPOINT_PORT",
+    "connect-handler": "CONNECT_HANDLER_PORT",
+    "connect-proxy": "CONNECT_PROXY_PORT",
+}
+
+wd_test(
+    src = "connect-handler-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "connect-handler-server.key",
+        "connect-handler-server.pem",
+        "connect-handler-starttls-test.js",
+        "connect-handler-test.js",
+        "connect-handler-test-proxy.js",
+    ],
+    listen_port_bindings = CONNECT_HANDLER_PORT_BINDINGS | {"connect-starttls": "STARTTLS_PORT"},
+    # The STARTTLS listener's certificate names 127.0.0.1, not the random loopback address the
+    # supervisor would otherwise pick.
+    sidecar_randomize_ip = False,
+)
+
+# Regression test for AUTOVULN-ZENTHCLOUD-WORKERD-334: connect() handler must neuter the
+# NeuterableIoStream when the handler promise resolves, preventing use-after-free.
+wd_test(
+    src = "connect-neuter-test.wd-test",
+    args = ["--experimental"],
+    data = ["connect-neuter-test.js"],
+)
+
+wd_test(
+    src = "connect-half-open-test.wd-test",
+    args = ["--experimental"],
+    data = ["connect-half-open-test.js"],
+)
+
+# Regression test for AUTOVULN-EW-EDGEWORKER-17: Socket::close() bare-this UAF.
+wd_test(
+    src = "socket-close-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["socket-close-gc-test.js"],
+)
+
+wd_test(
+    src = "sockets-connect-error-test.wd-test",
+    args = ["--experimental"],
+    data = ["sockets-connect-error-test.js"],
+)
+
+wd_test(
+    src = "socket-proxy-to-test.wd-test",
+    args = ["--experimental"],
+    data = ["socket-proxy-to-test.js"],
+)
+
+wd_test(
+    src = "actor-alarms-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-alarms-test.js"],
+)
+
+wd_test(
+    src = "actor-alarms-in-memory-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-alarms-in-memory-test.js"],
+)
+
+wd_test(
+    # Actor eviction has a 30-second deadline, followed by a real-time alarm wait.
+    size = "large",
+    src = "actor-alarms-name-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-alarms-name-test.js"],
+)
+
+wd_test(
+    src = "temporal-test.wd-test",
+    data = ["temporal-test.js"],
+)
+
+wd_test(
+    # It runs several other tests' workers to trace them, which takes up to 12.5s of the 15s
+    # "medium" timeout in debug builds.
+    size = "large",
+    src = "tail-worker-test.wd-test",
+    args = [
+        "--experimental",
+    ],
+    data = [
+        # To reduce complexity, tail-worker-test calls into other tests to get traces from them and
+        # includes several tail worker implementations.
+        "actor-alarms-test.js",
+        "http-test.js",
+        "queue-test.js",
+        "tail-worker-test.js",
+        "tail-worker-test-receiver.js",
+        "tail-worker-test-dummy.js",
+        "tail-worker-test-invalid.js",
+        "tail-worker-test-no-op.js",
+        "tail-worker-test-jsrpc.js",
+        "tail-worker-test-throw.js",
+        "tail-worker-test-on-hibernate.js",
+        "tail-worker-test-event-log.js",
+        "websocket-hibernation.js",
+        "connect-handler-test.js",
+        "connect-handler-test-proxy.js",
+        "stw-large-log-subject.js",
+    ],
+    listen_port_bindings = CONNECT_HANDLER_PORT_BINDINGS,
+)
+
+wd_test(
+    src = "rpc-stub-gc-warning-test.wd-test",
+    # An inspector makes the warning capture a JS stack trace; see the test for why that matters.
+    # Port 0 binds an ephemeral port, so parallel runs do not collide.
+    args = [
+        "--experimental",
+        "--inspector-addr=127.0.0.1:0",
+    ],
+    data = [
+        "rpc-stub-gc-warning-test.js",
+        "tail-worker-test-no-op.js",
+    ],
+)
+
+# Test to validate timing semantics for JSRPC streaming responses.
+# This test verifies that Return events occur when the handler returns,
+# NOT when the stream is fully consumed.
+wd_test(
+    src = "jsrpc-timing-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "jsrpc-timing-test.js",
+        "jsrpc-timing-test-tail.js",
+    ],
+    tags = ["no-coverage"],
+)
+
+# Regression test for callback ancestry across outbound stub calls and transient re-entry
+# dispatches.
+wd_test(
+    src = "jsrpc-callback-trace-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "jsrpc-callback-trace-test.js",
+        "jsrpc-callback-trace-test-tail.js",
+    ],
+)
+
+# Test: a callee invocation is parented to the first caller jsRpcCall, and each dispatch links to
+# its corresponding caller span.
+wd_test(
+    src = "jsrpc-pipelined-trace-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "jsrpc-pipelined-trace-test.js",
+        "jsrpc-pipelined-trace-test-tail.js",
+    ],
+)
+
+# Regression test: jsrpc onset.info emitted into a streaming tail worker must remain
+# serializable when forwarded over service-binding RPC, just like fetch onset.info.
+wd_test(
+    src = "stw-jsrpc-dataclone-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "stw-jsrpc-dataclone-callee.js",
+        "stw-jsrpc-dataclone-receiver.js",
+        "stw-jsrpc-dataclone-tail.js",
+    ],
+)
+
+# Test for a worker that can log to itself using the isTracer parameter
+wd_test(
+    src = "self-logger-test.wd-test",
+    data = [
+        "self-logger-test.js",
+    ],
+)
+
+# console.* must survive arguments whose formatting throws, including when the formatter's own
+# fallback throws again; the exception has to stop at the console decorator's C++ boundary or it
+# aborts the process.
+wd_test(
+    src = "console-format-throw-test.wd-test",
+    data = ["console-format-throw-test.js"],
+)
+
+# Tests for WO-1390: structured errorInfo on TraceLog entries from console.*(Error, ...).
+# Covers both batched tail (`tail(events)`) and streaming tail (`tailStream`) surfaces.
+wd_test(
+    src = "errorinfo-tail-test.wd-test",
+    data = ["errorinfo-tail-test.js"],
+)
+
+wd_test(
+    src = "actor-exception-attribution-tail-test.wd-test",
+    data = ["actor-exception-attribution-tail-test.js"],
+)
+
+wd_test(
+    src = "tail-cf-gc-test.wd-test",
+    data = ["tail-cf-gc-test.js"],
+)
+
+wd_test(
+    src = "errorinfo-stw-test.wd-test",
+    args = ["--experimental"],
+    data = ["errorinfo-stw-test.js"],
+)
+
+wd_test(
+    src = "analytics-engine-test.wd-test",
+    args = ["--experimental"],
+    data = ["analytics-engine-test.js"],
+)
+
+wd_test(
+    src = "http-standard-test.wd-test",
+    args = [
+        "--experimental",
+        "http-standard-test",
+    ],
+    data = ["http-standard-test.js"],
+)
+
+wd_test(
+    src = "http-test.wd-test",
+    args = ["--experimental"],
+    data = ["http-test.js"],
+)
+
+wd_test(
+    src = "cf-cache-control-test.wd-test",
+    data = ["cf-cache-control-test.js"],
+)
+
+wd_test(
+    src = "ctx-props-test.wd-test",
+    args = ["--experimental"],
+)
+
+wd_test(
+    src = "ctx-access-test.wd-test",
+    data = ["ctx-access-test.js"],
+)
+
+wd_test(
+    src = "cache-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "cache-instrumentation-test.js",
+        "cache-mock.js",
+        "cache-operations-test.js",
+        "instrumentation-tail-worker.js",
+    ],
+)
+
+wd_test(
+    src = "cache-span-parent-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "cache-span-parent-test.js",
+        "cache-span-parent-test-tail.js",
+    ],
+)
+
+wd_test(
+    src = "kv-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "instrumentation-tail-worker.js",
+        "kv-instrumentation-test.js",
+        "kv-test.js",
+    ],
+)
+
+wd_test(
+    src = "queue-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "queue-error-codes-test.js",
+        "queue-test.js",
+    ],
+)
+
+wd_test(
+    src = "queue-resizable-arraybuffer-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-resizable-arraybuffer-test",
+    ],
+    data = ["queue-resizable-arraybuffer-test.js"],
+)
+
+wd_test(
+    src = "queue-do-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["queue-do-uaf-test.js"],
+)
+
+wd_test(
+    src = "queue-metrics-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-metrics-test",
+    ],
+    data = ["queue-metrics-test.js"],
+)
+
+wd_test(
+    src = "queue-metadata-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-metadata-test",
+    ],
+    data = ["queue-metadata-test.js"],
+)
+
+wd_test(
+    src = "queue-metrics-sentinel-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-metrics-sentinel-test",
+    ],
+    data = ["queue-metrics-sentinel-test.js"],
+)
+
+wd_test(
+    src = "queue-producer-metadata-test.wd-test",
+    args = [
+        "--experimental",
+        "queue-producer-metadata-test",
+    ],
+    data = [
+        "queue-producer-metadata-test.js",
+    ],
+)
+
+wd_test(
+    src = "r2-cross-request-stream-test.wd-test",
+    args = ["--experimental"],
+    data = ["r2-cross-request-stream-test.js"],
+)
+
+wd_test(
+    src = "r2-http-test.wd-test",
+    args = ["--experimental"],
+    data = ["r2-test.js"],
+)
+
+wd_test(
+    src = "r2-jsrpc-input-test.wd-test",
+    args = ["--experimental"],
+    data = ["r2-jsrpc-input-test.js"],
+    generate_all_compat_flags_variant = False,
+)
+
+wd_test(
+    src = "r2-jsrpc-response-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-jsrpc-response-test.js",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+)
+
+wd_test(
+    src = "r2-resource-serialization-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-resource-serialization-test.js",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+)
+
+wd_test(
+    src = "r2-resource-serialization-ts-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-resource-serialization-test.js",
+        "r2-resource-serialization-test.wd-test",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+    lint = False,
+)
+
+wd_test(
+    src = "r2-jsrpc-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-jsrpc-passthrough.capnp",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+)
+
+wd_test(
+    src = "r2-jsrpc-legacy-list-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-jsrpc-passthrough.capnp",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+    generate_all_compat_flags_variant = False,
+)
+
+wd_test(
+    size = "large",
+    src = "r2-string-upload-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "r2-jsrpc-passthrough.capnp",
+        "r2-string-upload-test.js",
+        "r2-test.js",
+        ":r2_binding_service_ts_project",
+    ],
+)
+
+wd_test(
+    src = "r2-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "instrumentation-tail-worker.js",
+        "r2-instrumentation-test.js",
+        "r2-instrumentation-worker.js",
+        "r2-test.js",
+    ],
+)
+
+wd_test(
+    # Exporting and comparing complete API schemas needs time in debug builds.
+    size = "large",
+    src = "rtti-test.wd-test",
+    args = ["--experimental"],
+    data = ["rtti-test.js"],
+)
+
+wd_test(
+    size = "enormous",
+    src = "sql-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "instrumentation-tail-worker.js",
+        "sql-test.js",
+        "sql-test-tail.js",
+    ],
+)
+
+wd_test(
+    src = "sql-resizable-arraybuffer-test.wd-test",
+    args = ["--experimental"],
+    data = ["sql-resizable-arraybuffer-test.js"],
+)
+
+wd_test(
+    src = "kv-resizable-arraybuffer-test.wd-test",
+    args = [
+        "--experimental",
+        "kv-resizable-arraybuffer-test",
+    ],
+    data = ["kv-resizable-arraybuffer-test.js"],
+)
+
+wd_test(
+    src = "sql-restrict-names-test.wd-test",
+    args = ["--experimental"],
+    data = ["sql-restrict-names-test.js"],
+)
+
+wd_test(
+    src = "sync-kv-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "instrumentation-tail-worker.js",
+        "sync-kv-instrumentation-test.js",
+        "sync-kv-test.js",
+    ],
+)
+
+wd_test(
+    src = "abortable-fetch-test.wd-test",
+    args = [
+        "--experimental",
+        "abortable-fetch-test",
+    ],
+    data = ["abortable-fetch-test.js"],
+)
+
+wd_test(
+    src = "abortsignal-test.wd-test",
+    args = ["--experimental"],
+    data = ["abortsignal-test.js"],
+)
+
+wd_test(
+    src = "actor-stub-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-stub-test.js"],
+)
+
+wd_test(
+    src = "actor-block-concurrency-depth-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-block-concurrency-depth-test.js"],
+)
+
+wd_test(
+    src = "actor-block-concurrency-timer-test.wd-test",
+    args = ["--experimental"],
+    data = ["actor-block-concurrency-timer-test.js"],
+)
+
+wd_test(
+    # Repeated constructor failures log symbolized stacks in debug builds.
+    size = "large",
+    src = "actor-fetch-rejection-test.wd-test",
+    compat_date = "2025-12-02",
+    data = ["actor-fetch-rejection-test.js"],
+)
+
+wd_test(
+    src = "als-only-test.wd-test",
+    args = ["--experimental"],
+    data = ["als-only-test.js"],
+)
+
+wd_test(
+    src = "als-test.wd-test",
+    args = ["--experimental"],
+    data = ["als-test.js"],
+)
+
+wd_test(
+    src = "blob-test.wd-test",
+    args = [
+        "--experimental",
+        "blob-test",
+    ],
+    data = ["blob-test.js"],
+)
+
+wd_test(
+    src = "response-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["response-uaf-test.js"],
+)
+
+wd_test(
+    src = "blob2-test.wd-test",
+    args = ["--experimental"],
+    data = ["blob2-test.js"],
+)
+
+wd_test(
+    src = "commonjs-module-test.wd-test",
+    args = ["--experimental"],
+    data = ["commonjs-module-test.js"],
+)
+
+wd_test(
+    src = "crypto-extras-test.wd-test",
+    args = ["--experimental"],
+    data = ["crypto-extras-test.js"],
+)
+
+wd_test(
+    src = "crypto-modern-algorithms-test.wd-test",
+    data = ["crypto-modern-algorithms-test.js"],
+)
+
+wd_test(
+    src = "crypto-sha3-test.wd-test",
+    data = ["crypto-sha3-test.js"],
+)
+
+wd_test(
+    src = "resizable-arraybuffer-toctou-test.wd-test",
+    args = ["--experimental"],
+    data = ["resizable-arraybuffer-toctou-test.js"],
+)
+
+wd_test(
+    src = "resizable-arraybuffer-aliasing-test.wd-test",
+    args = ["--experimental"],
+    data = ["resizable-arraybuffer-aliasing-test.js"],
+)
+
+wd_test(
+    src = "crypto-impl-asymmetric-test.wd-test",
+    args = ["--experimental"],
+    data = ["crypto-impl-asymmetric-test.js"],
+)
+
+wd_test(
+    src = "data-url-fetch-test.wd-test",
+    args = ["--experimental"],
+    data = ["data-url-fetch-test.js"],
+)
+
+wd_test(
+    src = "encoding-test.wd-test",
+    args = ["--experimental"],
+    data = ["encoding-test.js"],
+)
+
+wd_test(
+    src = "autovuln-63-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-63-test.js"],
+)
+
+wd_test(
+    src = "events-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "events-pedantic-test.js",
+        "events-test.js",
+    ],
+)
+
+wd_test(
+    src = "legacy-dispatch-exceptions-test.wd-test",
+    args = ["--experimental"],
+    data = ["legacy-dispatch-exceptions-test.js"],
+)
+
+wd_test(
+    src = "form-data-legacy-test.wd-test",
+    args = ["--experimental"],
+    data = ["form-data-legacy-test.js"],
+)
+
+wd_test(
+    src = "form-data-test.wd-test",
+    args = ["--experimental"],
+    data = ["form-data-test.js"],
+)
+
+wd_test(
+    src = "form-data-test-ts.wd-test",
+    args = ["--experimental"],
+    data = ["form-data-test-ts.ts"],
+)
+
+wd_test(
+    src = "warnings-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "warnings-tail.js",
+        "warnings-test.js",
+    ],
+)
+
+wd_test(
+    src = "diagnostics-channel-tail-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "diagnostics-channel-tail.js",
+        "diagnostics-channel-tail-trigger.js",
+    ],
+)
+
+wd_test(
+    size = "large",
+    src = "global-scope-test.wd-test",
+    args = ["--experimental"],
+    data = ["global-scope-test.js"],
+)
+
+wd_test(
+    src = "queue-microtask-gc-test.wd-test",
+    data = ["queue-microtask-gc-test.js"],
+)
+
+wd_test(
+    size = "large",
+    src = "unhandled-rejection-test.wd-test",
+    args = ["--experimental"],
+    data = ["unhandled-rejection-test.js"],
+)
+
+wd_test(
+    src = "unhandled-rejection-reentry-test.wd-test",
+    args = ["--experimental"],
+    data = ["unhandled-rejection-reentry-test.js"],
+)
+
+wd_test(
+    size = "large",
+    src = "htmlrewriter-test.wd-test",
+    args = ["--experimental"],
+    data = ["htmlrewriter-test.js"],
+    # TODO(soon): Test is excessively flaky under ASan, re-enable once fixed
+    tags = ["no-asan"],
+)
+
+wd_test(
+    src = "js-rpc-flag.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-flag.js"],
+)
+
+wd_test(
+    src = "js-rpc-test.wd-test",
+    args = [
+        "--experimental",
+        "js-rpc-test",
+    ],
+    data = ["js-rpc-test.js"],
+)
+
+wd_test(
+    # The RPC suite includes hang detection and stream transfers across requests.
+    size = "large",
+    src = "js-rpc-streams-ts-test.wd-test",
+    args = [
+        "--experimental",
+        "js-rpc-test",
+    ],
+    data = ["js-rpc-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-streams-crossflag-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-streams-crossflag-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-streams-crossflag-reverse-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-streams-crossflag-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-streams-pollution-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-streams-pollution-test.js"],
+)
+
+wd_test(
+    size = "large",
+    src = "js-rpc-streams-cancellation-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-streams-cancellation-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-streams-cancel-reason-mixed-test.wd-test",
+    data = ["js-rpc-streams-cancel-reason-mixed-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-writable-teardown-crossflag-reverse-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-writable-teardown-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-writable-teardown-crossflag-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-writable-teardown-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-writable-teardown-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-writable-teardown-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-writable-teardown-ts-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-writable-teardown-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-params-ownership-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-params-ownership-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-dispose-cancels-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "js-rpc-dispose-cancels-test.js",
+        "js-rpc-dispose-cancels-test-tail.js",
+    ],
+)
+
+wd_test(
+    src = "rpc-stub-gc-foreign-span-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "rpc-stub-gc-foreign-span-tail.js",
+        "rpc-stub-gc-foreign-span-test.js",
+    ],
+)
+
+wd_test(
+    src = "js-rpc-rejected-pipeline-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "js-rpc-rejected-pipeline-test.js",
+        "js-rpc-rejected-pipeline-test-callee.js",
+        "js-rpc-rejected-pipeline-test-tail.js",
+    ],
+)
+
+wd_test(
+    src = "js-rpc-params-transfer-ownership-test.wd-test",
+    args = ["--experimental"],
+    data = ["js-rpc-params-transfer-ownership-test.js"],
+)
+
+wd_test(
+    src = "memory-cache-test.wd-test",
+    args = ["--experimental"],
+    data = ["memory-cache-test.js"],
+)
+
+wd_test(
+    src = "module-test.wd-test",
+    args = ["--experimental"],
+    data = ["module-test.js"],
+)
+
+wd_test(
+    src = "module-tla-nested-require-test.wd-test",
+    args = ["--experimental"],
+    data = ["module-tla-nested-require-test.js"],
+)
+
+wd_test(
+    src = "navigator-beacon-test.wd-test",
+    args = ["--experimental"],
+    data = ["navigator-beacon-test.js"],
+)
+
+wd_test(
+    src = "navigator-test.wd-test",
+    args = ["--experimental"],
+    data = ["navigator-test.js"],
+)
+
+wd_test(
+    src = "reporterror-test.wd-test",
+    args = ["--experimental"],
+    data = ["reporterror-test.js"],
+)
+
+wd_test(
+    src = "response-json.wd-test",
+    args = ["--experimental"],
+    data = ["response-json.js"],
+)
+
+wd_test(
+    src = "response-error-test.wd-test",
+    args = ["--experimental"],
+    data = ["response-error-test.js"],
+)
+
+wd_test(
+    src = "response-status-text-test.wd-test",
+    data = [
+        "response-status-text-target.js",
+        "response-status-text-test.js",
+    ],
+)
+
+wd_test(
+    size = "large",
+    src = "scheduler-test.wd-test",
+    args = ["--experimental"],
+    data = ["scheduler-test.js"],
+)
+
+wd_test(
+    src = "stub-storage-test.wd-test",
+    args = ["--experimental"],
+    data = ["stub-storage-test.js"],
+)
+
+wd_test(
+    # Persistent RPC cases exercise multiple SQLite-backed actors and durable storage flushes.
+    size = "large",
+    src = "persistent-stubs-test.wd-test",
+    args = ["--experimental"],
+    data = ["persistent-stubs-test.js"],
+)
+
+wd_test(
+    src = "globals-iteration-test.wd-test",
+    args = ["--experimental"],
+    data = ["globals-iteration-test.js"],
+)
+
+wd_test(
+    src = "temporal-hidden-test.wd-test",
+    data = ["temporal-hidden-test.js"],
+)
+
+wd_test(
+    src = "streams-consumer-reentry-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-consumer-reentry-gc-test.js"],
+    # This test exercises a SIGSEGV regression (EDGEWORKER-RUNTIME-H40) by
+    # forcing reentrant controller.error() during the ReadableStream close
+    # drain. Predictable mode triggers an extra GC pass after every worker
+    # entrypoint in KJ_DEBUG builds (see maybeAddGcPassForTest), which
+    # surfaces a separate latent GC-traceability issue in the stream's
+    # state machine. Opt out of predictable mode here so this test only
+    # covers the regression it was written for.
+    predictable = False,
+)
+
+wd_test(
+    src = "streams-byob-close-reentry-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-byob-close-reentry-test.js"],
+    # This test exercises a SIGSEGV regression (EDGEWORKER-RUNTIME-H40) by
+    # forcing reentrant controller.error() during the ReadableStream close
+    # drain. Predictable mode triggers an extra GC pass after every worker
+    # entrypoint in KJ_DEBUG builds (see maybeAddGcPassForTest), which
+    # surfaces a separate latent GC-traceability issue in the stream's
+    # state machine. Opt out of predictable mode here so this test only
+    # covers the regression it was written for.
+    predictable = False,
+)
+
+wd_test(
+    src = "pipe-source-error-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["pipe-source-error-uaf-test.js"],
+)
+
+wd_test(
+    src = "autovuln-132-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-132-test.js"],
+)
+
+wd_test(
+    src = "autovuln-37-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-37-test.js"],
+)
+
+wd_test(
+    src = "autovuln-88-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-88-test.js"],
+)
+
+wd_test(
+    src = "autovuln-131-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-131-test.js"],
+)
+
+wd_test(
+    src = "autovuln-60-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-60-test.js"],
+)
+
+wd_test(
+    src = "streams-error-edge-cases-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-error-edge-cases-test.js"],
+)
+
+wd_test(
+    src = "autovuln-148-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-148-test.js"],
+)
+
+wd_test(
+    src = "streams-byob-concurrent-readatleast-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-byob-concurrent-readatleast-test.js"],
+)
+
+wd_test(
+    src = "autovuln-319-test.wd-test",
+    args = ["--experimental"],
+    data = ["autovuln-319-test.js"],
+)
+
+wd_test(
+    src = "autovuln-187-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "autovuln-187-echo.js",
+        "autovuln-187-test.js",
+    ],
+)
+
+wd_test(
+    src = "unsafe-test.wd-test",
+    args = ["--experimental"],
+    data = ["unsafe-test.js"],
+)
+
+# Test that verifies autogates are ENABLED - only runs in @all-autogates variant
+wd_test(
+    src = "autogate-enabled-test.wd-test",
+    args = ["--experimental"],
+    data = ["autogate-enabled-test.js"],
+    generate_all_compat_flags_variant = False,
+    generate_default_variant = False,
+)
+
+# Test that verifies autogates are DISABLED - only runs in default variant
+wd_test(
+    src = "autogate-disabled-test.wd-test",
+    args = ["--experimental"],
+    data = ["autogate-disabled-test.js"],
+    generate_all_autogates_variant = False,
+)
+
+# Test that verifies compat flags are ENABLED - only runs in @all-compat-flags variant
+wd_test(
+    src = "compat-flag-enabled-test.wd-test",
+    args = ["--experimental"],
+    data = ["compat-flag-enabled-test.js"],
+    generate_all_autogates_variant = False,
+    generate_default_variant = False,
+)
+
+# Test that verifies compat flags are DISABLED - only runs in default variant
+wd_test(
+    src = "compat-flag-disabled-test.wd-test",
+    args = ["--experimental"],
+    data = ["compat-flag-disabled-test.js"],
+    generate_all_autogates_variant = False,
+    generate_all_compat_flags_variant = False,
+)
+
+wd_test(
+    src = "url-test.wd-test",
+    args = ["--experimental"],
+    data = ["url-test.js"],
+)
+
+wd_test(
+    src = "url-searchparams-iterator-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["url-searchparams-iterator-uaf-test.js"],
+)
+
+wd_test(
+    src = "url_standard-searchparams-iterator-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["url-searchparams-iterator-uaf-test.js"],
+)
+
+wd_test(
+    src = "websocket-allow-half-open-test.wd-test",
+    args = ["--experimental"],
+    data = ["websocket-allow-half-open-test.js"],
+)
+
+# The limit is off while its kill switch autogate is on, so this has no @all-autogates variant.
+# websocket-accept-limit-killswitch-test below covers the kill switch being on.
+wd_test(
+    # It accepts the 32768 WebSockets of the limit, which takes 13.5s in debug builds.
+    size = "large",
+    src = "websocket-accept-limit-test.wd-test",
+    data = ["websocket-accept-limit-test.js"],
+    generate_all_autogates_variant = False,
+)
+
+wd_test(
+    src = "websocket-accept-limit-killswitch-test.wd-test",
+    data = ["websocket-accept-limit-killswitch-test.js"],
+)
+
+wd_test(
+    src = "websocket-constructor-test.wd-test",
+    args = ["--experimental"],
+    data = ["websocket-constructor-test.js"],
+)
+
+wd_test(
+    src = "websocket-hibernation.wd-test",
+    args = ["--experimental"],
+    data = ["websocket-hibernation.js"],
+)
+
+js_binary(
+    name = "websocket-client-error-sidecar",
+    entry_point = "websocket-client-error-sidecar.js",
+)
+
+wd_test(
+    src = "websocket-client-error-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "websocket-client-error-test.js",
+    ],
+    sidecar = "websocket-client-error-sidecar",
+    sidecar_port_bindings = [
+        "BIG_MESSAGE_SERVER_PORT",
+    ],
+)
+
+js_binary(
+    name = "websocket-open-error-sidecar",
+    entry_point = "websocket-open-error-sidecar.js",
+)
+
+wd_test(
+    src = "websocket-open-error-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "websocket-open-error-test.js",
+    ],
+    sidecar = "websocket-open-error-sidecar",
+    sidecar_port_bindings = [
+        "OPEN_ERROR_SERVER_PORT",
+    ],
+)
+
+js_binary(
+    name = "http-socket-server",
+    entry_point = "http-socket-server.js",
+)
+
+wd_test(
+    src = "http-socket-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "http-socket-test.js",
+        "starttls-server.pem",
+    ],
+    sidecar = "http-socket-server",
+    sidecar_port_bindings = [
+        "HTTP_SOCKET_SERVER_PORT",
+        "SOCKET_PARTIALLY_WRITTEN",
+        "STARTTLS_SOCKET",
+        "FLUSH_HELLO_SOCKET",
+    ],
+)
+
+wd_test(
+    src = "js-rpc-socket-test.wd-test",
+    args = [
+        "--experimental",
+        "--no-verbose",
+        "js-rpc-test",
+    ],
+    data = ["js-rpc-test.js"],
+)
+
+wd_test(
+    src = "js-rpc-socket-streams-ts-test.wd-test",
+    args = [
+        "--experimental",
+        "--no-verbose",
+        "js-rpc-test",
+    ],
+    data = ["js-rpc-test.js"],
+)
+
+wd_test(
+    src = "outbound-interceptor-socket-test.wd-test",
+    args = ["--experimental"],
+    data = ["outbound-interceptor-socket-test.js"],
+)
+
+wd_test(
+    src = "http-test-ts.ts-wd-test",
+    args = ["--experimental"],
+    data = ["http-test-ts.ts"],
+    lint = False,
+)
+
+wd_test(
+    src = "new-module-registry-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-test.js",
+        "test.wasm",
+        ":js-string-builtins.wasm",
+    ],
+    lint = False,
+)
+
+wd_test(
+    src = "wasm-compact-imports-test.wd-test",
+    data = [
+        "wasm-compact-imports-test.js",
+        ":compact-imports.wasm",
+    ],
+)
+
+wd_test(
+    src = "wasm-js-string-builtins-test.wd-test",
+    data = [
+        "wasm-js-string-builtins-test.js",
+        ":js-string-builtins.wasm",
+    ],
+)
+
+wd_test(
+    src = "wasm-source-url-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "wasm-source-url-test.js",
+        ":wasm-source-url.wasm",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-do-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-do-test.js",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-stack-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-stack-test.js",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-startup-eval-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-startup-eval-test.js",
+        "test.wasm",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-workerd-modules-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-workerd-modules-test.js",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-ts-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-ts-test.js",
+        "new-module-registry-ts-test-helper.ts",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-dns-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-dns-test.js",
+    ],
+)
+
+wd_test(
+    src = "new-module-registry-node-filter-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "new-module-registry-node-filter-test.js",
+    ],
+)
+
+wd_test(
+    # The cyclic and expired-context cases wait for the runtime's hang detection.
+    size = "large",
+    src = "cross-context-promise-test.wd-test",
+    args = ["--experimental"],
+    data = ["cross-context-promise-test.js"],
+)
+
+wd_test(
+    src = "actor-cross-context-promise-test.wd-test",
+    data = ["actor-cross-context-promise-test.js"],
+)
+
+wd_test(
+    src = "error-in-error-event-test.wd-test",
+    args = ["--experimental"],
+    data = ["error-in-error-event-test.js"],
+)
+
+wd_test(
+    src = "no-to-string-tag-test.wd-test",
+    args = ["--experimental"],
+    data = ["no-to-string-tag-test.js"],
+    generate_all_compat_flags_variant = False,
+)
+
+wd_test(
+    src = "fetch-test.wd-test",
+    args = ["--experimental"],
+    data = ["fetch-test.js"],
+)
+
+wd_test(
+    src = "importable-env-test.wd-test",
+    args = ["--experimental"],
+    data = ["importable-env-test.js"],
+)
+
+wd_test(
+    src = "disable-importable-env-test.wd-test",
+    args = ["--experimental"],
+    data = ["disable-importable-env-test.js"],
+)
+
+wd_test(
+    src = "disable-importable-exports-test.wd-test",
+    args = ["--experimental"],
+    data = ["disable-importable-exports-test.js"],
+)
+
+wd_test(
+    src = "importable-exports-test.wd-test",
+    args = ["--experimental"],
+    data = ["importable-exports-test.js"],
+)
+
+wd_test(
+    src = "webfs-test.wd-test",
+    args = ["--experimental"],
+    data = ["webfs-test.js"],
+)
+
+wd_test(
+    src = "webfs-ts-test.wd-test",
+    args = ["--experimental"],
+    data = ["webfs-test.js"],
+)
+
+wd_test(
+    src = "ts-webfs-writable-test.wd-test",
+    args = ["--experimental"],
+    data = ["ts-webfs-writable-test.js"],
+)
+
+wd_test(
+    src = "worker-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-test.js"],
+)
+
+wd_test(
+    src = "request-clone-test.wd-test",
+    args = ["--experimental"],
+    data = ["request-clone-test.js"],
+)
+
+wd_test(
+    src = "request-signal-enabled.wd-test",
+    args = ["--experimental"],
+    data = ["request-signal-enabled.js"],
+)
+
+wd_test(
+    src = "request-signal-disabled.wd-test",
+    args = ["--experimental"],
+    data = ["request-signal-disabled.js"],
+)
+
+wd_test(
+    src = "request-signal-passthrough.wd-test",
+    args = ["--experimental"],
+    data = ["request-signal-passthrough.js"],
+)
+
+wd_test(
+    size = "enormous",
+    src = "worker-loader-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-loader-test.js"],
+    # Fetches Pyodide.
+    tags = ["requires-network"],
+)
+
+wd_test(
+    src = "worker-loader-wasm-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "test.wasm",
+        "worker-loader-wasm-builtins-test.js",
+        "worker-loader-wasm-test.js",
+        ":js-string-builtins.wasm",
+    ],
+    # The test uses `import source` syntax, which eslint's parser does not yet support.
+    lint = False,
+)
+
+wd_test(
+    size = "large",
+    src = "worker-loader-limits-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-loader-limits-test.js"],
+)
+
+wd_test(
+    src = "worker-loader-unnamed-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-loader-unnamed-gc-test.js"],
+)
+
+wd_test(
+    src = "worker-loader-rab-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-loader-rab-test.js"],
+)
+
+wd_test(
+    src = "worker-loader-gc-test.wd-test",
+    args = ["--experimental"],
+    data = ["worker-loader-gc-test.js"],
+)
+
+wd_test(
+    src = "leak-fetch-test.wd-test",
+    args = [
+        "--experimental",
+        "leak-fetch-test",
+    ],
+    data = ["leak-fetch-test.js"],
+)
+
+js_binary(
+    name = "starttls-nodejs-server",
+    entry_point = "starttls-nodejs-server.js",
+)
+
+wd_test(
+    src = "starttls-nodejs-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "starttls-nodejs-test.js",
+        "starttls-server.pem",
+    ],
+    sidecar = "starttls-nodejs-server",
+    sidecar_port_bindings = [
+        "STARTTLS_CA_PORT",
+    ],
+)
+
+wd_test(
+    src = "streams-circ-ref-regression-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams-circ-ref-regression-test.js"],
+)
+
+wd_test(
+    src = "experimental-eval-test.wd-test",
+    args = ["--experimental"],
+    data = ["experimental-eval-test.js"],
+)
+
+wd_test(
+    src = "fetch-redirect-test.wd-test",
+    args = [
+        "--experimental",
+        "fetch-redirect-test",
+    ],
+    data = ["fetch-redirect-test.js"],
+)
+
+wd_test(
+    src = "rpc-error-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "rpc-error-mixed-test.js",
+        "rpc-error-test.js",
+        "rpc-error-test.rpc.js",
+    ],
+)
+
+wd_test(
+    src = "actor-kv-test.wd-test",
+    args = ["--experimental"],
+    data = [
+        "actor-kv-test.js",
+        "actor-kv-test-tail.js",
+        "instrumentation-tail-worker.js",
+    ],
+)
+
+wd_test(
+    src = "headers-immutable-prototype-test.wd-test",
+    args = ["--experimental"],
+    data = ["headers-immutable-prototype-test.js"],
+)
+
+wd_test(
+    src = "r2-write-http-metadata-validation-test.wd-test",
+    args = [
+        "--experimental",
+        "r2-write-http-metadata-validation-test",
+    ],
+    data = ["r2-write-http-metadata-validation-test.js"],
+)
+
+wd_test(
+    src = "identity-transform-stream-uaf-test.wd-test",
+    args = ["--experimental"],
+    data = ["identity-transform-stream-uaf-test.js"],
+)
+
+wd_test(
+    src = "response-used-body-test.wd-test",
+    args = [
+        "--experimental",
+        "response-used-body-test",
+    ],
+    data = ["response-used-body-test.js"],
+)
+
+wd_test(
+    src = "body-locked-stream-test.wd-test",
+    data = ["body-locked-stream-test.js"],
+)
+
+wd_test(
+    src = "buffer-indexof-odd-offset-ucs2-test.wd-test",
+    data = ["buffer-indexof-odd-offset-ucs2-test.js"],
+)
+
+wd_test(
+    src = "textdecoder-utf16-odd-offset-test.wd-test",
+    data = ["textdecoder-utf16-odd-offset-test.js"],
+)
+
+wd_test(
+    src = "byob-reader-resize-pending-read-test.wd-test",
+    data = ["byob-reader-resize-pending-read-test.js"],
+)
+
+wd_test(
+    src = "htmlrewriter-transform-cancel-test.wd-test",
+    data = ["htmlrewriter-transform-cancel-test.js"],
+)
+
+wd_test(
+    src = "ts-webstreams-test.wd-test",
+    args = [
+        "--experimental",
+        "ts-webstreams-test",
+    ],
+    data = ["ts-webstreams-test.js"],
+)
+
+sh_test(
+    name = "abortIsolate",
+    size = "medium",
+    srcs = ["abortIsolate.sh"],
+    args = [
+        "$(location //src/workerd/server:workerd)",
+        "$(location abortIsolate.wd-test)",
+        "$(location abortIsolate.js)",
+    ],
+    data = [
+        "abortIsolate.js",
+        "abortIsolate.wd-test",
+        "//src/workerd/server:workerd",
+    ],
+    target_compatible_with = select({
+        "@platforms//os:windows": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
+)
+
+wd_bench(
+    src = "text-encoder-bench.wd-bench",
+    data = ["text-encoder-bench.js"],
+)
+
+# wd_bench() always passes --compat-date, so this runs `workerd bench` without it, to check that
+# workers that omit compatibilityDate get the newest date.
+wd_cli_test(
+    name = "bench-default-compat-date-test",
+    src = "bench-default-compat-date-test.wd-bench",
+    args = [
+        "$(location //src/workerd/server:workerd)",
+        "bench",
+        "$(location bench-default-compat-date-test.wd-bench)",
+        "--quick",
+    ],
+    data = [
+        "bench-default-compat-date-test.js",
+        "bench-default-compat-date-test.wd-bench",
+        "//src/workerd/server:workerd",
+    ],
+)

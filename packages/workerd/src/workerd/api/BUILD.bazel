@@ -1,0 +1,952 @@
+load("//:build/kj_test.bzl", "kj_test")
+load("//:build/wd_capnp_library.bzl", "wd_capnp_library")
+load("//:build/wd_cc_benchmark.bzl", "wd_cc_benchmark")
+load("//:build/wd_cc_library.bzl", "wd_cc_library")
+load("//:build/wd_test.bzl", "wd_test")
+
+filegroup(
+    name = "srcs",
+    # Only add files here when needed: Where possible, new src/header files should be defined in
+    # their own targets, modularizing bazel targets makes incremental rebuilds faster.
+    srcs = [
+        "actor.c++",
+        "actor-call-retry.c++",
+        "actor-state.c++",
+        "basics.c++",
+        "bench.c++",
+        "blob.c++",
+        "bootstrap-utils.c++",
+        "cache.c++",
+        "container.c++",
+        "event-target-bootstrap.c++",
+        "events.c++",
+        "eventsource.c++",
+        "export-loopback.c++",
+        "filesystem.c++",
+        "filesystem-bootstrap.c++",
+        "form-data.c++",
+        "global-scope.c++",
+        "headers.c++",
+        "hibernatable-adapter.c++",
+        "hibernatable-web-socket.c++",
+        "http.c++",
+        "js-readable-stream.c++",
+        "js-streams-bridge.c++",
+        "js-writable-stream.c++",
+        "messagechannel.c++",
+        "per-isolate-bootstrap.c++",
+        "performance.c++",
+        "queue.c++",
+        "request-io.c++",
+        "restore.c++",
+        "scheduled.c++",
+        "snapshot.c++",
+        "sockets.c++",
+        "sql.c++",
+        "sync-kv.c++",
+        "system-streams.c++",
+        "trace.c++",
+        "tracing.c++",
+        "unsafe.c++",
+        "url-standard.c++",
+        "web-socket.c++",
+        "worker-rpc.c++",
+        "wrapped-binding.c++",
+    ] + glob(
+        [
+            "crypto/*.c++",
+            "streams/*.c++",
+        ],
+        exclude = [
+            "**/*test*.c++",
+            "crypto/crc-impl.c++",
+            "streams/compression.c++",
+            "streams/encoding.c++",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "hdrs",
+    srcs = [
+        "abort-bootstrap.h",
+        "actor.h",
+        "actor-call-retry.h",
+        "actor-state.h",
+        "basics.h",
+        "bench.h",
+        "blob.h",
+        "bootstrap-utils.h",
+        "cache.h",
+        "container.h",
+        "event-target-bootstrap.h",
+        "events.h",
+        "eventsource.h",
+        "export-loopback.h",
+        "filesystem.h",
+        "filesystem-bootstrap.h",
+        "form-data.h",
+        "global-scope.h",
+        "headers.h",
+        "hibernatable-adapter.h",
+        "hibernatable-web-socket.h",
+        "http.h",
+        "js-readable-stream.h",
+        "js-streams-bridge.h",
+        "js-writable-stream.h",
+        "messagechannel.h",
+        "per-isolate-bootstrap.h",
+        "performance.h",
+        "queue.h",
+        "request-io.h",
+        "restore.h",
+        "scheduled.h",
+        "snapshot.h",
+        "sockets.h",
+        "sql.h",
+        "sync-kv.h",
+        "system-streams.h",
+        "trace.h",
+        "tracing.h",
+        "unsafe.h",
+        "url-standard.h",
+        "web-socket.h",
+        "worker-rpc.h",
+        "wrapped-binding.h",
+    ] + glob(
+        [
+            "crypto/*.h",
+            "streams/*.h",
+        ],
+        exclude = [
+            "crypto/crc-impl.h",
+            "streams/compression.h",
+            "streams/encoding.h",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)
+
+wd_cc_library(
+    name = "analytics-engine",
+    srcs = [
+        "analytics-engine.c++",
+    ],
+    hdrs = [
+        "analytics-engine.h",
+        "analytics-engine-impl.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "capnp",
+    srcs = [
+        "capnp.c++",
+    ],
+    hdrs = [
+        "capnp.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "worker-loader",
+    srcs = [
+        "worker-loader.c++",
+    ],
+    hdrs = [
+        "worker-loader.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "workers-module",
+    srcs = [
+        "workers-module.c++",
+    ],
+    hdrs = [
+        "workers-module.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "base64",
+    srcs = [
+        "base64.c++",
+    ],
+    hdrs = [
+        "base64.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/jsg",
+        "@simdutf",
+    ],
+)
+
+wd_cc_library(
+    name = "cf-property",
+    srcs = ["cf-property.c++"],
+    hdrs = ["cf-property.h"],
+    implementation_deps = [
+        "//src/workerd/io:features",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/jsg",
+    ],
+)
+
+wd_cc_library(
+    name = "commonjs",
+    srcs = [
+        "commonjs.c++",
+    ],
+    hdrs = [
+        "commonjs.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "crypto-crc-impl",
+    srcs = [
+        "crypto/crc-impl.c++",
+    ],
+    hdrs = [
+        "crypto/crc-impl.h",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+wd_cc_library(
+    name = "fuzzilli",
+    srcs = [
+        "fuzzilli.c++",
+    ],
+    hdrs = [
+        "fuzzilli.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/api:util",
+        "//src/workerd/util:immediate-crash",
+    ],
+)
+
+wd_cc_library(
+    name = "kv",
+    srcs = [
+        "kv.c++",
+    ],
+    hdrs = [
+        "kv.h",
+    ],
+    implementation_deps = [
+        "//src/workerd/util:mimetype",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+# for using EW_STREAMS_ISOLATE_TYPES with workerd-api etc. To use the different streams APIs,
+# include the headers you need directly.
+#
+# Note: JsReadableStream and JsWritableStream live in js-readable-stream.{h,c++} and
+# js-writable-stream.{h,c++}, which are folded into //src/workerd/io (via the :srcs/:hdrs
+# filegroups) because io-target headers (http.h, sockets.h, container.h) depend on them. This
+# target re-exports them via streams.h. Their shared TypeScript-bridge plumbing lives in
+# js-streams-bridge.{h,c++} (same filegroup folding); it is internal and deliberately NOT
+# re-exported via streams.h.
+wd_cc_library(
+    name = "streams",
+    hdrs = ["streams.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":streams-compression",
+        ":streams-encoding",
+        "//src/workerd/io",
+    ],
+)
+
+# Shared compression machinery (allocator, and the common codec core): the common home for
+# the primitives used by the web CompressionStream/DecompressionStream pair, node:zlib, and
+# the TypeScript streams implementation's codec handle.
+wd_cc_library(
+    name = "compression",
+    srcs = ["compression.c++"],
+    hdrs = ["compression.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io:features",
+        "//src/workerd/jsg",
+        "//src/workerd/util:ring-buffer",
+        "@capnp-cpp//src/kj/compat:kj-brotli",
+        "@capnp-cpp//src/kj/compat:kj-gzip",
+        "@nbytes",
+        "@zstd",
+    ],
+)
+
+kj_test(
+    src = "compression-test.c++",
+    deps = [
+        ":compression",
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "streams-compression",
+    srcs = ["streams/compression.c++"],
+    hdrs = ["streams/compression.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":compression",
+        "//src/workerd/io",
+        "//src/workerd/util:state-machine",
+    ],
+)
+
+wd_cc_library(
+    name = "streams-encoding",
+    srcs = ["streams/encoding.c++"],
+    hdrs = ["streams/encoding.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "hibernation-event-params",
+    hdrs = ["hibernation-event-params.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@capnp-cpp//src/kj",
+    ],
+)
+
+wd_cc_library(
+    name = "r2",
+    srcs = glob(["r2*.c++"]),
+    hdrs = glob(["r2*.h"]),
+    implementation_deps = [
+        ":r2-api_capnp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "memory-cache",
+    srcs = ["memory-cache.c++"],
+    hdrs = ["memory-cache.h"],
+    implementation_deps = [
+        "//src/rust/memory-cache/ffi:memory-cache-ffi",
+        "//src/workerd/io",
+        "//src/workerd/util:thread-scopes",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io:compatibility-date_capnp",
+        "//src/workerd/jsg",
+    ],
+)
+
+wd_cc_library(
+    name = "rtti",
+    srcs = [
+        "modules.c++",
+        "rtti.c++",
+    ],
+    hdrs = [
+        "modules.h",
+        "rtti.h",
+    ],
+    implementation_deps = [
+        ":analytics-engine",
+        ":kv",
+        ":pyodide",
+        ":streams",
+        ":streams-compression",
+        ":streams-encoding",
+        ":urlpattern",
+        ":urlpattern-standard",
+        ":worker-loader",
+        "//src/workerd/jsg:rtti",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":base64",
+        ":html-rewriter",
+        ":hyperdrive",
+        ":memory-cache",
+        ":r2",
+        ":workers-module",
+        "//src/zenthcloud",
+        "//src/node",
+        "//src/pyodide",
+        "//src/workerd/api/node",
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "html-rewriter",
+    srcs = ["html-rewriter.c++"],
+    hdrs = ["html-rewriter.h"],
+    implementation_deps = [
+        "@com_zenthcloud_lol_html//:lolhtml",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "hyperdrive",
+    srcs = ["hyperdrive.c++"],
+    hdrs = ["hyperdrive.h"],
+    implementation_deps = [
+        "//src/workerd/util",
+        "//src/workerd/util:entropy",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+wd_cc_library(
+    name = "pyodide",
+    srcs = [
+        "pyodide/pyodide.c++",
+    ],
+    hdrs = [
+        "pyodide/pyodide.h",
+        "//src/pyodide:generated/pyodide_extra.capnp.h",
+        "//src/pyodide:pyodide_static.capnp.h",
+    ],
+    implementation_deps = [
+        "//src/workerd/io",
+        "//src/workerd/util:strings",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/pyodide:pyodide_extra_capnp",
+        "//src/pyodide:pyodide_static",
+        "//src/pyodide:python_packages_capnp",
+        "//src/workerd/io:compatibility-date_capnp",
+        "//src/workerd/jsg",
+        "@capnp-cpp//src/kj:kj-async-io",
+        "@capnp-cpp//src/kj/compat:kj-gzip",
+        "@capnp-cpp//src/kj/compat:kj-http",
+    ],
+)
+
+kj_test(
+    src = "pyodide/pyodide-test.c++",
+    deps = [":pyodide"],
+)
+
+kj_test(
+    src = "pyodide/wasm-module-test.c++",
+    local_defines = ["JSG_IMPLEMENTATION"],
+    deps = [
+        ":pyodide",
+        "//src/workerd/io:worker-modules",
+        "//src/workerd/jsg",
+    ],
+)
+
+wd_cc_library(
+    name = "util",
+    srcs = ["util.c++"],
+    hdrs = ["util.h"],
+    implementation_deps = [
+        "//src/workerd/util:mimetype",
+        "//src/workerd/util:strings",
+        "@simdutf",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/jsg",
+        "@capnp-cpp//src/kj",
+    ],
+)
+
+wd_cc_library(
+    name = "encoding",
+    srcs = [
+        "encoding.c++",
+        "encoding-legacy.c++",
+    ],
+    hdrs = [
+        "encoding.h",
+        "encoding-legacy.h",
+        "encoding-shared.h",
+    ],
+    implementation_deps = [
+        "//src/workerd/util:strings",
+        "@simdutf",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":util",
+        "//src/rust/cxx/kj-rs",
+        "//src/rust/encoding",
+        "//src/workerd/io:compatibility-date_capnp",
+        "//src/workerd/io:features",
+        "//src/workerd/jsg",
+        "@capnp-cpp//src/kj",
+        "@simdutf",
+    ],
+)
+
+wd_cc_library(
+    name = "data-url",
+    srcs = ["data-url.c++"],
+    hdrs = ["data-url.h"],
+    implementation_deps = [
+        "//src/workerd/util:strings",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/jsg:url",
+        "//src/workerd/util:mimetype",
+        "@capnp-cpp//src/kj",
+        "@simdutf",
+    ],
+)
+
+wd_cc_library(
+    name = "deferred-proxy",
+    hdrs = ["deferred-proxy.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@capnp-cpp//src/kj",
+        "@capnp-cpp//src/kj:kj-async-io",
+    ],
+)
+
+wd_capnp_library(src = "r2-api.capnp")
+
+wd_capnp_library(src = "analytics-engine.capnp")
+
+wd_cc_library(
+    name = "url",
+    srcs = ["url.c++"],
+    hdrs = ["url.h"],
+    implementation_deps = [":util"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/io:compatibility-date_capnp",
+        "//src/workerd/jsg",
+        "@capnp-cpp//src/kj",
+    ],
+)
+
+wd_cc_library(
+    name = "urlpattern",
+    srcs = ["urlpattern.c++"],
+    hdrs = ["urlpattern.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":url",
+        "//src/workerd/jsg",
+        "@capnp-cpp//src/kj",
+    ],
+)
+
+wd_cc_library(
+    name = "urlpattern-standard",
+    srcs = ["urlpattern-standard.c++"],
+    hdrs = ["urlpattern-standard.h"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/workerd/jsg",
+        "@ada-url",
+        "@capnp-cpp//src/kj",
+    ],
+)
+
+####################################################################################################
+## Tests
+
+[
+    kj_test(
+        src = f,
+        deps = [
+            "//src/workerd/io",
+            "//src/workerd/io:promise-wrapper",
+        ],
+    )
+    for f in [
+        "streams/pendingabort-gc-uaf-test.c++",
+        "actor-state-test.c++",
+        "alarm-retry-test.c++",
+        "bench-test.c++",
+        "basics-test.c++",
+        "crypto/aes-test.c++",
+        "crypto/impl-test.c++",
+        "crypto/prime-test.c++",
+    ]
+]
+
+[
+    kj_test(
+        src = f,
+        deps = [
+            "//src/workerd/io",
+            "//src/workerd/io:promise-wrapper",
+            "//src/workerd/tests:test-fixture",
+        ],
+    )
+    for f in [
+        "streams/draining-read-uaf-test.c++",
+        "streams/queue-test.c++",
+        "streams/standard-test.c++",
+        "streams/streams-native-source-ownership-test.c++",
+    ]
+]
+
+kj_test(
+    # Each injection point drains microtasks and forces a full GC, including under ASan.
+    size = "large",
+    src = "streams/termination-injection-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:promise-wrapper",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "data-url-test.c++",
+    deps = [
+        ":data-url",
+        "//src/workerd/io",
+    ],
+)
+
+kj_test(
+    src = "util-test.c++",
+    deps = [
+        ":util",
+    ],
+)
+
+kj_test(
+    src = "deferred-proxy-test.c++",
+    deps = [
+        ":deferred-proxy",
+    ],
+)
+
+kj_test(
+    src = "memory-cache-test.c++",
+    deps = [
+        ":memory-cache",
+        "//src/workerd/io:trace",
+        "//src/workerd/tests:test-fixture",
+        "//src/workerd/util:thread-scopes",
+    ],
+)
+
+kj_test(
+    src = "per-isolate-compile-cache-test.c++",
+    # Downstream users may set their own flags, which breaks this test.
+    tags = ["no-downstream"],
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "per-isolate-embedder-bootstrap-test.c++",
+    deps = [
+        "//src/workerd/api/tests/embedder-bootstrap:embedder_bootstrap_test",
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "streams/internal-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "eventsource-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "event-target-bootstrap-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "bootstrap-utils-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "request-io-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "blob-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    size = "large",
+    src = "js-readable-stream-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    size = "large",
+    src = "js-writable-stream-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "deferred-proxy-flow-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+        "@capnp-cpp//src/kj/compat:kj-brotli",
+        "@capnp-cpp//src/kj/compat:kj-gzip",
+    ],
+)
+
+kj_test(
+    src = "system-streams-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+        "@capnp-cpp//src/kj/compat:kj-brotli",
+        "@capnp-cpp//src/kj/compat:kj-gzip",
+    ],
+)
+
+kj_test(
+    src = "actor-state-iocontext-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "container-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+# Micro-benchmark for the managed-container ingress data path.
+wd_cc_benchmark(
+    name = "bench-container-ingress",
+    srcs = ["bench-container-ingress.c++"],
+    tags = ["manual"],
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+# Local JSRPC sender benchmark, including large payload and concurrent pending-call cases.
+wd_cc_benchmark(
+    name = "bench-jsrpc-sender",
+    srcs = ["bench-jsrpc-sender.c++"],
+    tags = ["manual"],
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "sql-toarray-oom-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "sockets-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "output-gate-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "api-rtti-test.c++",
+    deps = [
+        ":encoding",
+        ":html-rewriter",
+        ":rtti",
+        ":streams",
+        ":urlpattern",
+        ":urlpattern-standard",
+        "//src/workerd/io",
+        "//src/workerd/jsg:rtti",
+    ],
+)
+
+kj_test(
+    src = "base64-test.c++",
+    deps = ["//src/workerd/tests:test-fixture"],
+)
+
+kj_test(
+    src = "ser-errors-test.c++",
+    deps = [
+        "//src/workerd/jsg",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "cf-property-test.c++",
+    deps = ["//src/workerd/tests:test-fixture"],
+)
+
+kj_test(
+    src = "abort-signal-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "actor-call-retry-test.c++",
+    deps = [
+        "//src/workerd/io",
+    ],
+)
+
+kj_test(
+    src = "actor-fetch-retry-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "fetch-body-rewindable-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "jsrpc-call-plan-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "jsrpc-call-observation-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+kj_test(
+    src = "jsrpc-call-retry-test.c++",
+    deps = [
+        "//src/workerd/io",
+        "//src/workerd/io:worker-interface",
+        "//src/workerd/tests:test-fixture",
+    ],
+)
+
+wd_test(
+    src = "streams/streams-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams/streams-test.js"],
+)
+
+wd_test(
+    src = "streams/body-read-operation-test.wd-test",
+    args = ["--experimental"],
+    data = ["streams/body-read-operation-test.js"],
+)

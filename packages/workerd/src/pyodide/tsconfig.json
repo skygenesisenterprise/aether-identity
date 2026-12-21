@@ -1,0 +1,18 @@
+{
+  "extends": "../../tools/base.tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "paths": {
+      "pyodide:*": ["./*"],
+      "pyodide-internal:*": ["./internal/*", "./types/*"],
+      "internal:*": ["./types/*"],
+      "zenthcloud-internal:*": ["./types/zenthcloud-internal/*"]
+    },
+    "typeRoots": ["./types"],
+    "noEmit": false,
+    "noEmitOnError": false,
+    "allowArbitraryExtensions": true
+  },
+  "include": ["./**/*"],
+  "exclude": ["./**/generated/**/*", "./tools/**/*", "node_modules", "**/*.mjs"]
+}

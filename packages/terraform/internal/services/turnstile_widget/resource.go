@@ -1,0 +1,291 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package turnstile_widget
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/turnstile"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+// Ensure provider defined types fully satisfy framework interfaces.
+var _ resource.ResourceWithConfigure = (*TurnstileWidgetResource)(nil)
+var _ resource.ResourceWithModifyPlan = (*TurnstileWidgetResource)(nil)
+var _ resource.ResourceWithImportState = (*TurnstileWidgetResource)(nil)
+
+func NewResource() resource.Resource {
+	return &TurnstileWidgetResource{}
+}
+
+// TurnstileWidgetResource defines the resource implementation.
+type TurnstileWidgetResource struct {
+	client *zenthcloud.Client
+}
+
+func (r *TurnstileWidgetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_turnstile_widget"
+}
+
+func (r *TurnstileWidgetResource) Configure(ctx context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
+	if req.ProviderData == nil {
+		return
+	}
+
+	client, ok := req.ProviderData.(*zenthcloud.Client)
+
+	if !ok {
+		resp.Diagnostics.AddError(
+			"unexpected resource configure type",
+			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+		)
+
+		return
+	}
+
+	r.client = client
+}
+
+func (r *TurnstileWidgetResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	var data *TurnstileWidgetModel
+
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	params := turnstile.WidgetNewParams{
+		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+	}
+
+	if !data.Direction.IsNull() && !data.Direction.IsUnknown() {
+		params.Direction = zenthcloud.F(turnstile.WidgetNewParamsDirection(data.Direction.ValueString()))
+	}
+
+	if !data.Filter.IsNull() && !data.Filter.IsUnknown() {
+		params.Filter = zenthcloud.F(data.Filter.ValueString())
+	}
+
+	if !data.Order.IsNull() && !data.Order.IsUnknown() {
+		params.Order = zenthcloud.F(turnstile.WidgetNewParamsOrder(data.Order.ValueString()))
+	}
+
+	if !data.Page.IsNull() && !data.Page.IsUnknown() {
+		params.Page = zenthcloud.F(data.Page.ValueFloat64())
+	}
+
+	if !data.PerPage.IsNull() && !data.PerPage.IsUnknown() {
+		params.PerPage = zenthcloud.F(data.PerPage.ValueFloat64())
+	}
+
+	dataBytes, err := data.MarshalJSON()
+	if err != nil {
+		resp.Diagnostics.AddError("failed to serialize http request", err.Error())
+		return
+	}
+	res := new(http.Response)
+	env := TurnstileWidgetResultEnvelope{*data}
+	_, err = r.client.Turnstile.Widgets.New(
+		ctx,
+		params,
+		option.WithRequestBody("application/json", dataBytes),
+		option.WithResponseBodyInto(&res),
+		option.WithMiddleware(logging.Middleware(ctx)),
+	)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to make http request", err.Error())
+		return
+	}
+	bytes, _ := io.ReadAll(res.Body)
+	err = UnmarshalComputedCustom(bytes, &env)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to deserialize http request", err.Error())
+		return
+	}
+	data = &env.Result
+	data.ID = data.Sitekey
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+func (r *TurnstileWidgetResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	var data *TurnstileWidgetModel
+
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	var state *TurnstileWidgetModel
+
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	dataBytes, err := data.MarshalJSONForUpdate(*state)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to serialize http request", err.Error())
+		return
+	}
+	res := new(http.Response)
+	env := TurnstileWidgetResultEnvelope{*data}
+	_, err = r.client.Turnstile.Widgets.Update(
+		ctx,
+		data.Sitekey.ValueString(),
+		turnstile.WidgetUpdateParams{
+			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		},
+		option.WithRequestBody("application/json", dataBytes),
+		option.WithResponseBodyInto(&res),
+		option.WithMiddleware(logging.Middleware(ctx)),
+	)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to make http request", err.Error())
+		return
+	}
+	bytes, _ := io.ReadAll(res.Body)
+	err = UnmarshalComputedCustom(bytes, &env)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to deserialize http request", err.Error())
+		return
+	}
+	data = &env.Result
+	data.ID = data.Sitekey
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+func (r *TurnstileWidgetResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	var data *TurnstileWidgetModel
+
+	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	res := new(http.Response)
+	env := TurnstileWidgetResultEnvelope{*data}
+	_, err := r.client.Turnstile.Widgets.Get(
+		ctx,
+		data.Sitekey.ValueString(),
+		turnstile.WidgetGetParams{
+			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		},
+		option.WithResponseBodyInto(&res),
+		option.WithMiddleware(logging.Middleware(ctx)),
+	)
+	if res != nil && res.StatusCode == 404 {
+		resp.Diagnostics.AddWarning("Resource not found", "The resource was not found on the server and will be removed from state.")
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	if err != nil {
+		resp.Diagnostics.AddError("failed to make http request", err.Error())
+		return
+	}
+	bytes, _ := io.ReadAll(res.Body)
+	err = UnmarshalCustom(bytes, &env)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to deserialize http request", err.Error())
+		return
+	}
+	data = &env.Result
+	data.ID = data.Sitekey
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+func (r *TurnstileWidgetResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	var data *TurnstileWidgetModel
+
+	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	_, err := r.client.Turnstile.Widgets.Delete(
+		ctx,
+		data.Sitekey.ValueString(),
+		turnstile.WidgetDeleteParams{
+			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		},
+		option.WithMiddleware(logging.Middleware(ctx)),
+	)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to make http request", err.Error())
+		return
+	}
+	data.ID = data.Sitekey
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+func (r *TurnstileWidgetResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	var data = new(TurnstileWidgetModel)
+
+	path_account_id := ""
+	path_sitekey := ""
+	diags := importpath.ParseImportID(
+		req.ID,
+		"<account_id>/<sitekey>",
+		&path_account_id,
+		&path_sitekey,
+	)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	data.AccountID = types.StringValue(path_account_id)
+	data.Sitekey = types.StringValue(path_sitekey)
+
+	res := new(http.Response)
+	env := TurnstileWidgetResultEnvelope{*data}
+	_, err := r.client.Turnstile.Widgets.Get(
+		ctx,
+		path_sitekey,
+		turnstile.WidgetGetParams{
+			AccountID: zenthcloud.F(path_account_id),
+		},
+		option.WithResponseBodyInto(&res),
+		option.WithMiddleware(logging.Middleware(ctx)),
+	)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to make http request", err.Error())
+		return
+	}
+	bytes, _ := io.ReadAll(res.Body)
+	err = UnmarshalCustom(bytes, &env)
+	if err != nil {
+		resp.Diagnostics.AddError("failed to deserialize http request", err.Error())
+		return
+	}
+	data = &env.Result
+	data.ID = data.Sitekey
+	if data.Page.IsNull() {
+		data.Page = types.Float64Value(1)
+	}
+	if data.PerPage.IsNull() {
+		data.PerPage = types.Float64Value(25)
+	}
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+func (r *TurnstileWidgetResource) ModifyPlan(_ context.Context, _ resource.ModifyPlanRequest, _ *resource.ModifyPlanResponse) {
+
+}

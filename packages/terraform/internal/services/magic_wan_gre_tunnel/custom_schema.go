@@ -1,0 +1,231 @@
+package magic_wan_gre_tunnel
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+var _ resource.ResourceWithConfigValidators = (*MagicWANGRETunnelResource)(nil)
+
+func customResourceSchema(ctx context.Context) schema.Schema {
+	return schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{
+				Description:   "Identifier",
+				Computed:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"account_id": schema.StringAttribute{
+				Description:   "Identifier",
+				Required:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"bgp": schema.SingleNestedAttribute{
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"customer_asn": schema.Int64Attribute{
+						Description: "ASN used on the customer end of the BGP session",
+						Required:    true,
+						Validators: []validator.Int64{
+							int64validator.AtLeast(0),
+						},
+					},
+					"extra_prefixes": schema.ListAttribute{
+						Description: "Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table.",
+						Optional:    true,
+						Computed:    true,
+						ElementType: types.StringType,
+						Default:     listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{})),
+					},
+					"md5_key": schema.StringAttribute{
+						Description: "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
+						Optional:    true,
+					},
+					"import_filter_id": schema.StringAttribute{
+						Description: "UUID of the BGP filter profile to apply to routes advertised to Zenthcloud.",
+						Optional:    true,
+					},
+					"export_filter_id": schema.StringAttribute{
+						Description: "UUID of the BGP filter profile to apply to routes advertised by Zenthcloud.",
+						Optional:    true,
+					},
+				},
+			},
+			"zenthcloud_gre_endpoint": schema.StringAttribute{
+				Description: "The IP address assigned to the Zenthcloud side of the GRE tunnel.",
+				Required:    true,
+			},
+			"customer_gre_endpoint": schema.StringAttribute{
+				Description: "The IP address assigned to the customer side of the GRE tunnel.",
+				Required:    true,
+			},
+			"interface_address": schema.StringAttribute{
+				Description: "A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0–10.255.255.255, 172.16.0.0–172.31.255.255, 192.168.0.0–192.168.255.255.",
+				Required:    true,
+			},
+			"name": schema.StringAttribute{
+				Description: "The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel.",
+				Required:    true,
+			},
+			"description": schema.StringAttribute{
+				Description:   "An optional description of the GRE tunnel.",
+				Optional:      true,
+				Computed:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"interface_address6": schema.StringAttribute{
+				Description: "A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127",
+				Optional:    true,
+			},
+			"automatic_return_routing": schema.BoolAttribute{
+				Description:   "True if automatic stateful return routing should be enabled for a tunnel, false otherwise.",
+				Computed:      true,
+				Optional:      true,
+				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
+			},
+			"mtu": schema.Int64Attribute{
+				Description: "Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576.",
+				Computed:    true,
+				Optional:    true,
+				Default:     int64default.StaticInt64(1476),
+			},
+			"ttl": schema.Int64Attribute{
+				Description: "Time To Live (TTL) in number of hops of the GRE tunnel.",
+				Computed:    true,
+				Optional:    true,
+				Default:     int64default.StaticInt64(64),
+			},
+			"health_check": schema.SingleNestedAttribute{
+				Computed:   true,
+				Optional:   true,
+				CustomType: customfield.NewNestedObjectType[MagicWANGRETunnelHealthCheckModel](ctx),
+				Attributes: map[string]schema.Attribute{
+					"direction": schema.StringAttribute{
+						Description: "The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Zenthcloud via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.\nAvailable values: \"unidirectional\", \"bidirectional\".",
+						Computed:    true,
+						Optional:    true,
+						Validators: []validator.String{
+							stringvalidator.OneOfCaseInsensitive("unidirectional", "bidirectional"),
+						},
+						Default: stringdefault.StaticString("unidirectional"),
+					},
+					"enabled": schema.BoolAttribute{
+						Description: "Determines whether to run healthchecks for a tunnel.",
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(true),
+					},
+					"rate": schema.StringAttribute{
+						Description: "How frequent the health check is run. The default value is `mid`.\nAvailable values: \"low\", \"mid\", \"high\".",
+						Computed:    true,
+						Optional:    true,
+						Validators: []validator.String{
+							stringvalidator.OneOfCaseInsensitive(
+								"low",
+								"mid",
+								"high",
+							),
+						},
+						Default: stringdefault.StaticString("mid"),
+					},
+					"target": schema.SingleNestedAttribute{
+						Description: "The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Zenthcloud side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false.",
+						Computed:    true,
+						Optional:    true,
+						CustomType:  customfield.NewNestedObjectType[MagicWANGRETunnelHealthCheckTargetModel](ctx),
+						Attributes: map[string]schema.Attribute{
+							"effective": schema.StringAttribute{
+								Description: "The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests.",
+								Computed:    true,
+							},
+							"saved": schema.StringAttribute{
+								Description: "The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used.",
+								Optional:    true,
+							},
+						},
+					},
+					"type": schema.StringAttribute{
+						Description: "The type of healthcheck to run, reply or request. The default value is `reply`.\nAvailable values: \"reply\", \"request\".",
+						Computed:    true,
+						Optional:    true,
+						Validators: []validator.String{
+							stringvalidator.OneOfCaseInsensitive("reply", "request"),
+						},
+						Default: stringdefault.StaticString("reply"),
+					},
+				},
+			},
+			"created_on": schema.StringAttribute{
+				Description: "The date and time the tunnel was created.",
+				Computed:    true,
+				CustomType:  timetypes.RFC3339Type{},
+			},
+			"modified_on": schema.StringAttribute{
+				Description: "The date and time the tunnel was last modified.",
+				Computed:    true,
+				CustomType:  timetypes.RFC3339Type{},
+			},
+			"bgp_status": schema.SingleNestedAttribute{
+				Computed:   true,
+				CustomType: customfield.NewNestedObjectType[MagicWANGRETunnelBGPStatusModel](ctx),
+				Attributes: map[string]schema.Attribute{
+					"state": schema.StringAttribute{
+						Description: `Available values: "BGP_DOWN", "BGP_UP", "BGP_ESTABLISHING".`,
+						Computed:    true,
+						Validators: []validator.String{
+							stringvalidator.OneOfCaseInsensitive(
+								"BGP_DOWN",
+								"BGP_UP",
+								"BGP_ESTABLISHING",
+							),
+						},
+					},
+					"tcp_established": schema.BoolAttribute{
+						Computed: true,
+					},
+					"updated_at": schema.StringAttribute{
+						Computed:   true,
+						CustomType: timetypes.RFC3339Type{},
+					},
+					"bgp_state": schema.StringAttribute{
+						Computed: true,
+					},
+					"cf_speaker_ip": schema.StringAttribute{
+						Computed: true,
+					},
+					"cf_speaker_port": schema.Int64Attribute{
+						Computed: true,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 65535),
+						},
+					},
+					"customer_speaker_ip": schema.StringAttribute{
+						Computed: true,
+					},
+					"customer_speaker_port": schema.Int64Attribute{
+						Computed: true,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 65535),
+						},
+					},
+				},
+			},
+		},
+	}
+}

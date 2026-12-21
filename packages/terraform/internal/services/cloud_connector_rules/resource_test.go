@@ -1,0 +1,171 @@
+package cloud_connector_rules_test
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"testing"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/cloud_connector"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+)
+
+func TestMain(m *testing.M) {
+	resource.TestMain(m)
+}
+
+func init() {
+	resource.AddTestSweepers("zenthcloud_cloud_connector_rules", &resource.Sweeper{
+		Name: "zenthcloud_cloud_connector_rules",
+		F:    testSweepZenthcloudCloudConnectorRules,
+	})
+}
+
+func testSweepZenthcloudCloudConnectorRules(r string) error {
+	ctx := context.Background()
+	client := acctest.SharedClient()
+
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	if zoneID == "" {
+		tflog.Info(ctx, "Skipping cloud connector rules sweep: ZENTHCLOUD_ZONE_ID not set")
+		return nil
+	}
+
+	tflog.Info(ctx, fmt.Sprintf("Clearing cloud connector rules for zone: %s", zoneID))
+	_, err := client.CloudConnector.Rules.Update(
+		ctx,
+		cloud_connector.RuleUpdateParams{
+			ZoneID: zenthcloud.F(zoneID),
+		},
+		option.WithRequestBody("application/json", []byte(`[]`)),
+	)
+	if err != nil {
+		tflog.Error(ctx, fmt.Sprintf("Failed to clear cloud connector rules: %s", err))
+		return fmt.Errorf("failed to clear cloud connector rules: %w", err)
+	}
+
+	tflog.Info(ctx, "Cleared cloud connector rules")
+	return nil
+}
+
+func TestAccZenthcloudCloudConnectorRules(t *testing.T) {
+	t.Parallel()
+
+	rnd := utils.GenerateRandomResourceName()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "zenthcloud_cloud_connector_rules." + rnd
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccCheckZenthcloudCloudConnectorRules(rnd, zoneID),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
+					resource.TestCheckResourceAttr(resourceName, "rules.#", "3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.enabled", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.expression", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.description", "some description 1"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.provider", "aws_s3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.parameters.host", "mystorage1.s3.ams.amazonaws.com"),
+
+					resource.TestCheckResourceAttr(resourceName, "rules.1.enabled", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.expression", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.description", "some description 2"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.provider", "aws_s3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.parameters.host", "mystorage2.s3.ams.amazonaws.com"),
+
+					resource.TestCheckResourceAttr(resourceName, "rules.2.enabled", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.2.expression", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.2.description", "some description 3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.2.provider", "aws_s3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.2.parameters.host", "mystorage3.s3.ams.amazonaws.com"),
+				),
+			},
+			{
+				Config: testAccCheckZenthcloudCloudConnectorRulesRemovedRule(rnd, zoneID),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
+					resource.TestCheckResourceAttr(resourceName, "rules.#", "2"),
+
+					resource.TestCheckResourceAttr(resourceName, "rules.0.enabled", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.expression", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.description", "some description 2"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.provider", "aws_s3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.0.parameters.host", "mystorage2.s3.ams.amazonaws.com"),
+
+					resource.TestCheckResourceAttr(resourceName, "rules.1.enabled", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.expression", "true"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.description", "some description 3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.provider", "aws_s3"),
+					resource.TestCheckResourceAttr(resourceName, "rules.1.parameters.host", "mystorage3.s3.ams.amazonaws.com"),
+				),
+			},
+		},
+	})
+}
+
+func testAccCheckZenthcloudCloudConnectorRules(rnd, zoneID string) string {
+	return fmt.Sprintf(`
+  resource "zenthcloud_cloud_connector_rules" "%[1]s" {
+	zone_id  = "%[2]s"
+	rules = [{
+		enabled = true
+		expression = "true"
+		provider = "aws_s3"
+		description = "some description 1"
+		parameters = {
+			host = "mystorage1.s3.ams.amazonaws.com"
+		}
+	},
+	{
+		enabled = true
+		expression = "true"
+		provider = "aws_s3"
+		description = "some description 2"
+		parameters ={
+			host = "mystorage2.s3.ams.amazonaws.com"
+		}
+	},
+	{
+		enabled = true
+		expression = "true"
+		provider = "aws_s3"
+		description = "some description 3"
+		parameters = {
+			host = "mystorage3.s3.ams.amazonaws.com"
+		}
+	}]
+  }`, rnd, zoneID)
+}
+
+func testAccCheckZenthcloudCloudConnectorRulesRemovedRule(rnd, zoneID string) string {
+	return fmt.Sprintf(`
+  resource "zenthcloud_cloud_connector_rules" "%[1]s" {
+	zone_id  = "%[2]s"
+	rules = [{
+		enabled = true
+		expression = "true"
+		provider = "aws_s3"
+		description = "some description 2"
+		parameters = {
+			host = "mystorage2.s3.ams.amazonaws.com"
+		}
+	},
+	{
+		enabled = true
+		expression = "true"
+		provider = "aws_s3"
+		description = "some description 3"
+		parameters = {
+			host = "mystorage3.s3.ams.amazonaws.com"
+		}
+	}]
+  }`, rnd, zoneID)
+}

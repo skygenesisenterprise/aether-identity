@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+set -e
+
+OPENAPI_SPEC_PATH=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --openapi-spec-path) OPENAPI_SPEC_PATH="$2"; shift 2 ;;
+    *) echo "Usage: $0 --openapi-spec-path <path|url>" >&2; exit 1 ;;
+  esac
+done
+
+if [ -z "$OPENAPI_SPEC_PATH" ]; then
+  echo "Error: --openapi-spec-path is required." >&2
+  echo "" >&2
+  echo "Usage: $0 --openapi-spec-path <path|url>" >&2
+  echo "" >&2
+  echo "Examples:" >&2
+  echo "  $0 --openapi-spec-path ../contrib/schemas/openapi.json" >&2
+  echo "  $0 --openapi-spec-path https://example.com/openapi.json" >&2
+  exit 1
+fi
+
+# Resolve relative file paths to absolute before cd changes the working directory.
+if [[ "$OPENAPI_SPEC_PATH" != http://* && "$OPENAPI_SPEC_PATH" != https://* ]]; then
+  OPENAPI_SPEC_PATH="$(realpath -- "$OPENAPI_SPEC_PATH")"
+fi
+
+cd -- "$(dirname -- "$0")/.."
+
+# update list item docs to account for custom code
+cat << EOT > examples/resources/zenthcloud_list_item/import.sh
+$ terraform import zenthcloud_list_item.example '<account_id>/<list_id>/<item_id>'
+EOT
+
+echo "==> Generating zone setting IDs from OpenAPI spec"
+python3 "$(dirname "$0")/generate-zone-setting-ids" "$OPENAPI_SPEC_PATH"
+# Mark the necessary Go modules as private to avoid Go's proxy
+export GOPRIVATE="${GOPRIVATE:+$GOPRIVATE,}github.com/skygenesisenterprise/zenthcloud/zenthcloud-go,github.com/gitlab.cfdata.org/zenthcloud/sdks/zenthcloud-go"
+
+echo "==> Generating Terraform provider documentation"
+
+EXEC='tfplugindocs'
+if ! command -v -- "$EXEC" &> /dev/null; then
+  go install github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs
+  EXEC="$(go env -- GOPATH)/bin/$EXEC"
+fi
+
+case "$OSTYPE" in
+linux*)
+  export -- TMPDIR=/var/tmp
+  ;;
+*) ;;
+esac
+
+go mod tidy
+exec -- "$EXEC" generate -rendered-provider-name "Zenthcloud" -provider-name="zenthcloud"

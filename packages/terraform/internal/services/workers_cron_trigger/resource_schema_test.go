@@ -1,0 +1,19 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package workers_cron_trigger_test
+
+import (
+	"context"
+	"testing"
+
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_cron_trigger"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+)
+
+func TestWorkersCronTriggerModelSchemaParity(t *testing.T) {
+	t.Parallel()
+	model := (*workers_cron_trigger.WorkersCronTriggerModel)(nil)
+	schema := workers_cron_trigger.ResourceSchema(context.TODO())
+	errs := test_helpers.ValidateResourceModelSchemaIntegrity(model, schema)
+	errs.Report(t)
+}

@@ -1,0 +1,35 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package hostname_tls_setting
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/hostnames"
+	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+type HostnameTLSSettingResultDataSourceEnvelope struct {
+	Result HostnameTLSSettingDataSourceModel `json:"result,computed"`
+}
+
+type HostnameTLSSettingDataSourceModel struct {
+	Hostname  types.String      `tfsdk:"hostname" path:"hostname,required"`
+	SettingID types.String      `tfsdk:"setting_id" path:"setting_id,required"`
+	ZoneID    types.String      `tfsdk:"zone_id" path:"zone_id,optional"`
+	CreatedAt timetypes.RFC3339 `tfsdk:"created_at" json:"created_at,computed" format:"date-time"`
+	Status    types.String      `tfsdk:"status" json:"status,computed"`
+	UpdatedAt timetypes.RFC3339 `tfsdk:"updated_at" json:"updated_at,computed" format:"date-time"`
+	Value     types.String      `tfsdk:"value" json:"value,computed"`
+}
+
+func (m *HostnameTLSSettingDataSourceModel) toReadParams(_ context.Context) (params hostnames.SettingTLSGetParams, diags diag.Diagnostics) {
+	params = hostnames.SettingTLSGetParams{
+		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+	}
+
+	return
+}

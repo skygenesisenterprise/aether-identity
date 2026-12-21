@@ -1,0 +1,1 @@
+data "zenthcloud_snippet" "%[1]s" {}

@@ -1,0 +1,143 @@
+RUST_STABLE_VERSION = "1.97.1"  # LLVM 22
+
+RUST_NIGHTLY_VERSION = "nightly/2026-07-16"
+
+RUST_TARGET_TRIPLES = [
+    "x86_64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    allocator_library = "@rules_rust//ffi/rs:empty",
+    edition = "2024",
+    extra_rustc_flags_triples = {
+        # Enable ISA extensions matching the ones used for C++.
+        "x86_64-unknown-linux-gnu": ["-Ctarget-feature=+sse4.2,+pclmulqdq"],
+        "x86_64-apple-darwin": ["-Ctarget-feature=+sse4.2,+pclmulqdq"],
+        "x86_64-pc-windows-msvc": ["-Ctarget-feature=+sse4.2,+pclmulqdq"],
+        "aarch64-unknown-linux-gnu": ["-Ctarget-feature=+crc"],
+        # No options needed for aarch64-apple-darwin: CRC feature is enabled by default.
+    },
+    extra_target_triples = RUST_TARGET_TRIPLES,
+    rustfmt_version = RUST_NIGHTLY_VERSION,
+    versions = [
+        RUST_STABLE_VERSION,
+        RUST_NIGHTLY_VERSION,
+    ],
+)
+use_repo(
+    rust,
+    "rust_toolchains",
+    rust_nightly_linux_aarch64 = "rust_linux_aarch64__aarch64-unknown-linux-gnu__nightly_tools",
+    rust_nightly_linux_x86_64 = "rust_linux_x86_64__x86_64-unknown-linux-gnu__nightly_tools",
+    rust_nightly_macos_aarch64 = "rust_macos_aarch64__aarch64-apple-darwin__nightly_tools",
+)
+
+register_toolchains("@rust_toolchains//:all")
+
+# rust-based lolhtml dependency, including the API header.
+# Presented as a separate repository to allow overrides.
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+new_local_repository(
+    name = "com_zenthcloud_lol_html",
+    build_file = "@workerd//deps/rust:BUILD.lolhtml",
+    path = "empty",
+)
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.annotation(
+    crate = "lol_html_c_api",
+    extra_aliased_targets = {"lol_html_c_api_include_lol_html_h": "include/lol_html.h"},
+)
+crate.annotation(
+    crate = "capnpc",
+    gen_binaries = ["capnpc-rust"],
+)
+
+# Header-value leniency patches for the Rust HTTP path (kj-hyper / hyper): KJ, following the
+# browsers' lead, forbids only NUL, CR, and LF in header values, while the `http` crate's
+# HeaderValue constructors and `httparse`'s wire parser additionally reject the other C0
+# control bytes and DEL. workerd must round-trip such values byte-for-byte in both directions
+# (WPT fetch/api headers/header-values*.any.js asserts exactly this), so both validators are
+# relaxed to KJ's rule. CR/LF stay forbidden, so header injection/splitting stays impossible.
+crate.annotation(
+    crate = "http",
+    patch_args = ["-p1"],
+    patches = ["//:patches/rust/crates/http/kj-lenient-header-values.patch"],
+)
+crate.annotation(
+    crate = "httparse",
+    patch_args = ["-p1"],
+    patches = ["//:patches/rust/crates/httparse/kj-lenient-header-values.patch"],
+)
+
+# Header-name case fidelity: kj-http writes header names in exactly the case the application
+# supplied, and workerd's tests (and some peers) assert the raw bytes. hyper's encoder already
+# honors a per-message HeaderCaseMap extension (falling back to title-casing), and its parser
+# records peers' spellings in one, but upstream keeps the type private; this patch makes it
+# public so kj-hyper can fill it for outgoing messages and read it for incoming ones.
+#
+# Graceful shutdown keeps a connection with a partially received request open until that request
+# is answered, as kj's HttpServer::drain() does; upstream closes it as idle. And a client keeps a
+# connection out of the pool until the response body is consumed, as kj's HttpClient does. And the
+# response a server generates for a request it cannot parse (400, 414, 431) explains the error in
+# a text/plain body, as kj's HttpServer does and RFC 9110 section 15.5 asks; upstream sends none.
+crate.annotation(
+    crate = "hyper",
+    patch_args = ["-p1"],
+    patches = [
+        "//:patches/rust/crates/hyper/public-header-case-map.patch",
+        "//:patches/rust/crates/hyper/graceful-shutdown-partial-request.patch",
+        "//:patches/rust/crates/hyper/client-lazy-response-body.patch",
+        "//:patches/rust/crates/hyper/parse-error-explanation.patch",
+    ],
+)
+crate.annotation(
+    # rust_icu's checked-in bindings and symbol-renaming macro are selected by this value. Keep it
+    # synchronized with U_ICU_VERSION_MAJOR_NUM of the Chromium ICU commit pinned in
+    # build/deps/gen/deps.MODULE.bazel. ci/v8_update.py updates it; see docs/v8-updates.md.
+    build_script_env = {"BAZEL": "1"},
+    crate = "rust_icu_sys",
+    rustc_env = {"RUST_ICU_MAJOR_VERSION_NUMBER": "78"},
+)
+crate.annotation(
+    # V8 includes generated C++ bindings in the temporal_capi crate; create a cc_library to access
+    # these from Bazel.
+    #
+    # Not a triple-quoted string: Windows checkouts convert this file to CRLF line endings, which
+    # would end up in the string and change crate_universe's lockfile digest.
+    additive_build_file_content = "\n".join([
+        "",
+        'load("@rules_cc//cc:cc_library.bzl", "cc_library")',
+        "",
+        "cc_library(",
+        '    name = "cpp_bindings",',
+        '    hdrs = glob(["bindings/cpp/**/*.hpp"]),',
+        '    strip_include_prefix = "bindings/cpp",',
+        ")",
+        "",
+    ]),
+    crate = "temporal_capi",
+    extra_aliased_targets = {"temporal_capi_cpp_bindings": "cpp_bindings"},
+)
+crate.from_cargo(
+    # TODO(cleanup): This name is a bit misleading now that we don't vendor. We can clean it up as a
+    # followup.
+    name = "crates_vendor",
+    cargo_lockfile = "//deps/rust:Cargo.lock",
+    # The resolved crate graph, which `just update-rust` updates along with Cargo.lock. After
+    # editing Cargo.toml or Cargo.lock by hand, regenerate it with
+    # `bazel fetch --repo_env=CARGO_BAZEL_REPIN=1 --repo=@crates_vendor`.
+    lockfile = "//deps/rust:cargo-bazel-lock.json",
+    manifests = ["//deps/rust:Cargo.toml"],
+    supported_platform_triples = RUST_TARGET_TRIPLES,
+)
+use_repo(
+    crate,
+    "crates_vendor",
+)

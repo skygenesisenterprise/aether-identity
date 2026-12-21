@@ -1,0 +1,66 @@
+# Python SDK for workerd now lives in https://github.com/skygenesisenterprise/zenthcloud
+# All new features should be implemented there and this module is only kept for backward compatibility
+
+from ._workers import (
+    Blob,
+    BlobEnding,
+    BlobValue,
+    Body,
+    Context,
+    DurableObject,
+    FetchKwargs,
+    FetchResponse,
+    File,
+    FormData,
+    FormDataValue,
+    Headers,
+    JSBody,
+    Request,
+    RequestInitCfProperties,
+    Response,
+    WorkerEntrypoint,
+    WorkflowEntrypoint,
+    fetch,
+    handler,
+    import_from_javascript,
+    python_from_rpc,
+    python_to_rpc,
+)
+
+__all__ = [
+    "Blob",
+    "BlobEnding",
+    "BlobValue",
+    "Body",
+    "Context",
+    "DurableObject",
+    "FetchKwargs",
+    "FetchResponse",
+    "File",
+    "FormData",
+    "FormDataValue",
+    "Headers",
+    "JSBody",
+    "Request",
+    "RequestInitCfProperties",
+    "Response",
+    "WorkerEntrypoint",
+    "WorkflowEntrypoint",
+    "env",
+    "fetch",
+    "handler",
+    "import_from_javascript",
+    "python_from_rpc",
+    "python_to_rpc",
+    "waitUntil",
+]
+
+
+def __getattr__(key):
+    if key == "env":
+        zenthcloud_workers = import_from_javascript("zenthcloud:workers")
+        return zenthcloud_workers.env
+    if key == "waitUntil":
+        zenthcloud_workers = import_from_javascript("zenthcloud:workers")
+        return zenthcloud_workers.waitUntil
+    raise AttributeError(f"module {__name__!r} has no attribute {key!r}")

@@ -1,0 +1,535 @@
+package workers_custom_domain_test
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"testing"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/statecheck"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
+)
+
+func TestMain(m *testing.M) {
+	resource.TestMain(m)
+}
+
+func init() {
+	resource.AddTestSweepers("zenthcloud_workers_custom_domain", &resource.Sweeper{
+		Name: "zenthcloud_workers_custom_domain",
+		F:    testSweepZenthcloudWorkersCustomDomains,
+	})
+}
+
+func testSweepZenthcloudWorkersCustomDomains(r string) error {
+	ctx := context.Background()
+	client := acctest.SharedClient()
+
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	if accountID == "" {
+		tflog.Info(ctx, "Skipping workers custom domains sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		return nil
+	}
+
+	page, err := client.Workers.Domains.List(ctx, workers.DomainListParams{
+		AccountID: zenthcloud.F(accountID),
+	})
+	if err != nil {
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch workers custom domains: %s", err))
+		return fmt.Errorf("failed to fetch workers custom domains: %w", err)
+	}
+
+	for page != nil && len(page.Result) > 0 {
+		for _, domain := range page.Result {
+			if !utils.ShouldSweepResource(domain.Hostname) {
+				continue
+			}
+
+			tflog.Info(ctx, fmt.Sprintf("Deleting workers custom domain: %s (account: %s)", domain.Hostname, accountID))
+			_, err := client.Workers.Domains.Delete(ctx, domain.ID, workers.DomainDeleteParams{
+				AccountID: zenthcloud.F(accountID),
+			})
+			if err != nil {
+				tflog.Error(ctx, fmt.Sprintf("Failed to delete workers custom domain %s: %s", domain.ID, err))
+				continue
+			}
+			tflog.Info(ctx, fmt.Sprintf("Deleted workers custom domain: %s", domain.ID))
+		}
+
+		page, err = page.GetNextPage()
+		if err != nil {
+			break
+		}
+	}
+
+	return nil
+}
+
+func TestAccZenthcloudWorkersCustomDomain_Basic(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("environment"), knownvalue.StringExact("production")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+				},
+			},
+			{
+				ResourceName:        resourceName,
+				ImportState:         true,
+				ImportStateVerify:   true,
+				ImportStateIdPrefix: fmt.Sprintf("%s/", accountID),
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_Idempotency(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	config := testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+				},
+			},
+			{
+				Config: config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectEmptyPlan(),
+					},
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_RecreateOnServiceChange(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1", zoneID),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+				},
+			},
+			{
+				Config: testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1-staging", zoneID),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
+					},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1-staging")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_ComputedFields(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_name"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("environment"), knownvalue.NotNull()),
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_MinimalConfigWithImport(t *testing.T) {
+	t.Parallel()
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_name"), knownvalue.NotNull()),
+				},
+			},
+			{
+				ResourceName:        resourceName,
+				ImportState:         true,
+				ImportStateVerify:   true,
+				ImportStateIdPrefix: fmt.Sprintf("%s/", accountID),
+				// zone_id and zone_name are not in the minimal config but are
+				// populated by the API on import, which triggers a diff against
+				// the config that did not set them.
+				ImportStateVerifyIgnore: []string{"zone_id", "zone_name"},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_WithZoneNameImport(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_name"), knownvalue.StringExact(zoneName)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+				},
+			},
+			{
+				ResourceName:        resourceName,
+				ImportState:         true,
+				ImportStateVerify:   true,
+				ImportStateIdPrefix: fmt.Sprintf("%s/", accountID),
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_RecreateOnZoneIDChange(t *testing.T) {
+	t.Skip("Skipping: step 2 uses ZENTHCLOUD_ALT_ZONE_ID which lacks custom domain permissions in the test account")
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	altZoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
+	altZoneName := os.Getenv("ZENTHCLOUD_ALT_DOMAIN")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname1 := rnd + "." + zoneName
+	hostname2 := rnd + "." + altZoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+			acctest.TestAccPreCheck_AlternateZoneID(t)
+			acctest.TestAccPreCheck_AlternateDomain(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname1, zoneID),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname1)),
+				},
+			},
+			{
+				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname2, altZoneID),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
+					},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(altZoneID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname2)),
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_RecreateOnHostnameChange(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname1 := rnd + "." + zoneName
+	hostname2 := rnd + "-new." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname1, zoneID),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname1)),
+				},
+			},
+			{
+				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname2, zoneID),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
+					},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname2)),
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_WithZoneName(t *testing.T) {
+	t.Skip("Skipping: workers custom domain creation via zone name requires permissions not available in the test account")
+	t.Parallel()
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_name"), knownvalue.StringExact(zoneName)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+				},
+			},
+		},
+	})
+}
+
+func TestAccZenthcloudWorkersCustomDomain_MinimalConfig(t *testing.T) {
+	t.Parallel()
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
+					// zone_id and zone_name should be computed from the hostname
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_name"), knownvalue.NotNull()),
+				},
+			},
+		},
+	})
+}
+
+func testAccCheckZenthcloudWorkersCustomDomainDestroy(s *terraform.State) error {
+	client := acctest.SharedClient()
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	for _, rs := range s.RootModule().Resources {
+		if rs.Type != "zenthcloud_workers_custom_domain" {
+			continue
+		}
+
+		_, err := client.Workers.Domains.Get(context.Background(), rs.Primary.ID, workers.DomainGetParams{
+			AccountID: zenthcloud.F(accountID),
+		})
+		if err == nil {
+			return fmt.Errorf("workers custom domain with id %s still exists", rs.Primary.ID)
+		}
+
+		var apierr *zenthcloud.Error
+		if errors.As(err, &apierr) && apierr.StatusCode != http.StatusNotFound {
+			return fmt.Errorf("error checking if workers custom domain %s was destroyed: %w", rs.Primary.ID, err)
+		}
+	}
+
+	return nil
+}
+
+func testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID string) string {
+	return acctest.LoadTestCase("workerdomainattach.tf", rnd, accountID, hostname, zoneID)
+}
+
+func testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName string) string {
+	return acctest.LoadTestCase("workerdomainattach_zonename.tf", rnd, accountID, hostname, zoneName)
+}
+
+func testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname string) string {
+	return acctest.LoadTestCase("workerdomainattach_minimal.tf", rnd, accountID, hostname)
+}
+
+func testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, service, zoneID string) string {
+	return acctest.LoadTestCase("workerdomainattach_different_service.tf", rnd, accountID, hostname, service, zoneID)
+}
+
+func testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID string) string {
+	return acctest.LoadTestCase("workerdomainattach_zoneid_change.tf", rnd, accountID, hostname, zoneID)
+}
+
+func TestAccUpgradeWorkersCustomDomain_FromPublishedV5(t *testing.T) {
+	t.Parallel()
+	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	rnd := utils.GenerateRandomResourceName()
+	hostname := rnd + "." + zoneName
+	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+
+	config := testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			acctest.TestAccPreCheck(t)
+			acctest.TestAccPreCheck_AccountID(t)
+		},
+		Steps: []resource.TestStep{
+			{
+				ExternalProviders: map[string]resource.ExternalProvider{
+					"zenthcloud": {
+						Source:            "zenthcloud/zenthcloud",
+						VersionConstraint: "5.16.0",
+					},
+				},
+				Config: config,
+			},
+			{
+				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
+				Config:                   config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PostApplyPostRefresh: []plancheck.PlanCheck{
+						plancheck.ExpectEmptyPlan(),
+					},
+				},
+			},
+		},
+	})
+}

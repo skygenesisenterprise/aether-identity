@@ -1,0 +1,41 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package zero_trust_access_mtls_certificate
+
+import (
+	"context"
+
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+type ZeroTrustAccessMTLSCertificateResultDataSourceEnvelope struct {
+	Result ZeroTrustAccessMTLSCertificateDataSourceModel `json:"result,computed"`
+}
+
+type ZeroTrustAccessMTLSCertificateDataSourceModel struct {
+	ID                  types.String                   `tfsdk:"id" path:"certificate_id,computed"`
+	CertificateID       types.String                   `tfsdk:"certificate_id" path:"certificate_id,required"`
+	AccountID           types.String                   `tfsdk:"account_id" path:"account_id,optional"`
+	ZoneID              types.String                   `tfsdk:"zone_id" path:"zone_id,optional"`
+	ExpiresOn           timetypes.RFC3339              `tfsdk:"expires_on" json:"expires_on,computed" format:"date-time"`
+	Fingerprint         types.String                   `tfsdk:"fingerprint" json:"fingerprint,computed"`
+	Name                types.String                   `tfsdk:"name" json:"name,computed"`
+	AssociatedHostnames customfield.List[types.String] `tfsdk:"associated_hostnames" json:"associated_hostnames,computed"`
+}
+
+func (m *ZeroTrustAccessMTLSCertificateDataSourceModel) toReadParams(_ context.Context) (params zero_trust.AccessCertificateGetParams, diags diag.Diagnostics) {
+	params = zero_trust.AccessCertificateGetParams{}
+
+	if !m.AccountID.IsNull() {
+		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+	} else {
+		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+	}
+
+	return
+}
