@@ -8,11 +8,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/stream"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/stream"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -26,7 +26,7 @@ func NewResource() resource.Resource {
 
 // StreamAudioTrackResource defines the resource implementation.
 type StreamAudioTrackResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *StreamAudioTrackResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -38,12 +38,12 @@ func (r *StreamAudioTrackResource) Configure(ctx context.Context, req resource.C
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -73,7 +73,7 @@ func (r *StreamAudioTrackResource) Create(ctx context.Context, req resource.Crea
 		data.Identifier.ValueString(),
 		data.AudioIdentifier.ValueString(),
 		stream.AudioTrackEditParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -123,7 +123,7 @@ func (r *StreamAudioTrackResource) Update(ctx context.Context, req resource.Upda
 		data.Identifier.ValueString(),
 		data.AudioIdentifier.ValueString(),
 		stream.AudioTrackEditParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -159,7 +159,7 @@ func (r *StreamAudioTrackResource) Read(ctx context.Context, req resource.ReadRe
 		ctx,
 		data.Identifier.ValueString(),
 		stream.AudioTrackGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -198,7 +198,7 @@ func (r *StreamAudioTrackResource) Delete(ctx context.Context, req resource.Dele
 		data.Identifier.ValueString(),
 		data.AudioIdentifier.ValueString(),
 		stream.AudioTrackDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)

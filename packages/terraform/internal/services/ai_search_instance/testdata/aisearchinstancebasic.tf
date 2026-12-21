@@ -1,9 +1,9 @@
-resource "zenthcloud_r2_bucket" "%[1]s" {
+resource "aether-identity_r2_bucket" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
 }
 
-resource "zenthcloud_api_token" "%[1]s" {
+resource "aether-identity_api_token" "%[1]s" {
   name   = "%[1]s-service-token"
   status = "active"
   policies = [{
@@ -13,22 +13,22 @@ resource "zenthcloud_api_token" "%[1]s" {
       { id = "bf7481a1826f439697cb59a20b22293e" }
     ]
     resources = jsonencode({
-      "com.zenthcloud.api.account.%[2]s" = "*"
+      "com.aether-identity.api.account.%[2]s" = "*"
     })
   }]
 }
 
-resource "zenthcloud_ai_search_token" "%[1]s" {
+resource "aether-identity_ai_search_token" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s-token"
-  cf_api_id  = zenthcloud_api_token.%[1]s.id
-  cf_api_key = zenthcloud_api_token.%[1]s.value
+  cf_api_id  = aether-identity_api_token.%[1]s.id
+  cf_api_key = aether-identity_api_token.%[1]s.value
 }
 
-resource "zenthcloud_ai_search_instance" "%[1]s" {
+resource "aether-identity_ai_search_instance" "%[1]s" {
   account_id = "%[2]s"
   id         = "%[1]s"
-  source     = zenthcloud_r2_bucket.%[1]s.name
+  source     = aether-identity_r2_bucket.%[1]s.name
   type       = "r2"
-  token_id   = zenthcloud_ai_search_token.%[1]s.id
+  token_id   = aether-identity_ai_search_token.%[1]s.id
 }

@@ -5,9 +5,9 @@ package stream
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/stream"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/stream"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -50,53 +50,53 @@ func (m *StreamsDataSourceModel) toListParams(_ context.Context) (params stream.
 	diags.Append(errs...)
 
 	params = stream.StreamListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.After.IsNull() {
-		params.After = zenthcloud.F(mAfter)
+		params.After = aether-identity.F(mAfter)
 	}
 	if !m.Asc.IsNull() {
-		params.Asc = zenthcloud.F(m.Asc.ValueBool())
+		params.Asc = aether-identity.F(m.Asc.ValueBool())
 	}
 	if !m.Before.IsNull() {
-		params.Before = zenthcloud.F(mBefore)
+		params.Before = aether-identity.F(mBefore)
 	}
 	if !m.Creator.IsNull() {
-		params.Creator = zenthcloud.F(m.Creator.ValueString())
+		params.Creator = aether-identity.F(m.Creator.ValueString())
 	}
 	if !m.End.IsNull() {
-		params.End = zenthcloud.F(mEnd)
+		params.End = aether-identity.F(mEnd)
 	}
 	if !m.IncludeCounts.IsNull() {
-		params.IncludeCounts = zenthcloud.F(m.IncludeCounts.ValueBool())
+		params.IncludeCounts = aether-identity.F(m.IncludeCounts.ValueBool())
 	}
 	if !m.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Limit.ValueInt64())
 	}
 	if !m.LiveInputID.IsNull() {
-		params.LiveInputID = zenthcloud.F(m.LiveInputID.ValueString())
+		params.LiveInputID = aether-identity.F(m.LiveInputID.ValueString())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 	if !m.Start.IsNull() {
-		params.Start = zenthcloud.F(mStart)
+		params.Start = aether-identity.F(mStart)
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(stream.StreamListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(stream.StreamListParamsStatus(m.Status.ValueString()))
 	}
 	if !m.Type.IsNull() {
-		params.Type = zenthcloud.F(m.Type.ValueString())
+		params.Type = aether-identity.F(m.Type.ValueString())
 	}
 	//if !m.VideoName.IsNull() {
-	//	params.VideoName = zenthcloud.F(m.VideoName.ValueString())
+	//	params.VideoName = aether-identity.F(m.VideoName.ValueString())
 	//}
 
 	return

@@ -1,4 +1,4 @@
-# Python SDK for workerd now lives in https://github.com/skygenesisenterprise/zenthcloud
+# Python SDK for workerd now lives in https://github.com/skygenesisenterprise/aether-identity
 # All new features should be implemented there and this module is only kept for backward compatibility
 
 from ._workers import (
@@ -58,9 +58,9 @@ __all__ = [
 
 def __getattr__(key):
     if key == "env":
-        zenthcloud_workers = import_from_javascript("zenthcloud:workers")
-        return zenthcloud_workers.env
+        aether-identity_workers = import_from_javascript("aether-identity:workers")
+        return aether-identity_workers.env
     if key == "waitUntil":
-        zenthcloud_workers = import_from_javascript("zenthcloud:workers")
-        return zenthcloud_workers.waitUntil
+        aether-identity_workers = import_from_javascript("aether-identity:workers")
+        return aether-identity_workers.waitUntil
     raise AttributeError(f"module {__name__!r} has no attribute {key!r}")

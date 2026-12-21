@@ -1,3 +1,3 @@
-resource "zenthcloud_argo" "%s" {
+resource "aether-identity_argo" "%s" {
   zone_id = "%s"
 }

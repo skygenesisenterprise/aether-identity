@@ -8,11 +8,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/api_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/api_gateway"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -26,7 +26,7 @@ func NewResource() resource.Resource {
 
 // APIShieldSchemaResource defines the resource implementation.
 type APIShieldSchemaResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *APIShieldSchemaResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -38,12 +38,12 @@ func (r *APIShieldSchemaResource) Configure(ctx context.Context, req resource.Co
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -71,7 +71,7 @@ func (r *APIShieldSchemaResource) Create(ctx context.Context, req resource.Creat
 	_, err = r.client.APIGateway.UserSchemas.New(
 		ctx,
 		api_gateway.UserSchemaNewParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody(contentType, dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -120,7 +120,7 @@ func (r *APIShieldSchemaResource) Update(ctx context.Context, req resource.Updat
 		ctx,
 		data.SchemaID.ValueString(),
 		api_gateway.UserSchemaEditParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody(contentType, dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -151,11 +151,11 @@ func (r *APIShieldSchemaResource) Read(ctx context.Context, req resource.ReadReq
 	}
 
 	params := api_gateway.UserSchemaGetParams{
-		ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 	}
 
 	if !data.OmitSource.IsNull() && !data.OmitSource.IsUnknown() {
-		params.OmitSource = zenthcloud.F(data.OmitSource.ValueBool())
+		params.OmitSource = aether-identity.F(data.OmitSource.ValueBool())
 	}
 
 	res := new(http.Response)
@@ -200,7 +200,7 @@ func (r *APIShieldSchemaResource) Delete(ctx context.Context, req resource.Delet
 		ctx,
 		data.SchemaID.ValueString(),
 		api_gateway.UserSchemaDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)

@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -50,13 +50,13 @@ export const nodeJsGetBuiltins = {
     assert.strictEqual(typeof builtInPath.join, 'function');
 
     // While process.getBuiltinModule(...) in Node.js only returns Node.js
-    // built-ins, our impl will return zenthcloud: and workerd: built-ins
+    // built-ins, our impl will return aether-identity: and workerd: built-ins
     // also, for completeness. A key difference, however, is that for non-Node.js
     // built-ins, the return value is the module namespace rather than the default
     // export.
 
-    const socket = await import('zenthcloud:sockets');
-    assert.strictEqual(process.getBuiltinModule('zenthcloud:sockets'), socket);
+    const socket = await import('aether-identity:sockets');
+    assert.strictEqual(process.getBuiltinModule('aether-identity:sockets'), socket);
   },
 };
 

@@ -1,0 +1,49 @@
+/**
+ * AetherIdentity — internal utilities
+ *
+ * Class names are `aether-` prefixed so they cannot collide with host
+ * application utilities.
+ */
+@layer utilities {
+  .aether-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aether-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* "spinner" = up/down arrows on number inputs */
+  .aether-no-input-spinner {
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  .aether-link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  }
+
+  [data-aether-mode="dark"] .aether-link-current,
+  [data-mode="dark"] .aether-link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 65%, transparent);
+  }
+
+  .aether-link-current:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .aether-link-external-icon {
+    stroke-width: 1.75;
+  }
+
+  [data-aether-mode="dark"] .aether-link-external-icon,
+  [data-mode="dark"] .aether-link-external-icon {
+    stroke-width: 2;
+  }
+}

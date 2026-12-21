@@ -1,11 +1,11 @@
-resource "zenthcloud_queue" "test_queue" {
+resource "aether-identity_queue" "test_queue" {
   account_id = "%[1]s"
   queue_name = "%[2]s"
 }
 
-resource "zenthcloud_queue_consumer" "%[3]s" {
+resource "aether-identity_queue_consumer" "%[3]s" {
   account_id = "%[4]s"
-  queue_id   = zenthcloud_queue.test_queue.id
+  queue_id   = aether-identity_queue.test_queue.id
   type       = "http_pull"
 
   settings = {

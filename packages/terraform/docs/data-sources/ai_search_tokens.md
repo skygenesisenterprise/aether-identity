@@ -1,11 +1,11 @@
 ---
-page_title: "zenthcloud_ai_search_tokens Data Source - Zenthcloud"
+page_title: "aether-identity_ai_search_tokens Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_ai_search_tokens (Data Source)
+# aether-identity_ai_search_tokens (Data Source)
 
 
 

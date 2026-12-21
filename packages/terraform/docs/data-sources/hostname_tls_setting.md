@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_hostname_tls_setting Data Source - Zenthcloud"
+page_title: "aether-identity_hostname_tls_setting Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_hostname_tls_setting (Data Source)
+# aether-identity_hostname_tls_setting (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_hostname_tls_setting" "example_hostname_tls_setting" {
+data "aether-identity_hostname_tls_setting" "example_hostname_tls_setting" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   setting_id = "ciphers"
   hostname = "app.example.com"

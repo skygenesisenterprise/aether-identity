@@ -1,5 +1,5 @@
 
-resource "zenthcloud_load_balancer_monitor" "%[1]s" {
+resource "aether-identity_load_balancer_monitor" "%[1]s" {
   account_id = "%[2]s"
   type = "smtp"
   timeout = 2

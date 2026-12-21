@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -62,7 +62,7 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledTrue(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, zoneID)
@@ -74,8 +74,8 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledTrue(t *testing.T) {
 					{
 						// Step 1: Create with specific provider version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -86,13 +86,13 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledTrue(t *testing.T) {
 						[]statecheck.StateCheck{
 							// Verify zone_id preserved
 							statecheck.ExpectKnownValue(
-								"zenthcloud_logpull_retention."+rnd,
+								"aether-identity_logpull_retention."+rnd,
 								tfjsonpath.New("zone_id"),
 								knownvalue.StringExact(zoneID),
 							),
 							// CRITICAL: Verify enabled → flag rename with value preserved (true)
 							statecheck.ExpectKnownValue(
-								"zenthcloud_logpull_retention."+rnd,
+								"aether-identity_logpull_retention."+rnd,
 								tfjsonpath.New("flag"),
 								knownvalue.Bool(true),
 							),
@@ -133,7 +133,7 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledFalse(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, zoneID)
@@ -145,8 +145,8 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledFalse(t *testing.T) {
 					{
 						// Step 1: Create with specific provider version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -157,13 +157,13 @@ func TestMigrateLogpullRetention_V4ToV5_EnabledFalse(t *testing.T) {
 						[]statecheck.StateCheck{
 							// Verify zone_id preserved
 							statecheck.ExpectKnownValue(
-								"zenthcloud_logpull_retention."+rnd,
+								"aether-identity_logpull_retention."+rnd,
 								tfjsonpath.New("zone_id"),
 								knownvalue.StringExact(zoneID),
 							),
 							// CRITICAL: Verify enabled → flag rename with value preserved (false)
 							statecheck.ExpectKnownValue(
-								"zenthcloud_logpull_retention."+rnd,
+								"aether-identity_logpull_retention."+rnd,
 								tfjsonpath.New("flag"),
 								knownvalue.Bool(false),
 							),

@@ -1,4 +1,4 @@
-resource "zenthcloud_access_rule" "%s" {
+resource "aether-identity_access_rule" "%s" {
   zone_id = "%s"
   mode    = "block"
   notes   = "Test access rule"

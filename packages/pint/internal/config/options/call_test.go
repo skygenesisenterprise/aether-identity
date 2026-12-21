@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/config/options"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/config/options"
 )
 
 func TestCallSettings(t *testing.T) {

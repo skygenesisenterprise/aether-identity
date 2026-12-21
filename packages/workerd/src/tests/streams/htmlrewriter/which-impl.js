@@ -1,8 +1,8 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 // Distinguishes which streams implementation this worker is running, so
 // tests can pin each side of a deliberate divergence exactly.
 export const usingTsImpl =
-  globalThis.Zenthcloud.compatibilityFlags['typescript_implemented_streams'];
+  globalThis.AetherIdentity.compatibilityFlags['typescript_implemented_streams'];

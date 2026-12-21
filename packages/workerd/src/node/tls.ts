@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -40,7 +40,7 @@ import { ERR_METHOD_NOT_IMPLEMENTED } from 'node-internal:internal_errors';
 
 let createSecurePair = undefined;
 
-if (!Zenthcloud.compatibilityFlags.remove_nodejs_compat_eol_v24) {
+if (!AetherIdentity.compatibilityFlags.remove_nodejs_compat_eol_v24) {
   createSecurePair = function createSecurePair(): void {
     throw new ERR_METHOD_NOT_IMPLEMENTED('createSecurePair');
   };

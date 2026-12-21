@@ -1,0 +1,75 @@
+/**
+ * AetherIdentity — navigation component styles
+ *
+ * Tab list scroll affordances and scroll-driven edge fades. The fade is
+ * progressive enhancement: browsers without scroll-driven animations keep
+ * the native scrollbar.
+ */
+@property --aether-fade-left-n {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --aether-fade-right-n {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes aether-scroll-fade-x-left {
+  from {
+    --aether-fade-left-n: 0;
+  }
+  to {
+    --aether-fade-left-n: 1;
+  }
+}
+
+@keyframes aether-scroll-fade-x-right {
+  from {
+    --aether-fade-right-n: 1;
+  }
+  to {
+    --aether-fade-right-n: 0;
+  }
+}
+
+@layer components {
+  .aether-tabs-list {
+    overscroll-behavior-x: contain;
+  }
+
+  [data-aether-overflowing],
+  [data-overflowing] {
+    @supports (animation-timeline: scroll()) {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        white calc(var(--aether-fade-left-n) * var(--scroll-fade-width, 3rem)),
+        white
+          calc(100% - var(--aether-fade-right-n) * var(--scroll-fade-width, 3rem)),
+        transparent
+      );
+
+      animation-name: aether-scroll-fade-x-left, aether-scroll-fade-x-right;
+      animation-timing-function: linear, linear;
+      animation-timeline: scroll(self x);
+      animation-range:
+        0 var(--scroll-fade-range, 3rem),
+        calc(100% - var(--scroll-fade-range, 3rem)) 100%;
+      animation-fill-mode: both;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .aether-tabs-list {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .aether-tabs-list::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

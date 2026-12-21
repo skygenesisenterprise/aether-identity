@@ -4,15 +4,15 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudApiTokenPermissionGroupsDataSource_Basic(t *testing.T) {
-	resourceName := "data.zenthcloud_api_token_permission_groups_list.dns_read"
+func TestAccAetherIdentityApiTokenPermissionGroupsDataSource_Basic(t *testing.T) {
+	resourceName := "data.aether-identity_api_token_permission_groups_list.dns_read"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -25,7 +25,7 @@ func TestAccZenthcloudApiTokenPermissionGroupsDataSource_Basic(t *testing.T) {
 				},
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", "DNS Read"),
-					resource.TestCheckResourceAttr(resourceName, "scope", "com.zenthcloud.api.account.zone"),
+					resource.TestCheckResourceAttr(resourceName, "scope", "com.aether-identity.api.account.zone"),
 				),
 			},
 		},
@@ -34,9 +34,9 @@ func TestAccZenthcloudApiTokenPermissionGroupsDataSource_Basic(t *testing.T) {
 
 func testAccApiTokenPermissionGroupsDataSourceConfig() string {
 	return fmt.Sprintf(`
-		data "zenthcloud_api_token_permission_groups_list" "dns_read" {
+		data "aether-identity_api_token_permission_groups_list" "dns_read" {
 			name  = "DNS Read"
-			scope = "com.zenthcloud.api.account.zone"
+			scope = "com.aether-identity.api.account.zone"
 		}`,
 	)
 }

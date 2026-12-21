@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_security_domain Data Source - Zenthcloud"
+page_title: "aether-identity_email_security_domain Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloud Email Security: ReadCloud Email Security: Write
 ---
 
-# zenthcloud_email_security_domain (Data Source)
+# aether-identity_email_security_domain (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_security_domain" "example_email_security_domain" {
+data "aether-identity_email_security_domain" "example_email_security_domain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   domain_id = "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
 }

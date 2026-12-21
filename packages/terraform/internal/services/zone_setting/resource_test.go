@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zones"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zones"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -24,13 +24,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_setting", &resource.Sweeper{
-		Name: "zenthcloud_zone_setting",
-		F:    testSweepZenthcloudZoneSetting,
+	resource.AddTestSweepers("aether-identity_zone_setting", &resource.Sweeper{
+		Name: "aether-identity_zone_setting",
+		F:    testSweepAetherIdentityZoneSetting,
 	})
 }
 
-func testSweepZenthcloudZoneSetting(r string) error {
+func testSweepAetherIdentityZoneSetting(r string) error {
 	ctx := context.Background()
 	// Zone Setting is a zone-level configuration setting.
 	// Settings are zone configurations, not something that accumulates.
@@ -39,18 +39,18 @@ func testSweepZenthcloudZoneSetting(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneSetting_OnOff(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneSetting_OnOff(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigOnOff(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigOnOff(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("http3")),
@@ -67,19 +67,19 @@ func TestAccZenthcloudZoneSetting_OnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_HTTP3(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_HTTP3(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigHTTP3(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigHTTP3(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("http3")),
@@ -96,19 +96,19 @@ func TestAccZenthcloudZoneSetting_HTTP3(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_Number(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_Number(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigNumber(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigNumber(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("browser_cache_ttl")),
@@ -125,19 +125,19 @@ func TestAccZenthcloudZoneSetting_Number(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_NEL(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_NEL(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigNEL(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigNEL(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("nel")),
@@ -154,19 +154,19 @@ func TestAccZenthcloudZoneSetting_NEL(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_SSLRecommender(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_SSLRecommender(t *testing.T) {
 	t.Skip("pending fixing schema to be nested")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigSSLRecommender(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigSSLRecommender(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("ssl_recommender")),
@@ -183,19 +183,19 @@ func TestAccZenthcloudZoneSetting_SSLRecommender(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_HSTS(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_HSTS(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigHSTS(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigHSTS(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("security_header")),
@@ -216,19 +216,19 @@ func TestAccZenthcloudZoneSetting_HSTS(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_MinTLSVersion(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_MinTLSVersion(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigMinTLSVersion(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigMinTLSVersion(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("min_tls_version")),
@@ -245,19 +245,19 @@ func TestAccZenthcloudZoneSetting_MinTLSVersion(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSetting_Ciphers(t *testing.T) {
+func TestAccAetherIdentityZoneSetting_Ciphers(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneSettingConfigCiphersEmpty(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigCiphersEmpty(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("ciphers")),
@@ -272,7 +272,7 @@ func TestAccZenthcloudZoneSetting_Ciphers(t *testing.T) {
 				ImportStateId:     fmt.Sprintf("%s/ciphers", zoneID),
 			},
 			{
-				Config: testZenthcloudZoneSettingConfigCiphers(rnd, zoneID),
+				Config: testAetherIdentityZoneSettingConfigCiphers(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact("ciphers")),
@@ -292,10 +292,10 @@ func TestAccZenthcloudZoneSetting_Ciphers(t *testing.T) {
 	})
 }
 
-// Regression test for https://github.com/skygenesisenterprise/zenthcloud
+// Regression test for https://github.com/skygenesisenterprise/aether-identity
 // where certain zone settings have inconsistent "editable" values between plan and apply
-func TestAccZenthcloudZoneSetting_EditableInconsistency(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneSetting_EditableInconsistency(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	// First, check which settings are actually editable on this zone by querying the API
 	client := acctest.SharedClient()
@@ -321,7 +321,7 @@ func TestAccZenthcloudZoneSetting_EditableInconsistency(t *testing.T) {
 		t.Run(setting.settingID, func(t *testing.T) {
 			// Check if this setting is editable on the test zone
 			settingResp, err := client.Zones.Settings.Get(ctx, setting.settingID, zones.SettingGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			})
 
 			if err != nil {
@@ -336,17 +336,17 @@ func TestAccZenthcloudZoneSetting_EditableInconsistency(t *testing.T) {
 			}
 
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := fmt.Sprintf("zenthcloud_zone_setting.%s", rnd)
+			resourceName := fmt.Sprintf("aether-identity_zone_setting.%s", rnd)
 
 			valueCheck := knownvalue.StringExact(setting.value)
 
 			resource.Test(t, resource.TestCase{
 				PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-				CheckDestroy:             testAccCheckZenthcloudZoneSettingDestroy,
+				CheckDestroy:             testAccCheckAetherIdentityZoneSettingDestroy,
 				Steps: []resource.TestStep{
 					{
-						Config: testZenthcloudZoneSettingEditableInconsistency(rnd, zoneID, setting.settingID, setting.value),
+						Config: testAetherIdentityZoneSettingEditableInconsistency(rnd, zoneID, setting.settingID, setting.value),
 						ConfigStateChecks: []statecheck.StateCheck{
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("setting_id"), knownvalue.StringExact(setting.settingID)),
@@ -359,51 +359,51 @@ func TestAccZenthcloudZoneSetting_EditableInconsistency(t *testing.T) {
 	}
 }
 
-func testZenthcloudZoneSettingConfigOnOff(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigOnOff(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("on_off.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigHTTP3(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigHTTP3(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("http3.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigNumber(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigNumber(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("number.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigNEL(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigNEL(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("nel.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigSSLRecommender(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigSSLRecommender(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("ssl_recommender.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigHSTS(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigHSTS(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("hsts.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigMinTLSVersion(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigMinTLSVersion(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("min_tls_version.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigCiphers(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigCiphers(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("ciphers.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingConfigCiphersEmpty(resourceID, zoneID string) string {
+func testAetherIdentityZoneSettingConfigCiphersEmpty(resourceID, zoneID string) string {
 	return acctest.LoadTestCase("ciphers_empty.tf", resourceID, zoneID)
 }
 
-func testZenthcloudZoneSettingEditableInconsistency(resourceID, zoneID, settingID, value string) string {
+func testAetherIdentityZoneSettingEditableInconsistency(resourceID, zoneID, settingID, value string) string {
 	return acctest.LoadTestCase("editable_inconsistency.tf", resourceID, zoneID, settingID, value)
 }
 
-func testAccCheckZenthcloudZoneSettingDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityZoneSettingDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zone_setting" {
+		if rs.Type != "aether-identity_zone_setting" {
 			continue
 		}
 
@@ -413,7 +413,7 @@ func testAccCheckZenthcloudZoneSettingDestroy(s *terraform.State) error {
 		// Zone settings cannot be destroyed, they always exist with default values
 		// We verify that we can still fetch the setting after "deletion"
 		_, err := client.Zones.Settings.Get(context.Background(), settingID, zones.SettingGetParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			return fmt.Errorf("error fetching zone setting after deletion: %v", err)

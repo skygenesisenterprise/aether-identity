@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_device_custom_profile" "%[1]s_profile" {
+resource "aether-identity_zero_trust_device_custom_profile" "%[1]s_profile" {
   account_id  = "%[2]s"
   name        = "Test Custom Profile Basic"
   description = "Custom profile for migration testing"
@@ -7,13 +7,13 @@ resource "zenthcloud_zero_trust_device_custom_profile" "%[1]s_profile" {
 }
 
 moved {
-  from = zenthcloud_zero_trust_device_profiles.%[1]s_profile
-  to   = zenthcloud_zero_trust_device_custom_profile.%[1]s_profile
+  from = aether-identity_zero_trust_device_profiles.%[1]s_profile
+  to   = aether-identity_zero_trust_device_custom_profile.%[1]s_profile
 }
 
-resource "zenthcloud_zero_trust_device_custom_profile_local_domain_fallback" "%[1]s" {
+resource "aether-identity_zero_trust_device_custom_profile_local_domain_fallback" "%[1]s" {
   account_id = "%[2]s"
-  policy_id  = zenthcloud_zero_trust_device_custom_profile.%[1]s_profile.id
+  policy_id  = aether-identity_zero_trust_device_custom_profile.%[1]s_profile.id
 
   domains = [
     {
@@ -23,6 +23,6 @@ resource "zenthcloud_zero_trust_device_custom_profile_local_domain_fallback" "%[
 }
 
 moved {
-  from = zenthcloud_zero_trust_local_fallback_domain.%[1]s
-  to   = zenthcloud_zero_trust_device_custom_profile_local_domain_fallback.%[1]s
+  from = aether-identity_zero_trust_local_fallback_domain.%[1]s
+  to   = aether-identity_zero_trust_device_custom_profile_local_domain_fallback.%[1]s
 }

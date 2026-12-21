@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -21,13 +21,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_subscription", &resource.Sweeper{
-		Name: "zenthcloud_zone_subscription",
-		F:    testSweepZenthcloudZoneSubscription,
+	resource.AddTestSweepers("aether-identity_zone_subscription", &resource.Sweeper{
+		Name: "aether-identity_zone_subscription",
+		F:    testSweepAetherIdentityZoneSubscription,
 	})
 }
 
-func testSweepZenthcloudZoneSubscription(r string) error {
+func testSweepAetherIdentityZoneSubscription(r string) error {
 	ctx := context.Background()
 	// Zone Subscription is a zone-level billing subscription setting.
 	// It cannot be deleted, only updated.
@@ -36,11 +36,11 @@ func testSweepZenthcloudZoneSubscription(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneSubscription_Basic(t *testing.T) {
+func TestAccAetherIdentityZoneSubscription_Basic(t *testing.T) {
 	t.Skip("Skipping: zone subscription changes require billing edit permissions not available in the test account")
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	resourceName := "zenthcloud_zone_subscription." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	resourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -48,7 +48,7 @@ func TestAccZenthcloudZoneSubscription_Basic(t *testing.T) {
 		// No CheckDestroy as zone_subscription cannot be deleted
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionConfig(rnd, zoneID),
+				Config: testAccAetherIdentityZoneSubscriptionConfig(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
@@ -58,7 +58,7 @@ func TestAccZenthcloudZoneSubscription_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudZoneSubscriptionConfig(rnd, zoneID),
+				Config: testAccAetherIdentityZoneSubscriptionConfig(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					// Verify computed attributes still exist
@@ -74,7 +74,7 @@ func TestAccZenthcloudZoneSubscription_Basic(t *testing.T) {
 			},
 			// Verify no plan change
 			{
-				Config: testAccZenthcloudZoneSubscriptionConfig(rnd, zoneID),
+				Config: testAccAetherIdentityZoneSubscriptionConfig(rnd, zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -85,25 +85,25 @@ func TestAccZenthcloudZoneSubscription_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneSubscriptionResource_WithPlanChange(t *testing.T) {
+func TestAccAetherIdentityZoneSubscriptionResource_WithPlanChange(t *testing.T) {
 	t.Skip("Skipping: zone subscription changes require billing edit permissions not available in the test account")
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	resourceName := "zenthcloud_zone_subscription." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	resourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionWithPlan(rnd, zoneID, "enterprise"),
+				Config: testAccAetherIdentityZoneSubscriptionWithPlan(rnd, zoneID, "enterprise"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "zone_id", zoneID),
 					resource.TestCheckResourceAttr(resourceName, "rate_plan.id", "enterprise"),
 				),
 			},
 			{
-				Config: testAccZenthcloudZoneSubscriptionWithPlan(rnd, zoneID, "free"),
+				Config: testAccAetherIdentityZoneSubscriptionWithPlan(rnd, zoneID, "free"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "zone_id", zoneID),
 					resource.TestCheckResourceAttr(resourceName, "rate_plan.id", "free"),
@@ -116,7 +116,7 @@ func TestAccZenthcloudZoneSubscriptionResource_WithPlanChange(t *testing.T) {
 			},
 			// Verify no plan change
 			{
-				Config: testAccZenthcloudZoneSubscriptionWithPlan(rnd, zoneID, "free"),
+				Config: testAccAetherIdentityZoneSubscriptionWithPlan(rnd, zoneID, "free"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -130,12 +130,12 @@ func TestAccZenthcloudZoneSubscriptionResource_WithPlanChange(t *testing.T) {
 // Tests that creating a zone with subscription doesn't cause drift on computed fields
 // The bug was that computed fields (currency, price, state, rate_plan nested fields, frequency)
 // were causing drift on subsequent applies because they were being set to null in config
-func TestAccZenthcloudZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(t *testing.T) {
+func TestAccAetherIdentityZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	zoneName := fmt.Sprintf("%s.net", rnd)
 	zoneResourceName := fmt.Sprintf("zone_%s", rnd)
-	subscriptionResourceName := "zenthcloud_zone_subscription." + rnd
+	subscriptionResourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -145,7 +145,7 @@ func TestAccZenthcloudZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
+				Config: testAccAetherIdentityZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(subscriptionResourceName, "rate_plan.id", "enterprise"),
 					resource.TestCheckResourceAttrSet(subscriptionResourceName, "zone_id"),
@@ -163,7 +163,7 @@ func TestAccZenthcloudZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(
 			// This test is to verify that applying the same configuration does not result in a plan change
 			// This is the critical test for CUSTESC-57375 - the bug manifested on the 2nd apply
 			{
-				Config: testAccZenthcloudZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
+				Config: testAccAetherIdentityZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -172,7 +172,7 @@ func TestAccZenthcloudZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(
 			},
 			// Third apply to ensure stability (regression test)
 			{
-				Config: testAccZenthcloudZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
+				Config: testAccAetherIdentityZoneSubscriptionCreateZoneWithPlan(rnd, "enterprise", zoneResourceName, accountID, zoneName),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -183,14 +183,14 @@ func TestAccZenthcloudZoneSubscriptionResource_CreateZoneWithPlan_CUSTESC_57375(
 	})
 }
 
-// https://github.com/skygenesisenterprise/zenthcloud
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-identity
+// https://github.com/skygenesisenterprise/aether-identity
 // Tests that importing a zone subscription with frequency="not-applicable" doesn't cause drift
-func TestAccZenthcloudZoneSubscriptionResource_ImportNoChanges_BILLSUB_247(t *testing.T) {
+func TestAccAetherIdentityZoneSubscriptionResource_ImportNoChanges_BILLSUB_247(t *testing.T) {
 	t.Skip("Skipping: zone subscription changes require billing edit permissions not available in the test account")
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	resourceName := "zenthcloud_zone_subscription." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	resourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -201,7 +201,7 @@ func TestAccZenthcloudZoneSubscriptionResource_ImportNoChanges_BILLSUB_247(t *te
 		Steps: []resource.TestStep{
 			// First create a basic configuration
 			{
-				Config: testAccZenthcloudZoneSubscriptionImportConfig(rnd, zoneID),
+				Config: testAccAetherIdentityZoneSubscriptionImportConfig(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "zone_id", zoneID),
 				),
@@ -220,7 +220,7 @@ func TestAccZenthcloudZoneSubscriptionResource_ImportNoChanges_BILLSUB_247(t *te
 			},
 			// Verify no drift after import
 			{
-				Config: testAccZenthcloudZoneSubscriptionWithPlan(rnd, zoneID, "free"),
+				Config: testAccAetherIdentityZoneSubscriptionWithPlan(rnd, zoneID, "free"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -234,11 +234,11 @@ func TestAccZenthcloudZoneSubscriptionResource_ImportNoChanges_BILLSUB_247(t *te
 // Test that setting frequency on enterprise plans that don't support it causes drift
 // This documents the expected behavior for zones that don't support frequency configuration
 // The API accepts the value during create/update but returns "not-applicable" on read, causing drift
-func TestAccZenthcloudZoneSubscriptionResource_FrequencyNotSupported(t *testing.T) {
+func TestAccAetherIdentityZoneSubscriptionResource_FrequencyNotSupported(t *testing.T) {
 	t.Skip("Skipping: zone subscription changes require billing edit permissions not available in the test account")
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	resourceName := "zenthcloud_zone_subscription." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	resourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -248,7 +248,7 @@ func TestAccZenthcloudZoneSubscriptionResource_FrequencyNotSupported(t *testing.
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionWithFrequency(rnd, zoneID, "enterprise", "monthly"),
+				Config: testAccAetherIdentityZoneSubscriptionWithFrequency(rnd, zoneID, "enterprise", "monthly"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "rate_plan.id", "enterprise"),
 					// After apply, state contains the configured value
@@ -261,13 +261,13 @@ func TestAccZenthcloudZoneSubscriptionResource_FrequencyNotSupported(t *testing.
 	})
 }
 
-// https://github.com/skygenesisenterprise/zenthcloud
-func TestAccZenthcloudZoneSubscriptionResource_PartnersEnt(t *testing.T) {
+// https://github.com/skygenesisenterprise/aether-identity
+func TestAccAetherIdentityZoneSubscriptionResource_PartnersEnt(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	zoneName := fmt.Sprintf("%s.net", rnd)
 	zoneResourceName := fmt.Sprintf("zone_%s", rnd)
-	subscriptionResourceName := "zenthcloud_zone_subscription." + rnd
+	subscriptionResourceName := "aether-identity_zone_subscription." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -277,7 +277,7 @@ func TestAccZenthcloudZoneSubscriptionResource_PartnersEnt(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionCreateZoneWithPlan(rnd, "partners_ent", zoneResourceName, accountID, zoneName),
+				Config: testAccAetherIdentityZoneSubscriptionCreateZoneWithPlan(rnd, "partners_ent", zoneResourceName, accountID, zoneName),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(subscriptionResourceName, "rate_plan.id", "partners_ent"),
 				),
@@ -288,22 +288,22 @@ func TestAccZenthcloudZoneSubscriptionResource_PartnersEnt(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudZoneSubscriptionConfig(rnd, zoneID string) string {
+func testAccAetherIdentityZoneSubscriptionConfig(rnd, zoneID string) string {
 	return acctest.LoadTestCase("basic.tf", rnd, zoneID)
 }
 
-func testAccZenthcloudZoneSubscriptionWithPlan(rnd, zoneID, plan string) string {
+func testAccAetherIdentityZoneSubscriptionWithPlan(rnd, zoneID, plan string) string {
 	return acctest.LoadTestCase("with_plan.tf", rnd, zoneID, plan)
 }
 
-func testAccZenthcloudZoneSubscriptionImportConfig(rnd, zoneID string) string {
+func testAccAetherIdentityZoneSubscriptionImportConfig(rnd, zoneID string) string {
 	return acctest.LoadTestCase("import_config.tf", rnd, zoneID)
 }
 
-func testAccZenthcloudZoneSubscriptionCreateZoneWithPlan(rnd, plan, zoneResourceName, accountID, zoneName string) string {
+func testAccAetherIdentityZoneSubscriptionCreateZoneWithPlan(rnd, plan, zoneResourceName, accountID, zoneName string) string {
 	return acctest.LoadTestCase("create_zone_with_plan.tf", rnd, plan, zoneResourceName, accountID, zoneName)
 }
 
-func testAccZenthcloudZoneSubscriptionWithFrequency(rnd, zoneID, plan, frequency string) string {
+func testAccAetherIdentityZoneSubscriptionWithFrequency(rnd, zoneID, plan, frequency string) string {
 	return acctest.LoadTestCase("with_plan_and_frequency.tf", rnd, zoneID, plan, frequency)
 }

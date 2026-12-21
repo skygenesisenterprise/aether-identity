@@ -10,7 +10,7 @@ import (
 
 // SourceSchemaV500 returns the schema for version 500 (Set-based policies).
 // Schema version: 500
-// Resource type: zenthcloud_account_token
+// Resource type: aether-identity_account_token
 //
 // This schema is used only for reading v500 state during migration to v501.
 // The key difference from v501 is that policies and permission_groups use

@@ -5,8 +5,8 @@ package r2_bucket_event_notification
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -27,7 +27,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 		}.String(),
 		Attributes: map[string]schema.Attribute{
 			"account_id": schema.StringAttribute{
-				Description: "Zenthcloud account ID that owns the R2 resource.",
+				Description: "AetherIdentity account ID that owns the R2 resource.",
 				Required:    true,
 			},
 			"bucket_name": schema.StringAttribute{
@@ -35,7 +35,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"queue_id": schema.StringAttribute{
-				Description: "ID of the Zenthcloud Queue that receives notifications for matching R2 object events.",
+				Description: "ID of the AetherIdentity Queue that receives notifications for matching R2 object events.",
 				Required:    true,
 			},
 			"queue_name": schema.StringAttribute{

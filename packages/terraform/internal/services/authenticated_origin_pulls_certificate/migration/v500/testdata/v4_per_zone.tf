@@ -1,4 +1,4 @@
-resource "zenthcloud_authenticated_origin_pulls_certificate" "%s" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "%s" {
   zone_id     = "%s"
   certificate = <<-EOT
 %sEOT

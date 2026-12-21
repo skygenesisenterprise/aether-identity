@@ -8,10 +8,10 @@ describe('defaultConfig', () => {
 
   it('has correct API URLs', () => {
     expect(defaultConfig.downloadApiUrl).toBe(
-      'https://github.com/skygenesisenterprise/zenthcloud'
+      'https://github.com/skygenesisenterprise/aether-identity'
     );
     expect(defaultConfig.uploadApiUrl).toBe(
-      'https://github.com/skygenesisenterprise/zenthcloud'
+      'https://github.com/skygenesisenterprise/aether-identity'
     );
     expect(defaultConfig.measurementTargets).toEqual([]);
     expect(defaultConfig.measurementDownloadPath).toBe('/__down');

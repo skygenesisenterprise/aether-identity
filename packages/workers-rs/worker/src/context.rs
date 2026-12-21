@@ -86,7 +86,7 @@ impl Context {
     /// # }
     /// ```
     ///
-    /// See: <https://github.com/skygenesisenterprise/zenthcloud>
+    /// See: <https://github.com/skygenesisenterprise/aether-identity>
     pub fn props<T: DeserializeOwned>(&self) -> Result<T> {
         Ok(serde_wasm_bindgen::from_value(self.inner.props())?)
     }

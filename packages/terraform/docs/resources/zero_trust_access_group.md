@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_group Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_group Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write
 ---
 
-# zenthcloud_zero_trust_access_group (Resource)
+# aether-identity_zero_trust_access_group (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_group" "example_zero_trust_access_group" {
+resource "aether-identity_zero_trust_access_group" "example_zero_trust_access_group" {
   include = [{
     certificate = {
 
@@ -68,7 +68,7 @@ Optional:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--include--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--include--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--include--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--include--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--include--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--include--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--include--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--include--email))
@@ -125,8 +125,8 @@ Required:
 ### Nested Schema for `include.certificate`
 
 
-<a id="nestedatt--include--zenthcloud_account_member"></a>
-### Nested Schema for `include.zenthcloud_account_member`
+<a id="nestedatt--include--aether-identity_account_member"></a>
+### Nested Schema for `include.aether-identity_account_member`
 
 Optional:
 
@@ -316,7 +316,7 @@ Optional:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--exclude--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--exclude--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--exclude--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--exclude--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--exclude--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--exclude--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--exclude--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--exclude--email))
@@ -373,8 +373,8 @@ Required:
 ### Nested Schema for `exclude.certificate`
 
 
-<a id="nestedatt--exclude--zenthcloud_account_member"></a>
-### Nested Schema for `exclude.zenthcloud_account_member`
+<a id="nestedatt--exclude--aether-identity_account_member"></a>
+### Nested Schema for `exclude.aether-identity_account_member`
 
 Optional:
 
@@ -564,7 +564,7 @@ Optional:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--require--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--require--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--require--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--require--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--require--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--require--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--require--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--require--email))
@@ -621,8 +621,8 @@ Required:
 ### Nested Schema for `require.certificate`
 
 
-<a id="nestedatt--require--zenthcloud_account_member"></a>
-### Nested Schema for `require.zenthcloud_account_member`
+<a id="nestedatt--require--aether-identity_account_member"></a>
+### Nested Schema for `require.aether-identity_account_member`
 
 Optional:
 
@@ -805,7 +805,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_group.example '<{accounts|zones}/{account_id|zone_id}>/<group_id>'
+$ terraform import aether-identity_zero_trust_access_group.example '<{accounts|zones}/{account_id|zone_id}>/<group_id>'
 ```
 
 

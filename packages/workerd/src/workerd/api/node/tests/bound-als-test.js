@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -10,7 +10,7 @@ import { strictEqual } from 'node:assert';
 
 // The test will only work if the associated compatibility flag is enabled.
 strictEqual(
-  Zenthcloud.compatibilityFlags.bind_asynclocalstorage_snapshot_to_request,
+  AetherIdentity.compatibilityFlags.bind_asynclocalstorage_snapshot_to_request,
   true
 );
 

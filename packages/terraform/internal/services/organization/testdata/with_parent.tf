@@ -1,4 +1,4 @@
-resource "zenthcloud_organization" "%[1]s" {
+resource "aether-identity_organization" "%[1]s" {
   name = "%[2]s"
 
   parent = {

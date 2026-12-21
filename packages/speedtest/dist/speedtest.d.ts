@@ -45,14 +45,14 @@ interface Config {
   autoStart: boolean;
   /**
    * URL for download requests, used when {@link measurementTargets} is empty.
-   * Default: `https://github.com/skygenesisenterprise/zenthcloud`.
+   * Default: `https://github.com/skygenesisenterprise/aether-identity`.
    *
    * @deprecated Use {@link measurementTargets}.
    */
   downloadApiUrl: string;
   /**
    * URL for upload requests, used when {@link measurementTargets} is empty.
-   * Default: `https://github.com/skygenesisenterprise/zenthcloud`.
+   * Default: `https://github.com/skygenesisenterprise/aether-identity`.
    *
    * @deprecated Use {@link measurementTargets}.
    */
@@ -80,10 +80,10 @@ interface Config {
   measurementUploadPath: string;
   /** URL for per-measurement logging. Set to `null` to disable. Default: `null`. */
   logMeasurementApiUrl: string | null;
-  /** URL for logging test results. Set to `null` to disable. Default: `https://github.com/skygenesisenterprise/zenthcloud`. */
+  /** URL for logging test results. Set to `null` to disable. Default: `https://github.com/skygenesisenterprise/aether-identity`. */
   logAimApiUrl: string | null;
   /**
-   * TURN server URI for packet loss measurement, e.g. `turn.zenthcloud.com:3478`.
+   * TURN server URI for packet loss measurement, e.g. `turn.aether-identity.com:3478`.
    * Default: `null`, so a `packetLoss` measurement needs your own TURN setup.
    */
   turnServerUri: string | null;
@@ -595,7 +595,7 @@ declare class MeasurementEngine {
  *
  * @example
  * ```ts
- * import SpeedTest from '@zenthcloud/speedtest';
+ * import SpeedTest from '@aether-identity/speedtest';
  *
  * const engine = new SpeedTest();
  * engine.onFinish = results => console.log(results.getScores());

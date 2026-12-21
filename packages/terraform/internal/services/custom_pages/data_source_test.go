@@ -4,19 +4,19 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudCustomPagesDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityCustomPagesDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := "data.zenthcloud_custom_pages." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := "data.aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -33,11 +33,11 @@ func TestAccZenthcloudCustomPagesDataSource_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudCustomPagesDataSource_Zone(t *testing.T) {
+func TestAccAetherIdentityCustomPagesDataSource_Zone(t *testing.T) {
 	t.Skip(`Skipped: 403 Forbidden {"success":false,"errors":[{"code":1002,"message":"Forbidden. Account creation is not allowed"}],"messages":[],"result":null}`)
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	dataSourceName := "data.zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	dataSourceName := "data.aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

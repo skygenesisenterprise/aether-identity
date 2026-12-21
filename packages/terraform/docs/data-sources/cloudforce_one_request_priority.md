@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_cloudforce_one_request_priority Data Source - Zenthcloud"
+page_title: "aether-identity_cloudforce_one_request_priority Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloudforce One ReadCloudforce One Write
 ---
 
-# zenthcloud_cloudforce_one_request_priority (Data Source)
+# aether-identity_cloudforce_one_request_priority (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_cloudforce_one_request_priority" "example_cloudforce_one_request_priority" {
+data "aether-identity_cloudforce_one_request_priority" "example_cloudforce_one_request_priority" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   priority_id = "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
 }

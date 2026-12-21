@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_organization Resource - Zenthcloud"
+page_title: "aether-identity_organization Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   User Details Write
 ---
 
-# zenthcloud_organization (Resource)
+# aether-identity_organization (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_organization" "example_organization" {
+resource "aether-identity_organization" "example_organization" {
   name = "name"
   parent = {
     id = "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
@@ -105,7 +105,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_organization.example '<organization_id>'
+$ terraform import aether-identity_organization.example '<organization_id>'
 ```
 
 

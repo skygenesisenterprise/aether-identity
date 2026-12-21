@@ -9,11 +9,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // ZeroTrustAccessMTLSHostnameSettingsResource defines the resource implementation.
 type ZeroTrustAccessMTLSHostnameSettingsResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *ZeroTrustAccessMTLSHostnameSettingsResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *ZeroTrustAccessMTLSHostnameSettingsResource) Configure(ctx context.Cont
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,9 +74,9 @@ func (r *ZeroTrustAccessMTLSHostnameSettingsResource) Create(ctx context.Context
 	params := zero_trust.AccessCertificateSettingUpdateParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	err = retry.RetryContext(ctx, 2*time.Minute, func() *retry.RetryError {
@@ -138,9 +138,9 @@ func (r *ZeroTrustAccessMTLSHostnameSettingsResource) Update(ctx context.Context
 	params := zero_trust.AccessCertificateSettingUpdateParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	err = retry.RetryContext(ctx, 2*time.Minute, func() *retry.RetryError {
@@ -189,9 +189,9 @@ func (r *ZeroTrustAccessMTLSHostnameSettingsResource) Read(ctx context.Context, 
 	params := zero_trust.AccessCertificateSettingGetParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err := r.client.ZeroTrust.Access.Certificates.Settings.Get(

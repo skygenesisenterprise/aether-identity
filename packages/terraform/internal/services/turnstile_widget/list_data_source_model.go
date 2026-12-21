@@ -5,9 +5,9 @@ package turnstile_widget
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/turnstile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/turnstile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -28,17 +28,17 @@ type TurnstileWidgetsDataSourceModel struct {
 
 func (m *TurnstileWidgetsDataSourceModel) toListParams(_ context.Context) (params turnstile.WidgetListParams, diags diag.Diagnostics) {
 	params = turnstile.WidgetListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(turnstile.WidgetListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(turnstile.WidgetListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Filter.IsNull() {
-		params.Filter = zenthcloud.F(m.Filter.ValueString())
+		params.Filter = aether-identity.F(m.Filter.ValueString())
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(turnstile.WidgetListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(turnstile.WidgetListParamsOrder(m.Order.ValueString()))
 	}
 
 	return

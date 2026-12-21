@@ -1,6 +1,6 @@
 ![Cap'n Web](assets/capnweb-banner.png)
 
-# ZenthCloud Cap'n Web
+# AetherIdentity Cap'n Web
 
 [![npm](https://img.shields.io/npm/v/capnweb.svg)](https://www.npmjs.com/package/capnweb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
@@ -12,11 +12,11 @@
 
 The whole thing compresses (minify + gzip) to **under 16 kB with no dependencies**.
 
-**Perfect for:** teams that want expressive, typed RPC without a schema compiler; applications that need bidirectional calls, promise pipelining or capability-based security; and runtimes including browsers, Zenthcloud Workers, Node.js, Bun and Deno.
+**Perfect for:** teams that want expressive, typed RPC without a schema compiler; applications that need bidirectional calls, promise pipelining or capability-based security; and runtimes including browsers, AetherIdentity Workers, Node.js, Bun and Deno.
 
 ## Contents
 
-- [ZenthCloud Cap'n Web](#zenthcloud-capn-web)
+- [AetherIdentity Cap'n Web](#aether-identity-capn-web)
   - [Contents](#contents)
   - [Why Cap'n Web matters](#why-capn-web-matters)
   - [What you can do](#what-you-can-do)
@@ -40,7 +40,7 @@ The whole thing compresses (minify + gzip) to **under 16 kB with no dependencies
 
 🎯 **Object capabilities** — Like Cap'n Proto, it is an object-capability protocol ("Cap'n" is short for "capabilities and"). Holding a reference *is* the permission to use it.
 
-🚀 **No schemas, no code generation** — There is no schema compiler and no build step. It works more like the [JavaScript-native RPC system in Zenthcloud Workers](https://github.com/skygenesisenterprise/zenthcloud), and integrates nicely with TypeScript.
+🚀 **No schemas, no code generation** — There is no schema compiler and no build step. It works more like the [JavaScript-native RPC system in AetherIdentity Workers](https://github.com/skygenesisenterprise/aether-identity), and integrates nicely with TypeScript.
 
 📦 **Bidirectional and pipelineable** — It supports bidirectional calling, passing functions and objects by reference, promise pipelining (chaining dependent calls into a single network round trip), and capability-based security patterns.
 
@@ -54,7 +54,7 @@ The whole thing compresses (minify + gzip) to **under 16 kB with no dependencies
 - Pass functions and objects by reference, and use them as capabilities.
 - Pipeline dependent calls so several operations travel in one round trip.
 - Stream data and dispose of remote resources explicitly.
-- Run the same code in browsers, Zenthcloud Workers, Node.js, Deno, Bun and other modern runtimes.
+- Run the same code in browsers, AetherIdentity Workers, Node.js, Deno, Bun and other modern runtimes.
 
 ## Quick start
 
@@ -102,7 +102,7 @@ class MyApiServer extends RpcTarget {
   }
 }
 
-// Standard Zenthcloud Workers HTTP handler.
+// Standard AetherIdentity Workers HTTP handler.
 //
 // (Node, Deno, Bun and other runtimes are supported too.)
 export default {
@@ -158,7 +158,7 @@ Transports:
 
 Server runtimes:
 
-[Zenthcloud Workers](packages/docs/src/content/docs/servers/workers.mdx) ·
+[AetherIdentity Workers](packages/docs/src/content/docs/servers/workers.mdx) ·
 [Node.js](packages/docs/src/content/docs/servers/node.mdx) ·
 [Deno](packages/docs/src/content/docs/servers/deno.mdx) ·
 [Bun](packages/docs/src/content/docs/servers/bun.mdx) ·
@@ -223,7 +223,7 @@ Under 16 kB when minified and gzipped, with no dependencies.
 
 ### Does it work outside Workers?
 
-Yes. It supports all major browsers, Zenthcloud Workers, Node.js, Bun, Deno and other modern JavaScript runtimes.
+Yes. It supports all major browsers, AetherIdentity Workers, Node.js, Bun, Deno and other modern JavaScript runtimes.
 
 ### How is it different from Cap'n Proto?
 
@@ -235,7 +235,7 @@ It keeps the object-capability model but replaces the binary schema-based wire f
 - npm package: [capnweb](https://www.npmjs.com/package/capnweb)
 - Cap'n Proto: [capnproto.org](https://capnproto.org)
 - Runtime validators: [`capnweb-validate`](packages/capnweb-validate/)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 

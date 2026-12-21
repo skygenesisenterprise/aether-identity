@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_magic_network_monitoring_configuration Data Source - Zenthcloud"
+page_title: "aether-identity_magic_network_monitoring_configuration Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Magic Network Monitoring AdminMagic Network Monitoring Config ReadMagic Network Monitoring Config Write
 ---
 
-# zenthcloud_magic_network_monitoring_configuration (Data Source)
+# aether-identity_magic_network_monitoring_configuration (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_magic_network_monitoring_configuration" "example_magic_network_monitoring_configuration" {
+data "aether-identity_magic_network_monitoring_configuration" "example_magic_network_monitoring_configuration" {
   account_id = "6f91088a406011ed95aed352566e8d4c"
 }
 ```

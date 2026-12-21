@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
 )
 
 func TestParseID(t *testing.T) {

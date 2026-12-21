@@ -7,12 +7,12 @@ import (
 	"slices"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/output"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser/source"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/output"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser/source"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 
 	v1 "github.com/prometheus/client_golang/api/prometheus/v1"
 	promParser "github.com/prometheus/prometheus/promql/parser"

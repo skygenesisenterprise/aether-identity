@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ip_ranges"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ip_ranges"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 func TestIPRangesDataSourceModelSchemaParity(t *testing.T) {

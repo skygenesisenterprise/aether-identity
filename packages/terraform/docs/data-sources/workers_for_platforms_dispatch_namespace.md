@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_for_platforms_dispatch_namespace Data Source - Zenthcloud"
+page_title: "aether-identity_workers_for_platforms_dispatch_namespace Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workers_for_platforms_dispatch_namespace (Data Source)
+# aether-identity_workers_for_platforms_dispatch_namespace (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers_for_platforms_dispatch_namespace" "example_workers_for_platforms_dispatch_namespace" {
+data "aether-identity_workers_for_platforms_dispatch_namespace" "example_workers_for_platforms_dispatch_namespace" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   dispatch_namespace = "my-dispatch-namespace"
 }

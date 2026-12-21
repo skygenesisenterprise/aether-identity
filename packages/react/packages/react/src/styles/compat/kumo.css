@@ -1,0 +1,254 @@
+/**
+ * AetherIdentity — legacy compatibility layer
+ *
+ * This file intentionally keeps the historical `kumo-*` names so that
+ * applications upgrading from `@aether-identity/kumo` keep working:
+ *
+ * - `--color-kumo-*` / `--text-color-kumo-*` variables alias the new
+ *   `--color-aether-*` / `--text-color-aether-*` tokens.
+ * - `[data-kumo-component]` / `[data-kumo-part]` attributes keep receiving
+ *   the base pointer and focus affordances.
+ *
+ * New code must use the `aether-*` names. This layer is temporary and will be
+ * removed in a future major release.
+ */
+@theme {
+  --color-kumo-canvas: var(--color-aether-canvas);
+  --color-kumo-elevated: var(--color-aether-elevated);
+  --color-kumo-recessed: var(--color-aether-recessed);
+  --color-kumo-base: var(--color-aether-base);
+  --color-kumo-tint: var(--color-aether-tint);
+  --color-kumo-contrast: var(--color-aether-contrast);
+  --color-kumo-overlay: var(--color-aether-overlay);
+  --color-kumo-control: var(--color-aether-control);
+  --color-kumo-interact: var(--color-aether-interact);
+  --color-kumo-fill: var(--color-aether-fill);
+  --color-kumo-fill-hover: var(--color-aether-fill-hover);
+  --color-kumo-brand: var(--color-aether-brand);
+  --color-kumo-brand-hover: var(--color-aether-brand-hover);
+  --color-kumo-line: var(--color-aether-line);
+  --color-kumo-hairline: var(--color-aether-hairline);
+  --color-kumo-focus: var(--color-aether-focus);
+  --color-kumo-shadow-edge: var(--color-aether-shadow-edge);
+  --color-kumo-shadow-drop: var(--color-aether-shadow-drop);
+  --color-kumo-arrow-edge: var(--color-aether-arrow-edge);
+  --color-kumo-arrow-stroke: var(--color-aether-arrow-stroke);
+  --color-kumo-info: var(--color-aether-info);
+  --color-kumo-info-tint: var(--color-aether-info-tint);
+  --color-kumo-warning: var(--color-aether-warning);
+  --color-kumo-warning-tint: var(--color-aether-warning-tint);
+  --color-kumo-danger: var(--color-aether-danger);
+  --color-kumo-danger-tint: var(--color-aether-danger-tint);
+  --color-kumo-success: var(--color-aether-success);
+  --color-kumo-success-tint: var(--color-aether-success-tint);
+
+  --text-color-kumo-default: var(--text-color-aether-default);
+  --text-color-kumo-inverse: var(--text-color-aether-inverse);
+  --text-color-kumo-strong: var(--text-color-aether-strong);
+  --text-color-kumo-subtle: var(--text-color-aether-subtle);
+  --text-color-kumo-inactive: var(--text-color-aether-inactive);
+  --text-color-kumo-placeholder: var(--text-color-aether-placeholder);
+  --text-color-kumo-brand: var(--text-color-aether-brand);
+  --text-color-kumo-link: var(--text-color-aether-link);
+  --text-color-kumo-info: var(--text-color-aether-info);
+  --text-color-kumo-success: var(--text-color-aether-success);
+  --text-color-kumo-danger: var(--text-color-aether-danger);
+  --text-color-kumo-warning: var(--text-color-aether-warning);
+}
+
+@layer base {
+  /* Legacy component/part attributes keep the accessibility affordances. */
+  :where(
+      a[href],
+      button,
+      input[type="button"],
+      input[type="checkbox"],
+      input[type="radio"],
+      input[type="submit"],
+      input[type="reset"],
+      label[for],
+      select,
+      summary,
+      [role="button"],
+      [role="link"],
+      [role="menuitem"],
+      [role="menuitemcheckbox"],
+      [role="menuitemradio"],
+      [role="option"],
+      [role="tab"],
+      [role="checkbox"],
+      [role="radio"],
+      [role="switch"]
+    ):where([data-kumo-component], [data-kumo-part]):where(:not(:disabled)):where(
+      :not([disabled])
+    ):where(:not([aria-disabled="true"])):where(:not([data-disabled])) {
+    cursor: pointer;
+  }
+
+  :where([data-kumo-component], [data-kumo-part]):focus-visible {
+    outline: 2px solid var(--color-aether-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Legacy class aliases. Kept identical to their aether-* counterparts. */
+@layer components {
+  .kumo-shiki pre {
+    background-color: transparent !important;
+  }
+
+  .kumo-shiki code {
+    display: block;
+    width: fit-content;
+    min-width: 100%;
+    padding-right: 1rem;
+  }
+
+  .kumo-shiki {
+    --kumo-code-highlight-bg: color-mix(
+      in oklch,
+      var(--text-color-aether-default) 5%,
+      transparent
+    );
+  }
+
+  [data-mode="dark"] .kumo-shiki {
+    --kumo-code-highlight-bg: color-mix(
+      in oklch,
+      var(--text-color-aether-default) 8%,
+      transparent
+    );
+  }
+
+  .kumo-shiki .line.line-highlighted {
+    display: inline-block;
+    width: calc(100% + 2rem);
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    background-color: var(--kumo-code-highlight-bg);
+  }
+
+  .kumo-line-numbers {
+    padding-left: 0.75rem;
+    line-height: 1.625;
+  }
+
+  .kumo-input-placeholder::placeholder {
+    color: var(--text-color-aether-placeholder);
+  }
+
+  .kumo-tabs-list {
+    overscroll-behavior-x: contain;
+  }
+
+  [data-mode="dark"] .kumo-tooltip-popup,
+  [data-mode="dark"] .kumo-popover-popup {
+    outline-offset: -1px;
+  }
+
+  .kumo-chart-shimmer {
+    animation: aether-shimmer 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-aether-default) 6%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: aether-skeleton 1.5s ease-in-out infinite;
+  }
+
+  .skeleton-line {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-aether-xs);
+    height: var(--spacing-aether-sm);
+    width: var(--skeleton-width);
+    background-color: var(--color-aether-fill);
+  }
+
+  .skeleton-line::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--text-color-aether-default) 8%, transparent) 50%,
+      transparent 100%
+    );
+    animation: aether-shimmer var(--shimmer-duration, 1.5s)
+      var(--shimmer-delay, 0s) infinite ease-in-out;
+  }
+
+  .animate-refresh {
+    animation: aether-refresh 1s linear infinite;
+  }
+
+  .animate-toast-bump {
+    animation: aether-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-toast-bump-alternate {
+    animation: aether-toast-bump-alternate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-clipboard-toast-bump {
+    animation: aether-clipboard-toast-bump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .animate-bounce-in {
+    animation: aether-bounce-in 0.4s ease-out;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-input-spinner {
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      appearance: none;
+    }
+  }
+
+  .link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  }
+
+  [data-mode="dark"] .link-current {
+    text-decoration-color: color-mix(in oklch, currentColor 65%, transparent);
+  }
+
+  .link-current:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .link-external-icon {
+    stroke-width: 1.75;
+  }
+
+  [data-mode="dark"] .link-external-icon {
+    stroke-width: 2;
+  }
+
+  .float {
+    animation: aether-float 5s linear infinite alternate;
+  }
+}

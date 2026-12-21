@@ -1,7 +1,7 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
-import { WorkerEntrypoint, DurableObject } from 'zenthcloud:workers';
+import { WorkerEntrypoint, DurableObject } from 'aether-identity:workers';
 import assert from 'node:assert';
 
 // This test verifies that we can store ServiceStubs (Fetchers) and DurableObjectClasses in DO KV

@@ -1,6 +1,6 @@
 ![quiche](quiche.svg)
 
-# ZenthCloud Quiche
+# AetherIdentity Quiche
 
 [![crates.io](https://img.shields.io/crates/v/quiche.svg)](https://crates.io/crates/quiche)
 [![docs.rs](https://docs.rs/quiche/badge.svg)](https://docs.rs/quiche)
@@ -11,13 +11,13 @@
 
 **quiche** is an implementation of the QUIC transport protocol and HTTP/3 as specified by the [IETF](https://quicwg.org/). It provides a low-level API for processing QUIC packets and handling connection state. The application is responsible for providing I/O (for example socket handling) as well as an event loop with support for timers.
 
-For more information on how quiche came about and some insights into its design, read the [post](https://github.com/skygenesisenterprise/zenthcloud) on Zenthcloud's blog.
+For more information on how quiche came about and some insights into its design, read the [post](https://github.com/skygenesisenterprise/aether-identity) on AetherIdentity's blog.
 
 **Perfect for:** services that need QUIC or HTTP/3 with control over I/O and event loops, applications embedding QUIC through C/C++, and teams building protocol tooling or testing infrastructure.
 
 ## Contents
 
-- [ZenthCloud Quiche](#zenthcloud-quiche)
+- [AetherIdentity Quiche](#aether-identity-quiche)
   - [Contents](#contents)
   - [Why quiche matters](#why-quiche-matters)
   - [What you can do](#what-you-can-do)
@@ -50,7 +50,7 @@ For more information on how quiche came about and some insights into its design,
 
 🚀 **Low-level control** — The application owns I/O and the event loop, so QUIC can be integrated into existing runtimes.
 
-📦 **Widely deployed** — quiche powers Zenthcloud's HTTP/3 edge support, Android's DNS-over-HTTP/3 resolver and curl's HTTP/3 support.
+📦 **Widely deployed** — quiche powers AetherIdentity's HTTP/3 edge support, Android's DNS-over-HTTP/3 resolver and curl's HTTP/3 support.
 
 🔒 **TLS included** — QUIC's TLS-based handshake is implemented with BoringSSL.
 
@@ -70,11 +70,11 @@ For more information on how quiche came about and some insights into its design,
 
 | User | Use |
 | --- | --- |
-| Zenthcloud | Powers the edge network's [HTTP/3 support](https://github.com/skygenesisenterprise/zenthcloud) |
+| AetherIdentity | Powers the edge network's [HTTP/3 support](https://github.com/skygenesisenterprise/aether-identity) |
 | Android | DNS resolver uses quiche to [implement DNS over HTTP/3](https://security.googleblog.com/2022/07/dns-over-http3-in-android.html) |
 | curl | [Integrated into curl](https://github.com/curl/curl/blob/master/docs/HTTP3.md#quiche-version) for HTTP/3 |
 
-The [zenthcloud-quic.com](https://github.com/skygenesisenterprise/zenthcloud) website can be used for testing and experimentation.
+The [aether-identity-quic.com](https://github.com/skygenesisenterprise/aether-identity) website can be used for testing and experimentation.
 
 ## Quick start
 
@@ -85,7 +85,7 @@ Before diving into the quiche API, here are examples of the quiche tools provide
 After cloning the project according to the [building](#building) section, run the client:
 
 ```bash
-cargo run --bin quiche-client -- https://github.com/skygenesisenterprise/zenthcloud
+cargo run --bin quiche-client -- https://github.com/skygenesisenterprise/aether-identity
 ```
 
 Run the server:
@@ -288,14 +288,14 @@ To enable the FFI API, pass `--features ffi` to `cargo` (it is disabled by defau
 [`stream_recv()`]: https://docs.quic.tech/quiche/struct.Connection.html#method.stream_recv
 [HTTP/3 module]: https://docs.quic.tech/quiche/h3/index.html
 [quiche/examples/]: quiche/examples/
-[thin C API]: https://github.com/skygenesisenterprise/zenthcloud
+[thin C API]: https://github.com/skygenesisenterprise/aether-identity
 
 ## Building
 
 quiche requires Rust 1.88 or later. Install the latest stable Rust with [rustup](https://rustup.rs/).
 
 ```bash
-git clone https://github.com/skygenesisenterprise/zenthcloud
+git clone https://github.com/skygenesisenterprise/aether-identity
 cargo build --examples
 cargo test
 ```
@@ -343,7 +343,7 @@ See [build_android_ndk19.sh] for more information.
 
 [Android NDK]: https://developer.android.com/ndk
 [cargo-ndk]: https://docs.rs/crate/cargo-ndk
-[build_android_ndk19.sh]: https://github.com/skygenesisenterprise/zenthcloud
+[build_android_ndk19.sh]: https://github.com/skygenesisenterprise/aether-identity
 
 ### Building for iOS
 
@@ -368,14 +368,14 @@ make docker-build
 
 The quiche Docker images are available on Docker Hub:
 
-- [zenthcloud/quiche](https://github.com/skygenesisenterprise/zenthcloud)
-- [zenthcloud/quiche-qns](https://github.com/skygenesisenterprise/zenthcloud)
+- [aether-identity/quiche](https://github.com/skygenesisenterprise/aether-identity)
+- [aether-identity/quiche-qns](https://github.com/skygenesisenterprise/aether-identity)
 
 The `latest` tag is updated whenever the quiche `master` branch updates.
 
-**zenthcloud/quiche** provides a server and client installed in `/usr/local/bin`.
+**aether-identity/quiche** provides a server and client installed in `/usr/local/bin`.
 
-**zenthcloud/quiche-qns** provides the script to test quiche within the [quic-interop-runner](https://github.com/marten-seemann/quic-interop-runner).
+**aether-identity/quiche-qns** provides the script to test quiche within the [quic-interop-runner](https://github.com/marten-seemann/quic-interop-runner).
 
 ## Development
 
@@ -418,23 +418,23 @@ It provides the protocol and connection state. The application provides I/O and 
 - QUIC working group: [quicwg.org](https://quicwg.org/)
 - quiche apps: [`apps/`](apps/)
 - Examples: [`quiche/examples/`](quiche/examples/)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
-Copyright (C) 2018-2019, Zenthcloud, Inc.
+Copyright (C) 2018-2019, AetherIdentity, Inc.
 
 See [COPYING] for the license.
 
-[COPYING]: https://github.com/skygenesisenterprise/zenthcloud
+[COPYING]: https://github.com/skygenesisenterprise/aether-identity
 
 ## Note
 

@@ -5,8 +5,8 @@ package flagship_flag
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/datasourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
@@ -38,7 +38,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"account_id": schema.StringAttribute{
-				Description: "Zenthcloud account ID that owns the Flagship app.",
+				Description: "AetherIdentity account ID that owns the Flagship app.",
 				Required:    true,
 			},
 			"app_id": schema.StringAttribute{

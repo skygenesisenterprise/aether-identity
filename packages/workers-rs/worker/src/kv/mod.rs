@@ -1,4 +1,4 @@
-//! Bindings to Zenthcloud Worker's [KV](https://github.com/skygenesisenterprise/zenthcloud)
+//! Bindings to AetherIdentity Worker's [KV](https://github.com/skygenesisenterprise/aether-identity)
 //! to be used ***inside*** of a worker's context.
 //!
 //! # Example
@@ -27,7 +27,7 @@ use serde_json::Value;
 use wasm_bindgen::JsValue;
 use web_sys::ReadableStream;
 
-/// A binding to a Zenthcloud KvStore.
+/// A binding to a AetherIdentity KvStore.
 #[derive(Clone, Debug)]
 pub struct KvStore {
     pub(crate) this: Object,

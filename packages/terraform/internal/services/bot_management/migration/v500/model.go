@@ -1,7 +1,7 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -9,10 +9,10 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudBotManagementModel represents the legacy zenthcloud_bot_management resource state from v4.x provider.
+// SourceAetherIdentityBotManagementModel represents the legacy aether-identity_bot_management resource state from v4.x provider.
 // Schema version: 0 (SDKv2 provider)
-// Resource type: zenthcloud_bot_management
-type SourceZenthcloudBotManagementModel struct {
+// Resource type: aether-identity_bot_management
+type SourceAetherIdentityBotManagementModel struct {
 	ID                           types.String `tfsdk:"id"`
 	ZoneID                       types.String `tfsdk:"zone_id"`
 	AIBotsProtection             types.String `tfsdk:"ai_bots_protection"`
@@ -32,9 +32,9 @@ type SourceZenthcloudBotManagementModel struct {
 // Target Models (Current Provider - v5.x+)
 // ============================================================================
 
-// TargetBotManagementModel represents the current zenthcloud_bot_management resource state from v5.x+ provider.
+// TargetBotManagementModel represents the current aether-identity_bot_management resource state from v5.x+ provider.
 // Schema version: 500
-// Resource type: zenthcloud_bot_management
+// Resource type: aether-identity_bot_management
 type TargetBotManagementModel struct {
 	ID                           types.String                                                      `tfsdk:"id"`
 	ZoneID                       types.String                                                      `tfsdk:"zone_id"`

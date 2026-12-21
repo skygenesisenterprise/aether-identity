@@ -12,7 +12,7 @@ description: |-
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_api_token" "example_api_token" {
+resource "aether-identity_api_token" "example_api_token" {
   name       = "workers read-only token"
 
   policies = [{
@@ -23,7 +23,7 @@ resource "zenthcloud_api_token" "example_api_token" {
       id = "8b47d2786a534c08a1f94ee8f9f599ef"
     }]
     resources = jsonencode({
-      "com.zenthcloud.api.account.b67e14daa5f8dceeb91fe5449ba496eb" = "*"
+      "com.aether-identity.api.account.b67e14daa5f8dceeb91fe5449ba496eb" = "*"
     })
   }]
 

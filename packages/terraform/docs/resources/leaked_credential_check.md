@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_leaked_credential_check Resource - Zenthcloud"
+page_title: "aether-identity_leaked_credential_check Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account WAF ReadAccount WAF WriteZone WAF ReadZone WAF Write
 ---
 
-# zenthcloud_leaked_credential_check (Resource)
+# aether-identity_leaked_credential_check (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_leaked_credential_check" "example_leaked_credential_check" {
+resource "aether-identity_leaked_credential_check" "example_leaked_credential_check" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enabled = true
 }
@@ -40,7 +40,7 @@ resource "zenthcloud_leaked_credential_check" "example_leaked_credential_check" 
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_leaked_credential_check.example '<zone_id>'
+$ terraform import aether-identity_leaked_credential_check.example '<zone_id>'
 ```
 
 

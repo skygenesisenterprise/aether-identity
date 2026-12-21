@@ -7,10 +7,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -20,29 +20,29 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_dns_zone_transfers_acl", &resource.Sweeper{
-		Name: "zenthcloud_dns_zone_transfers_acl",
-		F:    testSweepZenthcloudSecondaryDNSACL,
+	resource.AddTestSweepers("aether-identity_dns_zone_transfers_acl", &resource.Sweeper{
+		Name: "aether-identity_dns_zone_transfers_acl",
+		F:    testSweepAetherIdentitySecondaryDNSACL,
 	})
 }
 
-func testSweepZenthcloudSecondaryDNSACL(r string) error {
+func testSweepAetherIdentitySecondaryDNSACL(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
 	// Clean up the account level acls
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		return errors.New("ZENTHCLOUD_ACCOUNT_ID must be set")
+		return errors.New("AETHERIDENTITY_ACCOUNT_ID must be set")
 	}
 
-	acls, err := client.DNS.ZoneTransfers.ACLs.List(context.Background(), dns.ZoneTransferACLListParams{AccountID: zenthcloud.F(accountID)})
+	acls, err := client.DNS.ZoneTransfers.ACLs.List(context.Background(), dns.ZoneTransferACLListParams{AccountID: aether-identity.F(accountID)})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud secondary DNS ACLs: %s", err))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity secondary DNS ACLs: %s", err))
 	}
 
 	if len(acls.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud ACLs to sweep")
+		tflog.Info(ctx, "No AetherIdentity ACLs to sweep")
 		return nil
 	}
 
@@ -52,8 +52,8 @@ func testSweepZenthcloudSecondaryDNSACL(r string) error {
 			continue
 		}
 
-		tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud ACL: %s (%s)", acl.Name, acl.ID))
-		_, err := client.DNS.ZoneTransfers.ACLs.Delete(context.TODO(), acl.ID, dns.ZoneTransferACLDeleteParams{AccountID: zenthcloud.F(accountID)})
+		tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity ACL: %s (%s)", acl.Name, acl.ID))
+		_, err := client.DNS.ZoneTransfers.ACLs.Delete(context.TODO(), acl.ID, dns.ZoneTransferACLDeleteParams{AccountID: aether-identity.F(accountID)})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete DNS zone transfer ACL %s (%s): %s", acl.Name, acl.ID, err))
 			continue
@@ -64,10 +64,10 @@ func testSweepZenthcloudSecondaryDNSACL(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudSecondaryDNSACL_Basic(t *testing.T) {
+func TestAccAetherIdentitySecondaryDNSACL_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_zone_transfers_acl." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_dns_zone_transfers_acl." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -84,10 +84,10 @@ func TestAccZenthcloudSecondaryDNSACL_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSecondaryDNSACL_Update(t *testing.T) {
+func TestAccAetherIdentitySecondaryDNSACL_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_zone_transfers_acl." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_dns_zone_transfers_acl." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

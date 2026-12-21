@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_groups Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_groups Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write
 ---
 
-# zenthcloud_zero_trust_access_groups (Data Source)
+# aether-identity_zero_trust_access_groups (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_groups" "example_zero_trust_access_groups" {
+data "aether-identity_zero_trust_access_groups" "example_zero_trust_access_groups" {
   account_id = "account_id"
   zone_id = "zone_id"
   name = "name"
@@ -61,7 +61,7 @@ Read-Only:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--result--exclude--email))
@@ -118,8 +118,8 @@ Read-Only:
 ### Nested Schema for `result.exclude.certificate`
 
 
-<a id="nestedatt--result--exclude--zenthcloud_account_member"></a>
-### Nested Schema for `result.exclude.zenthcloud_account_member`
+<a id="nestedatt--result--exclude--aether-identity_account_member"></a>
+### Nested Schema for `result.exclude.aether-identity_account_member`
 
 Read-Only:
 
@@ -303,7 +303,7 @@ Read-Only:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--result--include--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--result--include--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--result--include--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--include--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--include--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--result--include--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--result--include--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--result--include--email))
@@ -360,8 +360,8 @@ Read-Only:
 ### Nested Schema for `result.include.certificate`
 
 
-<a id="nestedatt--result--include--zenthcloud_account_member"></a>
-### Nested Schema for `result.include.zenthcloud_account_member`
+<a id="nestedatt--result--include--aether-identity_account_member"></a>
+### Nested Schema for `result.include.aether-identity_account_member`
 
 Read-Only:
 
@@ -545,7 +545,7 @@ Read-Only:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--result--is_default--email))
@@ -602,8 +602,8 @@ Read-Only:
 ### Nested Schema for `result.is_default.certificate`
 
 
-<a id="nestedatt--result--is_default--zenthcloud_account_member"></a>
-### Nested Schema for `result.is_default.zenthcloud_account_member`
+<a id="nestedatt--result--is_default--aether-identity_account_member"></a>
+### Nested Schema for `result.is_default.aether-identity_account_member`
 
 Read-Only:
 
@@ -787,7 +787,7 @@ Read-Only:
 - `auth_method` (Attributes) (see [below for nested schema](#nestedatt--result--require--auth_method))
 - `azure_ad` (Attributes) (see [below for nested schema](#nestedatt--result--require--azure_ad))
 - `certificate` (Attributes) (see [below for nested schema](#nestedatt--result--require--certificate))
-- `zenthcloud_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--require--zenthcloud_account_member))
+- `aether-identity_account_member` (Attributes) (see [below for nested schema](#nestedatt--result--require--aether-identity_account_member))
 - `common_name` (Attributes) (see [below for nested schema](#nestedatt--result--require--common_name))
 - `device_posture` (Attributes) (see [below for nested schema](#nestedatt--result--require--device_posture))
 - `email` (Attributes) (see [below for nested schema](#nestedatt--result--require--email))
@@ -844,8 +844,8 @@ Read-Only:
 ### Nested Schema for `result.require.certificate`
 
 
-<a id="nestedatt--result--require--zenthcloud_account_member"></a>
-### Nested Schema for `result.require.zenthcloud_account_member`
+<a id="nestedatt--result--require--aether-identity_account_member"></a>
+### Nested Schema for `result.require.aether-identity_account_member`
 
 Read-Only:
 

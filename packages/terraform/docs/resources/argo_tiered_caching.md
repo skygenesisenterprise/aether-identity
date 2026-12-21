@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_argo_tiered_caching Resource - Zenthcloud"
+page_title: "aether-identity_argo_tiered_caching Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_argo_tiered_caching (Resource)
+# aether-identity_argo_tiered_caching (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_argo_tiered_caching" "example_argo_tiered_caching" {
+resource "aether-identity_argo_tiered_caching" "example_argo_tiered_caching" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   value = "on"
 }
@@ -38,7 +38,7 @@ Available values: "on", "off".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_argo_tiered_caching.example '<zone_id>'
+$ terraform import aether-identity_argo_tiered_caching.example '<zone_id>'
 ```
 
 

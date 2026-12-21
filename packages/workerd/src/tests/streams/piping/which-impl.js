@@ -1,20 +1,20 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 // Distinguishes which streams implementation this worker is running, so
 // tests can pin each side of a deliberate divergence exactly.
 export const usingTsImpl =
-  globalThis.Zenthcloud.compatibilityFlags['typescript_implemented_streams'];
+  globalThis.AetherIdentity.compatibilityFlags['typescript_implemented_streams'];
 
 // True when the C++ implementation propagates destination errors and closure backward through
 // a pipe as the spec requires (ledger #4 and #7 in AGENTS.md). Off in the pinned cells; on in
 // their @all-compat-flags variants.
 export const pipeToBackwardPropagation =
-  globalThis.Zenthcloud.compatibilityFlags['pipe_to_backward_propagation'];
+  globalThis.AetherIdentity.compatibilityFlags['pipe_to_backward_propagation'];
 
 // True in the transform-cpp-pedantic cell: the dateless opt-in pedantic_wpt
 // flag aligns the C++ finish-operation coordination (abort/close/cancel
 // races) with the spec.
 export const pedanticWpt =
-  globalThis.Zenthcloud.compatibilityFlags['pedantic_wpt'];
+  globalThis.AetherIdentity.compatibilityFlags['pedantic_wpt'];

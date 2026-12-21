@@ -1,23 +1,23 @@
 ---
-page_title: "zenthcloud_zero_trust_dns_location Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_dns_location Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud Zero Trust Secure DNS Locations WriteZero Trust ReadZero Trust Write
+  AetherIdentity Zero Trust Secure DNS Locations WriteZero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dns_location (Data Source)
+# aether-identity_zero_trust_dns_location (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud Zero Trust Secure DNS Locations Write`
+- `AetherIdentity Zero Trust Secure DNS Locations Write`
 - `Zero Trust Read`
 - `Zero Trust Write`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_dns_location" "example_zero_trust_dns_location" {
+data "aether-identity_zero_trust_dns_location" "example_zero_trust_dns_location" {
   account_id = "699d98642c564d2e855e9661899b7252"
   location_id = "ed35569b41ce4d1facfe683550f54086"
 }
@@ -28,7 +28,7 @@ data "zenthcloud_zero_trust_dns_location" "example_zero_trust_dns_location" {
 
 ### Optional
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `filter` (Attributes) (see [below for nested schema](#nestedatt--filter))
 - `location_id` (String)
 
@@ -37,7 +37,7 @@ data "zenthcloud_zero_trust_dns_location" "example_zero_trust_dns_location" {
 - `client_default` (Boolean) Indicate whether this location is the default location.
 - `created_at` (String)
 - `dns_destination_ips_id` (String) Indicate the identifier of the pair of IPv4 addresses assigned to this location.
-- `dns_destination_ipv6_block_id` (String) Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard Zenthcloud IPv6 block.
+- `dns_destination_ipv6_block_id` (String) Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard AetherIdentity IPv6 block.
 - `doh_subdomain` (String) Specify the DNS over HTTPS domain that receives DNS requests. Gateway automatically generates this value.
 - `ecs_support` (Boolean) Indicate whether the location must resolve EDNS queries.
 - `endpoints` (Attributes) Configure the destination endpoints for this location. (see [below for nested schema](#nestedatt--endpoints))

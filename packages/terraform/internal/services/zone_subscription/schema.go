@@ -5,8 +5,8 @@ package zone_subscription
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -83,7 +83,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"externally_managed": schema.BoolAttribute{
-						Description: "Whether this rate plan is managed externally from Zenthcloud.",
+						Description: "Whether this rate plan is managed externally from AetherIdentity.",
 						Computed:    true,
 					},
 					"is_contract": schema.BoolAttribute{

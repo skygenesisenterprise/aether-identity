@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_dns_settings Resource - Zenthcloud"
+page_title: "aether-identity_account_dns_settings Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account DNS Settings ReadAccount DNS Settings Write
 ---
 
-# zenthcloud_account_dns_settings (Resource)
+# aether-identity_account_dns_settings (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_account_dns_settings" "example_account_dns_settings" {
+resource "aether-identity_account_dns_settings" "example_account_dns_settings" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enforce_dns_only = false
   zone_defaults = {
@@ -27,14 +27,14 @@ resource "zenthcloud_account_dns_settings" "example_account_dns_settings" {
     }
     multi_provider = false
     nameservers = {
-      type = "zenthcloud.standard"
+      type = "aether-identity.standard"
     }
     ns_ttl = 86400
     secondary_overrides = false
     soa = {
       expire = 604800
       min_ttl = 1800
-      mname = "kristina.ns.zenthcloud.com"
+      mname = "kristina.ns.aether-identity.com"
       refresh = 10000
       retry = 2400
       rname = "admin.example.com"
@@ -54,7 +54,7 @@ resource "zenthcloud_account_dns_settings" "example_account_dns_settings" {
 
 ### Optional
 
-- `enforce_dns_only` (Boolean) When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://github.com/skygenesisenterprise/zenthcloud).
+- `enforce_dns_only` (Boolean) When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://github.com/skygenesisenterprise/aether-identity).
 - `zone_defaults` (Attributes) Default settings for new zones created in this account. (see [below for nested schema](#nestedatt--zone_defaults))
 
 <a id="nestedatt--zone_defaults"></a>
@@ -65,7 +65,7 @@ Optional:
 - `flatten_all_cnames` (Boolean) Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened.
 - `foundation_dns` (Boolean) Whether to enable Foundation DNS Advanced Nameservers on the zone.
 - `internal_dns` (Attributes) Settings for this internal zone. (see [below for nested schema](#nestedatt--zone_defaults--internal_dns))
-- `multi_provider` (Boolean) Whether to enable multi-provider DNS, which causes Zenthcloud to activate the zone even when non-Zenthcloud NS records exist, and to respect NS records at the zone apex during outbound zone transfers.
+- `multi_provider` (Boolean) Whether to enable multi-provider DNS, which causes AetherIdentity to activate the zone even when non-AetherIdentity NS records exist, and to respect NS records at the zone apex during outbound zone transfers.
 - `nameservers` (Attributes) Settings determining the nameservers through which the zone should be available. (see [below for nested schema](#nestedatt--zone_defaults--nameservers))
 - `ns_ttl` (Number) The time to live (TTL) of the zone's nameserver (NS) records.
 - `secondary_overrides` (Boolean) Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex.
@@ -87,7 +87,7 @@ Optional:
 Optional:
 
 - `type` (String) Nameserver type
-Available values: "zenthcloud.standard", "zenthcloud.standard.random", "custom.account", "custom.tenant".
+Available values: "aether-identity.standard", "aether-identity.standard.random", "custom.account", "custom.tenant".
 
 
 <a id="nestedatt--zone_defaults--soa"></a>
@@ -97,7 +97,7 @@ Optional:
 
 - `expire` (Number) Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone.
 - `min_ttl` (Number) The time to live (TTL) for negative caching of records within the zone.
-- `mname` (String) The primary nameserver, which may be used for outbound zone transfers. If null, a Zenthcloud-assigned value will be used.
+- `mname` (String) The primary nameserver, which may be used for outbound zone transfers. If null, a AetherIdentity-assigned value will be used.
 - `refresh` (Number) Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated.
 - `retry` (Number) Time in seconds after which secondary servers should retry queries after the primary server was unresponsive.
 - `rname` (String) The email address of the zone administrator, with the first label representing the local part of the email address.

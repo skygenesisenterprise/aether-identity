@@ -1,11 +1,11 @@
 ---
-page_title: "zenthcloud_ai_search_token Resource - Zenthcloud"
+page_title: "aether-identity_ai_search_token Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_ai_search_token (Resource)
+# aether-identity_ai_search_token (Resource)
 
 
 
@@ -39,7 +39,7 @@ description: |-
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_ai_search_token.example '<account_id>/<id>'
+$ terraform import aether-identity_ai_search_token.example '<account_id>/<id>'
 ```
 
 

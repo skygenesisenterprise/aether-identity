@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -147,7 +147,7 @@ class LimitEnforcer {
   // reached.
   //
   // `isInHouse` is true for types of subrequests which we need to be "in house" (i.e. to another
-  // Zenthcloud service, like Workers KV) and thus should not be subject to the same limits as
+  // AetherIdentity service, like Workers KV) and thus should not be subject to the same limits as
   // external subrequests.
   virtual void newSubrequest(bool isInHouse) = 0;
 

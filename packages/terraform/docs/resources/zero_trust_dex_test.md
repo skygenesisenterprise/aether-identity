@@ -1,27 +1,27 @@
 ---
-page_title: "zenthcloud_zero_trust_dex_test Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_dex_test Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud DEX ReadZenthcloud DEX WriteZero Trust ReadZero Trust Report
+  AetherIdentity DEX ReadAetherIdentity DEX WriteZero Trust ReadZero Trust Report
 ---
 
-# zenthcloud_zero_trust_dex_test (Resource)
+# aether-identity_zero_trust_dex_test (Resource)
 
 Accepted Permissions
 
-- `Zenthcloud DEX Read`
-- `Zenthcloud DEX Write`
+- `AetherIdentity DEX Read`
+- `AetherIdentity DEX Write`
 - `Zero Trust Read`
 - `Zero Trust Report`
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_dex_test" "example_zero_trust_dex_test" {
+resource "aether-identity_zero_trust_dex_test" "example_zero_trust_dex_test" {
   account_id = "01a7362d577a6c3019a474fd6f485823"
   data = {
-    host = "https://github.com/skygenesisenterprise/zenthcloud"
+    host = "https://github.com/skygenesisenterprise/aether-identity"
     kind = "http"
     method = "GET"
   }
@@ -86,7 +86,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_dex_test.example '<account_id>/<dex_test_id>'
+$ terraform import aether-identity_zero_trust_dex_test.example '<account_id>/<dex_test_id>'
 ```
 
 

@@ -1,4 +1,4 @@
-resource "zenthcloud_image_variant" "%[1]s" {
+resource "aether-identity_image_variant" "%[1]s" {
   account_id = "%[2]s"
   id         = "%[1]s"
 
@@ -10,7 +10,7 @@ resource "zenthcloud_image_variant" "%[1]s" {
   }
 }
 
-data "zenthcloud_image_variant" "%[1]s" {
+data "aether-identity_image_variant" "%[1]s" {
   account_id = "%[2]s"
-  variant_id = zenthcloud_image_variant.%[1]s.id
+  variant_id = aether-identity_image_variant.%[1]s.id
 }

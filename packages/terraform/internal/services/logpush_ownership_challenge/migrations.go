@@ -7,7 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpush_ownership_challenge/migration/v500"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpush_ownership_challenge/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*LogpushOwnershipChallengeResource)(nil)
@@ -25,7 +25,7 @@ var _ resource.ResourceWithUpgradeState = (*LogpushOwnershipChallengeResource)(n
 // dual-format detection that was required in earlier implementations.
 func (r *LogpushOwnershipChallengeResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
-	sourceSchema := v500.SourceZenthcloudLogpushOwnershipChallengeSchema()
+	sourceSchema := v500.SourceAetherIdentityLogpushOwnershipChallengeSchema()
 
 	return map[int64]resource.StateUpgrader{
 		// Handle state from v4 SDKv2 provider (schema_version=0)

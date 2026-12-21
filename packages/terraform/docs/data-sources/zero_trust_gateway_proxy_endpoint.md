@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_gateway_proxy_endpoint Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_gateway_proxy_endpoint Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_gateway_proxy_endpoint (Data Source)
+# aether-identity_zero_trust_gateway_proxy_endpoint (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_gateway_proxy_endpoint" "example_zero_trust_gateway_proxy_endpoint" {
+data "aether-identity_zero_trust_gateway_proxy_endpoint" "example_zero_trust_gateway_proxy_endpoint" {
   account_id = "699d98642c564d2e855e9661899b7252"
   proxy_endpoint_id = "ed35569b41ce4d1facfe683550f54086"
 }
@@ -23,7 +23,7 @@ data "zenthcloud_zero_trust_gateway_proxy_endpoint" "example_zero_trust_gateway_
 
 ### Optional
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `filter` (Attributes) (see [below for nested schema](#nestedatt--filter))
 - `proxy_endpoint_id` (String)
 

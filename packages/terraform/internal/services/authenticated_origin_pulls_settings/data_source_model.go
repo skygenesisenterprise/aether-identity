@@ -5,8 +5,8 @@ package authenticated_origin_pulls_settings
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/origin_tls_client_auth"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/origin_tls_client_auth"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -23,7 +23,7 @@ type AuthenticatedOriginPullsSettingsDataSourceModel struct {
 
 func (m *AuthenticatedOriginPullsSettingsDataSourceModel) toReadParams(_ context.Context) (params origin_tls_client_auth.SettingGetParams, diags diag.Diagnostics) {
 	params = origin_tls_client_auth.SettingGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return

@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/page_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/page_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // PageRuleResource defines the resource implementation.
 type PageRuleResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *PageRuleResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *PageRuleResource) Configure(ctx context.Context, req resource.Configure
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,7 +74,7 @@ func (r *PageRuleResource) Create(ctx context.Context, req resource.CreateReques
 	_, err = r.client.PageRules.New(
 		ctx,
 		page_rules.PageRuleNewParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -123,7 +123,7 @@ func (r *PageRuleResource) Update(ctx context.Context, req resource.UpdateReques
 		ctx,
 		data.ID.ValueString(),
 		page_rules.PageRuleUpdateParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -159,7 +159,7 @@ func (r *PageRuleResource) Read(ctx context.Context, req resource.ReadRequest, r
 		ctx,
 		data.ID.ValueString(),
 		page_rules.PageRuleGetParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -197,7 +197,7 @@ func (r *PageRuleResource) Delete(ctx context.Context, req resource.DeleteReques
 		ctx,
 		data.ID.ValueString(),
 		page_rules.PageRuleDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -233,7 +233,7 @@ func (r *PageRuleResource) ImportState(ctx context.Context, req resource.ImportS
 		ctx,
 		path_pagerule_id,
 		page_rules.PageRuleGetParams{
-			ZoneID: zenthcloud.F(path_zone_id),
+			ZoneID: aether-identity.F(path_zone_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

@@ -53,7 +53,7 @@ describe('resolveApiUrls', () => {
       resolveApiUrls([target], DOWN, 'https://fallback.example.com')
     ).toThrow(
       new TypeError(
-        `Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/zenthcloud`
+        `Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/aether-identity`
       )
     );
   });
@@ -130,7 +130,7 @@ describe('measurementTargets config', () => {
     ],
     [
       { measurementTargets: [42] },
-      'Invalid measurementTargets entry "42": expected an origin such as https://github.com/skygenesisenterprise/zenthcloud'
+      'Invalid measurementTargets entry "42": expected an origin such as https://github.com/skygenesisenterprise/aether-identity'
     ],
     [
       { measurementDownloadPath: 42 },

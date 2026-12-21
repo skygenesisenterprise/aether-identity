@@ -10,9 +10,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pages_domain"
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pages_domain/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pages_domain"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pages_domain/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 // TestPagesDomainMigrationModelSchemaParity verifies that TargetPagesDomainModel

@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_address"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_address"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 func TestEmailRoutingAddressesDataSourceModelSchemaParity(t *testing.T) {

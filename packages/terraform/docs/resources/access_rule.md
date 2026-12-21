@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_access_rule Resource - Zenthcloud"
+page_title: "aether-identity_access_rule Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Firewall Access Rules ReadAccount Firewall Access Rules Write
 ---
 
-# zenthcloud_access_rule (Resource)
+# aether-identity_access_rule (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_access_rule" "example_access_rule" {
+resource "aether-identity_access_rule" "example_access_rule" {
   configuration = {
     target = "ip"
     value = "198.51.100.4"
@@ -75,7 +75,7 @@ Available values: "user", "organization".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_access_rule.example '<{accounts|zones}/{account_id|zone_id}>/<rule_id>'
+$ terraform import aether-identity_access_rule.example '<{accounts|zones}/{account_id|zone_id}>/<rule_id>'
 ```
 
 

@@ -8,11 +8,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -26,7 +26,7 @@ func NewResource() resource.Resource {
 
 // ZeroTrustDLPDatasetResource defines the resource implementation.
 type ZeroTrustDLPDatasetResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *ZeroTrustDLPDatasetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -38,12 +38,12 @@ func (r *ZeroTrustDLPDatasetResource) Configure(ctx context.Context, req resourc
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -71,7 +71,7 @@ func (r *ZeroTrustDLPDatasetResource) Create(ctx context.Context, req resource.C
 	_, err = r.client.ZeroTrust.DLP.Datasets.New(
 		ctx,
 		zero_trust.DLPDatasetNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -120,7 +120,7 @@ func (r *ZeroTrustDLPDatasetResource) Update(ctx context.Context, req resource.U
 		ctx,
 		data.DatasetID.ValueString(),
 		zero_trust.DLPDatasetUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -156,7 +156,7 @@ func (r *ZeroTrustDLPDatasetResource) Read(ctx context.Context, req resource.Rea
 		ctx,
 		data.DatasetID.ValueString(),
 		zero_trust.DLPDatasetGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -194,7 +194,7 @@ func (r *ZeroTrustDLPDatasetResource) Delete(ctx context.Context, req resource.D
 		ctx,
 		data.DatasetID.ValueString(),
 		zero_trust.DLPDatasetDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)

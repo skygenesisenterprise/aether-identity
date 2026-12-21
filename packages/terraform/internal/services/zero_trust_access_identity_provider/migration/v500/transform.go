@@ -3,13 +3,13 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/migrations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/migrations"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts v4 zenthcloud_access_identity_provider state to v5 zenthcloud_zero_trust_access_identity_provider.
+// Transform converts v4 aether-identity_access_identity_provider state to v5 aether-identity_zero_trust_access_identity_provider.
 func Transform(ctx context.Context, source SourceAccessIdentityProviderModel) (*TargetAccessIdentityProviderModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 

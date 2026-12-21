@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_dls_prefix_bindings Data Source - Zenthcloud"
+page_title: "aether-identity_dls_prefix_bindings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_dls_prefix_bindings (Data Source)
+# aether-identity_dls_prefix_bindings (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_dls_prefix_bindings" "example_dls_prefix_bindings" {
+data "aether-identity_dls_prefix_bindings" "example_dls_prefix_bindings" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -22,7 +22,7 @@ data "zenthcloud_dls_prefix_bindings" "example_dls_prefix_bindings" {
 
 ### Required
 
-- `account_id` (String) Identifier of a Zenthcloud account.
+- `account_id` (String) Identifier of a AetherIdentity account.
 
 ### Optional
 

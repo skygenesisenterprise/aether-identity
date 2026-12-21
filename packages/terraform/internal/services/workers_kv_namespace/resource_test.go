@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/kv"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/kv"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -27,25 +27,25 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workers_kv_namespace", &resource.Sweeper{
-		Name: "zenthcloud_workers_kv_namespace",
-		F:    testSweepZenthcloudWorkersKVNamespace,
+	resource.AddTestSweepers("aether-identity_workers_kv_namespace", &resource.Sweeper{
+		Name: "aether-identity_workers_kv_namespace",
+		F:    testSweepAetherIdentityWorkersKVNamespace,
 	})
 }
 
-func testSweepZenthcloudWorkersKVNamespace(r string) error {
+func testSweepAetherIdentityWorkersKVNamespace(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping Workers KV namespaces sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping Workers KV namespaces sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	// List all KV namespaces
 	namespaces, err := client.KV.Namespaces.List(ctx, kv.NamespaceListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch KV namespaces: %s", err))
@@ -66,7 +66,7 @@ func testSweepZenthcloudWorkersKVNamespace(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting KV namespace: %s (%s) (account: %s)", namespace.Title, namespace.ID, accountID))
 		_, err := client.KV.Namespaces.Delete(ctx, namespace.ID, kv.NamespaceDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete KV namespace %s (%s): %s", namespace.Title, namespace.ID, err))
@@ -78,19 +78,19 @@ func testSweepZenthcloudWorkersKVNamespace(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorkersKVNamespace_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	newRnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespace(rnd, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespace(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("title"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
@@ -98,7 +98,7 @@ func TestAccZenthcloudWorkersKVNamespace_Basic(t *testing.T) {
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("supports_url_encoding"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudWorkersKVNamespaceExists(rnd, rnd),
+					testAccCheckAetherIdentityWorkersKVNamespaceExists(rnd, rnd),
 				),
 			},
 			{
@@ -110,7 +110,7 @@ func TestAccZenthcloudWorkersKVNamespace_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceRename(rnd, newRnd, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceRename(rnd, newRnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -123,44 +123,44 @@ func TestAccZenthcloudWorkersKVNamespace_Basic(t *testing.T) {
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudWorkersKVNamespaceExists(rnd, newRnd),
+					testAccCheckAetherIdentityWorkersKVNamespaceExists(rnd, newRnd),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudWorkersKVNamespace_SpecialCharactersInTitle(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_SpecialCharactersInTitle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	// Test title with special characters and spaces
 	specialTitle := "test-namespace_with.special chars-" + rnd
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(rnd, specialTitle, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(rnd, specialTitle, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("title"), knownvalue.StringExact(specialTitle)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudWorkersKVNamespaceExists(rnd, specialTitle),
+					testAccCheckAetherIdentityWorkersKVNamespaceExists(rnd, specialTitle),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudWorkersKVNamespace_AccountIDForcesRecreation(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_AccountIDForcesRecreation(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	// This test validates that changing account_id requires replacement
 	// Note: We can't actually test with a different account_id as that would require different credentials
@@ -168,10 +168,10 @@ func TestAccZenthcloudWorkersKVNamespace_AccountIDForcesRecreation(t *testing.T)
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespace(rnd, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespace(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("title"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
@@ -184,18 +184,18 @@ func TestAccZenthcloudWorkersKVNamespace_AccountIDForcesRecreation(t *testing.T)
 	})
 }
 
-func TestAccZenthcloudWorkersKVNamespace_InvalidImportID(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_InvalidImportID(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespace(rnd, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespace(rnd, accountID),
 			},
 			{
 				ResourceName:  resourceName,
@@ -213,54 +213,54 @@ func TestAccZenthcloudWorkersKVNamespace_InvalidImportID(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersKVNamespace_LongTitle(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_LongTitle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	// Test with a reasonably long title (but not excessive to avoid API limits)
 	longTitle := "very-long-namespace-title-" + strings.Repeat("test-", 10) + rnd
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(rnd, longTitle, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(rnd, longTitle, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("title"), knownvalue.StringExact(longTitle)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudWorkersKVNamespaceExists(rnd, longTitle),
+					testAccCheckAetherIdentityWorkersKVNamespaceExists(rnd, longTitle),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudWorkersKVNamespace_MultipleUpdates(t *testing.T) {
+func TestAccAetherIdentityWorkersKVNamespace_MultipleUpdates(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	firstTitle := rnd + "-first"
 	secondTitle := rnd + "-second"
 	thirdTitle := rnd + "-final"
-	resourceName := "zenthcloud_workers_kv_namespace." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_kv_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudWorkersKVNamespaceDestroy,
+		CheckDestroy:             testAccAetherIdentityWorkersKVNamespaceDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(rnd, firstTitle, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(rnd, firstTitle, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("title"), knownvalue.StringExact(firstTitle)),
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(rnd, secondTitle, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(rnd, secondTitle, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -272,7 +272,7 @@ func TestAccZenthcloudWorkersKVNamespace_MultipleUpdates(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(rnd, thirdTitle, accountID),
+				Config: testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(rnd, thirdTitle, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -285,7 +285,7 @@ func TestAccZenthcloudWorkersKVNamespace_MultipleUpdates(t *testing.T) {
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudWorkersKVNamespaceExists(rnd, thirdTitle),
+					testAccCheckAetherIdentityWorkersKVNamespaceExists(rnd, thirdTitle),
 				),
 			},
 			{
@@ -300,17 +300,17 @@ func TestAccZenthcloudWorkersKVNamespace_MultipleUpdates(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudWorkersKVNamespaceDestroy(s *terraform.State) error {
+func testAccAetherIdentityWorkersKVNamespaceDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_workers_kv_namespace" {
+		if rs.Type != "aether-identity_workers_kv_namespace" {
 			continue
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
 
-		page, err := client.KV.Namespaces.List(context.Background(), kv.NamespaceListParams{AccountID: zenthcloud.F(accountID)})
+		page, err := client.KV.Namespaces.List(context.Background(), kv.NamespaceListParams{AccountID: aether-identity.F(accountID)})
 		if err != nil {
 			return err
 		}
@@ -325,34 +325,34 @@ func testAccZenthcloudWorkersKVNamespaceDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudWorkersKVNamespace(rName, accountID string) string {
+func testAccCheckAetherIdentityWorkersKVNamespace(rName, accountID string) string {
 	return acctest.LoadTestCase("workerskvnamespace.tf", rName, accountID)
 }
 
-func testAccCheckZenthcloudWorkersKVNamespaceRename(resourceName, newName, accountID string) string {
+func testAccCheckAetherIdentityWorkersKVNamespaceRename(resourceName, newName, accountID string) string {
 	return acctest.LoadTestCase("workerskvnamespace_rename.tf", resourceName, newName, accountID)
 }
 
-func testAccCheckZenthcloudWorkersKVNamespaceCustomTitle(resourceName, customTitle, accountID string) string {
+func testAccCheckAetherIdentityWorkersKVNamespaceCustomTitle(resourceName, customTitle, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_workers_kv_namespace" "%s" {
+resource "aether-identity_workers_kv_namespace" "%s" {
 	account_id = "%s"
 	title = "%s"
 }
 `, resourceName, accountID, customTitle)
 }
 
-func testAccCheckZenthcloudWorkersKVNamespaceExists(resourceSuffix, title string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityWorkersKVNamespaceExists(resourceSuffix, title string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		client := acctest.SharedClient()
 
-		rs, ok := s.RootModule().Resources["zenthcloud_workers_kv_namespace."+resourceSuffix]
+		rs, ok := s.RootModule().Resources["aether-identity_workers_kv_namespace."+resourceSuffix]
 		if !ok {
 			return fmt.Errorf("not found: %s", resourceSuffix)
 		}
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
 
-		page, err := client.KV.Namespaces.List(context.Background(), kv.NamespaceListParams{AccountID: zenthcloud.F(accountID)})
+		page, err := client.KV.Namespaces.List(context.Background(), kv.NamespaceListParams{AccountID: aether-identity.F(accountID)})
 		if err != nil {
 			return err
 		}
@@ -369,17 +369,17 @@ func testAccCheckZenthcloudWorkersKVNamespaceExists(resourceSuffix, title string
 
 func TestAccUpgradeWorkersKvNamespace_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccCheckZenthcloudWorkersKVNamespace(rnd, accountID)
+	config := testAccCheckAetherIdentityWorkersKVNamespace(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

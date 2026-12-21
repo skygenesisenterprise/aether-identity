@@ -5,9 +5,9 @@ package moq_relay
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/moq"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/moq"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -32,7 +32,7 @@ type MoQRelayDataSourceModel struct {
 
 func (m *MoQRelayDataSourceModel) toReadParams(_ context.Context) (params moq.RelayGetParams, diags diag.Diagnostics) {
 	params = moq.RelayGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -45,20 +45,20 @@ func (m *MoQRelayDataSourceModel) toListParams(_ context.Context) (params moq.Re
 	diags.Append(errs...)
 
 	params = moq.RelayListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Asc.IsNull() {
-		params.Asc = zenthcloud.F(m.Filter.Asc.ValueBool())
+		params.Asc = aether-identity.F(m.Filter.Asc.ValueBool())
 	}
 	if !m.Filter.CreatedAfter.IsNull() {
-		params.CreatedAfter = zenthcloud.F(mFilterCreatedAfter)
+		params.CreatedAfter = aether-identity.F(mFilterCreatedAfter)
 	}
 	if !m.Filter.CreatedBefore.IsNull() {
-		params.CreatedBefore = zenthcloud.F(mFilterCreatedBefore)
+		params.CreatedBefore = aether-identity.F(mFilterCreatedBefore)
 	}
 	if !m.Filter.PerPage.IsNull() {
-		params.PerPage = zenthcloud.F(m.Filter.PerPage.ValueInt64())
+		params.PerPage = aether-identity.F(m.Filter.PerPage.ValueInt64())
 	}
 
 	return

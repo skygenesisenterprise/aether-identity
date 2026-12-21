@@ -4,10 +4,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 )
 
-// SourceZenthcloudDeviceManagedNetworksSchema returns the legacy zenthcloud_device_managed_networks schema (schema_version=0).
+// SourceAetherIdentityDeviceManagedNetworksSchema returns the legacy aether-identity_device_managed_networks schema (schema_version=0).
 // This is used by MoveState and UpgradeFromLegacyV0 to parse state from the legacy SDKv2 provider.
-// Reference: https://github.com/skygenesisenterprise/zenthcloud
-func SourceZenthcloudDeviceManagedNetworksSchema() schema.Schema {
+// Reference: https://github.com/skygenesisenterprise/aether-identity
+func SourceAetherIdentityDeviceManagedNetworksSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_network_hostname_routes Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_network_hostname_routes Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Networks ReadZenthcloud One Networks WriteZenthcloud Tunnel ReadZenthcloud Tunnel Write
+  AetherIdentity One Networks ReadAetherIdentity One Networks WriteAetherIdentity Tunnel ReadAetherIdentity Tunnel Write
 ---
 
-# zenthcloud_zero_trust_network_hostname_routes (Data Source)
+# aether-identity_zero_trust_network_hostname_routes (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud One Networks Read`
-- `Zenthcloud One Networks Write`
-- `Zenthcloud Tunnel Read`
-- `Zenthcloud Tunnel Write`
+- `AetherIdentity One Networks Read`
+- `AetherIdentity One Networks Write`
+- `AetherIdentity Tunnel Read`
+- `AetherIdentity Tunnel Write`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_network_hostname_routes" "example_zero_trust_network_hostname_routes" {
+data "aether-identity_zero_trust_network_hostname_routes" "example_zero_trust_network_hostname_routes" {
   account_id = "699d98642c564d2e855e9661899b7252"
   id = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
   comment = "example%20comment"
@@ -33,7 +33,7 @@ data "zenthcloud_zero_trust_network_hostname_routes" "example_zero_trust_network
 
 ### Optional
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 - `comment` (String) If set, only list hostname routes with the given comment.
 - `existed_at` (String) If provided, include only resources that were created (and not deleted) before this time. URL encoded.
 - `hostname` (String) If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.

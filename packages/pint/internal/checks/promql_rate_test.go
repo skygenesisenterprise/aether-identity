@@ -8,10 +8,10 @@ import (
 
 	v1 "github.com/prometheus/client_golang/api/prometheus/v1"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 )
 
 func newRateCheck(prom *promapi.FailoverGroup) checks.RuleChecker {

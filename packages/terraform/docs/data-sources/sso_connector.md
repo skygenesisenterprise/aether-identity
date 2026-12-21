@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_sso_connector Data Source - Zenthcloud"
+page_title: "aether-identity_sso_connector Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSO Connector Read
 ---
 
-# zenthcloud_sso_connector (Data Source)
+# aether-identity_sso_connector (Data Source)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_sso_connector" "example_sso_connector" {
+data "aether-identity_sso_connector" "example_sso_connector" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   sso_connector_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

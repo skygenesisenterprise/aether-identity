@@ -5,16 +5,16 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccDataZenthcloudOriginTLSComplianceModes_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccDataAetherIdentityOriginTLSComplianceModes_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_origin_tls_compliance_modes.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_origin_tls_compliance_modes.%s", rnd)
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -23,7 +23,7 @@ func TestAccDataZenthcloudOriginTLSComplianceModes_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccDataZenthcloudOriginTLSComplianceModesConfig(zoneID, rnd),
+				Config: testAccDataAetherIdentityOriginTLSComplianceModesConfig(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet(name, consts.ZoneIDSchemaKey),
 					resource.TestCheckResourceAttrSet(name, "value.#"),
@@ -33,6 +33,6 @@ func TestAccDataZenthcloudOriginTLSComplianceModes_Basic(t *testing.T) {
 	})
 }
 
-func testAccDataZenthcloudOriginTLSComplianceModesConfig(zoneID, name string) string {
+func testAccDataAetherIdentityOriginTLSComplianceModesConfig(zoneID, name string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", zoneID, name)
 }

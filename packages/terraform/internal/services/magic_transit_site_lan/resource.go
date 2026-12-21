@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/magic_transit"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/magic_transit"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // MagicTransitSiteLANResource defines the resource implementation.
 type MagicTransitSiteLANResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *MagicTransitSiteLANResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *MagicTransitSiteLANResource) Configure(ctx context.Context, req resourc
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -75,7 +75,7 @@ func (r *MagicTransitSiteLANResource) Create(ctx context.Context, req resource.C
 		ctx,
 		data.SiteID.ValueString(),
 		magic_transit.SiteLANNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -125,7 +125,7 @@ func (r *MagicTransitSiteLANResource) Update(ctx context.Context, req resource.U
 		data.SiteID.ValueString(),
 		data.ID.ValueString(),
 		magic_transit.SiteLANUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -162,7 +162,7 @@ func (r *MagicTransitSiteLANResource) Read(ctx context.Context, req resource.Rea
 		data.SiteID.ValueString(),
 		data.ID.ValueString(),
 		magic_transit.SiteLANGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -201,7 +201,7 @@ func (r *MagicTransitSiteLANResource) Delete(ctx context.Context, req resource.D
 		data.SiteID.ValueString(),
 		data.ID.ValueString(),
 		magic_transit.SiteLANDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -242,7 +242,7 @@ func (r *MagicTransitSiteLANResource) ImportState(ctx context.Context, req resou
 		path_site_id,
 		path_lan_id,
 		magic_transit.SiteLANGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

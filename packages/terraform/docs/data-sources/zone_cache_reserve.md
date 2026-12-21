@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone_cache_reserve Data Source - Zenthcloud"
+page_title: "aether-identity_zone_cache_reserve Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_zone_cache_reserve (Data Source)
+# aether-identity_zone_cache_reserve (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone_cache_reserve" "example_zone_cache_reserve" {
+data "aether-identity_zone_cache_reserve" "example_zone_cache_reserve" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 )
 
 const (

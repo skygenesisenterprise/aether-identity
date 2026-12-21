@@ -14,15 +14,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 var (
@@ -41,13 +41,13 @@ var v4ZoneScopedConfig string
 //go:embed testdata/v5_zone_scoped.tf
 var v5ZoneScopedConfig string
 
-// clearAPIToken unsets ZENTHCLOUD_API_TOKEN for Access tests (require API_KEY + EMAIL).
+// clearAPIToken unsets AETHERIDENTITY_API_TOKEN for Access tests (require API_KEY + EMAIL).
 func clearAPIToken(t *testing.T) {
 	t.Helper()
-	originalToken := os.Getenv("ZENTHCLOUD_API_TOKEN")
+	originalToken := os.Getenv("AETHERIDENTITY_API_TOKEN")
 	if originalToken != "" {
-		os.Unsetenv("ZENTHCLOUD_API_TOKEN")
-		t.Cleanup(func() { os.Setenv("ZENTHCLOUD_API_TOKEN", originalToken) })
+		os.Unsetenv("AETHERIDENTITY_API_TOKEN")
+		t.Cleanup(func() { os.Setenv("AETHERIDENTITY_API_TOKEN", originalToken) })
 	}
 }
 
@@ -92,7 +92,7 @@ func waitForCertificateCleanup(t *testing.T, isZone bool) {
 
 	client, err := acctest.SharedV1Client()
 	if err != nil {
-		t.Fatalf("Failed to create Zenthcloud client: %s", err)
+		t.Fatalf("Failed to create AetherIdentity client: %s", err)
 	}
 
 	maxWait := 30 * time.Second
@@ -100,13 +100,13 @@ func waitForCertificateCleanup(t *testing.T, isZone bool) {
 	deadline := time.Now().Add(maxWait)
 
 	for time.Now().Before(deadline) {
-		var certs []zenthcloud.AccessMutualTLSCertificate
+		var certs []aether-identity.AccessMutualTLSCertificate
 		var listErr error
 
 		if isZone {
-			certs, _, listErr = client.ListAccessMutualTLSCertificates(context.Background(), zenthcloud.ZoneIdentifier(os.Getenv("ZENTHCLOUD_ZONE_ID")), zenthcloud.ListAccessMutualTLSCertificatesParams{})
+			certs, _, listErr = client.ListAccessMutualTLSCertificates(context.Background(), aether-identity.ZoneIdentifier(os.Getenv("AETHERIDENTITY_ZONE_ID")), aether-identity.ListAccessMutualTLSCertificatesParams{})
 		} else {
-			certs, _, listErr = client.ListAccessMutualTLSCertificates(context.Background(), zenthcloud.AccountIdentifier(os.Getenv("ZENTHCLOUD_ACCOUNT_ID")), zenthcloud.ListAccessMutualTLSCertificatesParams{})
+			certs, _, listErr = client.ListAccessMutualTLSCertificates(context.Background(), aether-identity.AccountIdentifier(os.Getenv("AETHERIDENTITY_ACCOUNT_ID")), aether-identity.ListAccessMutualTLSCertificatesParams{})
 		}
 
 		if listErr != nil {
@@ -150,11 +150,11 @@ func TestMigrateAccessMTLSCertificateBasic(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			name := fmt.Sprintf("tf-test-mtls-%s", rnd)
 			tmpDir := t.TempDir()
-			resourceName := "zenthcloud_zero_trust_access_mtls_certificate." + rnd
+			resourceName := "aether-identity_zero_trust_access_mtls_certificate." + rnd
 
 			testCert, err := generateTestCertificate(fmt.Sprintf("basic-%s", rnd))
 			if err != nil {
@@ -173,8 +173,8 @@ func TestMigrateAccessMTLSCertificateBasic(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -232,11 +232,11 @@ func TestMigrateAccessMTLSCertificateZoneScoped(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			name := fmt.Sprintf("tf-test-mtls-zone-%s", rnd)
 			tmpDir := t.TempDir()
-			resourceName := "zenthcloud_zero_trust_access_mtls_certificate." + rnd
+			resourceName := "aether-identity_zero_trust_access_mtls_certificate." + rnd
 
 			testCert, err := generateTestCertificate(fmt.Sprintf("zone-%s", rnd))
 			if err != nil {
@@ -255,8 +255,8 @@ func TestMigrateAccessMTLSCertificateZoneScoped(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},

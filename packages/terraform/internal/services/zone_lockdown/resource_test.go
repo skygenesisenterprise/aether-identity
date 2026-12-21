@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -20,27 +20,27 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_lockdown", &resource.Sweeper{
-		Name: "zenthcloud_zone_lockdown",
-		F:    testSweepZenthcloudZoneLockdowns,
+	resource.AddTestSweepers("aether-identity_zone_lockdown", &resource.Sweeper{
+		Name: "aether-identity_zone_lockdown",
+		F:    testSweepAetherIdentityZoneLockdowns,
 	})
 }
 
-func testSweepZenthcloudZoneLockdowns(r string) error {
+func testSweepAetherIdentityZoneLockdowns(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping zone lockdowns sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping zone lockdowns sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
-	lockdowns, _, err := client.ListZoneLockdowns(ctx, zenthcloud.ZoneIdentifier(zoneID), zenthcloud.LockdownListParams{})
+	lockdowns, _, err := client.ListZoneLockdowns(ctx, aether-identity.ZoneIdentifier(zoneID), aether-identity.LockdownListParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch zone lockdowns: %s", err))
 		return fmt.Errorf("failed to fetch zone lockdowns: %w", err)
@@ -58,7 +58,7 @@ func testSweepZenthcloudZoneLockdowns(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting zone lockdown: %s (zone: %s)", lockdown.ID, zoneID))
-		_, err := client.DeleteZoneLockdown(ctx, zenthcloud.ZoneIdentifier(zoneID), lockdown.ID)
+		_, err := client.DeleteZoneLockdown(ctx, aether-identity.ZoneIdentifier(zoneID), lockdown.ID)
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete zone lockdown %s: %s", lockdown.ID, err))
 			continue
@@ -69,18 +69,18 @@ func testSweepZenthcloudZoneLockdowns(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneLockdown(t *testing.T) {
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneLockdown(t *testing.T) {
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone_lockdown." + rnd
+	name := "aether-identity_zone_lockdown." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
+				Config: testAetherIdentityZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "urls.#", "1"),
@@ -92,7 +92,7 @@ func TestAccZenthcloudZoneLockdown(t *testing.T) {
 			// destroy/create. This is the path that surfaces the `created_on`
 			// plan-vs-apply inconsistency.
 			{
-				Config: testZenthcloudZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/updated/*", "ip", "198.51.100.4"),
+				Config: testAetherIdentityZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/updated/*", "ip", "198.51.100.4"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -122,11 +122,11 @@ func TestAccZenthcloudZoneLockdown(t *testing.T) {
 //
 // `urls` is now a set, so membership alone determines equality. Both steps
 // below fail if it is ever changed back to a list.
-func TestAccZenthcloudZoneLockdown_URLsOrderInsensitive(t *testing.T) {
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneLockdown_URLsOrderInsensitive(t *testing.T) {
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone_lockdown." + rnd
+	name := "aether-identity_zone_lockdown." + rnd
 
 	alpha := rnd + "." + zoneName + "/alpha/*"
 	bravo := rnd + "." + zoneName + "/bravo/*"
@@ -137,7 +137,7 @@ func TestAccZenthcloudZoneLockdown_URLsOrderInsensitive(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneLockdownMultiURLConfig(rnd, zoneID, alpha, bravo, charlie),
+				Config: testAetherIdentityZoneLockdownMultiURLConfig(rnd, zoneID, alpha, bravo, charlie),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "urls.#", "3"),
@@ -161,7 +161,7 @@ func TestAccZenthcloudZoneLockdown_URLsOrderInsensitive(t *testing.T) {
 			// change at all, so the plan must be empty. As a list it planned an
 			// in-place update.
 			{
-				Config:   testZenthcloudZoneLockdownMultiURLConfig(rnd, zoneID, charlie, alpha, bravo),
+				Config:   testAetherIdentityZoneLockdownMultiURLConfig(rnd, zoneID, charlie, alpha, bravo),
 				PlanOnly: true,
 			},
 		},
@@ -169,18 +169,18 @@ func TestAccZenthcloudZoneLockdown_URLsOrderInsensitive(t *testing.T) {
 }
 
 // test creating a config with only the required fields.
-func TestAccZenthcloudZoneLockdown_OnlyRequired(t *testing.T) {
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneLockdown_OnlyRequired(t *testing.T) {
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone_lockdown." + rnd
+	name := "aether-identity_zone_lockdown." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
+				Config: testAetherIdentityZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "urls.#", "1"),
@@ -191,18 +191,18 @@ func TestAccZenthcloudZoneLockdown_OnlyRequired(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneLockdown_Import(t *testing.T) {
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneLockdown_Import(t *testing.T) {
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	// name := "zenthcloud_zone_lockdown." + rnd
+	// name := "aether-identity_zone_lockdown." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
+				Config: testAetherIdentityZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4"),
 			},
 			// {
 			// 	ResourceName:        name,
@@ -214,28 +214,28 @@ func TestAccZenthcloudZoneLockdown_Import(t *testing.T) {
 	})
 }
 
-func testZenthcloudZoneLockdownConfig(resourceID, zoneID, paused, priority, description, url, target, value string) string {
-	return acctest.LoadTestCase("zenthcloudzonelockdownconfig.tf", resourceID, zoneID, paused, priority, description, url, target, value)
+func testAetherIdentityZoneLockdownConfig(resourceID, zoneID, paused, priority, description, url, target, value string) string {
+	return acctest.LoadTestCase("aether-identityzonelockdownconfig.tf", resourceID, zoneID, paused, priority, description, url, target, value)
 }
 
-func testZenthcloudZoneLockdownMultiURLConfig(resourceID, zoneID, url1, url2, url3 string) string {
-	return acctest.LoadTestCase("zenthcloudzonelockdownmultiurl.tf", resourceID, zoneID, url1, url2, url3)
+func testAetherIdentityZoneLockdownMultiURLConfig(resourceID, zoneID, url1, url2, url3 string) string {
+	return acctest.LoadTestCase("aether-identityzonelockdownmultiurl.tf", resourceID, zoneID, url1, url2, url3)
 }
 
 func TestAccUpgradeZoneLockdown_FromPublishedV5(t *testing.T) {
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testZenthcloudZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4")
+	config := testAetherIdentityZoneLockdownConfig(rnd, zoneID, "false", "1", "this is notes", rnd+"."+zoneName+"/*", "ip", "198.51.100.4")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

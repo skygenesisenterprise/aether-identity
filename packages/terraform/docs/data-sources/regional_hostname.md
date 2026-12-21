@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_regional_hostname Data Source - Zenthcloud"
+page_title: "aether-identity_regional_hostname Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   DNS ReadDNS Write
 ---
 
-# zenthcloud_regional_hostname (Data Source)
+# aether-identity_regional_hostname (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_regional_hostname" "example_regional_hostname" {
+data "aether-identity_regional_hostname" "example_regional_hostname" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   hostname = "foo.example.com"
 }

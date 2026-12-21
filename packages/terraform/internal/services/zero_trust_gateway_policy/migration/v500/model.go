@@ -1,7 +1,7 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -10,13 +10,13 @@ import (
 // Source Models (Legacy Provider - v4.x - SDKv2)
 // ============================================================================
 
-// SourceZenthcloudTeamsRuleModel represents the legacy zenthcloud_teams_rule state from v4.x provider.
+// SourceAetherIdentityTeamsRuleModel represents the legacy aether-identity_teams_rule state from v4.x provider.
 // Schema version: 0 (implicit in v4 SDKv2)
-// Resource type: zenthcloud_teams_rule
+// Resource type: aether-identity_teams_rule
 //
 // IMPORTANT: v4 SDKv2 stores all TypeList MaxItems:1 blocks as ARRAYS in state.
 // All nested structures within rule_settings are arrays that need to be converted to objects.
-type SourceZenthcloudTeamsRuleModel struct {
+type SourceAetherIdentityTeamsRuleModel struct {
 	// Core fields
 	ID            types.String `tfsdk:"id"`
 	AccountID     types.String `tfsdk:"account_id"`
@@ -49,7 +49,7 @@ type SourceRuleSettingsModel struct {
 	AllowChildBypass                types.Bool               `tfsdk:"allow_child_bypass"`
 	BypassParentRule                types.Bool               `tfsdk:"bypass_parent_rule"`
 	InsecureDisableDNSSECValidation types.Bool               `tfsdk:"insecure_disable_dnssec_validation"`
-	ResolveDNSThroughZenthcloud     types.Bool               `tfsdk:"resolve_dns_through_zenthcloud"`
+	ResolveDNSThroughAetherIdentity     types.Bool               `tfsdk:"resolve_dns_through_aether-identity"`
 	AddHeaders                      *map[string]types.String `tfsdk:"add_headers"` // v4: Map[string]string
 
 	// All nested structures as arrays (TypeList MaxItems:1 in SDKv2)
@@ -239,7 +239,7 @@ type TargetRuleSettingsModel struct {
 	Quarantine                      *TargetQuarantineModel           `tfsdk:"quarantine"` // New in v5
 	Redirect                        *TargetRedirectModel             `tfsdk:"redirect"`   // New in v5
 	ResolveDNSInternally            *TargetResolveDNSInternallyModel `tfsdk:"resolve_dns_internally"`
-	ResolveDNSThroughZenthcloud     types.Bool                       `tfsdk:"resolve_dns_through_zenthcloud"`
+	ResolveDNSThroughAetherIdentity     types.Bool                       `tfsdk:"resolve_dns_through_aether-identity"`
 	SetHeaders                      *map[string]*[]types.String      `tfsdk:"set_headers"`
 	UntrustedCERT                   *TargetUntrustedCERTModel        `tfsdk:"untrusted_cert"`
 }

@@ -1,5 +1,5 @@
 
-resource "zenthcloud_queue" "%[1]s" {
+resource "aether-identity_queue" "%[1]s" {
 	account_id = "%[2]s"
 	queue_name = "%[3]s"
 }

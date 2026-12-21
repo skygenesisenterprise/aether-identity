@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_organizations Data Source - Zenthcloud"
+page_title: "aether-identity_organizations Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   User Details ReadUser Details Write
 ---
 
-# zenthcloud_organizations (Data Source)
+# aether-identity_organizations (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_organizations" "example_organizations" {
+data "aether-identity_organizations" "example_organizations" {
   id = ["a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"]
   containing = {
     account = "account"

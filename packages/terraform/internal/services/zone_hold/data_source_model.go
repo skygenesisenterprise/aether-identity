@@ -5,8 +5,8 @@ package zone_hold
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zones"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zones"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -25,7 +25,7 @@ type ZoneHoldDataSourceModel struct {
 
 func (m *ZoneHoldDataSourceModel) toReadParams(_ context.Context) (params zones.HoldGetParams, diags diag.Diagnostics) {
 	params = zones.HoldGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return

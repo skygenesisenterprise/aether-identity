@@ -5,9 +5,9 @@ package user_group
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -30,7 +30,7 @@ type UserGroupDataSourceModel struct {
 
 func (m *UserGroupDataSourceModel) toReadParams(_ context.Context) (params iam.UserGroupGetParams, diags diag.Diagnostics) {
 	params = iam.UserGroupGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -38,20 +38,20 @@ func (m *UserGroupDataSourceModel) toReadParams(_ context.Context) (params iam.U
 
 func (m *UserGroupDataSourceModel) toListParams(_ context.Context) (params iam.UserGroupListParams, diags diag.Diagnostics) {
 	params = iam.UserGroupListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.ID.IsNull() {
-		params.ID = zenthcloud.F(m.Filter.ID.ValueString())
+		params.ID = aether-identity.F(m.Filter.ID.ValueString())
 	}
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(iam.UserGroupListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(iam.UserGroupListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.FuzzyName.IsNull() {
-		params.FuzzyName = zenthcloud.F(m.Filter.FuzzyName.ValueString())
+		params.FuzzyName = aether-identity.F(m.Filter.FuzzyName.ValueString())
 	}
 	if !m.Filter.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Filter.Name.ValueString())
+		params.Name = aether-identity.F(m.Filter.Name.ValueString())
 	}
 
 	return

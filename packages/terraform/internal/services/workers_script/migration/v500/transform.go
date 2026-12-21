@@ -3,13 +3,13 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts v4 zenthcloud_worker_script state to v5 zenthcloud_workers_script state.
+// Transform converts v4 aether-identity_worker_script state to v5 aether-identity_workers_script state.
 //
 // Key transformations:
 // - name → script_name

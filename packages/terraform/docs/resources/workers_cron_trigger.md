@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_cron_trigger Resource - Zenthcloud"
+page_title: "aether-identity_workers_cron_trigger Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts Write
 ---
 
-# zenthcloud_workers_cron_trigger (Resource)
+# aether-identity_workers_cron_trigger (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workers_cron_trigger" "example_workers_cron_trigger" {
+resource "aether-identity_workers_cron_trigger" "example_workers_cron_trigger" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   script_name = "this-is_my_script-01"
   schedules = [{
@@ -55,7 +55,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workers_cron_trigger.example '<account_id>/<script_name>'
+$ terraform import aether-identity_workers_cron_trigger.example '<account_id>/<script_name>'
 ```
 
 

@@ -1,18 +1,18 @@
-data "zenthcloud_account_api_token_permission_groups_list" "dns_read" {
+data "aether-identity_account_api_token_permission_groups_list" "dns_read" {
   account_id = "%[2]s"
   name       = "DNS Read"
-  scope      = "com.zenthcloud.api.account.zone"
+  scope      = "com.aether-identity.api.account.zone"
 }
 
-resource "zenthcloud_account_token" "test_account_token" {
+resource "aether-identity_account_token" "test_account_token" {
   name       = "%[1]s"
   account_id = "%[2]s"
 
   policies = [{
     effect            = "allow"
-    permission_groups = [{ id = data.zenthcloud_account_api_token_permission_groups_list.dns_read.result[0].id }]
+    permission_groups = [{ id = data.aether-identity_account_api_token_permission_groups_list.dns_read.result[0].id }]
     resources = jsonencode({
-      "com.zenthcloud.api.account.%[2]s" = "*"
+      "com.aether-identity.api.account.%[2]s" = "*"
     })
   }]
 

@@ -108,7 +108,7 @@ pub async fn handle_id(req: Request, env: Env, _data: SomeSharedData) -> Result<
     let stub = namespace.id_from_name("A")?.get_stub()?;
     // when calling fetch to a Durable Object, a full URL must be used. Alternatively, a
     // compatibility flag can be provided in wrangler.toml to opt-in to older behavior:
-    // https://github.com/skygenesisenterprise/zenthcloud
+    // https://github.com/skygenesisenterprise/aether-identity
     stub.fetch_with_str("https://fake-host/").await
 }
 

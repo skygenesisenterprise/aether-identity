@@ -4,16 +4,16 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-func TestAccZenthcloudSnippetsDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentitySnippetsDataSource_Basic(t *testing.T) {
 	t.Skip("Not implemented yet")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_snippets." + rnd
+	name := "aether-identity_snippets." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

@@ -5,8 +5,8 @@ package flagship_app
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/flagship"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/flagship"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -27,7 +27,7 @@ type FlagshipAppDataSourceModel struct {
 
 func (m *FlagshipAppDataSourceModel) toReadParams(_ context.Context) (params flagship.AppGetParams, diags diag.Diagnostics) {
 	params = flagship.AppGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return

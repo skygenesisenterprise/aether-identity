@@ -1,22 +1,22 @@
 ---
-layout: "zenthcloud"
+layout: "aether-identity"
 page_title: "Upgrading to version 3 (from 2.x)"
-description: Terraform Zenthcloud Provider Version 3 Upgrade Guide
+description: Terraform AetherIdentity Provider Version 3 Upgrade Guide
 ---
 
-# Terraform Zenthcloud Provider Version 3 Upgrade Guide
+# Terraform AetherIdentity Provider Version 3 Upgrade Guide
 
-Version 3 of the Zenthcloud Terraform Provider is introducing several breaking
+Version 3 of the AetherIdentity Terraform Provider is introducing several breaking
 changes largely to accommodate the underlying upgrade of the `terraform-sdk-plugin`
 to version 2.
 
 ## Provider Version Configuration
 
-If you are not ready to make a move to version 3 of the Zenthcloud provider,
+If you are not ready to make a move to version 3 of the AetherIdentity provider,
 you may keep the 2.x branch active for your Terraform project by specifying:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 2.0"
   # ... any other configuration
 }
@@ -32,7 +32,7 @@ We highly recommend reviewing this guide, make necessary changes and move to
 Once ready, make the following change to use the latest 3.x release:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 3.0"
   # ... any other configuration
 }
@@ -54,29 +54,29 @@ as `TypeMap` did include some undocumented behaviour which has been removed in
 
 In line with [HashiCorp's Terraform 1.x compatibility promises],
 we will be dropping support for Terraform 0.13 and older within in the
-Zenthcloud provider. This will allow us to focus on moving the provider forward
+AetherIdentity provider. This will allow us to focus on moving the provider forward
 with Terraform core. Please be aware, should you raise an issue with the
-Zenthcloud provider using Terraform core < 0.14, you will be asked to replicate
+AetherIdentity provider using Terraform core < 0.14, you will be asked to replicate
 on a newer version before the issue is triaged by maintainers.
 
 ## HTTP user agent changes
 
 While generally treated as internal, we do know of customers having specific
-network policies associated with the HTTP user agent produced by the Zenthcloud
+network policies associated with the HTTP user agent produced by the AetherIdentity
 Terraform Provider. In version 3, the format has changed.
 
-Before: `HashiCorp Terraform/1.0.5 (+https://www.terraform.io) Terraform Plugin SDK/1.17.0 terraform-provider-zenthcloud/2.26.1`
+Before: `HashiCorp Terraform/1.0.5 (+https://www.terraform.io) Terraform Plugin SDK/1.17.0 terraform-provider-aether-identity/2.26.1`
 
-After: `terraform/1.0.5 terraform-plugin-sdk/2.7.1 terraform-provider-zenthcloud/2.26.1`
+After: `terraform/1.0.5 terraform-plugin-sdk/2.7.1 terraform-provider-aether-identity/2.26.1`
 
-## zenthcloud_access_rule
+## aether-identity_access_rule
 
 - `configuration` is now a `TypeList` instead of a `TypeMap`.
 
 Before:
 
 ```hcl
-resource "zenthcloud_access_rule" "..." {
+resource "aether-identity_access_rule" "..." {
   configuration = {
     target = "..."
     value  = "..."
@@ -87,7 +87,7 @@ resource "zenthcloud_access_rule" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_access_rule" "..." {
+resource "aether-identity_access_rule" "..." {
   configuration {
     target = "..."
     value  = "..."
@@ -97,7 +97,7 @@ resource "zenthcloud_access_rule" "..." {
 
 [comby.live playground URL](https://bit.ly/3ChB8uh)
 
-## zenthcloud_custom_hostname
+## aether-identity_custom_hostname
 
 - `status` is now `Computed` as the value isn't managed by an end user.
 - `settings` is now `Optional`/`Computed` to reflect the stricter schema
@@ -105,14 +105,14 @@ resource "zenthcloud_access_rule" "..." {
 - `settings.ciphers` is now a `TypeSet` internally to handle suppress ordering
   changes. Schema representation remains the same.
 
-## zenthcloud_custom_ssl
+## aether-identity_custom_ssl
 
 - `custom_ssl_options` is now a `TypeList` instead of `TypeMap`.
 
 Before:
 
 ```hcl
-resource "zenthcloud_custom_ssl" "" {
+resource "aether-identity_custom_ssl" "" {
   zone_id = "..."
   custom_ssl_options = {
     certificate = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n"
@@ -126,7 +126,7 @@ resource "zenthcloud_custom_ssl" "" {
 After:
 
 ```hcl
-resource "zenthcloud_custom_ssl" "..." {
+resource "aether-identity_custom_ssl" "..." {
   zone_id = "..."
   custom_ssl_options {
     certificate = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n"
@@ -139,7 +139,7 @@ resource "zenthcloud_custom_ssl" "..." {
 
 [comby.live playground URL](https://bit.ly/3C9kEUX)
 
-## zenthcloud_load_balancer
+## aether-identity_load_balancer
 
 - `fixed_response` is now a `TypeList` instead of a `TypeMap`.
 - `fixed_response.status_code` is now a `TypeInt` instead of a `TypeString`.
@@ -147,7 +147,7 @@ resource "zenthcloud_custom_ssl" "..." {
 Before:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   name    = "..."
 
@@ -167,7 +167,7 @@ resource "zenthcloud_load_balancer" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   name    = "..."
 
@@ -186,14 +186,14 @@ resource "zenthcloud_load_balancer" "..." {
 
 [comby.live playground URL](https://bit.ly/3EkySnS)
 
-## zenthcloud_record
+## aether-identity_record
 
 - `data` is now a `TypeList` instead of a `TypeMap`.
 
 Before:
 
 ```hcl
-resource "zenthcloud_record" "..." {
+resource "aether-identity_record" "..." {
   zone_id = "..."
   name    = "..."
   type    = "..."
@@ -209,7 +209,7 @@ resource "zenthcloud_record" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_record" "..." {
+resource "aether-identity_record" "..." {
   zone_id = "..."
   name    = "..."
   type    = "..."

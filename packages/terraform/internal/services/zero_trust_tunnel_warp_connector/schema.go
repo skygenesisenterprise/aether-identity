@@ -5,8 +5,8 @@ package zero_trust_tunnel_warp_connector
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -25,10 +25,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud One Connector: WARP Read",
-				"Zenthcloud One Connector: WARP Write",
-				"Zenthcloud One Connectors Read",
-				"Zenthcloud One Connectors Write",
+				"AetherIdentity One Connector: WARP Read",
+				"AetherIdentity One Connector: WARP Write",
+				"AetherIdentity One Connectors Read",
+				"AetherIdentity One Connectors Write",
 			},
 		}.String(),
 		Version: 500,
@@ -39,7 +39,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
 			"account_id": schema.StringAttribute{
-				Description:   "Zenthcloud account ID",
+				Description:   "AetherIdentity account ID",
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
@@ -60,16 +60,16 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Sensitive:   true,
 			},
 			"account_tag": schema.StringAttribute{
-				Description: "Zenthcloud account ID",
+				Description: "AetherIdentity account ID",
 				Computed:    true,
 			},
 			"conns_active_at": schema.StringAttribute{
-				Description: "Timestamp of when the tunnel established at least one connection to Zenthcloud's edge. If `null`, the tunnel is inactive.",
+				Description: "Timestamp of when the tunnel established at least one connection to AetherIdentity's edge. If `null`, the tunnel is inactive.",
 				Computed:    true,
 				CustomType:  timetypes.RFC3339Type{},
 			},
 			"conns_inactive_at": schema.StringAttribute{
-				Description: "Timestamp of when the tunnel became inactive (no connections to Zenthcloud's edge). If `null`, the tunnel is active.",
+				Description: "Timestamp of when the tunnel became inactive (no connections to AetherIdentity's edge). If `null`, the tunnel is active.",
 				Computed:    true,
 				CustomType:  timetypes.RFC3339Type{},
 			},
@@ -85,7 +85,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				CustomType:  timetypes.RFC3339Type{},
 			},
 			"status": schema.StringAttribute{
-				Description: "The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Zenthcloud Edge).\nAvailable values: \"inactive\", \"degraded\", \"healthy\", \"down\".",
+				Description: "The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the AetherIdentity Edge).\nAvailable values: \"inactive\", \"degraded\", \"healthy\", \"down\".",
 				Computed:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
@@ -112,30 +112,30 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"connections": schema.ListNestedAttribute{
-				Description:        "The Zenthcloud Tunnel connections between your origin and Zenthcloud's edge.",
+				Description:        "The AetherIdentity Tunnel connections between your origin and AetherIdentity's edge.",
 				Computed:           true,
 				DeprecationMessage: "This field will start returning an empty array. To fetch the connections of a given tunnel, please use the dedicated endpoint `/accounts/{account_id}/{tunnel_type}/{tunnel_id}/connections`",
 				CustomType:         customfield.NewNestedObjectListType[ZeroTrustTunnelWARPConnectorConnectionsModel](ctx),
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"id": schema.StringAttribute{
-							Description: "UUID of the Zenthcloud Tunnel connection.",
+							Description: "UUID of the AetherIdentity Tunnel connection.",
 							Computed:    true,
 						},
 						"client_id": schema.StringAttribute{
-							Description: "UUID of the Zenthcloud Tunnel connector.",
+							Description: "UUID of the AetherIdentity Tunnel connector.",
 							Computed:    true,
 						},
 						"client_version": schema.StringAttribute{
-							Description: "The zenthcloudd version used to establish this connection.",
+							Description: "The aether-identityd version used to establish this connection.",
 							Computed:    true,
 						},
 						"colo_name": schema.StringAttribute{
-							Description: "The Zenthcloud data center used for this connection.",
+							Description: "The AetherIdentity data center used for this connection.",
 							Computed:    true,
 						},
 						"is_pending_reconnect": schema.BoolAttribute{
-							Description:        "Zenthcloud continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `true`, the connection has disconnected but is still being tracked. If `false`, the connection is actively serving traffic.",
+							Description:        "AetherIdentity continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `true`, the connection has disconnected but is still being tracked. If `false`, the connection is actively serving traffic.",
 							Computed:           true,
 							DeprecationMessage: "This functionality has been removed. The is_pending_reconnect field will now always report false.",
 						},
@@ -145,11 +145,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 							CustomType:  timetypes.RFC3339Type{},
 						},
 						"origin_ip": schema.StringAttribute{
-							Description: "The public IP address of the host running zenthcloudd.",
+							Description: "The public IP address of the host running aether-identityd.",
 							Computed:    true,
 						},
 						"uuid": schema.StringAttribute{
-							Description: "UUID of the Zenthcloud Tunnel connection.",
+							Description: "UUID of the AetherIdentity Tunnel connection.",
 							Computed:    true,
 						},
 					},

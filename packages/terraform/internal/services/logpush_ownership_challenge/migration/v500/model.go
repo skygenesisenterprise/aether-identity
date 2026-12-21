@@ -8,13 +8,13 @@ import (
 // Source Models (Legacy Provider - v4.x SDKv2)
 // ============================================================================
 
-// SourceZenthcloudLogpushOwnershipChallengeModel represents the source
-// zenthcloud_logpush_ownership_challenge state structure from v4.x SDKv2 provider.
+// SourceAetherIdentityLogpushOwnershipChallengeModel represents the source
+// aether-identity_logpush_ownership_challenge state structure from v4.x SDKv2 provider.
 // Schema version: 0 (SDKv2 default)
-// Resource type: zenthcloud_logpush_ownership_challenge (unchanged in v5)
+// Resource type: aether-identity_logpush_ownership_challenge (unchanged in v5)
 //
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_logpush_ownership_challenge.go
-type SourceZenthcloudLogpushOwnershipChallengeModel struct {
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_logpush_ownership_challenge.go
+type SourceAetherIdentityLogpushOwnershipChallengeModel struct {
 	AccountID                  types.String `tfsdk:"account_id"`
 	ZoneID                     types.String `tfsdk:"zone_id"`
 	DestinationConf            types.String `tfsdk:"destination_conf"`
@@ -26,7 +26,7 @@ type SourceZenthcloudLogpushOwnershipChallengeModel struct {
 // ============================================================================
 
 // TargetLogpushOwnershipChallengeModel represents the target
-// zenthcloud_logpush_ownership_challenge state structure (v500).
+// aether-identity_logpush_ownership_challenge state structure (v500).
 // This matches the model in the parent package (internal/services/logpush_ownership_challenge/model.go).
 //
 // Key changes from v4:

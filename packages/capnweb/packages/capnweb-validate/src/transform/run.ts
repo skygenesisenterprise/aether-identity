@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 

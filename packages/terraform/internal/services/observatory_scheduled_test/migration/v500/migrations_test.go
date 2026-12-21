@@ -12,9 +12,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
 )
 
 var (
@@ -67,10 +67,10 @@ func TestMigrateObservatoryScheduledTest_V4ToV5_Basic(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 			url := normalizeObservatoryURL(domain)
-			resourceName := "zenthcloud_observatory_scheduled_test.test"
+			resourceName := "aether-identity_observatory_scheduled_test.test"
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(zoneID, url)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -87,8 +87,8 @@ func TestMigrateObservatoryScheduledTest_V4ToV5_Basic(t *testing.T) {
 				// Download from registry
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},

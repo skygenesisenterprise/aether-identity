@@ -5,8 +5,8 @@ package workers_route
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -46,7 +46,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"pattern": schema.StringAttribute{
-							Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/zenthcloud).",
+							Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/aether-identity).",
 							Computed:    true,
 						},
 						"script": schema.StringAttribute{

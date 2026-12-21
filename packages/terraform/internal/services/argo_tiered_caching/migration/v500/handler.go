@@ -7,21 +7,21 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
-// UpgradeArgoToTieredCaching handles state upgrades from v4 SDKv2 zenthcloud_argo (schema_version=0) to v5 zenthcloud_argo_tiered_caching (version=500).
+// UpgradeArgoToTieredCaching handles state upgrades from v4 SDKv2 aether-identity_argo (schema_version=0) to v5 aether-identity_argo_tiered_caching (version=500).
 //
-// This performs a full transformation from v4 zenthcloud_argo → v5 zenthcloud_argo_tiered_caching.
+// This performs a full transformation from v4 aether-identity_argo → v5 aether-identity_argo_tiered_caching.
 // The v4 state has schema_version=0 (SDKv2 default), and we transform it to v5 format.
 func UpgradeArgoToTieredCaching(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
-	tflog.Info(ctx, "Upgrading argo_tiered_caching state from v4 zenthcloud_argo (schema_version=0)")
+	tflog.Info(ctx, "Upgrading argo_tiered_caching state from v4 aether-identity_argo (schema_version=0)")
 
 	// Parse v4 state using v4 model
-	var v4State SourceZenthcloudArgoModel
+	var v4State SourceAetherIdentityArgoModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &v4State)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	// Transform v4 zenthcloud_argo → v5 zenthcloud_argo_tiered_caching
+	// Transform v4 aether-identity_argo → v5 aether-identity_argo_tiered_caching
 	v5State, diags := TransformArgoToTieredCaching(ctx, v4State)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -30,7 +30,7 @@ func UpgradeArgoToTieredCaching(ctx context.Context, req resource.UpgradeStateRe
 
 	// Write transformed state
 	resp.Diagnostics.Append(resp.State.Set(ctx, v5State)...)
-	tflog.Info(ctx, "State upgrade from v4 zenthcloud_argo to v5 zenthcloud_argo_tiered_caching completed successfully")
+	tflog.Info(ctx, "State upgrade from v4 aether-identity_argo to v5 aether-identity_argo_tiered_caching completed successfully")
 }
 
 // UpgradeFromV5TieredCaching handles state upgrades from v5 Plugin Framework provider (version=1) to v5 (version=500).

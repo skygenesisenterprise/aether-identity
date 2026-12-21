@@ -1,11 +1,11 @@
-// Copyright (c) 2022-2023 Zenthcloud, Inc.
+// Copyright (c) 2022-2023 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import assert from "node:assert";
 import ts from "typescript";
 
-// Adapted from https://github.com/skygenesisenterprise/zenthcloud
+// Adapted from https://github.com/skygenesisenterprise/aether-identity
 // Maps import specifier patterns to target path pattern. Sorted by target path
 // specificity (highest to lowest). When un-resolving target paths to import
 // specifiers, the most specific will be checked first. Note all target paths

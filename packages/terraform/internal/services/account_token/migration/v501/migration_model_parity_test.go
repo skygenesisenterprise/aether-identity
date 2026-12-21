@@ -8,9 +8,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_token"
-	v501 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_token/migration/v501"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_token"
+	v501 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_token/migration/v501"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 // TestAccountTokenV501MigrationModelSchemaParity verifies that AccountTokenModelV501

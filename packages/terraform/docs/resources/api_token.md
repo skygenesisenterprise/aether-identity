@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_api_token Resource - Zenthcloud"
+page_title: "aether-identity_api_token Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   API Tokens ReadAPI Tokens Write
 ---
 
-# zenthcloud_api_token (Resource)
+# aether-identity_api_token (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_api_token" "example_api_token" {
+resource "aether-identity_api_token" "example_api_token" {
   name       = "workers read-only token"
 
   policies = [{
@@ -27,7 +27,7 @@ resource "zenthcloud_api_token" "example_api_token" {
       id = "8b47d2786a534c08a1f94ee8f9f599ef"
     }]
     resources = jsonencode({
-      "com.zenthcloud.api.account.b67e14daa5f8dceeb91fe5449ba496eb" = "*"
+      "com.aether-identity.api.account.b67e14daa5f8dceeb91fe5449ba496eb" = "*"
     })
   }]
 
@@ -115,7 +115,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_api_token.example '<token_id>'
+$ terraform import aether-identity_api_token.example '<token_id>'
 ```
 
 

@@ -15,7 +15,7 @@ interface RateLimitOutcome {
 interface RateLimit {
   /**
    * Rate limit a request based on the provided options.
-   * @see https://github.com/skygenesisenterprise/zenthcloud
+   * @see https://github.com/skygenesisenterprise/aether-identity
    * @returns A promise that resolves with the outcome of the rate limit.
    */
   limit(options: RateLimitOptions): Promise<RateLimitOutcome>;

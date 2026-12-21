@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // DNSZoneTransfersACLResource defines the resource implementation.
 type DNSZoneTransfersACLResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *DNSZoneTransfersACLResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *DNSZoneTransfersACLResource) Configure(ctx context.Context, req resourc
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,7 +74,7 @@ func (r *DNSZoneTransfersACLResource) Create(ctx context.Context, req resource.C
 	_, err = r.client.DNS.ZoneTransfers.ACLs.New(
 		ctx,
 		dns.ZoneTransferACLNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -123,7 +123,7 @@ func (r *DNSZoneTransfersACLResource) Update(ctx context.Context, req resource.U
 		ctx,
 		data.ID.ValueString(),
 		dns.ZoneTransferACLUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -159,7 +159,7 @@ func (r *DNSZoneTransfersACLResource) Read(ctx context.Context, req resource.Rea
 		ctx,
 		data.ID.ValueString(),
 		dns.ZoneTransferACLGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -197,7 +197,7 @@ func (r *DNSZoneTransfersACLResource) Delete(ctx context.Context, req resource.D
 		ctx,
 		data.ID.ValueString(),
 		dns.ZoneTransferACLDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -234,7 +234,7 @@ func (r *DNSZoneTransfersACLResource) ImportState(ctx context.Context, req resou
 		ctx,
 		path_acl_id,
 		dns.ZoneTransferACLGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

@@ -1,6 +1,6 @@
 /** Sidebar runtime: filter, persistence, "/" shortcut. */
 
-import { mount } from '@zenthcloud/nimbus-docs/client';
+import { mount } from '@aether-identity/nimbus-docs/client';
 import {
   BROAD_FILTER_DEBOUNCE_MS,
   computeSidebarFilter,

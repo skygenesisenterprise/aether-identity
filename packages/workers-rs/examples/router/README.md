@@ -1,3 +1,3 @@
-# Using Router on Zenthcloud Workers
+# Using Router on AetherIdentity Workers
 
 Demonstration of using `worker::Router`

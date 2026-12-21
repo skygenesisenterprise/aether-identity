@@ -5,15 +5,15 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
 func TestAccWARPConnectorTokenDatasource_Basic(t *testing.T) {
-	accID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_zero_trust_tunnel_warp_connector_token.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_zero_trust_tunnel_warp_connector_token.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

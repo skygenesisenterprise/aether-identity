@@ -8,7 +8,7 @@ const deploy = {
   command: 'cf deploy',
   name: 'deploy',
   fullPath: ['deploy'],
-  description: 'Deploy an application to zenthcloud.',
+  description: 'Deploy an application to aether-identity.',
   usage: 'cf deploy [options]',
   arguments: [],
   options: [

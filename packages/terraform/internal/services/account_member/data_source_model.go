@@ -5,9 +5,9 @@ package account_member
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/accounts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/accounts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,7 +31,7 @@ type AccountMemberDataSourceModel struct {
 
 func (m *AccountMemberDataSourceModel) toReadParams(_ context.Context) (params accounts.MemberGetParams, diags diag.Diagnostics) {
 	params = accounts.MemberGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -39,17 +39,17 @@ func (m *AccountMemberDataSourceModel) toReadParams(_ context.Context) (params a
 
 func (m *AccountMemberDataSourceModel) toListParams(_ context.Context) (params accounts.MemberListParams, diags diag.Diagnostics) {
 	params = accounts.MemberListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(accounts.MemberListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(accounts.MemberListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(accounts.MemberListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(accounts.MemberListParamsOrder(m.Filter.Order.ValueString()))
 	}
 	if !m.Filter.Status.IsNull() {
-		params.Status = zenthcloud.F(accounts.MemberListParamsStatus(m.Filter.Status.ValueString()))
+		params.Status = aether-identity.F(accounts.MemberListParamsStatus(m.Filter.Status.ValueString()))
 	}
 
 	return

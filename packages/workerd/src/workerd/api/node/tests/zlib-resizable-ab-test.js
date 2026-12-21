@@ -1,8 +1,8 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
-// Regression test for AUTOVULN-ZENTHCLOUD-WORKERD-73:
+// Regression test for AUTOVULN-AETHERIDENTITY-WORKERD-73:
 // SIGSEGV via resizable ArrayBuffer shrunk during JSG
 // options unwrap (TOCTOU) in brotli/zlib/zstd sync APIs.
 import assert from 'node:assert';

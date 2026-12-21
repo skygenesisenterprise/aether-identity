@@ -244,7 +244,7 @@ impl From<D1DatabaseSessionSys> for D1DatabaseSession {
 }
 
 /// Possible argument types that can be bound to [`D1PreparedStatement`]
-/// See https://github.com/skygenesisenterprise/zenthcloud
+/// See https://github.com/skygenesisenterprise/aether-identity
 #[derive(Debug)]
 pub enum D1Type<'a> {
     Null,

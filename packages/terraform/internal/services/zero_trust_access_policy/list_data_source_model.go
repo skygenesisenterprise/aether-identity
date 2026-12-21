@@ -5,9 +5,9 @@ package zero_trust_access_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -25,7 +25,7 @@ type ZeroTrustAccessPoliciesDataSourceModel struct {
 
 func (m *ZeroTrustAccessPoliciesDataSourceModel) toListParams(_ context.Context) (params zero_trust.AccessPolicyListParams, diags diag.Diagnostics) {
 	params = zero_trust.AccessPolicyListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -94,7 +94,7 @@ type ZeroTrustAccessPoliciesExcludeDataSourceModel struct {
 	ServiceToken            customfield.NestedObject[ZeroTrustAccessPoliciesExcludeServiceTokenDataSourceModel]            `tfsdk:"service_token" json:"service_token,computed"`
 	LinkedAppToken          customfield.NestedObject[ZeroTrustAccessPoliciesExcludeLinkedAppTokenDataSourceModel]          `tfsdk:"linked_app_token" json:"linked_app_token,computed"`
 	UserRiskScore           customfield.NestedObject[ZeroTrustAccessPoliciesExcludeUserRiskScoreDataSourceModel]           `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
-	ZenthcloudAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesExcludeZenthcloudAccountMemberDataSourceModel] `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,computed"`
+	AetherIdentityAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesExcludeAetherIdentityAccountMemberDataSourceModel] `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,computed"`
 }
 
 type ZeroTrustAccessPoliciesExcludeGroupDataSourceModel struct {
@@ -207,7 +207,7 @@ type ZeroTrustAccessPoliciesExcludeUserRiskScoreDataSourceModel struct {
 	UserRiskScore customfield.List[types.String] `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
 }
 
-type ZeroTrustAccessPoliciesExcludeZenthcloudAccountMemberDataSourceModel struct {
+type ZeroTrustAccessPoliciesExcludeAetherIdentityAccountMemberDataSourceModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,computed"`
 }
 
@@ -237,7 +237,7 @@ type ZeroTrustAccessPoliciesIncludeDataSourceModel struct {
 	ServiceToken            customfield.NestedObject[ZeroTrustAccessPoliciesIncludeServiceTokenDataSourceModel]            `tfsdk:"service_token" json:"service_token,computed"`
 	LinkedAppToken          customfield.NestedObject[ZeroTrustAccessPoliciesIncludeLinkedAppTokenDataSourceModel]          `tfsdk:"linked_app_token" json:"linked_app_token,computed"`
 	UserRiskScore           customfield.NestedObject[ZeroTrustAccessPoliciesIncludeUserRiskScoreDataSourceModel]           `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
-	ZenthcloudAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesIncludeZenthcloudAccountMemberDataSourceModel] `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,computed"`
+	AetherIdentityAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesIncludeAetherIdentityAccountMemberDataSourceModel] `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,computed"`
 }
 
 type ZeroTrustAccessPoliciesIncludeGroupDataSourceModel struct {
@@ -350,7 +350,7 @@ type ZeroTrustAccessPoliciesIncludeUserRiskScoreDataSourceModel struct {
 	UserRiskScore customfield.List[types.String] `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
 }
 
-type ZeroTrustAccessPoliciesIncludeZenthcloudAccountMemberDataSourceModel struct {
+type ZeroTrustAccessPoliciesIncludeAetherIdentityAccountMemberDataSourceModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,computed"`
 }
 
@@ -386,7 +386,7 @@ type ZeroTrustAccessPoliciesRequireDataSourceModel struct {
 	ServiceToken            customfield.NestedObject[ZeroTrustAccessPoliciesRequireServiceTokenDataSourceModel]            `tfsdk:"service_token" json:"service_token,computed"`
 	LinkedAppToken          customfield.NestedObject[ZeroTrustAccessPoliciesRequireLinkedAppTokenDataSourceModel]          `tfsdk:"linked_app_token" json:"linked_app_token,computed"`
 	UserRiskScore           customfield.NestedObject[ZeroTrustAccessPoliciesRequireUserRiskScoreDataSourceModel]           `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
-	ZenthcloudAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesRequireZenthcloudAccountMemberDataSourceModel] `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,computed"`
+	AetherIdentityAccountMember customfield.NestedObject[ZeroTrustAccessPoliciesRequireAetherIdentityAccountMemberDataSourceModel] `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,computed"`
 }
 
 type ZeroTrustAccessPoliciesRequireGroupDataSourceModel struct {
@@ -499,6 +499,6 @@ type ZeroTrustAccessPoliciesRequireUserRiskScoreDataSourceModel struct {
 	UserRiskScore customfield.List[types.String] `tfsdk:"user_risk_score" json:"user_risk_score,computed"`
 }
 
-type ZeroTrustAccessPoliciesRequireZenthcloudAccountMemberDataSourceModel struct {
+type ZeroTrustAccessPoliciesRequireAetherIdentityAccountMemberDataSourceModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,computed"`
 }

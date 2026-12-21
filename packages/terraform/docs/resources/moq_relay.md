@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_moq_relay Resource - Zenthcloud"
+page_title: "aether-identity_moq_relay Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_moq_relay (Resource)
+# aether-identity_moq_relay (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_moq_relay" "example_moq_relay" {
+resource "aether-identity_moq_relay" "example_moq_relay" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "Production Live Stream"
 }
@@ -23,7 +23,7 @@ resource "zenthcloud_moq_relay" "example_moq_relay" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account identifier.
+- `account_id` (String) AetherIdentity account identifier.
 - `name` (String) Human-readable name for the relay.
 
 ### Optional
@@ -83,7 +83,7 @@ host and a scheme the relay can dial: moqt:// (raw QUIC) or https://
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_moq_relay.example '<account_id>/<relay_id>'
+$ terraform import aether-identity_moq_relay.example '<account_id>/<relay_id>'
 ```
 
 

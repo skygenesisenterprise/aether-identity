@@ -1,4 +1,4 @@
-resource "zenthcloud_api_token" "%[1]s" {
+resource "aether-identity_api_token" "%[1]s" {
   name = "%[1]s"
 
   policies = [
@@ -8,7 +8,7 @@ resource "zenthcloud_api_token" "%[1]s" {
         id = "82e64a83756745bbbb1c9c2701bf816b"
       }]
       resources = {
-        "com.zenthcloud.api.account.%[2]s" = "*"
+        "com.aether-identity.api.account.%[2]s" = "*"
       }
     },
     {
@@ -17,7 +17,7 @@ resource "zenthcloud_api_token" "%[1]s" {
         id = "e199d584e69344eba202452019deafe3"
       }]
       resources = {
-        "com.zenthcloud.api.account.zone.*" = "*"
+        "com.aether-identity.api.account.zone.*" = "*"
       }
     }
   ]

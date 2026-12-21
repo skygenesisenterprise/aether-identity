@@ -4,13 +4,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 )
 
-// SourceZenthcloudDLPProfileSchema returns the source schema for the legacy DLP profile resource.
+// SourceAetherIdentityDLPProfileSchema returns the source schema for the legacy DLP profile resource.
 // Schema version: 0 (SDKv2 default)
-// Resource types: zenthcloud_dlp_profile, zenthcloud_zero_trust_dlp_profile
+// Resource types: aether-identity_dlp_profile, aether-identity_zero_trust_dlp_profile
 //
 // This minimal schema is used only for reading v4 state during migration.
 // Validators, PlanModifiers, and Descriptions are intentionally omitted.
-func SourceZenthcloudDLPProfileSchema() schema.Schema {
+func SourceAetherIdentityDLPProfileSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

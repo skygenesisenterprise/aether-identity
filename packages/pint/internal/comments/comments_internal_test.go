@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
 )
 
 func TestParseValueUnknownType(t *testing.T) {

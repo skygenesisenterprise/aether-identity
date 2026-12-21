@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_key_configuration Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_key_configuration Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write
 ---
 
-# zenthcloud_zero_trust_access_key_configuration (Data Source)
+# aether-identity_zero_trust_access_key_configuration (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_key_configuration" "example_zero_trust_access_key_configuration" {
+data "aether-identity_zero_trust_access_key_configuration" "example_zero_trust_access_key_configuration" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

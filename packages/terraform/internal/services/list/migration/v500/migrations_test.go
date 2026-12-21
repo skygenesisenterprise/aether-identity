@@ -11,9 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 // Migration test version configuration.
@@ -58,8 +58,8 @@ var v4SeparateListItemsConfig string
 
 const listTestPrefix = "tf_test_list_"
 
-// TestMigrateZenthcloudListFromV4WithIPItems tests migration with IP item blocks
-func TestMigrateZenthcloudListFromV4WithIPItems(t *testing.T) {
+// TestMigrateAetherIdentityListFromV4WithIPItems tests migration with IP item blocks
+func TestMigrateAetherIdentityListFromV4WithIPItems(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -83,10 +83,10 @@ func TestMigrateZenthcloudListFromV4WithIPItems(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-			resourceName := "zenthcloud_list." + rnd
+			resourceName := "aether-identity_list." + rnd
 			tmpDir := t.TempDir()
 			description := fmt.Sprintf("Test list %s", rnd)
 			testConfig := tc.configFn(rnd, accountID, listName, description)
@@ -101,8 +101,8 @@ func TestMigrateZenthcloudListFromV4WithIPItems(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -125,8 +125,8 @@ func TestMigrateZenthcloudListFromV4WithIPItems(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudListFromV4WithASNItems tests migration with ASN item blocks
-func TestMigrateZenthcloudListFromV4WithASNItems(t *testing.T) {
+// TestMigrateAetherIdentityListFromV4WithASNItems tests migration with ASN item blocks
+func TestMigrateAetherIdentityListFromV4WithASNItems(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -150,10 +150,10 @@ func TestMigrateZenthcloudListFromV4WithASNItems(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-			resourceName := "zenthcloud_list." + rnd
+			resourceName := "aether-identity_list." + rnd
 			tmpDir := t.TempDir()
 			description := fmt.Sprintf("Test ASN list %s", rnd)
 			testConfig := tc.configFn(rnd, accountID, listName, description)
@@ -168,8 +168,8 @@ func TestMigrateZenthcloudListFromV4WithASNItems(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -191,8 +191,8 @@ func TestMigrateZenthcloudListFromV4WithASNItems(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudListFromV4WithHostnameItems tests migration with hostname item blocks
-func TestMigrateZenthcloudListFromV4WithHostnameItems(t *testing.T) {
+// TestMigrateAetherIdentityListFromV4WithHostnameItems tests migration with hostname item blocks
+func TestMigrateAetherIdentityListFromV4WithHostnameItems(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -216,10 +216,10 @@ func TestMigrateZenthcloudListFromV4WithHostnameItems(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-			resourceName := "zenthcloud_list." + rnd
+			resourceName := "aether-identity_list." + rnd
 			tmpDir := t.TempDir()
 			description := fmt.Sprintf("Test hostname list %s", rnd)
 			testConfig := tc.configFn(rnd, accountID, listName, description)
@@ -234,8 +234,8 @@ func TestMigrateZenthcloudListFromV4WithHostnameItems(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -265,8 +265,8 @@ func TestMigrateZenthcloudListFromV4WithHostnameItems(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudListFromV4WithRedirectItems tests migration with redirect item blocks including boolean conversion
-func TestMigrateZenthcloudListFromV4WithRedirectItems(t *testing.T) {
+// TestMigrateAetherIdentityListFromV4WithRedirectItems tests migration with redirect item blocks including boolean conversion
+func TestMigrateAetherIdentityListFromV4WithRedirectItems(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -290,10 +290,10 @@ func TestMigrateZenthcloudListFromV4WithRedirectItems(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-			resourceName := "zenthcloud_list." + rnd
+			resourceName := "aether-identity_list." + rnd
 			tmpDir := t.TempDir()
 			description := fmt.Sprintf("Test redirect list %s", rnd)
 			testConfig := tc.configFn(rnd, accountID, listName, description)
@@ -308,8 +308,8 @@ func TestMigrateZenthcloudListFromV4WithRedirectItems(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -365,8 +365,8 @@ func TestMigrateZenthcloudListFromV4WithRedirectItems(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudListFromV4WithDynamicItems tests migration with dynamic item blocks
-func TestMigrateZenthcloudListFromV4WithDynamicItems(t *testing.T) {
+// TestMigrateAetherIdentityListFromV4WithDynamicItems tests migration with dynamic item blocks
+func TestMigrateAetherIdentityListFromV4WithDynamicItems(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -390,10 +390,10 @@ func TestMigrateZenthcloudListFromV4WithDynamicItems(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-			resourceName := "zenthcloud_list." + rnd
+			resourceName := "aether-identity_list." + rnd
 			tmpDir := t.TempDir()
 			description := fmt.Sprintf("Test dynamic list %s", rnd)
 			testConfig := tc.configFn(rnd, accountID, listName, description)
@@ -408,8 +408,8 @@ func TestMigrateZenthcloudListFromV4WithDynamicItems(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -432,16 +432,16 @@ func TestMigrateZenthcloudListFromV4WithDynamicItems(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudListFromV4WithSeparateListItems tests migration with separate zenthcloud_list_item resources.
+// TestMigrateAetherIdentityListFromV4WithSeparateListItems tests migration with separate aether-identity_list_item resources.
 // In v5, separate list_item resources remain as separate resources (they are NOT merged into the parent list).
-// The provider's StateUpgraders handle the state migration for both zenthcloud_list and zenthcloud_list_item.
-func TestMigrateZenthcloudListFromV4WithSeparateListItems(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+// The provider's StateUpgraders handle the state migration for both aether-identity_list and aether-identity_list_item.
+func TestMigrateAetherIdentityListFromV4WithSeparateListItems(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	listName := fmt.Sprintf("%s%s", listTestPrefix, rnd)
-	listResourceName := "zenthcloud_list." + rnd
-	item1ResourceName := "zenthcloud_list_item." + rnd + "_item1"
-	item2ResourceName := "zenthcloud_list_item." + rnd + "_item2"
+	listResourceName := "aether-identity_list." + rnd
+	item1ResourceName := "aether-identity_list_item." + rnd + "_item1"
+	item2ResourceName := "aether-identity_list_item." + rnd + "_item2"
 	tmpDir := t.TempDir()
 	description := fmt.Sprintf("Test list with separate items %s", rnd)
 
@@ -456,8 +456,8 @@ func TestMigrateZenthcloudListFromV4WithSeparateListItems(t *testing.T) {
 		Steps: append([]resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: os.Getenv("LAST_V4_VERSION"),
 					},
 				},

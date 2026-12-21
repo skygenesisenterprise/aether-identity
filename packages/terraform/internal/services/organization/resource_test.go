@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/organizations"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/organizations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -21,19 +21,19 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_organization", &resource.Sweeper{
-		Name: "zenthcloud_organization",
-		F:    testSweepZenthcloudOrgs,
+	resource.AddTestSweepers("aether-identity_organization", &resource.Sweeper{
+		Name: "aether-identity_organization",
+		F:    testSweepAetherIdentityOrgs,
 	})
 }
 
-func testSweepZenthcloudOrgs(_ string) error {
+func testSweepAetherIdentityOrgs(_ string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	orgID := os.Getenv("ZENTHCLOUD_ORGANIZATION_ID")
+	orgID := os.Getenv("AETHERIDENTITY_ORGANIZATION_ID")
 
 	if orgID == "" {
-		tflog.Info(ctx, "Skipping organizations sweep: ZENTHCLOUD_ORGANIZATION_ID not set")
+		tflog.Info(ctx, "Skipping organizations sweep: AETHERIDENTITY_ORGANIZATION_ID not set")
 		return nil
 	}
 
@@ -43,7 +43,7 @@ func testSweepZenthcloudOrgs(_ string) error {
 		return err
 	}
 	if len(orgs.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud organizations to sweep")
+		tflog.Info(ctx, "No AetherIdentity organizations to sweep")
 		return nil
 	}
 
@@ -62,17 +62,17 @@ func testSweepZenthcloudOrgs(_ string) error {
 	return nil
 }
 
-// TestAccZenthcloudOrganization_Basic tests the basic CRUD operations for organization resource
-func TestAccZenthcloudOrganization_Basic(t *testing.T) {
+// TestAccAetherIdentityOrganization_Basic tests the basic CRUD operations for organization resource
+func TestAccAetherIdentityOrganization_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_organization." + rnd
+	resourceName := "aether-identity_organization." + rnd
 	orgName := rnd
 	updatedOrgName := rnd + "-updated"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_Organization(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudOrganizationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityOrganizationDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create - Test resource creation with all required attributes
 			{
@@ -110,16 +110,16 @@ func TestAccZenthcloudOrganization_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudOrganization_WithProfile tests organization creation with profile information
-func TestAccZenthcloudOrganization_WithProfile(t *testing.T) {
+// TestAccAetherIdentityOrganization_WithProfile tests organization creation with profile information
+func TestAccAetherIdentityOrganization_WithProfile(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_organization." + rnd
+	resourceName := "aether-identity_organization." + rnd
 	orgName := rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_Organization(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudOrganizationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityOrganizationDestroy,
 		Steps: []resource.TestStep{
 			// Create organization with profile
 			{
@@ -185,12 +185,12 @@ func testAccOrganizationConfigWithParent(rnd, name, parentID string) string {
 	return acctest.LoadTestCase("with_parent.tf", rnd, name, parentID)
 }
 
-// testAccCheckZenthcloudOrganizationDestroy verifies the organization has been destroyed
-func testAccCheckZenthcloudOrganizationDestroy(s *terraform.State) error {
+// testAccCheckAetherIdentityOrganizationDestroy verifies the organization has been destroyed
+func testAccCheckAetherIdentityOrganizationDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_organization" {
+		if rs.Type != "aether-identity_organization" {
 			continue
 		}
 

@@ -5,9 +5,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -15,10 +15,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudZeroTrustDLPSettings_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSettings_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_settings.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_settings.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -63,14 +63,14 @@ func TestAccZenthcloudZeroTrustDLPSettings_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudZeroTrustDLPSettings_PartialConfig verifies that a user
+// TestAccAetherIdentityZeroTrustDLPSettings_PartialConfig verifies that a user
 // can create DLP settings with only a subset of computed_optional fields
 // (e.g. only ocr=true). The apply succeeds and state reflects the correct
 // values from the API.
-func TestAccZenthcloudZeroTrustDLPSettings_PartialConfig(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSettings_PartialConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_settings.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_settings.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

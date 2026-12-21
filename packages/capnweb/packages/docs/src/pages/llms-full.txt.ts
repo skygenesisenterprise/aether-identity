@@ -1,4 +1,4 @@
-import { getLlmsPayload } from "@zenthcloud/nimbus-docs/agent-endpoints";
+import { getLlmsPayload } from "@aether-identity/nimbus-docs/agent-endpoints";
 import { agentEndpointResponse } from "../utils/agent-endpoint-response";
 
 export const prerender = true;

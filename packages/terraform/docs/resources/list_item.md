@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_list_item Resource - Zenthcloud"
+page_title: "aether-identity_list_item Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Filter Lists EditAccount Filter Lists Read
 ---
 
-# zenthcloud_list_item (Resource)
+# aether-identity_list_item (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_list_item" "example_list_item" {
+resource "aether-identity_list_item" "example_list_item" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   list_id = "2c0fc9fa937b11eaa1b71c4d701ab86e"
   ip = "10.0.0.1"
@@ -79,7 +79,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_list_item.example '<account_id>/<list_id>/<item_id>'
+$ terraform import aether-identity_list_item.example '<account_id>/<list_id>/<item_id>'
 ```
 
 

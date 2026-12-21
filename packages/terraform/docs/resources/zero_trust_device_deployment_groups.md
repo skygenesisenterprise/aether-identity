@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_device_deployment_groups Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_deployment_groups Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_device_deployment_groups (Resource)
+# aether-identity_zero_trust_device_deployment_groups (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_device_deployment_groups" "example_zero_trust_device_deployment_groups" {
+resource "aether-identity_zero_trust_device_deployment_groups" "example_zero_trust_device_deployment_groups" {
   account_id = "account_id"
   name = "Engineering Ring 0"
   version_config = [{
@@ -55,7 +55,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_device_deployment_groups.example '<account_id>/<group_id>'
+$ terraform import aether-identity_zero_trust_device_deployment_groups.example '<account_id>/<group_id>'
 ```
 
 

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_notification_policy Resource - Zenthcloud"
+page_title: "aether-identity_notification_policy Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings WriteNotifications ReadNotifications WriteZero Trust: PII Read
 ---
 
-# zenthcloud_notification_policy (Resource)
+# aether-identity_notification_policy (Resource)
 
 Accepted Permissions
 
@@ -19,7 +19,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_notification_policy" "example_notification_policy" {
+resource "aether-identity_notification_policy" "example_notification_policy" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   alert_type = "universal_ssl_event_type"
   enabled = true
@@ -199,7 +199,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_notification_policy.example '<account_id>/<policy_id>'
+$ terraform import aether-identity_notification_policy.example '<account_id>/<policy_id>'
 ```
 
 

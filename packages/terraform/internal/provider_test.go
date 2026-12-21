@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -78,9 +78,9 @@ func configureAndCaptureUserAgent(t *testing.T, attrs map[string]tftypes.Value) 
 		t.Fatalf("Configure failed: %v", resp.Diagnostics)
 	}
 
-	client, ok := resp.ResourceData.(*zenthcloud.Client)
+	client, ok := resp.ResourceData.(*aether-identity.Client)
 	if !ok {
-		t.Fatalf("ResourceData is %T, expected *zenthcloud.Client", resp.ResourceData)
+		t.Fatalf("ResourceData is %T, expected *aether-identity.Client", resp.ResourceData)
 	}
 
 	// The response body is irrelevant; we only care about what went out on the
@@ -153,7 +153,7 @@ func TestProviderUserAgentOperatorSuffix(t *testing.T) {
 
 			got := configureAndCaptureUserAgent(t, tc.attrs)
 
-			if !strings.HasPrefix(got, "terraform-provider-zenthcloud/"+testProviderVersion+" terraform-plugin-framework") {
+			if !strings.HasPrefix(got, "terraform-provider-aether-identity/"+testProviderVersion+" terraform-plugin-framework") {
 				t.Errorf("unexpected user agent prefix: %q", got)
 			}
 			if !strings.HasSuffix(got, tc.expectTail) {

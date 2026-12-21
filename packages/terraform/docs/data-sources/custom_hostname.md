@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_hostname Data Source - Zenthcloud"
+page_title: "aether-identity_custom_hostname Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_custom_hostname (Data Source)
+# aether-identity_custom_hostname (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_hostname" "example_custom_hostname" {
+data "aether-identity_custom_hostname" "example_custom_hostname" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   custom_hostname_id = "0d89c70d-ad9f-4843-b99f-6cc0252067e9"
 }

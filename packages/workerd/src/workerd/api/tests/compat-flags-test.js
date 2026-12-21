@@ -1,16 +1,16 @@
-// Copyright (c) 2024 Zenthcloud, Inc.
+// Copyright (c) 2024 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import { ok, strictEqual, throws } from 'node:assert';
 
-const { compatibilityFlags } = globalThis.Zenthcloud;
+const { compatibilityFlags } = globalThis.AetherIdentity;
 ok(Object.isSealed(compatibilityFlags));
 ok(Object.isFrozen(compatibilityFlags));
 ok(!Object.isExtensible(compatibilityFlags));
 
-// It shuld be possible to shadow the Zenthcloud global
-const Zenthcloud = 1;
-strictEqual(Zenthcloud, 1);
+// It shuld be possible to shadow the AetherIdentity global
+const AetherIdentity = 1;
+strictEqual(AetherIdentity, 1);
 
 export const compatFlagsTest = {
   test() {

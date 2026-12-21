@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_network_hostname_route Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_network_hostname_route Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Networks ReadZenthcloud One Networks WriteZenthcloud Tunnel ReadZenthcloud Tunnel Write
+  AetherIdentity One Networks ReadAetherIdentity One Networks WriteAetherIdentity Tunnel ReadAetherIdentity Tunnel Write
 ---
 
-# zenthcloud_zero_trust_network_hostname_route (Data Source)
+# aether-identity_zero_trust_network_hostname_route (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud One Networks Read`
-- `Zenthcloud One Networks Write`
-- `Zenthcloud Tunnel Read`
-- `Zenthcloud Tunnel Write`
+- `AetherIdentity One Networks Read`
+- `AetherIdentity One Networks Write`
+- `AetherIdentity Tunnel Read`
+- `AetherIdentity Tunnel Write`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_network_hostname_route" "example_zero_trust_network_hostname_route" {
+data "aether-identity_zero_trust_network_hostname_route" "example_zero_trust_network_hostname_route" {
   account_id = "699d98642c564d2e855e9661899b7252"
   hostname_route_id = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
 }
@@ -29,7 +29,7 @@ data "zenthcloud_zero_trust_network_hostname_route" "example_zero_trust_network_
 
 ### Optional
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 - `filter` (Attributes) (see [below for nested schema](#nestedatt--filter))
 - `hostname_route_id` (String) The hostname route ID.
 

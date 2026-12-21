@@ -13,7 +13,7 @@ extern "C" {
     pub fn cron(this: &ScheduledEvent) -> Result<String, JsValue>;
 }
 
-/// [Context](https://github.com/skygenesisenterprise/zenthcloud)
+/// [Context](https://github.com/skygenesisenterprise/aether-identity)
 #[wasm_bindgen]
 extern "C" {
     #[wasm_bindgen(extends=js_sys::Object)]

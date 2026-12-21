@@ -6,12 +6,12 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 )
 
 type ImagesDataSource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 var _ datasource.DataSourceWithConfigure = (*ImagesDataSource)(nil)
@@ -29,12 +29,12 @@ func (d *ImagesDataSource) Configure(ctx context.Context, req datasource.Configu
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return

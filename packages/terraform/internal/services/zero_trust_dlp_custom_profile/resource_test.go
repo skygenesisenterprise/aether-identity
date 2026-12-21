@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -16,9 +16,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 const (
@@ -30,13 +30,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_custom_profile", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_custom_profile",
-		F:    testSweepZenthcloudZeroTrustDlpCustomProfile,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_custom_profile", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_custom_profile",
+		F:    testSweepAetherIdentityZeroTrustDlpCustomProfile,
 	})
 }
 
-// testSweepZenthcloudZeroTrustDlpCustomProfile removes test DLP custom profiles created during acceptance tests.
+// testSweepAetherIdentityZeroTrustDlpCustomProfile removes test DLP custom profiles created during acceptance tests.
 //
 // This sweeper:
 // - Lists all DLP profiles in the test account
@@ -47,20 +47,20 @@ func init() {
 // Run with: go test ./internal/services/zero_trust_dlp_custom_profile/ -v -sweep=all
 //
 // Requires:
-// - ZENTHCLOUD_ACCOUNT_ID (for account-scoped resources)
-// - ZENTHCLOUD_EMAIL + ZENTHCLOUD_API_KEY or ZENTHCLOUD_API_TOKEN
-func testSweepZenthcloudZeroTrustDlpCustomProfile(r string) error {
+// - AETHERIDENTITY_ACCOUNT_ID (for account-scoped resources)
+// - AETHERIDENTITY_EMAIL + AETHERIDENTITY_API_KEY or AETHERIDENTITY_API_TOKEN
+func testSweepAetherIdentityZeroTrustDlpCustomProfile(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
 		return nil // Skip if no account ID set
 	}
 
 	// List all DLP profiles (both custom and predefined)
 	list, err := client.ZeroTrust.DLP.Profiles.List(ctx, zero_trust.DLPProfileListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		return fmt.Errorf("failed to list DLP profiles: %w", err)
@@ -79,7 +79,7 @@ func testSweepZenthcloudZeroTrustDlpCustomProfile(r string) error {
 		}
 
 		_, err := client.ZeroTrust.DLP.Profiles.Custom.Delete(ctx, profile.ID, zero_trust.DLPProfileCustomDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			// Log but don't fail - continue sweeping
@@ -108,19 +108,19 @@ func setupDLPCustomProfileTest(t *testing.T) (string, string) {
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	return rnd, accountID
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_Basic(t *testing.T) {
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("basic.tf", rnd, accountID),
@@ -167,14 +167,14 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_MinimalRequired(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_MinimalRequired(t *testing.T) {
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("minimal.tf", rnd, accountID),
@@ -229,14 +229,14 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_MinimalRequired(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_AllSharedEntryTypes(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_AllSharedEntryTypes(t *testing.T) {
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("all_entry_types.tf", rnd, accountID),
@@ -261,15 +261,15 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_AllSharedEntryTypes(t *testing.T
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_DeprecatedAttributes(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_DeprecatedAttributes(t *testing.T) {
 	t.Skip("fix: API response 'entries' are not in the same order as request")
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("custom_entries.tf", rnd, accountID),
@@ -318,14 +318,14 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_DeprecatedAttributes(t *testing.
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_BoundaryValues(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_BoundaryValues(t *testing.T) {
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("boundary_values.tf", rnd, accountID),
@@ -366,14 +366,14 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_BoundaryValues(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomProfile_SharedEntries(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomProfile_SharedEntries(t *testing.T) {
 	rnd, accountID := setupDLPCustomProfileTest(t)
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_custom_profile.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_custom_profile.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("shared_entries.tf", rnd, accountID, "true"),
@@ -402,11 +402,11 @@ func TestAccZenthcloudZeroTrustDlpCustomProfile_SharedEntries(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityZeroTrustDlpCustomProfileDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_dlp_custom_profile" {
+		if rs.Type != "aether-identity_zero_trust_dlp_custom_profile" {
 			continue
 		}
 
@@ -415,7 +415,7 @@ func testAccCheckZenthcloudZeroTrustDlpCustomProfileDestroy(s *terraform.State) 
 			context.Background(),
 			rs.Primary.ID,
 			zero_trust.DLPProfileCustomGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err == nil {
@@ -436,8 +436,8 @@ func TestAccUpgradeZeroTrustDlpCustomProfile_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

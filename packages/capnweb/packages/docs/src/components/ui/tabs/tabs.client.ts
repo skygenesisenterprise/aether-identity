@@ -1,6 +1,6 @@
 /** Wires <Tabs>; auto-detects manual triggers vs. synthesized-from-TabItem mode. */
 
-import { mount, initTabs } from "@zenthcloud/nimbus-docs/client";
+import { mount, initTabs } from "@aether-identity/nimbus-docs/client";
 
 const TRIGGER_CLASS =
   "shrink-0 cursor-pointer px-4 py-2 text-sm font-medium leading-6 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-selected:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px]";

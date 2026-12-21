@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	cfv1 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	cfv1 "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -14,9 +14,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -25,22 +25,22 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_mtls_hostname_settings", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_mtls_hostname_settings",
+	resource.AddTestSweepers("aether-identity_zero_trust_access_mtls_hostname_settings", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_mtls_hostname_settings",
 		F: func(region string) error {
 			ctx := context.Background()
 
 			client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 			if clientErr != nil {
-				tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
-				return fmt.Errorf("Failed to create Zenthcloud client: %w", clientErr)
+				tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
+				return fmt.Errorf("Failed to create AetherIdentity client: %w", clientErr)
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 			if accountID == "" && zoneID == "" {
-				tflog.Info(ctx, "Skipping Zero Trust Access mTLS hostname settings sweep: neither ZENTHCLOUD_ACCOUNT_ID nor ZENTHCLOUD_ZONE_ID set")
+				tflog.Info(ctx, "Skipping Zero Trust Access mTLS hostname settings sweep: neither AETHERIDENTITY_ACCOUNT_ID nor AETHERIDENTITY_ZONE_ID set")
 				return nil
 			}
 
@@ -54,7 +54,7 @@ func init() {
 				_, err := client.UpdateAccessMutualTLSHostnameSettings(ctx, cfv1.AccountIdentifier(accountID), deletedSettings)
 				if err != nil {
 					tflog.Error(ctx, fmt.Sprintf("Failed to clear Access mTLS hostname settings for account: %s", err))
-					return fmt.Errorf("Failed to clear Zenthcloud Access Mutual TLS hostname settings: %w", err)
+					return fmt.Errorf("Failed to clear AetherIdentity Access Mutual TLS hostname settings: %w", err)
 				}
 				tflog.Info(ctx, "Cleared account mTLS hostname settings")
 			}
@@ -64,7 +64,7 @@ func init() {
 				_, err := client.UpdateAccessMutualTLSHostnameSettings(ctx, cfv1.ZoneIdentifier(zoneID), deletedSettings)
 				if err != nil {
 					tflog.Error(ctx, fmt.Sprintf("Failed to clear Access mTLS hostname settings for zone: %s", err))
-					return fmt.Errorf("Failed to clear Zenthcloud Access Mutual TLS hostname settings: %w", err)
+					return fmt.Errorf("Failed to clear AetherIdentity Access Mutual TLS hostname settings: %w", err)
 				}
 				tflog.Info(ctx, "Cleared zone mTLS hostname settings")
 			}
@@ -121,19 +121,19 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_Account(t *testing.T) {
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_Account(t *testing.T) {
 	t.Skip(`Skipping due to consistent conflicts: "access.api.error.conflict: previous certificate settings still being updated"`)
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -160,18 +160,18 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_Account(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_Zone(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_Zone(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -193,18 +193,18 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_Zone(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_MultipleHostnames(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_MultipleHostnames(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	secondHostname := fmt.Sprintf("test.%s", domain)
 
 	resource.Test(t, resource.TestCase{
@@ -230,19 +230,19 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_MultipleHostnames(t *testi
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_Update(t *testing.T) {
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_Update(t *testing.T) {
 	t.Skip(`Skipping due to consistent conflicts: "access.api.error.conflict: previous certificate settings still being updated"`)
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -273,19 +273,19 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_BooleanCombinations(t *testing.T) {
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_BooleanCombinations(t *testing.T) {
 	t.Skip(`Skipping due to consistent conflicts: "access.api.error.conflict: previous certificate settings still being updated"`)
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -322,19 +322,19 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_BooleanCombinations(t *tes
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_Import(t *testing.T) {
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_Import(t *testing.T) {
 	t.Skip(`Skipping due to consistent conflicts: "access.api.error.conflict: previous certificate settings still being updated"`)
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -364,19 +364,19 @@ func TestAccZenthcloudAccessMutualTLSHostnameSettings_Import(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessMutualTLSHostnameSettings_ImportZone(t *testing.T) {
+func TestAccAetherIdentityAccessMutualTLSHostnameSettings_ImportZone(t *testing.T) {
 	t.Skip(`Skipping due to consistent conflicts: "access.api.error.conflict: previous certificate settings still being updated"`)
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_mtls_hostname_settings.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_mtls_hostname_settings.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -412,7 +412,7 @@ func testAccessMutualTLSHostnameSettingsConfig(rnd string, identifier *cfv1.Reso
 
 func testAccessMutualTLSHostnameSettingsMultipleConfig(rnd string, identifier *cfv1.ResourceContainer, domain, secondHostname string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
+resource "aether-identity_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 	%[2]s_id = "%[3]s"
 	settings = [
 		{
@@ -432,7 +432,7 @@ resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 
 func testAccessMutualTLSHostnameSettingsUpdatedConfig(rnd string, identifier *cfv1.ResourceContainer, domain string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
+resource "aether-identity_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 	%[2]s_id = "%[3]s"
 	settings = [{
 		hostname = "%[4]s"
@@ -445,7 +445,7 @@ resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 
 func testAccessMutualTLSHostnameSettingsBooleanConfig(rnd string, identifier *cfv1.ResourceContainer, domain string, chinaNetwork, clientCertForwarding bool) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
+resource "aether-identity_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 	%[2]s_id = "%[3]s"
 	settings = [{
 		hostname = "%[4]s"
@@ -457,15 +457,15 @@ resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "%[1]s" {
 }
 
 func TestAccUpgradeZeroTrustAccessMTLSHostnameSettings_FromPublishedV5(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	config := testAccessMutualTLSHostnameSettingsConfig(rnd, cfv1.AccountIdentifier(accountID), domain)
 
@@ -477,8 +477,8 @@ func TestAccUpgradeZeroTrustAccessMTLSHostnameSettings_FromPublishedV5(t *testin
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

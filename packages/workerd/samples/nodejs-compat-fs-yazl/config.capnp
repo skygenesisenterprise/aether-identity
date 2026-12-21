@@ -24,7 +24,7 @@ const helloWorldExample :Workerd.Config = (
 # The definition of the actual helloWorld worker exposed using the "main" service.
 # In this example the worker is implemented as a single simple script (see worker.js).
 # The compatibilityDate is required. For more details on compatibility dates see:
-#   https://github.com/skygenesisenterprise/zenthcloud
+#   https://github.com/skygenesisenterprise/aether-identity
 
 const helloWorld :Workerd.Worker = (
   modules = [

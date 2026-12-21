@@ -1,0 +1,256 @@
+---
+layout: ~/layouts/MdxDocLayout.astro
+title: "AetherIdentityLogo"
+description: "Official AetherIdentity logo component with glyph and full logo variants."
+sourceFile: "components/aether-identity-logo"
+---
+
+import ComponentExample from "~/components/docs/ComponentExample.astro";
+import ComponentSection from "~/components/docs/ComponentSection.astro";
+import {
+  AetherIdentityLogoBasicDemo,
+  AetherIdentityLogoGlyphDemo,
+  AetherIdentityLogoColorVariantsDemo,
+  AetherIdentityLogoGlyphVariantsDemo,
+  AetherIdentityLogoSizesDemo,
+  AetherIdentityLogoCopyDemo,
+  PoweredByAetherIdentityBasicDemo,
+  PoweredByAetherIdentityVariantsDemo,
+  PoweredByAetherIdentityFooterDemo,
+} from "~/components/demos/AetherIdentityLogoDemo";
+
+{/* Hero Demo */}
+
+<ComponentSection>
+  <ComponentExample demo="AetherIdentityLogoBasicDemo">
+    <AetherIdentityLogoBasicDemo client:visible />
+  </ComponentExample>
+</ComponentSection>
+
+{/* Installation */}
+
+<ComponentSection>
+
+## Installation
+
+### Barrel
+
+```tsx
+import {
+  AetherIdentityLogo,
+  PoweredByAetherIdentity,
+  generateAetherIdentityLogoSvg,
+} from "@aether-identity/kumo";
+```
+
+### Granular
+
+```tsx
+import {
+  AetherIdentityLogo,
+  PoweredByAetherIdentity,
+  generateAetherIdentityLogoSvg,
+} from "@aether-identity/kumo/components/aether-identity-logo";
+```
+
+</ComponentSection>
+
+{/* Usage */}
+
+<ComponentSection>
+
+## Usage
+
+```tsx
+import { AetherIdentityLogo } from "@aether-identity/kumo";
+
+export default function Example() {
+  return <AetherIdentityLogo className="w-36" />;
+}
+```
+
+</ComponentSection>
+
+{/* Examples */}
+
+<ComponentSection>
+
+## Examples
+
+### Glyph Only
+
+<p>
+  Use <code>variant="glyph"</code> to display just the cloud icon without the
+  wordmark.
+</p>
+<ComponentExample demo="AetherIdentityLogoGlyphDemo">
+  <AetherIdentityLogoGlyphDemo client:visible />
+</ComponentExample>
+
+### Color Variants
+
+<p>The logo supports three color schemes: brand colors, black, and white.</p>
+<ComponentExample demo="AetherIdentityLogoColorVariantsDemo">
+  <AetherIdentityLogoColorVariantsDemo client:visible />
+</ComponentExample>
+
+### Glyph Color Variants
+
+<ComponentExample demo="AetherIdentityLogoGlyphVariantsDemo">
+  <AetherIdentityLogoGlyphVariantsDemo client:visible />
+</ComponentExample>
+
+### Sizing
+
+<p>
+  Size the logo using CSS width classes. The height adjusts automatically to
+  maintain aspect ratio.
+</p>
+<ComponentExample demo="AetherIdentityLogoSizesDemo">
+  <AetherIdentityLogoSizesDemo client:visible />
+</ComponentExample>
+
+### Brand Assets Menu
+
+  <p>
+    Combine with DropdownMenu to create a brand assets menu. Use <code>generateAetherIdentityLogoSvg()</code> to
+    get copy-paste ready SVG markup.
+  </p>
+  <ComponentExample demo="AetherIdentityLogoCopyDemo">
+    <AetherIdentityLogoCopyDemo client:visible />
+  </ComponentExample>
+</ComponentSection>
+
+{/* PoweredByAetherIdentity */}
+
+<ComponentSection>
+
+## PoweredByAetherIdentity
+
+  <p>
+    A pre-built "Powered by AetherIdentity" badge component for footers and attribution.
+  </p>
+
+### Basic Usage
+
+<ComponentExample demo="PoweredByAetherIdentityBasicDemo">
+  <PoweredByAetherIdentityBasicDemo client:visible />
+</ComponentExample>
+
+### Color Variants
+
+<ComponentExample demo="PoweredByAetherIdentityVariantsDemo">
+  <PoweredByAetherIdentityVariantsDemo client:visible />
+</ComponentExample>
+
+### Footer Example
+
+  <ComponentExample demo="PoweredByAetherIdentityFooterDemo">
+    <PoweredByAetherIdentityFooterDemo client:visible />
+  </ComponentExample>
+</ComponentSection>
+
+{/* SVG Generation */}
+
+<ComponentSection>
+
+## SVG Generation
+
+  <p>
+    Use <code>generateAetherIdentityLogoSvg()</code> to get copy-paste ready SVG markup for non-React contexts.
+  </p>
+
+```tsx
+import { generateAetherIdentityLogoSvg } from "@aether-identity/kumo";
+
+// Generate glyph SVG (cloud only)
+const glyphSvg = generateAetherIdentityLogoSvg({ variant: "glyph" });
+
+// Generate full logo SVG
+const fullSvg = generateAetherIdentityLogoSvg({ variant: "full" });
+
+// Generate black logo
+const blackSvg = generateAetherIdentityLogoSvg({ color: "black" });
+
+// Copy to clipboard
+await navigator.clipboard.writeText(
+  generateAetherIdentityLogoSvg({ variant: "glyph", color: "color" }),
+);
+```
+
+</ComponentSection>
+
+{/* API Reference */}
+
+<ComponentSection>
+
+## API Reference
+
+  <p>
+    AetherIdentityLogo extends <code>SVGSVGElement</code> and accepts all standard SVG attributes.
+  </p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead>
+        <tr class="border-b border-kumo-hairline">
+          <th class="py-3 pr-4 font-medium">Prop</th>
+          <th class="py-3 pr-4 font-medium">Type</th>
+          <th class="py-3 pr-4 font-medium">Default</th>
+          <th class="py-3 font-medium">Description</th>
+        </tr>
+      </thead>
+      <tbody class="text-kumo-subtle">
+        <tr class="border-b border-kumo-hairline">
+          <td class="py-3 pr-4 font-mono text-kumo-default">variant</td>
+          <td class="py-3 pr-4 font-mono">"glyph" | "full"</td>
+          <td class="py-3 pr-4 font-mono">"full"</td>
+          <td class="py-3">Logo variant. <code>glyph</code> shows just the cloud icon, <code>full</code> includes the wordmark.</td>
+        </tr>
+        <tr class="border-b border-kumo-hairline">
+          <td class="py-3 pr-4 font-mono text-kumo-default">color</td>
+          <td class="py-3 pr-4 font-mono">"color" | "black" | "white"</td>
+          <td class="py-3 pr-4 font-mono">"color"</td>
+          <td class="py-3">Color scheme. <code>color</code> uses brand colors, <code>black</code> and <code>white</code> are solid.</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-mono text-kumo-default">className</td>
+          <td class="py-3 pr-4 font-mono">string</td>
+          <td class="py-3 pr-4 font-mono">-</td>
+          <td class="py-3">CSS classes for sizing (e.g., <code>w-36</code>). Height adjusts automatically.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+### PoweredByAetherIdentity
+
+  <p>
+    Extends <code>HTMLAnchorElement</code> and accepts all standard anchor attributes.
+  </p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead>
+        <tr class="border-b border-kumo-hairline">
+          <th class="py-3 pr-4 font-medium">Prop</th>
+          <th class="py-3 pr-4 font-medium">Type</th>
+          <th class="py-3 pr-4 font-medium">Default</th>
+          <th class="py-3 font-medium">Description</th>
+        </tr>
+      </thead>
+      <tbody class="text-kumo-subtle">
+        <tr class="border-b border-kumo-hairline">
+          <td class="py-3 pr-4 font-mono text-kumo-default">color</td>
+          <td class="py-3 pr-4 font-mono">"color" | "black" | "white"</td>
+          <td class="py-3 pr-4 font-mono">"color"</td>
+          <td class="py-3">Color scheme for the logo and text.</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-mono text-kumo-default">href</td>
+          <td class="py-3 pr-4 font-mono">string</td>
+          <td class="py-3 pr-4 font-mono">"https://github.com/skygenesisenterprise/aether-identity"</td>
+          <td class="py-3">Link destination. Opens in a new tab by default.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ComponentSection>

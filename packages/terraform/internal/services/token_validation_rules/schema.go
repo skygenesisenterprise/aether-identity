@@ -5,7 +5,7 @@ package token_validation_rules
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -57,7 +57,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"expression": schema.StringAttribute{
-				Description: "Rule expression. Requests that fail to match this expression will be subject to `action`.\n\nFor details on expressions, see the [Zenthcloud Docs](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Rule expression. Requests that fail to match this expression will be subject to `action`.\n\nFor details on expressions, see the [AetherIdentity Docs](https://github.com/skygenesisenterprise/aether-identity).",
 				Required:    true,
 			},
 			"title": schema.StringAttribute{
@@ -65,7 +65,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"selector": schema.SingleNestedAttribute{
-				Description: "Select operations covered by this rule.\n\nFor details on selectors, see the [Zenthcloud Docs](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Select operations covered by this rule.\n\nFor details on selectors, see the [AetherIdentity Docs](https://github.com/skygenesisenterprise/aether-identity).",
 				Required:    true,
 				Attributes: map[string]schema.Attribute{
 					"exclude": schema.ListNestedAttribute{

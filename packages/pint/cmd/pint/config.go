@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/config"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/config"
 
 	"github.com/urfave/cli/v3"
 )

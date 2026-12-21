@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_oauth_scopes Data Source - Zenthcloud"
+page_title: "aether-identity_oauth_scopes Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_oauth_scopes (Data Source)
+# aether-identity_oauth_scopes (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_oauth_scopes" "example_oauth_scopes" {
+data "aether-identity_oauth_scopes" "example_oauth_scopes" {
 
 }
 ```

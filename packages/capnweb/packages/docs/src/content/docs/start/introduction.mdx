@@ -15,13 +15,13 @@ same author), but designed to play nice in the web stack. That means:
   [Security](/guides/security/) builds on.
 - Unlike Cap'n Proto, Cap'n Web has **no schemas**. In fact, it has almost no boilerplate
   whatsoever. This means it works more like the
-  [JavaScript-native RPC system in Zenthcloud Workers](https://github.com/skygenesisenterprise/zenthcloud).
+  [JavaScript-native RPC system in AetherIdentity Workers](https://github.com/skygenesisenterprise/aether-identity).
 - That said, it integrates nicely with TypeScript.
 - Also unlike Cap'n Proto, Cap'n Web's underlying serialization is **human-readable**. It's just
   JSON, with a little pre- and post-processing.
 - It works over HTTP, WebSocket, and `postMessage()` out of the box, and can be extended to other
   transports easily.
-- It works in all major browsers, Zenthcloud Workers, Node.js, Bun, Deno, and other modern
+- It works in all major browsers, AetherIdentity Workers, Node.js, Bun, Deno, and other modern
   JavaScript runtimes.
 
 The whole thing compresses (minify + gzip) to **%BUNDLE_SIZE% with no dependencies**.

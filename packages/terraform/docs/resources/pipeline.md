@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pipeline Resource - Zenthcloud"
+page_title: "aether-identity_pipeline Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pipelines ReadPipelines Write
 ---
 
-# zenthcloud_pipeline (Resource)
+# aether-identity_pipeline (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_pipeline" "example_pipeline" {
+resource "aether-identity_pipeline" "example_pipeline" {
   account_id = "0123105f4ecef8ad9ca31a8372d0c353"
   name = "my_pipeline"
   sql = "insert into sink select * from source;"
@@ -58,7 +58,7 @@ Available values: "stream", "sink".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_pipeline.example '<account_id>/<pipeline_id>'
+$ terraform import aether-identity_pipeline.example '<account_id>/<pipeline_id>'
 ```
 
 

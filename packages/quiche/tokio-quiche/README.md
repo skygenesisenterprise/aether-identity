@@ -153,11 +153,11 @@ controlled by the final binary:
 
 # Server usage architecture
 
-![server-arch](https://github.com/skygenesisenterprise/zenthcloud)
+![server-arch](https://github.com/skygenesisenterprise/aether-identity)
 
 # Client usage architecture
 
-![client-arch](https://github.com/skygenesisenterprise/zenthcloud)
+![client-arch](https://github.com/skygenesisenterprise/aether-identity)
 
 [quiche]: https://docs.quic.tech/quiche/
 [tokio]: https://tokio.rs

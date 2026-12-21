@@ -10,10 +10,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/comments"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/git"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/comments"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/git"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 )
 
 const (

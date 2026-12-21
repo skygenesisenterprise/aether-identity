@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -20,28 +20,28 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_web_analytics_rule", &resource.Sweeper{
-		Name: "zenthcloud_web_analytics_rule",
-		F:    testSweepZenthcloudWebAnalyticsRules,
+	resource.AddTestSweepers("aether-identity_web_analytics_rule", &resource.Sweeper{
+		Name: "aether-identity_web_analytics_rule",
+		F:    testSweepAetherIdentityWebAnalyticsRules,
 	})
 }
 
-func testSweepZenthcloudWebAnalyticsRules(r string) error {
+func testSweepAetherIdentityWebAnalyticsRules(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping web analytics rules sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping web analytics rules sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	// List all web analytics sites to find rulesets
-	sites, _, err := client.ListWebAnalyticsSites(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListWebAnalyticsSitesParams{})
+	sites, _, err := client.ListWebAnalyticsSites(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListWebAnalyticsSitesParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch web analytics sites: %s", err))
 		return fmt.Errorf("failed to fetch web analytics sites: %w", err)
@@ -54,7 +54,7 @@ func testSweepZenthcloudWebAnalyticsRules(r string) error {
 
 	for _, site := range sites {
 		// List rules for each ruleset
-		rulesResp, err := client.ListWebAnalyticsRules(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListWebAnalyticsRulesParams{
+		rulesResp, err := client.ListWebAnalyticsRules(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListWebAnalyticsRulesParams{
 			RulesetID: site.Ruleset.ID,
 		})
 		if err != nil {
@@ -73,7 +73,7 @@ func testSweepZenthcloudWebAnalyticsRules(r string) error {
 			}
 
 			tflog.Info(ctx, fmt.Sprintf("Deleting web analytics rule: %s (host: %s, account: %s)", rule.ID, rule.Host, accountID))
-			_, err := client.DeleteWebAnalyticsRule(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.DeleteWebAnalyticsRuleParams{
+			_, err := client.DeleteWebAnalyticsRule(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.DeleteWebAnalyticsRuleParams{
 				RulesetID: site.Ruleset.ID,
 				RuleID:    rule.ID,
 			})
@@ -88,20 +88,20 @@ func testSweepZenthcloudWebAnalyticsRules(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWebAnalyticsRule_Create(t *testing.T) {
+func TestAccAetherIdentityWebAnalyticsRule_Create(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	ruleName := fmt.Sprintf("zenthcloud_web_analytics_rule.%s", rnd)
+	ruleName := fmt.Sprintf("aether-identity_web_analytics_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWebAnalyticsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWebAnalyticsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWebAnalyticsRule(rnd, accountID, zoneID),
+				Config: testAccAetherIdentityWebAnalyticsRule(rnd, accountID, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(ruleName, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttrSet(ruleName, "ruleset_id"),
@@ -112,18 +112,18 @@ func TestAccZenthcloudWebAnalyticsRule_Create(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWebAnalyticsRuleDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWebAnalyticsRuleDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_web_analytics_rule" {
+		if rs.Type != "aether-identity_web_analytics_rule" {
 			continue
 		}
 
-		rules, err := client.ListWebAnalyticsRules(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), zenthcloud.ListWebAnalyticsRulesParams{
+		rules, err := client.ListWebAnalyticsRules(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), aether-identity.ListWebAnalyticsRulesParams{
 			RulesetID: rs.Primary.Attributes["ruleset_id"],
 		})
 
@@ -139,6 +139,6 @@ func testAccCheckZenthcloudWebAnalyticsRuleDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudWebAnalyticsRule(resourceName, accountID, zoneId string) string {
+func testAccAetherIdentityWebAnalyticsRule(resourceName, accountID, zoneId string) string {
 	return acctest.LoadTestCase("webanalyticsrule.tf", resourceName, accountID, zoneId)
 }

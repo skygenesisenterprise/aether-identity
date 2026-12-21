@@ -1,4 +1,4 @@
-resource "zenthcloud_custom_pages" "%[1]s" {
+resource "aether-identity_custom_pages" "%[1]s" {
   zone_id = "%[2]s"
   type    = "%[3]s"
   state   = "%[4]s"

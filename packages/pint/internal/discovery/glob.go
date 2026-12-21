@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/git"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/git"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 )
 
 func NewGlobFinder(patterns []string, filter git.PathFilter, opts parser.Options, allowedOwners []*regexp.Regexp) GlobFinder {

@@ -8,9 +8,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_ssl"
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_ssl/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_ssl"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_ssl/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 // TestCustomSSLMigrationModelSchemaParity verifies that TargetCustomSSLModel

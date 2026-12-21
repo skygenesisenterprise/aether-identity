@@ -3,7 +3,7 @@ use web_sys::WritableStream;
 
 #[wasm_bindgen]
 extern "C" {
-    /// Bindings for the non-standard [crypto.DigestStream](https://github.com/skygenesisenterprise/zenthcloud) API
+    /// Bindings for the non-standard [crypto.DigestStream](https://github.com/skygenesisenterprise/aether-identity) API
     #[wasm_bindgen(extends = WritableStream)]
     #[derive(Debug)]
     pub type DigestStream;

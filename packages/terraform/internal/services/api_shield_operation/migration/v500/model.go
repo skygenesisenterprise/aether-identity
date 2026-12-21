@@ -1,7 +1,7 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -11,12 +11,12 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudAPIShieldOperationModel represents the source zenthcloud_api_shield_operation state structure.
-// This corresponds to schema_version=0 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityAPIShieldOperationModel represents the source aether-identity_api_shield_operation state structure.
+// This corresponds to schema_version=0 from the legacy (SDKv2) aether-identity provider.
 // Used by UpgradeFromV4 to parse legacy state.
 //
 // Note: This resource was added late to v4 and has a very simple schema with no nested structures.
-type SourceZenthcloudAPIShieldOperationModel struct {
+type SourceAetherIdentityAPIShieldOperationModel struct {
 	ID       types.String `tfsdk:"id"`
 	ZoneID   types.String `tfsdk:"zone_id"`
 	Method   types.String `tfsdk:"method"`

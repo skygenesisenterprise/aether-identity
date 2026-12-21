@@ -10,17 +10,17 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestAccZenthcloudZeroTrustDLPDataTagCategoryDataSource_Basic verifies the
+// TestAccAetherIdentityZeroTrustDLPDataTagCategoryDataSource_Basic verifies the
 // data source reads the same attributes as the underlying resource.
-func TestAccZenthcloudZeroTrustDLPDataTagCategoryDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPDataTagCategoryDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_data_tag_category.%s", rnd)
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zero_trust_dlp_data_tag_category.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_data_tag_category.%s", rnd)
+	dataSourceName := fmt.Sprintf("data.aether-identity_zero_trust_dlp_data_tag_category.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

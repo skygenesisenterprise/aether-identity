@@ -1,12 +1,12 @@
 [package]
 name = "worker-sys"
-authors = ["Zenthcloud Workers Team <workers@zenthcloud.com>"]
+authors = ["AetherIdentity Workers Team <workers@aether-identity.com>"]
 edition = "2021"
 rust-version.workspace = true
 version = "0.8.7"
 license = "Apache-2.0"
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
-description = "Low-level extern definitions / FFI bindings to the Zenthcloud Workers JS Runtime."
+repository = "https://github.com/skygenesisenterprise/aether-identity"
+description = "Low-level extern definitions / FFI bindings to the AetherIdentity Workers JS Runtime."
 
 [dependencies]
 cfg-if.workspace = true

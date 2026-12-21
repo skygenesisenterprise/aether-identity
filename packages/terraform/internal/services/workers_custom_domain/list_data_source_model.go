@@ -5,9 +5,9 @@ package workers_custom_domain
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,23 +29,23 @@ type WorkersCustomDomainsDataSourceModel struct {
 
 func (m *WorkersCustomDomainsDataSourceModel) toListParams(_ context.Context) (params workers.DomainListParams, diags diag.Diagnostics) {
 	params = workers.DomainListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Environment.IsNull() {
-		params.Environment = zenthcloud.F(m.Environment.ValueString())
+		params.Environment = aether-identity.F(m.Environment.ValueString())
 	}
 	if !m.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Hostname.ValueString())
 	}
 	if !m.Service.IsNull() {
-		params.Service = zenthcloud.F(m.Service.ValueString())
+		params.Service = aether-identity.F(m.Service.ValueString())
 	}
 	if !m.ZoneID.IsNull() {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 	if !m.ZoneName.IsNull() {
-		params.ZoneName = zenthcloud.F(m.ZoneName.ValueString())
+		params.ZoneName = aether-identity.F(m.ZoneName.ValueString())
 	}
 
 	return

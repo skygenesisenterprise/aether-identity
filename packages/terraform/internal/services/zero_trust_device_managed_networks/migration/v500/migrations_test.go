@@ -11,9 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 var (
@@ -28,7 +28,7 @@ var v4BasicConfig string
 //go:embed testdata/v5_basic.tf
 var v5BasicConfig string
 
-// TestMigrateZeroTrustDeviceManagedNetworksBasic tests migration from v4 zenthcloud_device_managed_networks to v5 zenthcloud_zero_trust_device_managed_networks
+// TestMigrateZeroTrustDeviceManagedNetworksBasic tests migration from v4 aether-identity_device_managed_networks to v5 aether-identity_zero_trust_device_managed_networks
 func TestMigrateZeroTrustDeviceManagedNetworksBasic(t *testing.T) {
 	testCases := []struct {
 		name     string
@@ -49,7 +49,7 @@ func TestMigrateZeroTrustDeviceManagedNetworksBasic(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
@@ -67,8 +67,8 @@ func TestMigrateZeroTrustDeviceManagedNetworksBasic(t *testing.T) {
 				// Use external v4 provider (will create version=0 state)
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -86,36 +86,36 @@ func TestMigrateZeroTrustDeviceManagedNetworksBasic(t *testing.T) {
 					firstStep,
 					// Step 2: Run migration and verify state
 					acctest.MigrationV2TestStep(t, testConfig, tmpDir, tc.version, sourceVer, targetVer, []statecheck.StateCheck{
-						// Resource should be renamed to zenthcloud_zero_trust_device_managed_networks
+						// Resource should be renamed to aether-identity_zero_trust_device_managed_networks
 						// Validate ALL fields as requested
 
 						// Required fields - exact match
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("account_id"),
 							knownvalue.StringExact(accountID)),
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("name"),
 							knownvalue.StringExact(fmt.Sprintf("tf-test-managed-network-%s", rnd))),
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("type"),
 							knownvalue.StringExact("tls")),
 
 						// Computed fields - verify they exist
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("id"),
 							knownvalue.NotNull()),
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("network_id"),
 							knownvalue.NotNull()),
 
 						// Config nested object - verify structure conversion (array → object) and field values
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("config"),
 							knownvalue.NotNull()),
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("config").AtMapKey("tls_sockaddr"),
 							knownvalue.StringExact("example.com:443")),
-						statecheck.ExpectKnownValue("zenthcloud_zero_trust_device_managed_networks."+rnd,
+						statecheck.ExpectKnownValue("aether-identity_zero_trust_device_managed_networks."+rnd,
 							tfjsonpath.New("config").AtMapKey("sha256"),
 							knownvalue.StringExact("b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c")),
 					}),

@@ -18,7 +18,7 @@ func UpgradeFromV4(ctx context.Context, req resource.UpgradeStateRequest, resp *
 	tflog.Info(ctx, "Upgrading zone state from v4 SDKv2 provider (schema_version=0)")
 
 	// Unmarshal raw state using the v4 source schema type system
-	sourceSchema := SourceZenthcloudZoneSchema()
+	sourceSchema := SourceAetherIdentityZoneSchema()
 	sourceType := sourceSchema.Type().TerraformType(ctx)
 
 	rawValue, err := req.RawState.Unmarshal(sourceType)
@@ -29,7 +29,7 @@ func UpgradeFromV4(ctx context.Context, req resource.UpgradeStateRequest, resp *
 	}
 
 	state := tfsdk.State{Raw: rawValue, Schema: sourceSchema}
-	var v4State SourceZenthcloudZoneModel
+	var v4State SourceAetherIdentityZoneModel
 	resp.Diagnostics.Append(state.Get(ctx, &v4State)...)
 	if resp.Diagnostics.HasError() {
 		return

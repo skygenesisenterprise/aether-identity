@@ -9,11 +9,11 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudZeroTrustGatewayCertificateModel represents the legacy resource
-// state from the v4.x SDKv2 provider (resource: zenthcloud_zero_trust_gateway_certificate,
-// implemented as resourceZenthcloudTeamsCertificate in the SDKv2 provider).
+// SourceAetherIdentityZeroTrustGatewayCertificateModel represents the legacy resource
+// state from the v4.x SDKv2 provider (resource: aether-identity_zero_trust_gateway_certificate,
+// implemented as resourceAetherIdentityTeamsCertificate in the SDKv2 provider).
 // Schema version: 0 (SDKv2 default, no explicit SchemaVersion was set).
-type SourceZenthcloudZeroTrustGatewayCertificateModel struct {
+type SourceAetherIdentityZeroTrustGatewayCertificateModel struct {
 	ID                 types.String `tfsdk:"id"`
 	AccountID          types.String `tfsdk:"account_id"`
 	Custom             types.Bool   `tfsdk:"custom"`
@@ -33,7 +33,7 @@ type SourceZenthcloudZeroTrustGatewayCertificateModel struct {
 // ============================================================================
 
 // TargetZeroTrustGatewayCertificateModel represents the current resource state
-// from the v5.x+ provider (resource: zenthcloud_zero_trust_gateway_certificate).
+// from the v5.x+ provider (resource: aether-identity_zero_trust_gateway_certificate).
 // Schema version: 500.
 //
 // Note: This mirrors ZeroTrustGatewayCertificateModel in the parent package.

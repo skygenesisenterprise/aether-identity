@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -21,27 +21,27 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_web_analytics_site", &resource.Sweeper{
-		Name: "zenthcloud_web_analytics_site",
-		F:    testSweepZenthcloudWebAnalyticsSites,
+	resource.AddTestSweepers("aether-identity_web_analytics_site", &resource.Sweeper{
+		Name: "aether-identity_web_analytics_site",
+		F:    testSweepAetherIdentityWebAnalyticsSites,
 	})
 }
 
-func testSweepZenthcloudWebAnalyticsSites(r string) error {
+func testSweepAetherIdentityWebAnalyticsSites(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping web analytics sites sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping web analytics sites sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
-	sites, _, err := client.ListWebAnalyticsSites(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListWebAnalyticsSitesParams{})
+	sites, _, err := client.ListWebAnalyticsSites(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListWebAnalyticsSitesParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch web analytics sites: %s", err))
 		return fmt.Errorf("failed to fetch web analytics sites: %w", err)
@@ -59,7 +59,7 @@ func testSweepZenthcloudWebAnalyticsSites(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting web analytics site: %s (account: %s)", site.SiteTag, accountID))
-		_, err := client.DeleteWebAnalyticsSite(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.DeleteWebAnalyticsSiteParams{
+		_, err := client.DeleteWebAnalyticsSite(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.DeleteWebAnalyticsSiteParams{
 			SiteTag: site.SiteTag,
 		})
 		if err != nil {
@@ -72,20 +72,20 @@ func testSweepZenthcloudWebAnalyticsSites(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWebAnalyticsSite_Create_ImportState(t *testing.T) {
+func TestAccAetherIdentityWebAnalyticsSite_Create_ImportState(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_web_analytics_site.%s", rnd)
+	name := fmt.Sprintf("aether-identity_web_analytics_site.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWebAnalyticsSiteDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWebAnalyticsSiteDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWebAnalyticsSite(rnd, accountID, domain),
+				Config: testAccAetherIdentityWebAnalyticsSite(rnd, accountID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttrSet(name, "site_tag"),
@@ -103,24 +103,24 @@ func TestAccZenthcloudWebAnalyticsSite_Create_ImportState(t *testing.T) {
 						plancheck.ExpectEmptyPlan(),
 					},
 				},
-				ImportStateIdFunc: testAccZenthcloudWebAnalyticsSiteImportStateIdFunc(name),
+				ImportStateIdFunc: testAccAetherIdentityWebAnalyticsSiteImportStateIdFunc(name),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudWebAnalyticsSiteDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWebAnalyticsSiteDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_web_analytics_site" {
+		if rs.Type != "aether-identity_web_analytics_site" {
 			continue
 		}
 
-		_, err := client.GetWebAnalyticsSite(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), zenthcloud.GetWebAnalyticsSiteParams{
+		_, err := client.GetWebAnalyticsSite(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), aether-identity.GetWebAnalyticsSiteParams{
 			SiteTag: rs.Primary.Attributes["site_tag"],
 		})
 		if err == nil {
@@ -131,11 +131,11 @@ func testAccCheckZenthcloudWebAnalyticsSiteDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudWebAnalyticsSite(resourceName, accountID, domain string) string {
+func testAccAetherIdentityWebAnalyticsSite(resourceName, accountID, domain string) string {
 	return acctest.LoadTestCase("webanalyticssite.tf", resourceName, accountID, domain)
 }
 
-func testAccZenthcloudWebAnalyticsSiteImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
+func testAccAetherIdentityWebAnalyticsSiteImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
 	return func(s *terraform.State) (string, error) {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {

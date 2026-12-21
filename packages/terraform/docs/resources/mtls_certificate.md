@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_mtls_certificate Resource - Zenthcloud"
+page_title: "aether-identity_mtls_certificate Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_mtls_certificate (Resource)
+# aether-identity_mtls_certificate (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_mtls_certificate" "example_mtls_certificate" {
+resource "aether-identity_mtls_certificate" "example_mtls_certificate" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   ca = true
   certificates = <<EOT
@@ -58,7 +58,7 @@ resource "zenthcloud_mtls_certificate" "example_mtls_certificate" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_mtls_certificate.example '<account_id>/<mtls_certificate_id>'
+$ terraform import aether-identity_mtls_certificate.example '<account_id>/<mtls_certificate_id>'
 ```
 
 

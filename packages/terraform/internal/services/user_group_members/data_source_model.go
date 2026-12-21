@@ -5,8 +5,8 @@ package user_group_members
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -32,14 +32,14 @@ type UserGroupMembersDataSourceMembersModel struct {
 
 func (m *UserGroupMembersDataSourceModel) toReadParams(_ context.Context) (params iam.UserGroupMemberListParams, diags diag.Diagnostics) {
 	params = iam.UserGroupMemberListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(iam.UserGroupMemberListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(iam.UserGroupMemberListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.FuzzyEmail.IsNull() {
-		params.FuzzyEmail = zenthcloud.F(m.FuzzyEmail.ValueString())
+		params.FuzzyEmail = aether-identity.F(m.FuzzyEmail.ValueString())
 	}
 
 	return

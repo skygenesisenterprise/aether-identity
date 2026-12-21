@@ -5,26 +5,26 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudSnippetRulesListDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentitySnippetRulesListDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_snippet_rules_list.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_snippet_rules_list.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSnippetRulesDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySnippetRulesDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudSnippetRulesListDataSourceConfig(rnd, zoneID),
+				Config: testAccAetherIdentitySnippetRulesListDataSourceConfig(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("result"), knownvalue.ListSizeExact(1)),
@@ -38,6 +38,6 @@ func TestAccZenthcloudSnippetRulesListDataSource_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudSnippetRulesListDataSourceConfig(rnd, zoneID string) string {
+func testAccAetherIdentitySnippetRulesListDataSourceConfig(rnd, zoneID string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", rnd, zoneID)
 }

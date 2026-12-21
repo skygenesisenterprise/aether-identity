@@ -900,7 +900,7 @@ class MeasurementEngine {
  *
  * @example
  * ```ts
- * import SpeedTest from '@zenthcloud/speedtest';
+ * import SpeedTest from '@aether-identity/speedtest';
  *
  * const engine = new SpeedTest();
  * engine.onFinish = results => console.log(results.getScores());

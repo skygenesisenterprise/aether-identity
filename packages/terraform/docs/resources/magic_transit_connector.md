@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_magic_transit_connector Resource - Zenthcloud"
+page_title: "aether-identity_magic_transit_connector Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_magic_transit_connector (Resource)
+# aether-identity_magic_transit_connector (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_magic_transit_connector" "example_magic_transit_connector" {
+resource "aether-identity_magic_transit_connector" "example_magic_transit_connector" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   device = {
     id = "id"
@@ -64,7 +64,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_magic_transit_connector.example '<account_id>/<connector_id>'
+$ terraform import aether-identity_magic_transit_connector.example '<account_id>/<connector_id>'
 ```
 
 

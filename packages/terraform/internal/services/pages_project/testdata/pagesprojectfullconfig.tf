@@ -1,9 +1,9 @@
-resource "zenthcloud_workers_kv_namespace" "%[1]s_kv_namespace" {
+resource "aether-identity_workers_kv_namespace" "%[1]s_kv_namespace" {
   account_id = "%[2]s"
   title = "tfacctest-pages-project-kv-namespace-%[1]s"
 }
 
-resource "zenthcloud_pages_project" "%[1]s" {
+resource "aether-identity_pages_project" "%[1]s" {
 	account_id = "%[2]s"
 	name = "%[3]s"
 	production_branch = "main"
@@ -35,7 +35,7 @@ resource "zenthcloud_pages_project" "%[1]s" {
 			
 			kv_namespaces = {
 				KV_PREVIEW = {
-					namespace_id = zenthcloud_workers_kv_namespace.%[1]s_kv_namespace.id
+					namespace_id = aether-identity_workers_kv_namespace.%[1]s_kv_namespace.id
 				}
 			}
 			
@@ -118,7 +118,7 @@ resource "zenthcloud_pages_project" "%[1]s" {
 			
 			kv_namespaces = {
 				KV_PROD = {
-					namespace_id = zenthcloud_workers_kv_namespace.%[1]s_kv_namespace.id
+					namespace_id = aether-identity_workers_kv_namespace.%[1]s_kv_namespace.id
 				}
 			}
 			

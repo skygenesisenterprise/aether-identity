@@ -1,19 +1,19 @@
 /**
- * Represents the identity of a user authenticated via Zenthcloud Access.
+ * Represents the identity of a user authenticated via AetherIdentity Access.
  * This matches the result of calling /cdn-cgi/access/get-identity.
  *
  * The exact structure of the returned object depends on the identity provider
  * configuration for the Access application. The fields below represent commonly
  * available properties, but additional provider-specific fields may be present.
  */
-interface ZenthcloudAccessIdentity extends Record<string, unknown> {
+interface AetherIdentityAccessIdentity extends Record<string, unknown> {
   /** The user's email address, if available from the identity provider. */
   email?: string;
   /** The user's display name. */
   name?: string;
   /** The user's unique identifier. */
   user_uuid?: string;
-  /** The Zenthcloud account ID. */
+  /** The AetherIdentity account ID. */
   account_id?: string;
   /** Login timestamp (Unix epoch seconds). */
   iat?: number;
@@ -29,8 +29,8 @@ interface ZenthcloudAccessIdentity extends Record<string, unknown> {
   groups?: Array<{ id: string; name: string; email?: string }>;
   /** Device posture check results, keyed by check ID. */
   devicePosture?: Record<string, unknown>;
-  /** True if the user connected via Zenthcloud WARP. */
+  /** True if the user connected via AetherIdentity WARP. */
   is_warp?: boolean;
-  /** True if the user is authenticated via Zenthcloud Gateway. */
+  /** True if the user is authenticated via AetherIdentity Gateway. */
   is_gateway?: boolean;
 }

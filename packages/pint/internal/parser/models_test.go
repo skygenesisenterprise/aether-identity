@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 )
 
 func newMustRule(content string) parser.Rule {

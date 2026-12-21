@@ -1,13 +1,13 @@
-resource "zenthcloud_list" "%[1]s" {
+resource "aether-identity_list" "%[1]s" {
   account_id  = "%[2]s"
   name        = "%[3]s"
   kind        = "ip"
   description = "%[4]s"
 }
 
-resource "zenthcloud_list_item" "%[1]s_item" {
+resource "aether-identity_list_item" "%[1]s_item" {
   account_id = "%[2]s"
-  list_id    = zenthcloud_list.%[1]s.id
+  list_id    = aether-identity_list.%[1]s.id
   ip         = "192.0.2.1"
   comment    = "Test IP item"
 }

@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/cache"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/cache"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // ZoneCacheVariantsResource defines the resource implementation.
 type ZoneCacheVariantsResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *ZoneCacheVariantsResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *ZoneCacheVariantsResource) Configure(ctx context.Context, req resource.
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,7 +74,7 @@ func (r *ZoneCacheVariantsResource) Create(ctx context.Context, req resource.Cre
 	_, err = r.client.Cache.Variants.Edit(
 		ctx,
 		cache.VariantEditParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -123,7 +123,7 @@ func (r *ZoneCacheVariantsResource) Update(ctx context.Context, req resource.Upd
 	_, err = r.client.Cache.Variants.Edit(
 		ctx,
 		cache.VariantEditParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -159,7 +159,7 @@ func (r *ZoneCacheVariantsResource) Read(ctx context.Context, req resource.ReadR
 	_, err := r.client.Cache.Variants.Get(
 		ctx,
 		cache.VariantGetParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -197,7 +197,7 @@ func (r *ZoneCacheVariantsResource) Delete(ctx context.Context, req resource.Del
 	_, err := r.client.Cache.Variants.Delete(
 		ctx,
 		cache.VariantDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -231,7 +231,7 @@ func (r *ZoneCacheVariantsResource) ImportState(ctx context.Context, req resourc
 	_, err := r.client.Cache.Variants.Get(
 		ctx,
 		cache.VariantGetParams{
-			ZoneID: zenthcloud.F(path),
+			ZoneID: aether-identity.F(path),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

@@ -1,4 +1,4 @@
-resource "zenthcloud_notification_policy" "%s" {
+resource "aether-identity_notification_policy" "%s" {
   account_id  = "%s"
   name        = "%s"
   description = "This is a comprehensive test description field for migration testing purposes"

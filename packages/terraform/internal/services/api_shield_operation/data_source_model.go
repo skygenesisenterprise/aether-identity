@@ -5,9 +5,9 @@ package api_shield_operation
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/api_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/api_gateway"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -42,12 +42,12 @@ func (m *APIShieldOperationDataSourceModel) toReadParams(_ context.Context) (par
 	}
 
 	params = api_gateway.OperationGetParams{
-		ZoneID:  zenthcloud.F(m.ZoneID.ValueString()),
-		Feature: zenthcloud.F(mFeature),
+		ZoneID:  aether-identity.F(m.ZoneID.ValueString()),
+		Feature: aether-identity.F(mFeature),
 	}
 
 	if !m.WithSchemas.IsNull() {
-		params.WithSchemas = zenthcloud.F(m.WithSchemas.ValueBool())
+		params.WithSchemas = aether-identity.F(m.WithSchemas.ValueBool())
 	}
 
 	return
@@ -74,20 +74,20 @@ func (m *APIShieldOperationDataSourceModel) toListParams(_ context.Context) (par
 	}
 
 	params = api_gateway.OperationListParams{
-		ZoneID:  zenthcloud.F(m.ZoneID.ValueString()),
-		Feature: zenthcloud.F(mFilterFeature),
-		Host:    zenthcloud.F(mFilterHost),
-		Method:  zenthcloud.F(mFilterMethod),
+		ZoneID:  aether-identity.F(m.ZoneID.ValueString()),
+		Feature: aether-identity.F(mFilterFeature),
+		Host:    aether-identity.F(mFilterHost),
+		Method:  aether-identity.F(mFilterMethod),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(api_gateway.OperationListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(api_gateway.OperationListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.Endpoint.IsNull() {
-		params.Endpoint = zenthcloud.F(m.Filter.Endpoint.ValueString())
+		params.Endpoint = aether-identity.F(m.Filter.Endpoint.ValueString())
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(api_gateway.OperationListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(api_gateway.OperationListParamsOrder(m.Filter.Order.ValueString()))
 	}
 
 	return

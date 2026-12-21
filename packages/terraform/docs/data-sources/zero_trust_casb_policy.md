@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_casb_policy Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_casb_policy Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_casb_policy (Data Source)
+# aether-identity_zero_trust_casb_policy (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_casb_policy" "example_zero_trust_casb_policy" {
+data "aether-identity_zero_trust_casb_policy" "example_zero_trust_casb_policy" {
   account_id = "46148281d8a93d002ef242d8b0d5f9f6"
   policy_id = "497f6eca-6276-4993-bfeb-53cbbbba6f08"
 }

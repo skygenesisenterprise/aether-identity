@@ -3,7 +3,7 @@ package list
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 )
 
 // normalizeListItems nullifies empty nested objects on list items returned by the

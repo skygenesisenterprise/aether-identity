@@ -1,4 +1,4 @@
-resource "zenthcloud_zone_cache_variants" "%[2]s" {
+resource "aether-identity_zone_cache_variants" "%[2]s" {
 	zone_id = "%[1]s"
 	value = {
 		avif = ["image/avif", "image/webp"]

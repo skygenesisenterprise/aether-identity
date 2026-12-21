@@ -1,4 +1,4 @@
-resource "zenthcloud_fallback_domain" "%[1]s" {
+resource "aether-identity_fallback_domain" "%[1]s" {
   account_id = "%[2]s"
 
   domains {

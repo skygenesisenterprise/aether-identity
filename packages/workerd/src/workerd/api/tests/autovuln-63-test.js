@@ -1,10 +1,10 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import { ok, rejects } from 'node:assert';
 
-// Regression test for AUTOVULN-ZENTHCLOUD-WORKERD-63.
+// Regression test for AUTOVULN-AETHERIDENTITY-WORKERD-63.
 //
 // A stream algorithm stored in an `Algorithms` struct can be freed while it is
 // still executing. `maybeRunAlgorithm` (streams/standard.c++) invokes the

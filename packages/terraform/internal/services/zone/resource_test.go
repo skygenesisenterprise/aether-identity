@@ -7,23 +7,23 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zones"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zones"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone", &resource.Sweeper{
-		Name: "zenthcloud_zone",
-		F:    testSweepZenthcloudZone,
+	resource.AddTestSweepers("aether-identity_zone", &resource.Sweeper{
+		Name: "aether-identity_zone",
+		F:    testSweepAetherIdentityZone,
 	})
 }
 
-// testSweepZenthcloudZone removes test zones created during acceptance tests.
+// testSweepAetherIdentityZone removes test zones created during acceptance tests.
 //
 // This sweeper:
 // - Lists all zones in the test account
@@ -34,21 +34,21 @@ func init() {
 // Run with: go test ./internal/services/zone/ -v -sweep=all
 //
 // Requires:
-// - ZENTHCLOUD_ACCOUNT_ID (for account-scoped zones)
-// - ZENTHCLOUD_EMAIL + ZENTHCLOUD_API_KEY or ZENTHCLOUD_API_TOKEN
-func testSweepZenthcloudZone(r string) error {
+// - AETHERIDENTITY_ACCOUNT_ID (for account-scoped zones)
+// - AETHERIDENTITY_EMAIL + AETHERIDENTITY_API_KEY or AETHERIDENTITY_API_TOKEN
+func testSweepAetherIdentityZone(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
 		return nil
 	}
 
 	// List all zones in the account
 	page, err := client.Zones.List(ctx, zones.ZoneListParams{
-		Account: zenthcloud.F(zones.ZoneListParamsAccount{
-			ID: zenthcloud.F(accountID),
+		Account: aether-identity.F(zones.ZoneListParamsAccount{
+			ID: aether-identity.F(accountID),
 		}),
 	})
 	if err != nil {
@@ -56,7 +56,7 @@ func testSweepZenthcloudZone(r string) error {
 		return err
 	}
 	if len(page.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud zones to sweep")
+		tflog.Info(ctx, "No AetherIdentity zones to sweep")
 		return nil
 	}
 
@@ -68,7 +68,7 @@ func testSweepZenthcloudZone(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting test zone: %s (%s)", zone.Name, zone.ID))
 		_, err := client.Zones.Delete(ctx, zones.ZoneDeleteParams{
-			ZoneID: zenthcloud.F(zone.ID),
+			ZoneID: aether-identity.F(zone.ID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete zone %s (%s): %s", zone.Name, zone.ID,err))
@@ -103,10 +103,10 @@ func isTestZone(name string) bool {
 	return false
 }
 
-func TestAccZenthcloudZone_Basic(t *testing.T) {
+func TestAccAetherIdentityZone_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -136,10 +136,10 @@ func TestAccZenthcloudZone_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_PartialSetup(t *testing.T) {
+func TestAccAetherIdentityZone_PartialSetup(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -162,10 +162,10 @@ func TestAccZenthcloudZone_PartialSetup(t *testing.T) {
 		}})
 }
 
-func TestAccZenthcloudZone_FullSetup(t *testing.T) {
+func TestAccAetherIdentityZone_FullSetup(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -190,8 +190,8 @@ func TestAccZenthcloudZone_FullSetup(t *testing.T) {
 
 func TestAccZoneWithUnicodeIsStoredAsUnicode(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	unicodeDomain := fmt.Sprintf("żóła.%s.cfapi.net", rnd)
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -217,8 +217,8 @@ func TestAccZoneWithUnicodeIsStoredAsUnicode(t *testing.T) {
 func TestAccZoneWithoutUnicodeIsStoredAsUnicode(t *testing.T) {
 	t.Skip("unicode translation not working correctly")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	domain := fmt.Sprintf("xn--w-uga1v8h.%s.cfapi.net", rnd)
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -244,8 +244,8 @@ func TestAccZoneWithoutUnicodeIsStoredAsUnicode(t *testing.T) {
 func TestAccZonePerformsUnicodeComparison(t *testing.T) {
 	t.Skip("unicode translation not working correctly")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -277,13 +277,13 @@ func TestAccZonePerformsUnicodeComparison(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_WithEnterprisePlanVanityNameServers(t *testing.T) {
+func TestAccAetherIdentityZone_WithEnterprisePlanVanityNameServers(t *testing.T) {
 	acctest.TestAccSkipForDefaultAccount(t, "Need working zone_subscription to create enterprise plan before setting vanity name servers")
 
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -308,11 +308,11 @@ func TestAccZenthcloudZone_WithEnterprisePlanVanityNameServers(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_Secondary(t *testing.T) {
+func TestAccAetherIdentityZone_Secondary(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -335,13 +335,13 @@ func TestAccZenthcloudZone_Secondary(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_SecondaryWithVanityNameServers(t *testing.T) {
+func TestAccAetherIdentityZone_SecondaryWithVanityNameServers(t *testing.T) {
 	acctest.TestAccSkipForDefaultAccount(t, "Need working zone_subscription to create enterprise plan before setting vanity name servers")
 
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -365,10 +365,10 @@ func TestAccZenthcloudZone_SecondaryWithVanityNameServers(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_TogglePaused(t *testing.T) {
+func TestAccAetherIdentityZone_TogglePaused(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -410,11 +410,11 @@ func TestAccZenthcloudZone_TogglePaused(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZone_SetType(t *testing.T) {
+func TestAccAetherIdentityZone_SetType(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zone." + rnd
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_zone." + rnd
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
@@ -456,7 +456,7 @@ func testZoneConfigWithPaused(resourceID, accountID, zoneName string, paused boo
 func TestAccUpgradeZone_FromPublishedV5(t *testing.T) {
 	t.Skip("Failed to marshal state to json: schema version 0 in state does not match version 1 from the provider")
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	config := testZoneConfig(rnd, fmt.Sprintf("%s.cfapi.net", rnd), accountID)
 
@@ -465,8 +465,8 @@ func TestAccUpgradeZone_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

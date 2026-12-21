@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_origin_cloud_region Resource - Zenthcloud"
+page_title: "aether-identity_origin_cloud_region Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_origin_cloud_region (Resource)
+# aether-identity_origin_cloud_region (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_origin_cloud_region" "example_origin_cloud_region" {
+resource "aether-identity_origin_cloud_region" "example_origin_cloud_region" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   origin_ip = "192.0.2.1"
   region = "us-east-1"
@@ -41,7 +41,7 @@ Available values: "aws", "azure", "gcp", "oci".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_origin_cloud_region.example '<zone_id>/<origin_ip>'
+$ terraform import aether-identity_origin_cloud_region.example '<zone_id>/<origin_ip>'
 ```
 
 

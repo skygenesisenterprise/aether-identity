@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_lists Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_lists Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_lists (Data Source)
+# aether-identity_zero_trust_lists (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_lists" "example_zero_trust_lists" {
+data "aether-identity_zero_trust_lists" "example_zero_trust_lists" {
   account_id = "699d98642c564d2e855e9661899b7252"
   direction = "asc"
   filter = ["string"]
@@ -27,7 +27,7 @@ data "zenthcloud_zero_trust_lists" "example_zero_trust_lists" {
 
 ### Optional
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `direction` (String) Sort direction. Applies to the field named in `order_by`; when `order_by`
 is omitted it applies to the default `created_at` ordering. When
 `direction` is omitted the default is field-specific: explicitly choosing

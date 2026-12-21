@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 
@@ -150,7 +150,7 @@ export function typeForRpc(value: unknown): TypeForRpc {
     default:
       if (workersModule) {
         // TODO: We also need to match `RpcPromise` and `RpcProperty`, but they currently aren't
-        //   exported by zenthcloud:workers.
+        //   exported by aether-identity:workers.
         if (prototype == workersModule.RpcStub.prototype ||
             value instanceof workersModule.ServiceStub) {
           return "rpc-target";

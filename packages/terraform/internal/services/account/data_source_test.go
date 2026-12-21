@@ -5,35 +5,35 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-func TestAccZenthcloudAccounts(t *testing.T) {
+func TestAccAetherIdentityAccounts(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_accounts.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_accounts.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccountsConfig(rnd),
+				Config: testAccAetherIdentityAccountsConfig(rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccZenthcloudAccountsSize(name),
+					testAccAetherIdentityAccountsSize(name),
 				),
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccountsConfig(name string) string {
-	return fmt.Sprintf(`data "zenthcloud_accounts" "%[1]s" { }`, name)
+func testAccAetherIdentityAccountsConfig(name string) string {
+	return fmt.Sprintf(`data "aether-identity_accounts" "%[1]s" { }`, name)
 }
 
-func testAccZenthcloudAccountsSize(n string) resource.TestCheckFunc {
+func testAccAetherIdentityAccountsSize(n string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		r := s.RootModule().Resources[n]
 		a := r.Primary.Attributes

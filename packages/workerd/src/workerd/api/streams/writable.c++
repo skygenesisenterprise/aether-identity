@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -248,7 +248,7 @@ jsg::Ref<WritableStream> WritableStream::constructor(jsg::Lock& js,
   JSG_REQUIRE(FeatureFlags::get(js).getStreamsJavaScriptControllers(), Error,
       "To use the new WritableStream() constructor, enable the "
       "streams_enable_constructors compatibility flag. "
-      "Refer to the docs for more information: https://github.com/skygenesisenterprise/zenthcloud");
+      "Refer to the docs for more information: https://github.com/skygenesisenterprise/aether-identity");
   auto controller = newWritableStreamJsController();
   // We account for the memory usage of the WritableStream and its controller together because their
   // lifetimes are identical and memory accounting itself has a memory overhead.

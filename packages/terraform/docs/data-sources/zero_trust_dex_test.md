@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_dex_test Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_dex_test Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud DEX ReadZenthcloud DEX WriteZero Trust ReadZero Trust Report
+  AetherIdentity DEX ReadAetherIdentity DEX WriteZero Trust ReadZero Trust Report
 ---
 
-# zenthcloud_zero_trust_dex_test (Data Source)
+# aether-identity_zero_trust_dex_test (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud DEX Read`
-- `Zenthcloud DEX Write`
+- `AetherIdentity DEX Read`
+- `AetherIdentity DEX Write`
 - `Zero Trust Read`
 - `Zero Trust Report`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_dex_test" "example_zero_trust_dex_test" {
+data "aether-identity_zero_trust_dex_test" "example_zero_trust_dex_test" {
   account_id = "01a7362d577a6c3019a474fd6f485823"
   dex_test_id = "372e67954025e0ba6aaa6d586b9e0b59"
 }

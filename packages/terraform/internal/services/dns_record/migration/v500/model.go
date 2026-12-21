@@ -5,13 +5,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 )
 
-// SourceZenthcloudRecordModel represents the source zenthcloud_record state structure.
-// This corresponds to schema_version=3 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityRecordModel represents the source aether-identity_record state structure.
+// This corresponds to schema_version=3 from the legacy (SDKv2) aether-identity provider.
 // Used by both MoveState (Terraform 1.8+) and UpgradeFromLegacyV3 (Terraform < 1.8) to parse legacy state.
-type SourceZenthcloudRecordModel struct {
+type SourceAetherIdentityRecordModel struct {
 	ID             types.String      `tfsdk:"id"`
 	ZoneID         types.String      `tfsdk:"zone_id"`
 	Name           types.String      `tfsdk:"name"`
@@ -91,7 +91,7 @@ type SourceDataModel struct {
 	Value types.String `tfsdk:"value"`
 }
 
-// TargetDNSRecordModel represents the target zenthcloud_dns_record state structure (v500).
+// TargetDNSRecordModel represents the target aether-identity_dns_record state structure (v500).
 type TargetDNSRecordModel struct {
 	ID                    types.String                  `tfsdk:"id"`
 	ZoneID                types.String                  `tfsdk:"zone_id"`

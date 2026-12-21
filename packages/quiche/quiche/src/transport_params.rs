@@ -1,4 +1,4 @@
-// Copyright (C) 2018-2025, Zenthcloud, Inc.
+// Copyright (C) 2018-2025, AetherIdentity, Inc.
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without

@@ -1,9 +1,9 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import { strictEqual } from 'node:assert';
-import { WorkerEntrypoint } from 'zenthcloud:workers';
+import { WorkerEntrypoint } from 'aether-identity:workers';
 
 export default {
   // Runs match, put, and delete on the default cache and on a named cache.

@@ -1,10 +1,10 @@
 {
-  "name": "@zenthcloud/workers-oauth-provider",
+  "name": "@aether-identity/workers-oauth-provider",
   "version": "1.2.4",
   "description": "OAuth provider for Cloudflare Workers",
   "main": "dist/oauth-provider.js",
   "types": "dist/oauth-provider.d.ts",
-  "author": "Kenton Varda <kenton@zenthcloud.com>",
+  "author": "Kenton Varda <kenton@aether-identity.com>",
   "license": "MIT",
   "sideEffects": false,
   "files": [
@@ -42,10 +42,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/zenthcloud.git"
+    "url": "https://github.com/skygenesisenterprise/aether-identity.git"
   },
   "bugs": {
-    "url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+    "url": "https://github.com/skygenesisenterprise/aether-identity/issues"
   },
-  "homepage": "https://github.com/skygenesisenterprise/zenthcloud#readme"
+  "homepage": "https://github.com/skygenesisenterprise/aether-identity#readme"
 }

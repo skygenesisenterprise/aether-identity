@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_field_extractor Resource - Zenthcloud"
+page_title: "aether-identity_field_extractor Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_field_extractor (Resource)
+# aether-identity_field_extractor (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_field_extractor" "example_field_extractor" {
+resource "aether-identity_field_extractor" "example_field_extractor" {
   account_id = "123456"
   extractor = "llm_prompts"
   rules = [{
@@ -31,7 +31,7 @@ resource "zenthcloud_field_extractor" "example_field_extractor" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID.
+- `account_id` (String) AetherIdentity account ID.
 - `extractor` (String) Extractor type.
 - `rules` (Attributes List) (see [below for nested schema](#nestedatt--rules))
 
@@ -64,7 +64,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_field_extractor.example '<account_id>/<extractor>'
+$ terraform import aether-identity_field_extractor.example '<account_id>/<extractor>'
 ```
 
 

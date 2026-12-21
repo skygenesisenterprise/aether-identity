@@ -9,9 +9,9 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceSnippetRulesModel represents the legacy zenthcloud_snippet_rules state from v4.x provider.
+// SourceSnippetRulesModel represents the legacy aether-identity_snippet_rules state from v4.x provider.
 // Schema version: 1
-// Resource type: zenthcloud_snippet_rules
+// Resource type: aether-identity_snippet_rules
 //
 // In v4, rules were defined as repeated blocks. In state, they are stored as a JSON array.
 // Field names are identical between v4 and v5, but v4 did not have computed fields (id, last_updated).
@@ -32,9 +32,9 @@ type SourceSnippetRuleModel struct {
 // Target Models (Current Provider - v5.x+)
 // ============================================================================
 
-// TargetSnippetRulesModel represents the current zenthcloud_snippet_rules state from v5.x+ provider.
+// TargetSnippetRulesModel represents the current aether-identity_snippet_rules state from v5.x+ provider.
 // Schema version: 500
-// Resource type: zenthcloud_snippet_rules
+// Resource type: aether-identity_snippet_rules
 //
 // Types must match the v5 schema exactly so that resp.State.Set() succeeds:
 // - Rules uses *[]*TargetSnippetRuleModel (matches SnippetRulesModel.Rules)

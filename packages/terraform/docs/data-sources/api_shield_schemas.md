@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_api_shield_schemas Data Source - Zenthcloud"
+page_title: "aether-identity_api_shield_schemas Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_api_shield_schemas (Data Source)
+# aether-identity_api_shield_schemas (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_api_shield_schemas" "example_api_shield_schemas" {
+data "aether-identity_api_shield_schemas" "example_api_shield_schemas" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   validation_enabled = true
 }

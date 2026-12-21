@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -16,13 +16,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_integration_entry", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_integration_entry",
-		F:    testSweepZenthcloudZeroTrustDLPIntegrationEntry,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_integration_entry", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_integration_entry",
+		F:    testSweepAetherIdentityZeroTrustDLPIntegrationEntry,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDLPIntegrationEntry(r string) error {
+func testSweepAetherIdentityZeroTrustDLPIntegrationEntry(r string) error {
 	ctx := context.Background()
 	// DLP Integration Entry just enables/disables predefined integration entries.
 	// It doesn't create new resources that accumulate.
@@ -31,14 +31,14 @@ func testSweepZenthcloudZeroTrustDLPIntegrationEntry(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDlpIntegrationEntry_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpIntegrationEntry_Basic(t *testing.T) {
 	// Generate a random resource name to avoid conflicts during testing
 	rnd := utils.GenerateRandomResourceName()
 	// Define the full resource name for checks
-	resourceName := "zenthcloud_zero_trust_dlp_integration_entry." + rnd
+	resourceName := "aether-identity_zero_trust_dlp_integration_entry." + rnd
 
-	// Retrieve Zenthcloud Account ID from environment variables
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	// Retrieve AetherIdentity Account ID from environment variables
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	entryID := "83f4b7be-9329-42d3-a8ae-32dbc2e49334"
 
 	resource.Test(t, resource.TestCase{
@@ -74,7 +74,7 @@ func TestAccZenthcloudZeroTrustDlpIntegrationEntry_Basic(t *testing.T) {
 // testAccZeroTrustDlpIntegrationEntryConfig generates the Terraform configuration string.
 // It assumes acctest.LoadTestCase loads a template like:
 //
-//	resource "zenthcloud_zero_trust_dlp_integration_entry" "{{ .Rnd }}" {
+//	resource "aether-identity_zero_trust_dlp_integration_entry" "{{ .Rnd }}" {
 //	  account_id = "{{ .AccountID }}"
 //	  entry_id   = "{{ .EntryID }}"
 //	  enabled    = {{ .Enabled }}

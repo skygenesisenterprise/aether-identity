@@ -19,8 +19,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/tidwall/gjson"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	type_helpers "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/types"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	type_helpers "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/types"
 )
 
 // decoders is a synchronized map with roughly the following type:

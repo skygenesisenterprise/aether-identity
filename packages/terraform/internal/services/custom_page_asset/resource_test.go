@@ -5,19 +5,19 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudCustomPageAsset_Basic(t *testing.T) {
+func TestAccAetherIdentityCustomPageAsset_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_custom_page_asset." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_custom_page_asset." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -55,10 +55,10 @@ func TestAccZenthcloudCustomPageAsset_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudCustomPageAsset_Update(t *testing.T) {
+func TestAccAetherIdentityCustomPageAsset_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_custom_page_asset." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_custom_page_asset." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

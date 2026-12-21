@@ -10,9 +10,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_organization"
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_organization/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_organization"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_organization/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
 // TestZeroTrustOrganizationMigrationModelSchemaParity verifies that TargetZeroTrustOrganizationModel
@@ -26,9 +26,9 @@ func TestZeroTrustOrganizationMigrationModelSchemaParity(t *testing.T) {
 }
 
 // TestZeroTrustOrganizationMigrationSourceModelSchemaParity verifies that
-// SourceZenthcloudAccessOrganizationModel (used in MoveState and
+// SourceAetherIdentityAccessOrganizationModel (used in MoveState and
 // UpgradeFromLegacyV0 to decode v4 state) declares every attribute that
-// SourceZenthcloudAccessOrganizationSchema defines. A missing field causes the
+// SourceAetherIdentityAccessOrganizationSchema defines. A missing field causes the
 // Plugin Framework to return a Value Conversion Error when reading v4 state,
 // blocking terraform plan after migration.
 //
@@ -36,8 +36,8 @@ func TestZeroTrustOrganizationMigrationModelSchemaParity(t *testing.T) {
 // the source schema but omitted from the source model struct.
 func TestZeroTrustOrganizationMigrationSourceModelSchemaParity(t *testing.T) {
 	t.Parallel()
-	model := (*v500.SourceZenthcloudAccessOrganizationModel)(nil)
-	schema := v500.SourceZenthcloudAccessOrganizationSchema()
+	model := (*v500.SourceAetherIdentityAccessOrganizationModel)(nil)
+	schema := v500.SourceAetherIdentityAccessOrganizationSchema()
 	errs := test_helpers.ValidateMigrationModelSchemaIntegrity(model, schema)
 	errs.Report(t)
 }

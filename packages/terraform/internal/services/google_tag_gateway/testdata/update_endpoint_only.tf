@@ -1,4 +1,4 @@
-resource "zenthcloud_google_tag_gateway" "%[2]s" {
+resource "aether-identity_google_tag_gateway" "%[2]s" {
   zone_id          = "%[1]s"
   enabled          = false
   endpoint         = "/newendpoint"

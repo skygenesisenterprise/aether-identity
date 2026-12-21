@@ -4,15 +4,15 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 )
 
-// SourceZenthcloudLogpullRetentionSchema returns the legacy zenthcloud_logpull_retention schema.
+// SourceAetherIdentityLogpullRetentionSchema returns the legacy aether-identity_logpull_retention schema.
 // This is used by UpgradeState to parse state from the legacy SDKv2 provider (v4.x).
-// Reference: https://github.com/skygenesisenterprise/zenthcloud
+// Reference: https://github.com/skygenesisenterprise/aether-identity
 //
 // This minimal schema includes only the properties needed for state parsing:
 // - Required, Optional, Computed flags
 // - ElementType for collections
 // Validators, PlanModifiers, and Descriptions are intentionally omitted.
-func SourceZenthcloudLogpullRetentionSchema() schema.Schema {
+func SourceAetherIdentityLogpullRetentionSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

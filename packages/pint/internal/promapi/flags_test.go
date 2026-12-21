@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.nhat.io/httpmock"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 )
 
 func TestFlags(t *testing.T) {

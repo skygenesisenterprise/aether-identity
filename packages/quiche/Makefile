@@ -1,12 +1,12 @@
 DOCKER    = docker
 
-BASE_REPO = zenthcloud/quiche
+BASE_REPO = aether-identity/quiche
 BASE_TAG  = latest
 
-QNS_REPO  = zenthcloud/quiche-qns
+QNS_REPO  = aether-identity/quiche-qns
 QNS_TAG   = latest
 
-FUZZ_REPO = zenthcloud.mayhem.security:5000/protocols/quiche-libfuzzer
+FUZZ_REPO = aether-identity.mayhem.security:5000/protocols/quiche-libfuzzer
 FUZZ_TAG  = latest
 
 docker-build: docker-base docker-qns

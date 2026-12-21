@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_ct_alerting Resource - Zenthcloud"
+page_title: "aether-identity_ct_alerting Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_ct_alerting (Resource)
+# aether-identity_ct_alerting (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_ct_alerting" "example_ct_alerting" {
+resource "aether-identity_ct_alerting" "example_ct_alerting" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enabled = true
   emails = ["security@example.com", "admin@example.com"]
@@ -44,7 +44,7 @@ resource "zenthcloud_ct_alerting" "example_ct_alerting" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_ct_alerting.example '<zone_id>'
+$ terraform import aether-identity_ct_alerting.example '<zone_id>'
 ```
 
 

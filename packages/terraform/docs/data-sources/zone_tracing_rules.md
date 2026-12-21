@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_tracing_rules Data Source - Zenthcloud"
+page_title: "aether-identity_zone_tracing_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_tracing_rules (Data Source)
+# aether-identity_zone_tracing_rules (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone_tracing_rules" "example_zone_tracing_rules" {
+data "aether-identity_zone_tracing_rules" "example_zone_tracing_rules" {
   zone_id = "zone_id"
 }
 ```

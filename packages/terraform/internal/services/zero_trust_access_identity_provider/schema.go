@@ -5,11 +5,11 @@ package zero_trust_access_identity_provider
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customvalidator"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
@@ -58,7 +58,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"type": schema.StringAttribute{
-				Description: "The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).\nAvailable values: \"onetimepin\", \"azureAD\", \"saml\", \"centrify\", \"facebook\", \"github\", \"google-apps\", \"google\", \"linkedin\", \"oidc\", \"okta\", \"onelogin\", \"pingone\", \"yandex\", \"zenthcloud\", \"passkeys\".",
+				Description: "The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity).\nAvailable values: \"onetimepin\", \"azureAD\", \"saml\", \"centrify\", \"facebook\", \"github\", \"google-apps\", \"google\", \"linkedin\", \"oidc\", \"okta\", \"onelogin\", \"pingone\", \"yandex\", \"aether-identity\", \"passkeys\".",
 				Required:    true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 				Validators: []validator.String{
@@ -77,13 +77,13 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						"onelogin",
 						"pingone",
 						"yandex",
-						"zenthcloud",
+						"aether-identity",
 						"passkeys",
 					),
 				},
 			},
 			"config": schema.SingleNestedAttribute{
-				Description: "The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity).",
 				Required:    true,
 				Attributes: map[string]schema.Attribute{
 					"claims": schema.ListAttribute{
@@ -101,7 +101,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Sensitive:   true,
 					},
 					"conditional_access_enabled": schema.BoolAttribute{
-						Description: "Should Zenthcloud try to load authentication contexts from your account",
+						Description: "Should AetherIdentity try to load authentication contexts from your account",
 						Optional:    true,
 						Validators: []validator.Bool{
 							customvalidator.RequiresOtherStringAttributeToBeOneOf(path.MatchRoot("type"), "azureAD"),
@@ -132,7 +132,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"support_groups": schema.BoolAttribute{
-						Description: "Should Zenthcloud try to load groups from your account",
+						Description: "Should AetherIdentity try to load groups from your account",
 						Optional:    true,
 						Validators: []validator.Bool{
 							customvalidator.RequiresOtherStringAttributeToBeOneOf(path.MatchRoot("type"), "azureAD"),
@@ -313,7 +313,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"restrict_to_account_members": schema.BoolAttribute{
-						Description:   "When enabled, only users who are members of your Zenthcloud account can authenticate through this identity provider. When disabled, any user with a Zenthcloud account can authenticate, subject to your Access policies.",
+						Description:   "When enabled, only users who are members of your AetherIdentity account can authenticate through this identity provider. When disabled, any user with a AetherIdentity account can authenticate, subject to your Access policies.",
 						Computed:      true,
 						Optional:      true,
 						PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
@@ -362,7 +362,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"scim_base_url": schema.StringAttribute{
-						Description: "The base URL of Zenthcloud's SCIM V2.0 API endpoint.",
+						Description: "The base URL of AetherIdentity's SCIM V2.0 API endpoint.",
 						Computed:    true,
 						PlanModifiers: []planmodifier.String{
 							stringplanmodifier.UseNonNullStateForUnknown(),

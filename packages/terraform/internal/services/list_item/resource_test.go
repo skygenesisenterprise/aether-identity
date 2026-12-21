@@ -7,17 +7,17 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	_ "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/list"
+	_ "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/list"
 )
 
 func TestMain(m *testing.M) {
@@ -25,25 +25,25 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_list_item", &resource.Sweeper{
-		Name: "zenthcloud_list_item",
-		F:    testSweepZenthcloudListItems,
+	resource.AddTestSweepers("aether-identity_list_item", &resource.Sweeper{
+		Name: "aether-identity_list_item",
+		F:    testSweepAetherIdentityListItems,
 	})
 }
 
-func testSweepZenthcloudListItems(r string) error {
+func testSweepAetherIdentityListItems(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping list items sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping list items sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	// List all lists using v6 client
 	listsResp, err := client.Rules.Lists.List(ctx, rules.ListListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch lists: %s", err))
@@ -64,7 +64,7 @@ func testSweepZenthcloudListItems(r string) error {
 
 		// List items for this list using auto-paging
 		itemsPager := client.Rules.Lists.Items.ListAutoPaging(ctx, list.ID, rules.ListItemListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 
 		type deleteItem struct {
@@ -96,7 +96,7 @@ func testSweepZenthcloudListItems(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting %d items from list: %s (account: %s)", len(itemsToDelete), list.Name, accountID))
 		_, err = client.Rules.Lists.Items.Delete(ctx, list.ID, rules.ListItemDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		}, option.WithRequestBody("application/json", deleteBody))
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete items from list %s: %s", list.Name, err))
@@ -108,10 +108,10 @@ func testSweepZenthcloudListItems(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudListItem_Basic(t *testing.T) {
+func TestAccAetherIdentityListItem_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -120,7 +120,7 @@ func TestAccZenthcloudListItem_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityIPListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "ip", "192.0.2.0"),
 				),
@@ -129,11 +129,11 @@ func TestAccZenthcloudListItem_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_Import(t *testing.T) {
+func TestAccAetherIdentityListItem_Import(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	itemName := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	listName := fmt.Sprintf("zenthcloud_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	itemName := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	listName := fmt.Sprintf("aether-identity_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	ip := "192.0.2.0"
 
 	resource.Test(t, resource.TestCase{
@@ -144,7 +144,7 @@ func TestAccZenthcloudListItem_Import(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityIPListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(itemName, "ip", ip),
 					resource.TestCheckResourceAttr(itemName, "comment", rnd),
@@ -190,10 +190,10 @@ func TestAccZenthcloudListItem_Import(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_MultipleItems(t *testing.T) {
+func TestAccAetherIdentityListItem_MultipleItems(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -202,7 +202,7 @@ func TestAccZenthcloudListItem_MultipleItems(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPListItemMultipleEntries(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityIPListItemMultipleEntries(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name+"_1", "ip", "192.0.2.0"),
 					resource.TestCheckResourceAttr(name+"_2", "ip", "192.0.2.1"),
@@ -214,10 +214,10 @@ func TestAccZenthcloudListItem_MultipleItems(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_MultipleItemsHostname(t *testing.T) {
+func TestAccAetherIdentityListItem_MultipleItemsHostname(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -226,14 +226,14 @@ func TestAccZenthcloudListItem_MultipleItemsHostname(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameListItemMultipleEntries(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameListItemMultipleEntries(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name+"_1", "hostname.url_hostname", "a.example.com"),
 					resource.TestCheckResourceAttr(name+"_2", "hostname.url_hostname", "example.com"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudHostnameListItemMultipleEntries(rnd, rnd, rnd+"-updated", accountID),
+				Config: testAccCheckAetherIdentityHostnameListItemMultipleEntries(rnd, rnd, rnd+"-updated", accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name+"_1", "hostname.url_hostname", "a.example.com"),
 					resource.TestCheckResourceAttr(name+"_1", "comment", rnd+"-updated"),
@@ -245,10 +245,10 @@ func TestAccZenthcloudListItem_MultipleItemsHostname(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_Update(t *testing.T) {
+func TestAccAetherIdentityListItem_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	var listItemID string
 
@@ -259,7 +259,7 @@ func TestAccZenthcloudListItem_Update(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityIPListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "ip", "192.0.2.0"),
 					func(s *terraform.State) error {
@@ -269,7 +269,7 @@ func TestAccZenthcloudListItem_Update(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudIPListItem(rnd, rnd, rnd+"-updated", accountID),
+				Config: testAccCheckAetherIdentityIPListItem(rnd, rnd, rnd+"-updated", accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "comment", rnd+"-updated"),
 					func(s *terraform.State) error {
@@ -285,10 +285,10 @@ func TestAccZenthcloudListItem_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_UpdateHostname(t *testing.T) {
+func TestAccAetherIdentityListItem_UpdateHostname(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	var listItemID string
 
@@ -299,7 +299,7 @@ func TestAccZenthcloudListItem_UpdateHostname(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "hostname.url_hostname", "example.com"),
 					resource.TestCheckResourceAttr(name, "comment", rnd),
@@ -310,7 +310,7 @@ func TestAccZenthcloudListItem_UpdateHostname(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudHostnameListItem(rnd, rnd, rnd+"-updated", accountID),
+				Config: testAccCheckAetherIdentityHostnameListItem(rnd, rnd, rnd+"-updated", accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "hostname.url_hostname", "example.com"),
 					resource.TestCheckResourceAttr(name, "comment", rnd+"-updated"),
@@ -327,10 +327,10 @@ func TestAccZenthcloudListItem_UpdateHostname(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_UpdateReplace(t *testing.T) {
+func TestAccAetherIdentityListItem_UpdateReplace(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -339,13 +339,13 @@ func TestAccZenthcloudListItem_UpdateReplace(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPListItemNewIp(rnd, rnd, rnd, accountID, "192.0.2.0"),
+				Config: testAccCheckAetherIdentityIPListItemNewIp(rnd, rnd, rnd, accountID, "192.0.2.0"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "ip", "192.0.2.0"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudIPListItemNewIp(rnd, rnd, rnd, accountID, "192.0.2.1"),
+				Config: testAccCheckAetherIdentityIPListItemNewIp(rnd, rnd, rnd, accountID, "192.0.2.1"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "ip", "192.0.2.1"),
 				),
@@ -354,10 +354,10 @@ func TestAccZenthcloudListItem_UpdateReplace(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_ASN(t *testing.T) {
+func TestAccAetherIdentityListItem_ASN(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -366,7 +366,7 @@ func TestAccZenthcloudListItem_ASN(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudASNListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityASNListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(
 						name, "asn", "1"),
@@ -376,10 +376,10 @@ func TestAccZenthcloudListItem_ASN(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_Hostname(t *testing.T) {
+func TestAccAetherIdentityListItem_Hostname(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -388,7 +388,7 @@ func TestAccZenthcloudListItem_Hostname(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameListItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameListItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "hostname.url_hostname", "example.com"),
 				),
@@ -397,10 +397,10 @@ func TestAccZenthcloudListItem_Hostname(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_Redirect(t *testing.T) {
+func TestAccAetherIdentityListItem_Redirect(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_list_item.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_list_item.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -409,7 +409,7 @@ func TestAccZenthcloudListItem_Redirect(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameRedirectItem(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameRedirectItem(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "redirect.source_url", "example.com/"),
 					resource.TestCheckResourceAttr(name, "redirect.target_url", "https://example1.com"),
@@ -420,11 +420,11 @@ func TestAccZenthcloudListItem_Redirect(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudListItem_RedirectWithLocalsMap(t *testing.T) {
+func TestAccAetherIdentityListItem_RedirectWithLocalsMap(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	redirect1Resource := fmt.Sprintf("zenthcloud_list_item.%s_redirect1", rnd)
-	redirect2Resource := fmt.Sprintf("zenthcloud_list_item.%s_redirect2", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	redirect1Resource := fmt.Sprintf("aether-identity_list_item.%s_redirect1", rnd)
+	redirect2Resource := fmt.Sprintf("aether-identity_list_item.%s_redirect2", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -433,7 +433,7 @@ func TestAccZenthcloudListItem_RedirectWithLocalsMap(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameRedirectItemLocalsMap(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameRedirectItemLocalsMap(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(redirect1Resource, "redirect.source_url", rnd+"-redirect1.cfapi.net/"),
 					resource.TestCheckResourceAttr(redirect1Resource, "redirect.target_url", "https://target1.com"),
@@ -449,43 +449,43 @@ func TestAccZenthcloudListItem_RedirectWithLocalsMap(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudIPListItem(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityIPListItem(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("iplistitem.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudIPListItemNewIp(ID, name, comment, accountID, ip string) string {
+func testAccCheckAetherIdentityIPListItemNewIp(ID, name, comment, accountID, ip string) string {
 	return acctest.LoadTestCase("iplistitem_newip.tf", ID, name, comment, accountID, ip)
 }
 
-func testAccCheckZenthcloudIPListItemMultipleEntries(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityIPListItemMultipleEntries(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("iplistitemmultipleentries.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudHostnameListItemMultipleEntries(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityHostnameListItemMultipleEntries(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("hostnamelistitemmultipleentries.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudBadListItemType(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityBadListItemType(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("badlistitemtype.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudASNListItem(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityASNListItem(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("asnlistitem.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudHostnameListItem(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityHostnameListItem(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("hostnamelistitem.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudHostnameRedirectItem(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityHostnameRedirectItem(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("hostnameredirectitem.tf", ID, name, comment, accountID)
 }
 
-func TestAccZenthcloudListItem_RedirectWithOverlappingSourceURL(t *testing.T) {
+func TestAccAetherIdentityListItem_RedirectWithOverlappingSourceURL(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	firstResource := fmt.Sprintf("zenthcloud_list_item.%s_1", rnd)
-	secondResource := fmt.Sprintf("zenthcloud_list_item.%s_2", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	firstResource := fmt.Sprintf("aether-identity_list_item.%s_1", rnd)
+	secondResource := fmt.Sprintf("aether-identity_list_item.%s_2", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -494,13 +494,13 @@ func TestAccZenthcloudListItem_RedirectWithOverlappingSourceURL(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudHostnameRedirectWithOverlappingSourceURL(rnd, rnd, rnd, accountID),
+				Config: testAccCheckAetherIdentityHostnameRedirectWithOverlappingSourceURL(rnd, rnd, rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(firstResource, "redirect.source_url", "www.site1.com/"),
 					resource.TestCheckResourceAttr(firstResource, "redirect.target_url", "https://example.com"),
 					resource.TestCheckResourceAttr(firstResource, "redirect.status_code", "301"),
 					resource.TestCheckResourceAttr(secondResource, "redirect.source_url", "www.site1.com/test"),
-					resource.TestCheckResourceAttr(secondResource, "redirect.target_url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(secondResource, "redirect.target_url", "https://github.com/skygenesisenterprise/aether-identity"),
 					resource.TestCheckResourceAttr(secondResource, "redirect.status_code", "301"),
 				),
 			},
@@ -508,19 +508,19 @@ func TestAccZenthcloudListItem_RedirectWithOverlappingSourceURL(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudHostnameRedirectWithOverlappingSourceURL(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityHostnameRedirectWithOverlappingSourceURL(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("hostnameredirectwithoverlappingsourceurl.tf", ID, name, comment, accountID)
 }
 
-func testAccCheckZenthcloudHostnameRedirectItemLocalsMap(ID, name, comment, accountID string) string {
+func testAccCheckAetherIdentityHostnameRedirectItemLocalsMap(ID, name, comment, accountID string) string {
 	return acctest.LoadTestCase("hostnameredirectitemlocalsmap.tf", ID, name, comment, accountID)
 }
 
 func TestAccUpgradeListItem_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccCheckZenthcloudIPListItem(rnd, rnd, rnd, accountID)
+	config := testAccCheckAetherIdentityIPListItem(rnd, rnd, rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -529,8 +529,8 @@ func TestAccUpgradeListItem_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

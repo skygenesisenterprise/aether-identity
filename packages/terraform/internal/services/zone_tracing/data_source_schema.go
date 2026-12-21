@@ -5,7 +5,7 @@ package zone_tracing
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -28,7 +28,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"enabled": schema.BoolAttribute{
-				Description: "Whether Zenthcloud Traces is enabled for the zone.",
+				Description: "Whether AetherIdentity Traces is enabled for the zone.",
 				Computed:    true,
 			},
 			"forward_context": schema.BoolAttribute{
@@ -36,7 +36,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"persist": schema.BoolAttribute{
-				Description: "Whether traces are persisted in Zenthcloud.",
+				Description: "Whether traces are persisted in AetherIdentity.",
 				Computed:    true,
 			},
 			"propagation_policy": schema.StringAttribute{

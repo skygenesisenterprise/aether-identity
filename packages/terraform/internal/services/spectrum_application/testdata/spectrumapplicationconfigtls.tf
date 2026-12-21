@@ -1,4 +1,4 @@
-resource "zenthcloud_spectrum_application" "%[3]s" {
+resource "aether-identity_spectrum_application" "%[3]s" {
   zone_id  = "%[1]s"
   protocol = "tcp/443"
 

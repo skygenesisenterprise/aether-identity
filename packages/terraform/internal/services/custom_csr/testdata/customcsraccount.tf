@@ -1,4 +1,4 @@
-resource "zenthcloud_custom_csr" "%[1]s" {
+resource "aether-identity_custom_csr" "%[1]s" {
   account_id   = "%[2]s"
   country      = "US"
   state        = "California"

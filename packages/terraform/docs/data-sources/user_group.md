@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_user_group Data Source - Zenthcloud"
+page_title: "aether-identity_user_group Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings WriteSCIM Provisioning
 ---
 
-# zenthcloud_user_group (Data Source)
+# aether-identity_user_group (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_user_group" "example_user_group" {
+data "aether-identity_user_group" "example_user_group" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   user_group_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

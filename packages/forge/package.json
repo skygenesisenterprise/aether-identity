@@ -1,5 +1,5 @@
 {
-  "name": "@zenthcloud/forge",
+  "name": "@aether-identity/forge",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "test": "pnpm -r run test",
     "test:e2e": "pnpm -r run test:e2e",
     "build": "pnpm -r run build",
-    "generate:terraform-docs": "pnpm --filter zenthcloud-terraform-docs generate --output ../zenthcloud-api-site/src/generated/terraform-docs.json"
+    "generate:terraform-docs": "pnpm --filter aether-identity-terraform-docs generate --output ../aether-identity-api-site/src/generated/terraform-docs.json"
   },
   "devDependencies": {
     "@types/node": "26.0.1",

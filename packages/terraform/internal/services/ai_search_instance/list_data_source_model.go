@@ -5,9 +5,9 @@ package ai_search_instance
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/ai_search"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/ai_search"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -30,23 +30,23 @@ type AISearchInstancesDataSourceModel struct {
 
 func (m *AISearchInstancesDataSourceModel) toListParams(_ context.Context) (params ai_search.InstanceListParams, diags diag.Diagnostics) {
 	params = ai_search.InstanceListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Hostname.ValueString())
 	}
 	if !m.Namespace.IsNull() {
-		params.Namespace = zenthcloud.F(m.Namespace.ValueString())
+		params.Namespace = aether-identity.F(m.Namespace.ValueString())
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(ai_search.InstanceListParamsOrderBy(m.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(ai_search.InstanceListParamsOrderBy(m.OrderBy.ValueString()))
 	}
 	if !m.OrderByDirection.IsNull() {
-		params.OrderByDirection = zenthcloud.F(ai_search.InstanceListParamsOrderByDirection(m.OrderByDirection.ValueString()))
+		params.OrderByDirection = aether-identity.F(ai_search.InstanceListParamsOrderByDirection(m.OrderByDirection.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

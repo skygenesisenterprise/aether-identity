@@ -5,21 +5,21 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudWorkersRouteDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkersRouteDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_workers_route." + rnd
-	dataSourceName := "data.zenthcloud_workers_route." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_workers_route." + rnd
+	dataSourceName := "data.aether-identity_workers_route." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

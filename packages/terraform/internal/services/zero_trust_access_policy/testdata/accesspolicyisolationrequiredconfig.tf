@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_gateway_settings" "%[1]s" {
+resource "aether-identity_zero_trust_gateway_settings" "%[1]s" {
   account_id = "%[3]s"
   settings = {
     tls_decrypt = { enabled = true }
@@ -16,7 +16,7 @@ resource "zenthcloud_zero_trust_gateway_settings" "%[1]s" {
       logo_path = "https://example.com"
       background_color = "#000000"
       mailto_subject = "hello"
-      mailto_address = "test@zenthcloud.com"
+      mailto_address = "test@aether-identity.com"
     }
     body_scanning = {
       inspection_mode = "deep"
@@ -61,15 +61,15 @@ resource "zenthcloud_zero_trust_gateway_settings" "%[1]s" {
   }
 }
 
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   name       = "%[1]s"
   account_id = "%[3]s"
   domain     = "%[1]s.%[2]s"
   type	     = "self_hosted"
-  depends_on = ["zenthcloud_zero_trust_gateway_settings.%[1]s"]
+  depends_on = ["aether-identity_zero_trust_gateway_settings.%[1]s"]
 }
 
-resource "zenthcloud_zero_trust_access_policy" "%[1]s" {
+resource "aether-identity_zero_trust_access_policy" "%[1]s" {
   name           = "%[1]s"
   account_id     = "%[3]s"
   decision       = "allow"

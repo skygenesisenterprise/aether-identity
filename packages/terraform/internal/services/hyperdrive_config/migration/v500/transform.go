@@ -9,8 +9,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts a source zenthcloud_hyperdrive_config state (v4) to target zenthcloud_hyperdrive_config state (v500).
-func Transform(ctx context.Context, source SourceZenthcloudHyperdriveConfigModel) (*TargetHyperdriveConfigModel, diag.Diagnostics) {
+// Transform converts a source aether-identity_hyperdrive_config state (v4) to target aether-identity_hyperdrive_config state (v500).
+func Transform(ctx context.Context, source SourceAetherIdentityHyperdriveConfigModel) (*TargetHyperdriveConfigModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	// Validate required fields
@@ -50,7 +50,7 @@ func Transform(ctx context.Context, source SourceZenthcloudHyperdriveConfigModel
 }
 
 // transformOrigin converts the v4 origin to v5 origin, adding the new service_id field as null.
-func transformOrigin(source *SourceZenthcloudHyperdriveConfigOriginModel) *TargetHyperdriveConfigOriginModel {
+func transformOrigin(source *SourceAetherIdentityHyperdriveConfigOriginModel) *TargetHyperdriveConfigOriginModel {
 	return &TargetHyperdriveConfigOriginModel{
 		// Direct copies - all existing fields pass through unchanged
 		Database:           source.Database,

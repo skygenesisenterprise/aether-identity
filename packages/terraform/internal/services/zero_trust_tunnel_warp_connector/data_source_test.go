@@ -5,20 +5,20 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
 func TestAccWARPConnectorDatasourceBasic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	// Temporarily unset AETHERIDENTITY_API_TOKEN
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	accID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_zero_trust_tunnel_warp_connector.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_zero_trust_tunnel_warp_connector.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -27,7 +27,7 @@ func TestAccWARPConnectorDatasourceBasic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTunnelDatasourceBasic(accID, rnd),
+				Config: testAccCheckAetherIdentityTunnelDatasourceBasic(accID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet(name, "name"),
 				),
@@ -36,6 +36,6 @@ func TestAccWARPConnectorDatasourceBasic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudTunnelDatasourceBasic(accID, name string) string {
+func testAccCheckAetherIdentityTunnelDatasourceBasic(accID, name string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", accID, name)
 }

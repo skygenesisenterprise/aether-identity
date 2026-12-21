@@ -5,9 +5,9 @@ package email_security_impersonation_registry
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_security"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_security"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -29,20 +29,20 @@ type EmailSecurityImpersonationRegistriesDataSourceModel struct {
 
 func (m *EmailSecurityImpersonationRegistriesDataSourceModel) toListParams(_ context.Context) (params email_security.SettingImpersonationRegistryListParams, diags diag.Diagnostics) {
 	params = email_security.SettingImpersonationRegistryListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(email_security.SettingImpersonationRegistryListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(email_security.SettingImpersonationRegistryListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(email_security.SettingImpersonationRegistryListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(email_security.SettingImpersonationRegistryListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Provenance.IsNull() {
-		params.Provenance = zenthcloud.F(email_security.SettingImpersonationRegistryListParamsProvenance(m.Provenance.ValueString()))
+		params.Provenance = aether-identity.F(email_security.SettingImpersonationRegistryListParamsProvenance(m.Provenance.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

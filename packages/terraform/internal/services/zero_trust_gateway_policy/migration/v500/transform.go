@@ -3,15 +3,15 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts source (legacy v4 zenthcloud_teams_rule) state to target (current v5 zenthcloud_zero_trust_gateway_policy) state.
+// Transform converts source (legacy v4 aether-identity_teams_rule) state to target (current v5 aether-identity_zero_trust_gateway_policy) state.
 // This function is shared by both UpgradeFromV4 and MoveState handlers.
-func Transform(ctx context.Context, source *SourceZenthcloudTeamsRuleModel) (*TargetZeroTrustGatewayPolicyModel, diag.Diagnostics) {
+func Transform(ctx context.Context, source *SourceAetherIdentityTeamsRuleModel) (*TargetZeroTrustGatewayPolicyModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	// Step 1: Validate required fields
@@ -129,7 +129,7 @@ func transformRuleSettings(ctx context.Context, source *SourceRuleSettingsModel)
 		AllowChildBypass:                source.AllowChildBypass,
 		BypassParentRule:                normalizeGatewayPolicyFalseBoolToNull(source.BypassParentRule),
 		InsecureDisableDNSSECValidation: source.InsecureDisableDNSSECValidation,
-		ResolveDNSThroughZenthcloud:     source.ResolveDNSThroughZenthcloud,
+		ResolveDNSThroughAetherIdentity:     source.ResolveDNSThroughAetherIdentity,
 	}
 
 	// Field rename: block_page_reason → block_reason

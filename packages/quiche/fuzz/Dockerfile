@@ -20,7 +20,7 @@ RUN make build-fuzz
 ##
 FROM debian:latest as quiche-libfuzzer
 
-LABEL maintainer="alessandro@zenthcloud.com"
+LABEL maintainer="alessandro@aether-identity.com"
 
 WORKDIR /home/mayhem/
 

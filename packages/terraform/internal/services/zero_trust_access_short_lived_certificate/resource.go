@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // ZeroTrustAccessShortLivedCertificateResource defines the resource implementation.
 type ZeroTrustAccessShortLivedCertificateResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *ZeroTrustAccessShortLivedCertificateResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *ZeroTrustAccessShortLivedCertificateResource) Configure(ctx context.Con
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -69,9 +69,9 @@ func (r *ZeroTrustAccessShortLivedCertificateResource) Create(ctx context.Contex
 	params := zero_trust.AccessApplicationCANewParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err := r.client.ZeroTrust.Access.Applications.CAs.New(
@@ -115,9 +115,9 @@ func (r *ZeroTrustAccessShortLivedCertificateResource) Read(ctx context.Context,
 	params := zero_trust.AccessApplicationCAGetParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err := r.client.ZeroTrust.Access.Applications.CAs.Get(
@@ -160,9 +160,9 @@ func (r *ZeroTrustAccessShortLivedCertificateResource) Delete(ctx context.Contex
 	params := zero_trust.AccessApplicationCADeleteParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err := r.client.ZeroTrust.Access.Applications.CAs.Delete(
@@ -196,10 +196,10 @@ func (r *ZeroTrustAccessShortLivedCertificateResource) ImportState(ctx context.C
 	resp.Diagnostics.Append(diags...)
 	switch path_accounts_or_zones {
 	case "accounts":
-		params.AccountID = zenthcloud.F(path_account_id_or_zone_id)
+		params.AccountID = aether-identity.F(path_account_id_or_zone_id)
 		data.AccountID = types.StringValue(path_account_id_or_zone_id)
 	case "zones":
-		params.ZoneID = zenthcloud.F(path_account_id_or_zone_id)
+		params.ZoneID = aether-identity.F(path_account_id_or_zone_id)
 		data.ZoneID = types.StringValue(path_account_id_or_zone_id)
 	default:
 		resp.Diagnostics.AddError("invalid discriminator segment - <{accounts|zones}/{account_id|zone_id}>", "expected discriminator to be one of {accounts|zones}")

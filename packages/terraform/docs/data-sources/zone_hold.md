@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone_hold Data Source - Zenthcloud"
+page_title: "aether-identity_zone_hold Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_zone_hold (Data Source)
+# aether-identity_zone_hold (Data Source)
 
 Accepted Permissions
 
@@ -50,7 +50,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone_hold" "example_zone_hold" {
+data "aether-identity_zone_hold" "example_zone_hold" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pipeline_sink Data Source - Zenthcloud"
+page_title: "aether-identity_pipeline_sink Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pipelines ReadPipelines Write
 ---
 
-# zenthcloud_pipeline_sink (Data Source)
+# aether-identity_pipeline_sink (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_pipeline_sink" "example_pipeline_sink" {
+data "aether-identity_pipeline_sink" "example_pipeline_sink" {
   account_id = "0123105f4ecef8ad9ca31a8372d0c353"
   sink_id = "0223105f4ecef8ad9ca31a8372d0c353"
 }
@@ -57,7 +57,7 @@ Optional:
 
 Read-Only:
 
-- `account_id` (String) Zenthcloud Account ID for the bucket
+- `account_id` (String) AetherIdentity Account ID for the bucket
 - `bucket` (String) R2 Bucket to write to
 - `file_naming` (Attributes) Controls filename prefix/suffix and strategy. (see [below for nested schema](#nestedatt--config--file_naming))
 - `jurisdiction` (String) Jurisdiction this bucket is hosted in

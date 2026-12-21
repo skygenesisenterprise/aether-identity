@@ -6,13 +6,13 @@ import (
 
 // SourcePagesDomainSchema returns the source schema for legacy pages_domain resource.
 // Schema version: 0 (SDKv2 default - no explicit version in v4)
-// Resource type: zenthcloud_pages_domain
+// Resource type: aether-identity_pages_domain
 //
 // This minimal schema is used only for reading v4 state during migration.
 // It includes only the properties needed for state parsing (Required, Optional, Computed).
 // Validators, PlanModifiers, and Descriptions are intentionally omitted.
 //
-// v4 schema reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_pages_domain.go
+// v4 schema reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_pages_domain.go
 func SourcePagesDomainSchema() schema.Schema {
 	return schema.Schema{
 		Version: 0, // SDKv2 default schema version

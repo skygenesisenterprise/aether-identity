@@ -1,4 +1,4 @@
-resource "zenthcloud_logpush_job" "%s" {
+resource "aether-identity_logpush_job" "%s" {
   account_id                  = "%s"
   dataset                     = "%s"
   destination_conf            = "%s"

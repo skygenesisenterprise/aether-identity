@@ -5,9 +5,9 @@ package web_analytics_site
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/rum"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/rum"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -33,7 +33,7 @@ type WebAnalyticsSiteDataSourceModel struct {
 
 func (m *WebAnalyticsSiteDataSourceModel) toReadParams(_ context.Context) (params rum.SiteInfoGetParams, diags diag.Diagnostics) {
 	params = rum.SiteInfoGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -41,11 +41,11 @@ func (m *WebAnalyticsSiteDataSourceModel) toReadParams(_ context.Context) (param
 
 func (m *WebAnalyticsSiteDataSourceModel) toListParams(_ context.Context) (params rum.SiteInfoListParams, diags diag.Diagnostics) {
 	params = rum.SiteInfoListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(rum.SiteInfoListParamsOrderBy(m.Filter.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(rum.SiteInfoListParamsOrderBy(m.Filter.OrderBy.ValueString()))
 	}
 
 	return

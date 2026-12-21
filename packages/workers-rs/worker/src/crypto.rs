@@ -4,7 +4,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::send::SendFuture;
 
-/// A Rust-friendly wrapper around the non-standard [crypto.DigestStream](https://github.com/skygenesisenterprise/zenthcloud) API
+/// A Rust-friendly wrapper around the non-standard [crypto.DigestStream](https://github.com/skygenesisenterprise/aether-identity) API
 ///
 /// Example usage:
 /// ```rust

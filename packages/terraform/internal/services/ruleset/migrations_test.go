@@ -11,8 +11,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 // Zone-phase mutexes: each zone can only have one entrypoint ruleset per phase.
@@ -24,15 +24,15 @@ var (
 	muPhaseLateTransform   sync.Mutex // http_request_late_transform
 )
 
-// TestMigrateZenthcloudRulesetBasic tests migration of basic ruleset with only required attributes
-func TestMigrateZenthcloudRulesetBasic(t *testing.T) {
+// TestMigrateAetherIdentityRulesetBasic tests migration of basic ruleset with only required attributes
+func TestMigrateAetherIdentityRulesetBasic(t *testing.T) {
 	t.Parallel()
 	muPhaseFirewallCustom.Lock()
 	defer muPhaseFirewallCustom.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	// V4 config with basic ruleset (no rules)
 	v4Config := acctest.LoadTestCase("migrations/basic_v4.tf", zoneID, rnd)
@@ -52,8 +52,8 @@ func TestMigrateZenthcloudRulesetBasic(t *testing.T) {
 		Steps: append([]resource.TestStep{{
 			// Step 1: Create with v4 provider
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -62,13 +62,13 @@ func TestMigrateZenthcloudRulesetBasic(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetSimpleRules tests migration of rules block to list attribute
-func TestMigrateZenthcloudRulesetSimpleRules(t *testing.T) {
+// TestMigrateAetherIdentityRulesetSimpleRules tests migration of rules block to list attribute
+func TestMigrateAetherIdentityRulesetSimpleRules(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	// V4 config with simple rules using block syntax
 	v4Config := acctest.LoadTestCase("migrations/simple_rules_v4.tf", zoneID, rnd)
@@ -89,8 +89,8 @@ func TestMigrateZenthcloudRulesetSimpleRules(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -99,13 +99,13 @@ func TestMigrateZenthcloudRulesetSimpleRules(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetRewriteRules tests migration with rewrite action and URI blocks
-func TestMigrateZenthcloudRulesetRewriteRules(t *testing.T) {
+// TestMigrateAetherIdentityRulesetRewriteRules tests migration with rewrite action and URI blocks
+func TestMigrateAetherIdentityRulesetRewriteRules(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/rewrite_rules_v4.tf", zoneID, rnd)
 
@@ -122,8 +122,8 @@ func TestMigrateZenthcloudRulesetRewriteRules(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -132,13 +132,13 @@ func TestMigrateZenthcloudRulesetRewriteRules(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetDynamicRules tests migration with dynamic rules blocks
-func TestMigrateZenthcloudRulesetDynamicRules(t *testing.T) {
+// TestMigrateAetherIdentityRulesetDynamicRules tests migration with dynamic rules blocks
+func TestMigrateAetherIdentityRulesetDynamicRules(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	// V4 config with dynamic rules blocks
 	v4Config := acctest.LoadTestCase("migrations/dynamic_rules_v4.tf", zoneID, rnd)
@@ -161,8 +161,8 @@ func TestMigrateZenthcloudRulesetDynamicRules(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -171,15 +171,15 @@ func TestMigrateZenthcloudRulesetDynamicRules(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetRedirectFromValue tests migration with redirect from_value blocks
-func TestMigrateZenthcloudRulesetRedirectFromValue(t *testing.T) {
+// TestMigrateAetherIdentityRulesetRedirectFromValue tests migration with redirect from_value blocks
+func TestMigrateAetherIdentityRulesetRedirectFromValue(t *testing.T) {
 	t.Parallel()
 	muPhaseDynamicRedirect.Lock()
 	defer muPhaseDynamicRedirect.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/redirect_from_value_v4.tf", zoneID, rnd)
 
@@ -201,8 +201,8 @@ func TestMigrateZenthcloudRulesetRedirectFromValue(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -211,13 +211,13 @@ func TestMigrateZenthcloudRulesetRedirectFromValue(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetHeadersListToMap tests migration of headers from list to map format
-func TestMigrateZenthcloudRulesetHeadersListToMap(t *testing.T) {
+// TestMigrateAetherIdentityRulesetHeadersListToMap tests migration of headers from list to map format
+func TestMigrateAetherIdentityRulesetHeadersListToMap(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/headers_list_to_map_v4.tf", zoneID, rnd)
 
@@ -237,8 +237,8 @@ func TestMigrateZenthcloudRulesetHeadersListToMap(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -247,15 +247,15 @@ func TestMigrateZenthcloudRulesetHeadersListToMap(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetCacheKeyQueryString tests migration of cache_key query_string include from list to object
-func TestMigrateZenthcloudRulesetCacheKeyQueryString(t *testing.T) {
+// TestMigrateAetherIdentityRulesetCacheKeyQueryString tests migration of cache_key query_string include from list to object
+func TestMigrateAetherIdentityRulesetCacheKeyQueryString(t *testing.T) {
 	t.Parallel()
 	muPhaseCacheSettings.Lock()
 	defer muPhaseCacheSettings.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/cache_key_query_string_v4.tf", zoneID, rnd)
 
@@ -275,8 +275,8 @@ func TestMigrateZenthcloudRulesetCacheKeyQueryString(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -285,13 +285,13 @@ func TestMigrateZenthcloudRulesetCacheKeyQueryString(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetLogCustomFields tests migration of log custom fields (cookie_fields, request_fields, response_fields)
-func TestMigrateZenthcloudRulesetLogCustomFields(t *testing.T) {
+// TestMigrateAetherIdentityRulesetLogCustomFields tests migration of log custom fields (cookie_fields, request_fields, response_fields)
+func TestMigrateAetherIdentityRulesetLogCustomFields(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/log_custom_fields_v4.tf", zoneID, rnd)
 
@@ -326,8 +326,8 @@ func TestMigrateZenthcloudRulesetLogCustomFields(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -336,15 +336,15 @@ func TestMigrateZenthcloudRulesetLogCustomFields(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetEdgeTTLStatusCode tests migration of edge_ttl status_code_ttl numeric fields
-func TestMigrateZenthcloudRulesetEdgeTTLStatusCode(t *testing.T) {
+// TestMigrateAetherIdentityRulesetEdgeTTLStatusCode tests migration of edge_ttl status_code_ttl numeric fields
+func TestMigrateAetherIdentityRulesetEdgeTTLStatusCode(t *testing.T) {
 	t.Parallel()
 	muPhaseCacheSettings.Lock()
 	defer muPhaseCacheSettings.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/edge_ttl_status_code_v4.tf", zoneID, rnd)
 
@@ -383,8 +383,8 @@ func TestMigrateZenthcloudRulesetEdgeTTLStatusCode(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -393,13 +393,13 @@ func TestMigrateZenthcloudRulesetEdgeTTLStatusCode(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetWAFManagedOverrides tests migration of WAF overrides (categories and rules remain as arrays)
-func TestMigrateZenthcloudRulesetWAFManagedOverrides(t *testing.T) {
+// TestMigrateAetherIdentityRulesetWAFManagedOverrides tests migration of WAF overrides (categories and rules remain as arrays)
+func TestMigrateAetherIdentityRulesetWAFManagedOverrides(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/waf_managed_overrides_v4.tf", zoneID, rnd)
 
@@ -423,8 +423,8 @@ func TestMigrateZenthcloudRulesetWAFManagedOverrides(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -433,13 +433,13 @@ func TestMigrateZenthcloudRulesetWAFManagedOverrides(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetRateLimit tests migration of http_ratelimit phase
-func TestMigrateZenthcloudRulesetRateLimit(t *testing.T) {
+// TestMigrateAetherIdentityRulesetRateLimit tests migration of http_ratelimit phase
+func TestMigrateAetherIdentityRulesetRateLimit(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/ratelimit_v4.tf", zoneID, rnd)
 
@@ -475,8 +475,8 @@ func TestMigrateZenthcloudRulesetRateLimit(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -485,13 +485,13 @@ func TestMigrateZenthcloudRulesetRateLimit(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetOriginRoute tests migration of origin routing rules
-func TestMigrateZenthcloudRulesetOriginRoute(t *testing.T) {
+// TestMigrateAetherIdentityRulesetOriginRoute tests migration of origin routing rules
+func TestMigrateAetherIdentityRulesetOriginRoute(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/origin_route_v4.tf", zoneID, rnd)
 
@@ -519,8 +519,8 @@ func TestMigrateZenthcloudRulesetOriginRoute(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -529,15 +529,15 @@ func TestMigrateZenthcloudRulesetOriginRoute(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetLateTransform tests migration of late transform phase rules
-func TestMigrateZenthcloudRulesetLateTransform(t *testing.T) {
+// TestMigrateAetherIdentityRulesetLateTransform tests migration of late transform phase rules
+func TestMigrateAetherIdentityRulesetLateTransform(t *testing.T) {
 	t.Parallel()
 	muPhaseLateTransform.Lock()
 	defer muPhaseLateTransform.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/late_transform_v4.tf", zoneID, rnd)
 
@@ -565,8 +565,8 @@ func TestMigrateZenthcloudRulesetLateTransform(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -575,15 +575,15 @@ func TestMigrateZenthcloudRulesetLateTransform(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetRedirectFromList tests migration of redirect phase with from_list and from_value
-func TestMigrateZenthcloudRulesetRedirectFromList(t *testing.T) {
+// TestMigrateAetherIdentityRulesetRedirectFromList tests migration of redirect phase with from_list and from_value
+func TestMigrateAetherIdentityRulesetRedirectFromList(t *testing.T) {
 	t.Parallel()
 	muPhaseDynamicRedirect.Lock()
 	defer muPhaseDynamicRedirect.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/redirect_from_list_v4.tf", zoneID, rnd)
 
@@ -617,8 +617,8 @@ func TestMigrateZenthcloudRulesetRedirectFromList(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -627,15 +627,15 @@ func TestMigrateZenthcloudRulesetRedirectFromList(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetSanitize tests migration of sanitize phase rules
-func TestMigrateZenthcloudRulesetSanitize(t *testing.T) {
+// TestMigrateAetherIdentityRulesetSanitize tests migration of sanitize phase rules
+func TestMigrateAetherIdentityRulesetSanitize(t *testing.T) {
 	t.Parallel()
 	muPhaseLateTransform.Lock()
 	defer muPhaseLateTransform.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/sanitize_v4.tf", zoneID, rnd)
 
@@ -665,8 +665,8 @@ func TestMigrateZenthcloudRulesetSanitize(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -675,13 +675,13 @@ func TestMigrateZenthcloudRulesetSanitize(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetConfigSettings tests migration of config_settings phase rules
-func TestMigrateZenthcloudRulesetConfigSettings(t *testing.T) {
+// TestMigrateAetherIdentityRulesetConfigSettings tests migration of config_settings phase rules
+func TestMigrateAetherIdentityRulesetConfigSettings(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/config_settings_v4.tf", zoneID, rnd)
 
@@ -715,8 +715,8 @@ func TestMigrateZenthcloudRulesetConfigSettings(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -725,13 +725,13 @@ func TestMigrateZenthcloudRulesetConfigSettings(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetCustomErrors tests migration of custom_errors phase rules
-func TestMigrateZenthcloudRulesetCustomErrors(t *testing.T) {
+// TestMigrateAetherIdentityRulesetCustomErrors tests migration of custom_errors phase rules
+func TestMigrateAetherIdentityRulesetCustomErrors(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/custom_errors_v4.tf", zoneID, rnd)
 
@@ -762,8 +762,8 @@ func TestMigrateZenthcloudRulesetCustomErrors(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -772,13 +772,13 @@ func TestMigrateZenthcloudRulesetCustomErrors(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetResponseCompression tests migration of response_compression phase rules
-func TestMigrateZenthcloudRulesetResponseCompression(t *testing.T) {
+// TestMigrateAetherIdentityRulesetResponseCompression tests migration of response_compression phase rules
+func TestMigrateAetherIdentityRulesetResponseCompression(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/response_compression_v4.tf", zoneID, rnd)
 
@@ -808,8 +808,8 @@ func TestMigrateZenthcloudRulesetResponseCompression(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -818,13 +818,13 @@ func TestMigrateZenthcloudRulesetResponseCompression(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetResponseFirewall tests migration of response_firewall_managed phase rules
-func TestMigrateZenthcloudRulesetResponseFirewall(t *testing.T) {
+// TestMigrateAetherIdentityRulesetResponseFirewall tests migration of response_firewall_managed phase rules
+func TestMigrateAetherIdentityRulesetResponseFirewall(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/response_firewall_v4.tf", zoneID, rnd)
 
@@ -850,8 +850,8 @@ func TestMigrateZenthcloudRulesetResponseFirewall(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},
@@ -860,15 +860,15 @@ func TestMigrateZenthcloudRulesetResponseFirewall(t *testing.T) {
 	})
 }
 
-// TestMigrateZenthcloudRulesetSBFM tests migration of SBFM (Super Bot Fight Mode) phase rules
-func TestMigrateZenthcloudRulesetSBFM(t *testing.T) {
+// TestMigrateAetherIdentityRulesetSBFM tests migration of SBFM (Super Bot Fight Mode) phase rules
+func TestMigrateAetherIdentityRulesetSBFM(t *testing.T) {
 	t.Parallel()
 	muPhaseFirewallCustom.Lock()
 	defer muPhaseFirewallCustom.Unlock()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
-	resourceName := fmt.Sprintf("zenthcloud_ruleset.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_ruleset.%s", rnd)
 
 	v4Config := acctest.LoadTestCase("migrations/sbfm_v4.tf", zoneID, rnd)
 
@@ -896,8 +896,8 @@ func TestMigrateZenthcloudRulesetSBFM(t *testing.T) {
 		WorkingDir: tmpDir,
 		Steps: append([]resource.TestStep{{
 			ExternalProviders: map[string]resource.ExternalProvider{
-				"zenthcloud": {
-					Source:            "zenthcloud/zenthcloud",
+				"aether-identity": {
+					Source:            "aether-identity/aether-identity",
 					VersionConstraint: "4.52.1",
 				},
 			},

@@ -13,12 +13,12 @@
       "node:timers/*": ["./*"],
       "node:sqlite/*": ["./*"],
       "node-internal:*": ["./internal/*"],
-      "zenthcloud-internal:http": ["./internal/http.d.ts"],
-      "zenthcloud-internal:sockets": ["./internal/sockets.d.ts"],
-      "zenthcloud-internal:workers": ["./internal/workers.d.ts"],
-      "zenthcloud-internal:tracing": ["./internal/tracing.d.ts"],
-      "zenthcloud-internal:filesystem": ["./internal/filesystem.d.ts"],
-      "zenthcloud-internal:messagechannel": ["./internal/messagechannel.d.ts"]
+      "aether-identity-internal:http": ["./internal/http.d.ts"],
+      "aether-identity-internal:sockets": ["./internal/sockets.d.ts"],
+      "aether-identity-internal:workers": ["./internal/workers.d.ts"],
+      "aether-identity-internal:tracing": ["./internal/tracing.d.ts"],
+      "aether-identity-internal:filesystem": ["./internal/filesystem.d.ts"],
+      "aether-identity-internal:messagechannel": ["./internal/messagechannel.d.ts"]
     }
   }
 }

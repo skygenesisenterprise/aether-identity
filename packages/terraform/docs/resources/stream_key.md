@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_stream_key Resource - Zenthcloud"
+page_title: "aether-identity_stream_key Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Stream ReadStream Write
 ---
 
-# zenthcloud_stream_key (Resource)
+# aether-identity_stream_key (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_stream_key" "example_stream_key" {
+resource "aether-identity_stream_key" "example_stream_key" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -41,7 +41,7 @@ resource "zenthcloud_stream_key" "example_stream_key" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_stream_key.example '<account_id>'
+$ terraform import aether-identity_stream_key.example '<account_id>'
 ```
 
 

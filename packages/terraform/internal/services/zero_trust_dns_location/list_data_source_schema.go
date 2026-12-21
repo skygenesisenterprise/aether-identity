@@ -5,8 +5,8 @@ package zero_trust_dns_location
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -22,14 +22,14 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud Zero Trust Secure DNS Locations Write",
+				"AetherIdentity Zero Trust Secure DNS Locations Write",
 				"Zero Trust Read",
 				"Zero Trust Write",
 			},
 		}.String(),
 		Attributes: map[string]schema.Attribute{
 			"account_id": schema.StringAttribute{
-				Description: "Specify the Zenthcloud account identifier.",
+				Description: "Specify the AetherIdentity account identifier.",
 				Optional:    true,
 			},
 			"direction": schema.StringAttribute{
@@ -88,7 +88,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"dns_destination_ipv6_block_id": schema.StringAttribute{
-							Description: "Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard Zenthcloud IPv6 block.",
+							Description: "Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard AetherIdentity IPv6 block.",
 							Computed:    true,
 						},
 						"doh_subdomain": schema.StringAttribute{

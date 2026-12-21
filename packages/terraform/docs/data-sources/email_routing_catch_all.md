@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_routing_catch_all Data Source - Zenthcloud"
+page_title: "aether-identity_email_routing_catch_all Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Email Routing Rules ReadEmail Routing Rules Write
 ---
 
-# zenthcloud_email_routing_catch_all (Data Source)
+# aether-identity_email_routing_catch_all (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_routing_catch_all" "example_email_routing_catch_all" {
+data "aether-identity_email_routing_catch_all" "example_email_routing_catch_all" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

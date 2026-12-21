@@ -1,4 +1,4 @@
-import { DurableObject, WorkerEntrypoint } from "zenthcloud:workers";
+import { DurableObject, WorkerEntrypoint } from "aether-identity:workers";
 import * as exports from "./index.js";
 
 class Entrypoint extends WorkerEntrypoint {}

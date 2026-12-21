@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_share_recipients Data Source - Zenthcloud"
+page_title: "aether-identity_share_recipients Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_share_recipients (Data Source)
+# aether-identity_share_recipients (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_share_recipients" "example_share_recipients" {
+data "aether-identity_share_recipients" "example_share_recipients" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   share_id = "3fd85f74b32742f1bff64a85009dda07"
   include_resources = true

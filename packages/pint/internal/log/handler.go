@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/output"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/output"
 )
 
 type handler struct {

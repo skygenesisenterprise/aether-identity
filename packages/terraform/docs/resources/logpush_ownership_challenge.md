@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_logpush_ownership_challenge Resource - Zenthcloud"
+page_title: "aether-identity_logpush_ownership_challenge Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Logs Write
 ---
 
-# zenthcloud_logpush_ownership_challenge (Resource)
+# aether-identity_logpush_ownership_challenge (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_logpush_ownership_challenge" "example_logpush_ownership_challenge" {
+resource "aether-identity_logpush_ownership_challenge" "example_logpush_ownership_challenge" {
   destination_conf = "s3://mybucket/logs?region=us-west-2"
   zone_id = "zone_id"
 }

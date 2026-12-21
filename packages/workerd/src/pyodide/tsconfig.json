@@ -6,7 +6,7 @@
       "pyodide:*": ["./*"],
       "pyodide-internal:*": ["./internal/*", "./types/*"],
       "internal:*": ["./types/*"],
-      "zenthcloud-internal:*": ["./types/zenthcloud-internal/*"]
+      "aether-identity-internal:*": ["./types/aether-identity-internal/*"]
     },
     "typeRoots": ["./types"],
     "noEmit": false,

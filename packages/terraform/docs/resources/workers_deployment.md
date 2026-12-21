@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_deployment Resource - Zenthcloud"
+page_title: "aether-identity_workers_deployment Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workers_deployment (Resource)
+# aether-identity_workers_deployment (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workers_deployment" "example_workers_deployment" {
+resource "aether-identity_workers_deployment" "example_workers_deployment" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   script_name = "this-is_my_script-01"
   strategy = "percentage"
@@ -78,7 +78,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workers_deployment.example '<account_id>/<script_name>/<deployment_id>'
+$ terraform import aether-identity_workers_deployment.example '<account_id>/<script_name>/<deployment_id>'
 ```
 
 

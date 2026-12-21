@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_dlp_custom_profile" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_custom_profile" "%[1]s" {
   account_id          = "%[2]s"
   name                = "complex-%[1]s"
   description         = "Complex pattern detection"

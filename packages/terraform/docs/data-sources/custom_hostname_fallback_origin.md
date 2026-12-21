@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_hostname_fallback_origin Data Source - Zenthcloud"
+page_title: "aether-identity_custom_hostname_fallback_origin Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_custom_hostname_fallback_origin (Data Source)
+# aether-identity_custom_hostname_fallback_origin (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_hostname_fallback_origin" "example_custom_hostname_fallback_origin" {
+data "aether-identity_custom_hostname_fallback_origin" "example_custom_hostname_fallback_origin" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

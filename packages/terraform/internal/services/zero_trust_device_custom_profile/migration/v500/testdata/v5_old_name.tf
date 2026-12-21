@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_device_custom_profile" "%s" {
+resource "aether-identity_zero_trust_device_custom_profile" "%s" {
   account_id  = "%s"
   name        = "Old Name Custom Profile"
   description = "Test custom profile with old resource name"

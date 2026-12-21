@@ -7,10 +7,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -22,34 +22,34 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_spectrum_applications", &resource.Sweeper{
-		Name: "zenthcloud_spectrum_applications",
-		F:    testSweepZenthcloudSpectrumApplications,
+	resource.AddTestSweepers("aether-identity_spectrum_applications", &resource.Sweeper{
+		Name: "aether-identity_spectrum_applications",
+		F:    testSweepAetherIdentitySpectrumApplications,
 	})
 }
 
-func testSweepZenthcloudSpectrumApplications(r string) error {
+func testSweepAetherIdentitySpectrumApplications(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 	}
 
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 	zones, zoneErr := client.ListZones(context.Background(), zone)
 
 	if zoneErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud zones: %s", zoneErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity zones: %s", zoneErr))
 	}
 
 	for _, zone := range zones {
 		spectrumApps, spectrumErr := client.SpectrumApplications(context.Background(), zone.ID)
 		if spectrumErr != nil {
-			tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud spectrum applications: %s", zoneErr))
+			tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity spectrum applications: %s", zoneErr))
 		}
 
 		if len(spectrumApps) == 0 {
-			tflog.Info(ctx, "No Zenthcloud spectrum applications to sweep")
+			tflog.Info(ctx, "No AetherIdentity spectrum applications to sweep")
 			continue
 		}
 
@@ -59,7 +59,7 @@ func testSweepZenthcloudSpectrumApplications(r string) error {
 				continue
 			}
 
-			tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud Spectrum Application: %s (%s)", application.DNS.Name, application.ID))
+			tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity Spectrum Application: %s (%s)", application.DNS.Name, application.ID))
 			err := client.DeleteSpectrumApplication(context.Background(), zone.ID, application.ID)
 
 			if err != nil {
@@ -73,23 +73,23 @@ func testSweepZenthcloudSpectrumApplications(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudSpectrumApplication_Basic(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_Basic(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSpectrumApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySpectrumApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigBasic(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigBasic(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "tcp/22"),
 					resource.TestCheckResourceAttr(name, "origin_direct.#", "1"),
 					resource.TestCheckResourceAttr(name, "origin_direct.0", "tcp://128.66.0.1:23"),
@@ -103,31 +103,31 @@ func TestAccZenthcloudSpectrumApplication_Basic(t *testing.T) {
 				ImportStateVerify:       true,
 				ImportStateVerifyIgnore: []string{"argo_smart_routing"},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_OriginDNS(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_OriginDNS(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSpectrumApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySpectrumApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigOriginDNS(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigOriginDNS(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "tcp/22"),
 					resource.TestCheckResourceAttr(name, "origin_dns.name", fmt.Sprintf("%s.origin.%s", rnd, domain)),
 					resource.TestCheckResourceAttr(name, "origin_port", "22"),
@@ -137,23 +137,23 @@ func TestAccZenthcloudSpectrumApplication_OriginDNS(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_PortRange(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_PortRange(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSpectrumApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySpectrumApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigOriginPortRange(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigOriginPortRange(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "tcp/8080-8081"),
 					resource.TestCheckResourceAttr(name, "origin_dns.name", fmt.Sprintf("%s.origin.%s", rnd, domain)),
 					resource.TestCheckResourceAttr(name, "origin_port", "8080-8081"),
@@ -163,24 +163,24 @@ func TestAccZenthcloudSpectrumApplication_PortRange(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_Update(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
+func TestAccAetherIdentitySpectrumApplication_Update(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
 	var initialID string
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSpectrumApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySpectrumApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigBasic(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigBasic(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "origin_direct.0", "tcp://128.66.0.1:23"),
 				),
 			},
@@ -188,10 +188,10 @@ func TestAccZenthcloudSpectrumApplication_Update(t *testing.T) {
 				PreConfig: func() {
 					initialID = spectrumApp.ID
 				},
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigBasicUpdated(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigBasicUpdated(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					func(state *terraform.State) error {
 						if initialID != spectrumApp.ID {
 							// want in place update
@@ -206,14 +206,14 @@ func TestAccZenthcloudSpectrumApplication_Update(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudSpectrumApplicationDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentitySpectrumApplicationDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_spectrum_application" {
+		if rs.Type != "aether-identity_spectrum_application" {
 			continue
 		}
 
@@ -226,22 +226,22 @@ func testAccCheckZenthcloudSpectrumApplicationDestroy(s *terraform.State) error 
 	return nil
 }
 
-func TestAccZenthcloudSpectrumApplication_EdgeIPConnectivity(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_EdgeIPConnectivity(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigEdgeIPConnectivity(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigEdgeIPConnectivity(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "edge_ips.connectivity", "ipv4"),
 				),
 			},
@@ -249,31 +249,31 @@ func TestAccZenthcloudSpectrumApplication_EdgeIPConnectivity(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_EdgeIPsMultiple(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_EdgeIPsMultiple(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigMultipleEdgeIPs(zoneID, domain, rnd, `"172.65.64.13", "172.65.64.49"`),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigMultipleEdgeIPs(zoneID, domain, rnd, `"172.65.64.13", "172.65.64.49"`),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckTypeSetElemAttr(name, "edge_ips.ips.*", "172.65.64.13"),
 					resource.TestCheckTypeSetElemAttr(name, "edge_ips.ips.*", "172.65.64.49"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigMultipleEdgeIPs(zoneID, domain, rnd, `"172.65.64.49", "172.65.64.13"`),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigMultipleEdgeIPs(zoneID, domain, rnd, `"172.65.64.49", "172.65.64.13"`),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckTypeSetElemAttr(name, "edge_ips.ips.*", "172.65.64.13"),
 					resource.TestCheckTypeSetElemAttr(name, "edge_ips.ips.*", "172.65.64.49"),
 				),
@@ -282,22 +282,22 @@ func TestAccZenthcloudSpectrumApplication_EdgeIPsMultiple(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_BasicSSH(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_BasicSSH(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigBasicTypes(zoneID, domain, rnd, "ssh", 22),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigBasicTypes(zoneID, domain, rnd, "ssh", 22),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "ssh"),
 				),
 			},
@@ -305,22 +305,22 @@ func TestAccZenthcloudSpectrumApplication_BasicSSH(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_BasicRDP(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_BasicRDP(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigBasicTypes(zoneID, domain, rnd, "rdp", 3389),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigBasicTypes(zoneID, domain, rnd, "rdp", 3389),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "rdp"),
 				),
 			},
@@ -328,38 +328,38 @@ func TestAccZenthcloudSpectrumApplication_BasicRDP(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_TLS(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_TLS(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTLS(zoneID, domain, rnd, "flexible"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTLS(zoneID, domain, rnd, "flexible"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "tls", "flexible"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTLS(zoneID, domain, rnd, "full"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTLS(zoneID, domain, rnd, "full"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "tls", "full"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTLS(zoneID, domain, rnd, "strict"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTLS(zoneID, domain, rnd, "strict"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "tls", "strict"),
 				),
 			},
@@ -367,30 +367,30 @@ func TestAccZenthcloudSpectrumApplication_TLS(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_ProxyProtocol(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_ProxyProtocol(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigProxyProtocol(zoneID, domain, rnd, "v1"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigProxyProtocol(zoneID, domain, rnd, "v1"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "proxy_protocol", "v1"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigProxyProtocol(zoneID, domain, rnd, "v2"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigProxyProtocol(zoneID, domain, rnd, "v2"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "proxy_protocol", "v2"),
 				),
 			},
@@ -398,30 +398,30 @@ func TestAccZenthcloudSpectrumApplication_ProxyProtocol(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_IPFirewall(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_IPFirewall(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigIPFirewall(zoneID, domain, rnd, "true"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigIPFirewall(zoneID, domain, rnd, "true"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "ip_firewall", "true"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigIPFirewall(zoneID, domain, rnd, "false"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigIPFirewall(zoneID, domain, rnd, "false"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "ip_firewall", "false"),
 				),
 			},
@@ -429,31 +429,31 @@ func TestAccZenthcloudSpectrumApplication_IPFirewall(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_ArgoSmartRouting(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_ArgoSmartRouting(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigArgoSmartRouting(zoneID, domain, rnd, "true"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigArgoSmartRouting(zoneID, domain, rnd, "true"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "argo_smart_routing", "true"),
 					resource.TestCheckResourceAttr(name, "traffic_type", "direct"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigArgoSmartRouting(zoneID, domain, rnd, "false"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigArgoSmartRouting(zoneID, domain, rnd, "false"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "argo_smart_routing", "false"),
 					resource.TestCheckResourceAttr(name, "traffic_type", "direct"),
 				),
@@ -462,38 +462,38 @@ func TestAccZenthcloudSpectrumApplication_ArgoSmartRouting(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_TrafficType(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_TrafficType(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "http"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "http"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "traffic_type", "http"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "https"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "https"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "traffic_type", "https"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "direct"),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigTrafficType(zoneID, domain, rnd, "direct"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "traffic_type", "direct"),
 				),
 			},
@@ -501,22 +501,22 @@ func TestAccZenthcloudSpectrumApplication_TrafficType(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_IPv6Connectivity(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_IPv6Connectivity(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigIPv6(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigIPv6(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "edge_ips.connectivity", "ipv6"),
 				),
 			},
@@ -524,31 +524,31 @@ func TestAccZenthcloudSpectrumApplication_IPv6Connectivity(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSpectrumApplication_UDP(t *testing.T) {
-	var spectrumApp zenthcloud.SpectrumApplication
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentitySpectrumApplication_UDP(t *testing.T) {
+	var spectrumApp aether-identity.SpectrumApplication
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_spectrum_application." + rnd
+	name := "aether-identity_spectrum_application." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigUDP(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigUDP(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "protocol", "udp/53"),
 					resource.TestCheckResourceAttr(name, "traffic_type", "direct"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudSpectrumApplicationConfigSimpleProxyProtocol(zoneID, domain, rnd),
+				Config: testAccCheckAetherIdentitySpectrumApplicationConfigSimpleProxyProtocol(zoneID, domain, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudSpectrumApplicationExists(name, &spectrumApp),
-					testAccCheckZenthcloudSpectrumApplicationIDIsValid(name),
+					testAccCheckAetherIdentitySpectrumApplicationExists(name, &spectrumApp),
+					testAccCheckAetherIdentitySpectrumApplicationIDIsValid(name),
 					resource.TestCheckResourceAttr(name, "proxy_protocol", "simple"),
 				),
 			},
@@ -556,7 +556,7 @@ func TestAccZenthcloudSpectrumApplication_UDP(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudSpectrumApplicationExists(n string, spectrumApp *zenthcloud.SpectrumApplication) resource.TestCheckFunc {
+func testAccCheckAetherIdentitySpectrumApplicationExists(n string, spectrumApp *aether-identity.SpectrumApplication) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -569,7 +569,7 @@ func testAccCheckZenthcloudSpectrumApplicationExists(n string, spectrumApp *zent
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundSpectrumApplication, err := client.SpectrumApplication(context.Background(), rs.Primary.Attributes[consts.ZoneIDSchemaKey], rs.Primary.ID)
 		if err != nil {
@@ -582,7 +582,7 @@ func testAccCheckZenthcloudSpectrumApplicationExists(n string, spectrumApp *zent
 	}
 }
 
-func testAccCheckZenthcloudSpectrumApplicationIDIsValid(n string) resource.TestCheckFunc {
+func testAccCheckAetherIdentitySpectrumApplicationIDIsValid(n string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -604,12 +604,12 @@ func testAccCheckZenthcloudSpectrumApplicationIDIsValid(n string) resource.TestC
 	}
 }
 
-func testAccManuallyDeleteSpectrumApplication(name string, spectrumApp *zenthcloud.SpectrumApplication, initialID *string) resource.TestCheckFunc {
+func testAccManuallyDeleteSpectrumApplication(name string, spectrumApp *aether-identity.SpectrumApplication, initialID *string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, _ := s.RootModule().Resources[name]
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		*initialID = spectrumApp.ID
 		err := client.DeleteSpectrumApplication(context.Background(), rs.Primary.Attributes[consts.ZoneIDSchemaKey], rs.Primary.ID)
@@ -620,76 +620,76 @@ func testAccManuallyDeleteSpectrumApplication(name string, spectrumApp *zenthclo
 	}
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigBasic(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigBasic(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigbasic.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigOriginDNS(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigOriginDNS(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigorigindns.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigOriginPortRange(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigOriginPortRange(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigoriginportrange.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigBasicUpdated(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigBasicUpdated(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigbasicupdated.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigEdgeIPConnectivity(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigEdgeIPConnectivity(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigedgeipconnectivity.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigEdgeIPsWithoutConnectivity(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigEdgeIPsWithoutConnectivity(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigedgeipswithoutconnectivity.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigMultipleEdgeIPs(zoneID, zoneName, ID, IPs string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigMultipleEdgeIPs(zoneID, zoneName, ID, IPs string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigmultipleedgeips.tf", zoneID, zoneName, ID, IPs)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigBasicTypes(zoneID, zoneName, ID, protocol string, port int) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigBasicTypes(zoneID, zoneName, ID, protocol string, port int) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigbasictypes.tf", zoneID, zoneName, ID, protocol, port)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigTLS(zoneID, zoneName, ID, tls string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigTLS(zoneID, zoneName, ID, tls string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigtls.tf", zoneID, zoneName, ID, tls)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigProxyProtocol(zoneID, zoneName, ID, proxyProtocol string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigProxyProtocol(zoneID, zoneName, ID, proxyProtocol string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigproxyprotocol.tf", zoneID, zoneName, ID, proxyProtocol)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigSimpleProxyProtocol(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigSimpleProxyProtocol(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigsimpleproxyprotocol.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigIPFirewall(zoneID, zoneName, ID, ipFirewall string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigIPFirewall(zoneID, zoneName, ID, ipFirewall string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigipfirewall.tf", zoneID, zoneName, ID, ipFirewall)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigArgoSmartRouting(zoneID, zoneName, ID, argoSmartRouting string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigArgoSmartRouting(zoneID, zoneName, ID, argoSmartRouting string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigargosmartrouting.tf", zoneID, zoneName, ID, argoSmartRouting)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigTrafficType(zoneID, zoneName, ID, trafficType string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigTrafficType(zoneID, zoneName, ID, trafficType string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigtraffictype.tf", zoneID, zoneName, ID, trafficType)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigIPv6(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigIPv6(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigipv6.tf", zoneID, zoneName, ID)
 }
 
-func testAccCheckZenthcloudSpectrumApplicationConfigUDP(zoneID, zoneName, ID string) string {
+func testAccCheckAetherIdentitySpectrumApplicationConfigUDP(zoneID, zoneName, ID string) string {
 	return acctest.LoadTestCase("spectrumapplicationconfigudp.tf", zoneID, zoneName, ID)
 }
 
 func TestAccUpgradeSpectrumApplication_FromPublishedV5(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccCheckZenthcloudSpectrumApplicationConfigBasic(zoneID, domain, rnd)
+	config := testAccCheckAetherIdentitySpectrumApplicationConfigBasic(zoneID, domain, rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
@@ -697,8 +697,8 @@ func TestAccUpgradeSpectrumApplication_FromPublishedV5(t *testing.T) {
 			{
 				// Step 1: Create with v5.16.0 (schema version 0)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -707,8 +707,8 @@ func TestAccUpgradeSpectrumApplication_FromPublishedV5(t *testing.T) {
 			{
 				// Step 2: Upgrade to v5.17.0 (stepping stone - schema version 1)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.17.0",
 					},
 				},

@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_routing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_routing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -20,20 +20,20 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_email_routing_address", &resource.Sweeper{
-		Name: "zenthcloud_email_routing_address",
+	resource.AddTestSweepers("aether-identity_email_routing_address", &resource.Sweeper{
+		Name: "aether-identity_email_routing_address",
 		F: func(region string) error {
 			client := acctest.SharedClient()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			ctx := context.Background()
 
 			if accountID == "" {
-				tflog.Info(ctx, "Skipping email routing addresses sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+				tflog.Info(ctx, "Skipping email routing addresses sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 				return nil
 			}
 
 			addresses, err := client.EmailRouting.Addresses.List(ctx, email_routing.AddressListParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to fetch email routing addresses: %s", err))
@@ -52,7 +52,7 @@ func init() {
 				}
 				tflog.Info(ctx, fmt.Sprintf("Deleting email routing address: %s (%s) (account: %s)", address.Email, address.Tag, accountID))
 				_, err := client.EmailRouting.Addresses.Delete(ctx, address.Tag, email_routing.AddressDeleteParams{
-					AccountID: zenthcloud.F(accountID),
+					AccountID: aether-identity.F(accountID),
 				})
 				if err != nil {
 					tflog.Error(ctx, fmt.Sprintf("Failed to delete email routing address %s: %s", address.Email, err))
@@ -72,17 +72,17 @@ func init() {
 // isn't possible with the current service that doesn't allow immediate
 // deletions.
 //
-// func TestAccZenthcloudEmailRoutingAddress_Basic(t *testing.T) {
+// func TestAccAetherIdentityEmailRoutingAddress_Basic(t *testing.T) {
 // 	rnd := utils.GenerateRandomResourceName()
-// 	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-// 	resourceName := "zenthcloud_email_routing_address." + rnd
+// 	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+// 	resourceName := "aether-identity_email_routing_address." + rnd
 
 // 	resource.ParallelTest(t, resource.TestCase{
 // 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 // 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 // 		Steps: []resource.TestStep{
 // 			{
-// 				Config: testAccCheckZenthcloudEmailRoutingAddress(rnd, accountID),
+// 				Config: testAccCheckAetherIdentityEmailRoutingAddress(rnd, accountID),
 // 				Check: resource.ComposeTestCheckFunc(
 // 					resource.TestCheckResourceAttrSet(resourceName, "tag"),
 // 					resource.TestCheckResourceAttr(resourceName, "email", rnd+"@example.com"),
@@ -98,23 +98,23 @@ func init() {
 // 	})
 // }
 
-func testAccCheckZenthcloudEmailRoutingAddress(rnd, accountID string) string {
+func testAccCheckAetherIdentityEmailRoutingAddress(rnd, accountID string) string {
 	return acctest.LoadTestCase("emailroutingaddress.tf", rnd, accountID)
 }
 
 func TestAccUpgradeEmailRoutingAddress_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccCheckZenthcloudEmailRoutingAddress(rnd, accountID)
+	config := testAccCheckAetherIdentityEmailRoutingAddress(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

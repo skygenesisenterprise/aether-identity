@@ -4,15 +4,15 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudImageVariantDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityImageVariantDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	datasourceName := "data.zenthcloud_image_variant." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	datasourceName := "data.aether-identity_image_variant." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

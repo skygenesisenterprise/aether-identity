@@ -1,9 +1,9 @@
 
-  resource "zenthcloud_magic_wan_gre_tunnel" "%[1]s" {
+  resource "aether-identity_magic_wan_gre_tunnel" "%[1]s" {
 	account_id = "%[3]s"
 	name = "%[2]s"
 	customer_gre_endpoint = "%[4]s"
-	zenthcloud_gre_endpoint = "%[5]s"
+	aether-identity_gre_endpoint = "%[5]s"
 	interface_address = "%[6]s"
 	automatic_return_routing = true
 	bgp = {

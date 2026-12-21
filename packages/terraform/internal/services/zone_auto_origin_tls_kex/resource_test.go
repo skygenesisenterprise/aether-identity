@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -20,13 +20,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_auto_origin_tls_kex", &resource.Sweeper{
-		Name: "zenthcloud_zone_auto_origin_tls_kex",
-		F:    testSweepZenthcloudZoneAutoOriginTLSKex,
+	resource.AddTestSweepers("aether-identity_zone_auto_origin_tls_kex", &resource.Sweeper{
+		Name: "aether-identity_zone_auto_origin_tls_kex",
+		F:    testSweepAetherIdentityZoneAutoOriginTLSKex,
 	})
 }
 
-func testSweepZenthcloudZoneAutoOriginTLSKex(r string) error {
+func testSweepAetherIdentityZoneAutoOriginTLSKex(r string) error {
 	ctx := context.Background()
 	// Auto-Origin TLS KEX is a zone-level feature toggle (on/off).
 	// It's a singleton setting per zone, not something that accumulates.
@@ -35,10 +35,10 @@ func testSweepZenthcloudZoneAutoOriginTLSKex(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneAutoOriginTLSKex_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneAutoOriginTLSKex_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zone_auto_origin_tls_kex.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zone_auto_origin_tls_kex.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -49,7 +49,7 @@ func TestAccZenthcloudZoneAutoOriginTLSKex_Basic(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Step 1: Enable
 			{
-				Config: testAccCheckZenthcloudZoneAutoOriginTLSKexEnable(zoneID, rnd),
+				Config: testAccCheckAetherIdentityZoneAutoOriginTLSKexEnable(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, "zone_id", zoneID),
@@ -59,13 +59,13 @@ func TestAccZenthcloudZoneAutoOriginTLSKex_Basic(t *testing.T) {
 			},
 			// Step 2: Idempotency
 			{
-				Config:             testAccCheckZenthcloudZoneAutoOriginTLSKexEnable(zoneID, rnd),
+				Config:             testAccCheckAetherIdentityZoneAutoOriginTLSKexEnable(zoneID, rnd),
 				PlanOnly:           true,
 				ExpectNonEmptyPlan: false,
 			},
 			// Step 3: Disable
 			{
-				Config: testAccCheckZenthcloudZoneAutoOriginTLSKexDisable(zoneID, rnd),
+				Config: testAccCheckAetherIdentityZoneAutoOriginTLSKexDisable(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, "zone_id", zoneID),
@@ -92,10 +92,10 @@ func TestAccZenthcloudZoneAutoOriginTLSKex_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudZoneAutoOriginTLSKexEnable(zoneID, name string) string {
+func testAccCheckAetherIdentityZoneAutoOriginTLSKexEnable(zoneID, name string) string {
 	return acctest.LoadTestCase("enable.tf", zoneID, name)
 }
 
-func testAccCheckZenthcloudZoneAutoOriginTLSKexDisable(zoneID, name string) string {
+func testAccCheckAetherIdentityZoneAutoOriginTLSKexDisable(zoneID, name string) string {
 	return acctest.LoadTestCase("disable.tf", zoneID, name)
 }

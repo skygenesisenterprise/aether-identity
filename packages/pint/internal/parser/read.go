@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/comments"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/comments"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
 )
 
 type skipMode uint8

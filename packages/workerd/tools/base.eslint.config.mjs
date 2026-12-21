@@ -59,7 +59,7 @@ const workerdGlobals = {
   WritableStreamDefaultController: 'readonly',
   WritableStreamDefaultWriter: 'readonly',
   // Workers-specific
-  Zenthcloud: 'readonly',
+  AetherIdentity: 'readonly',
   FixedLengthStream: 'readonly',
   IdentityTransformStream: 'readonly',
   ScheduledController: 'readonly',

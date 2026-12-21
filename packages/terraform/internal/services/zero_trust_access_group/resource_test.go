@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -15,9 +15,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -25,34 +25,34 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_group", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_group",
-		F:    testSweepZenthcloudAccessGroups,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_group", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_group",
+		F:    testSweepAetherIdentityAccessGroups,
 	})
 }
 
-func testSweepZenthcloudAccessGroups(r string) error {
+func testSweepAetherIdentityAccessGroups(r string) error {
 	ctx := context.Background()
 
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
 	// Zone level Access Groups
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping zone-level Access Groups sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping zone-level Access Groups sweep: AETHERIDENTITY_ZONE_ID not set")
 		zoneID = "skip" // Use placeholder to skip zone sweep
 	}
-	zoneAccessGroups, _, err := client.ListAccessGroups(context.Background(), zenthcloud.ZoneIdentifier(zoneID), zenthcloud.ListAccessGroupsParams{})
+	zoneAccessGroups, _, err := client.ListAccessGroups(context.Background(), aether-identity.ZoneIdentifier(zoneID), aether-identity.ListAccessGroupsParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch zone level Access Groups: %s", err))
 	}
 
 	if len(zoneAccessGroups) == 0 {
-		tflog.Info(ctx, "No Zenthcloud zone level Access Groups to sweep")
+		tflog.Info(ctx, "No AetherIdentity zone level Access Groups to sweep")
 	}
 
 	for _, accessGroup := range zoneAccessGroups {
@@ -62,7 +62,7 @@ func testSweepZenthcloudAccessGroups(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting zone-level Access Group: %s (%s)", accessGroup.Name, accessGroup.ID))
-		if err := client.DeleteAccessGroup(context.Background(), zenthcloud.ZoneIdentifier(zoneID), accessGroup.ID); err != nil {
+		if err := client.DeleteAccessGroup(context.Background(), aether-identity.ZoneIdentifier(zoneID), accessGroup.ID); err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete zone-level Access Group %s (%s): %s", accessGroup.Name, accessGroup.ID, err))
 			continue
 		}
@@ -70,18 +70,18 @@ func testSweepZenthcloudAccessGroups(r string) error {
 	}
 
 	// Account level Access Groups
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping account-level Access Groups sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping account-level Access Groups sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
-	accountAccessGroups, _, err := client.ListAccessGroups(context.Background(), zenthcloud.AccountIdentifier(accountID), zenthcloud.ListAccessGroupsParams{})
+	accountAccessGroups, _, err := client.ListAccessGroups(context.Background(), aether-identity.AccountIdentifier(accountID), aether-identity.ListAccessGroupsParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch account level Access Groups: %s", err))
 	}
 
 	if len(accountAccessGroups) == 0 {
-		tflog.Info(ctx, "No Zenthcloud account level Access Groups to sweep")
+		tflog.Info(ctx, "No AetherIdentity account level Access Groups to sweep")
 		return nil
 	}
 
@@ -92,7 +92,7 @@ func testSweepZenthcloudAccessGroups(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting account-level Access Group: %s (%s)", accessGroup.Name, accessGroup.ID))
-		if err := client.DeleteAccessGroup(context.Background(), zenthcloud.AccountIdentifier(accountID), accessGroup.ID); err != nil {
+		if err := client.DeleteAccessGroup(context.Background(), aether-identity.AccountIdentifier(accountID), accessGroup.ID); err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete account-level Access Group %s (%s): %s", accessGroup.Name, accessGroup.ID, err))
 			continue
 		}
@@ -103,15 +103,15 @@ func testSweepZenthcloudAccessGroups(r string) error {
 }
 
 var (
-	zoneID      = os.Getenv("ZENTHCLOUD_ZONE_ID")
-	accountID   = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	zoneID      = os.Getenv("AETHERIDENTITY_ZONE_ID")
+	accountID   = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	email       = "test@example.com"
-	accessGroup zenthcloud.AccessGroup
+	accessGroup aether-identity.AccessGroup
 )
 
-func TestAccZenthcloudAccessGroup_ConfigBasicAccount(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_ConfigBasicAccount(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -119,10 +119,10 @@ func TestAccZenthcloudAccessGroup_ConfigBasicAccount(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasic(rnd, email, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasic(rnd, email, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -148,7 +148,7 @@ func TestAccZenthcloudAccessGroup_ConfigBasicAccount(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -162,19 +162,19 @@ func TestAccZenthcloudAccessGroup_ConfigBasicAccount(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_ConfigBasicZone(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_ConfigBasicZone(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasic(rnd, email, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasic(rnd, email, aether-identity.ZoneIdentifier(zoneID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -200,7 +200,7 @@ func TestAccZenthcloudAccessGroup_ConfigBasicZone(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.ZoneIdentifier(zoneID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.ZoneIdentifier(zoneID), &accessGroup),
 				),
 			},
 			{
@@ -214,22 +214,22 @@ func TestAccZenthcloudAccessGroup_ConfigBasicZone(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_ConfigEmailList(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_ConfigEmailList(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	rnd2 := utils.GenerateRandomResourceName()
-	emailListName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd2)
+	emailListName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd2)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigEmailList(rnd, rnd2, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigEmailList(rnd, rnd2, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(emailListName, tfjsonpath.New("name"), knownvalue.StringExact(rnd2)),
@@ -237,7 +237,7 @@ func TestAccZenthcloudAccessGroup_ConfigEmailList(t *testing.T) {
 					statecheck.ExpectKnownValue(emailListName, tfjsonpath.New("items").AtSliceIndex(0).AtMapKey("value"), knownvalue.StringExact("test@example.com")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -251,9 +251,9 @@ func TestAccZenthcloudAccessGroup_ConfigEmailList(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_Exclude(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_Exclude(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -261,7 +261,7 @@ func TestAccZenthcloudAccessGroup_Exclude(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccessGroupConfigExclude(rnd, accountID, email),
@@ -276,7 +276,7 @@ func TestAccZenthcloudAccessGroup_Exclude(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -290,9 +290,9 @@ func TestAccZenthcloudAccessGroup_Exclude(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_Require(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_Require(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -300,7 +300,7 @@ func TestAccZenthcloudAccessGroup_Require(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccessGroupConfigRequire(rnd, accountID, email),
@@ -315,7 +315,7 @@ func TestAccZenthcloudAccessGroup_Require(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -329,9 +329,9 @@ func TestAccZenthcloudAccessGroup_Require(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_FullConfig(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_FullConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -339,7 +339,7 @@ func TestAccZenthcloudAccessGroup_FullConfig(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccessGroupConfigFullConfig(rnd, accountID, email),
@@ -356,7 +356,7 @@ func TestAccZenthcloudAccessGroup_FullConfig(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -370,10 +370,10 @@ func TestAccZenthcloudAccessGroup_FullConfig(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_WithIDP(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_WithIDP(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	groupName := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
-	githubOrg := "Terraform-Zenthcloud-Provider-Test-Org"
+	groupName := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
+	githubOrg := "Terraform-AetherIdentity-Provider-Test-Org"
 	team := "test-team-1"
 
 	resource.Test(t, resource.TestCase{
@@ -382,10 +382,10 @@ func TestAccZenthcloudAccessGroup_WithIDP(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupWithIDPDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupWithIDPDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupWithIDP(accountID, rnd, githubOrg, team),
+				Config: testAccAetherIdentityAccessGroupWithIDP(accountID, rnd, githubOrg, team),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -397,7 +397,7 @@ func TestAccZenthcloudAccessGroup_WithIDP(t *testing.T) {
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(groupName, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(groupName, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -411,9 +411,9 @@ func TestAccZenthcloudAccessGroup_WithIDP(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_WithIDPAuthContext(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_WithIDPAuthContext(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	groupName := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	groupName := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 	ctxID := utils.GenerateRandomResourceName()
 	ctxACID := "c1"
 
@@ -423,10 +423,10 @@ func TestAccZenthcloudAccessGroup_WithIDPAuthContext(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupWithIDPAuthContext(accountID, rnd, ctxID, ctxACID),
+				Config: testAccAetherIdentityAccessGroupWithIDPAuthContext(accountID, rnd, ctxID, ctxACID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -437,7 +437,7 @@ func TestAccZenthcloudAccessGroup_WithIDPAuthContext(t *testing.T) {
 					statecheck.ExpectKnownValue(groupName, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(groupName, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(groupName, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -451,10 +451,10 @@ func TestAccZenthcloudAccessGroup_WithIDPAuthContext(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_Updated(t *testing.T) {
-	var before, after zenthcloud.AccessGroup
+func TestAccAetherIdentityAccessGroup_Updated(t *testing.T) {
+	var before, after aether-identity.AccessGroup
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -462,22 +462,22 @@ func TestAccZenthcloudAccessGroup_Updated(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasic(rnd, email, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasic(rnd, email, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &before),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &before),
 				),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasic(rnd, "test-changed@example.com", zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasic(rnd, "test-changed@example.com", aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("include").AtSliceIndex(1).AtMapKey("email").AtMapKey("email"), knownvalue.StringExact("test-changed@example.com")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &after),
-					testAccCheckZenthcloudAccessGroupIDUnchanged(&before, &after),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &after),
+					testAccCheckAetherIdentityAccessGroupIDUnchanged(&before, &after),
 				),
 			},
 			{
@@ -491,10 +491,10 @@ func TestAccZenthcloudAccessGroup_Updated(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_UpdatedFromCommonNameToCommonNames(t *testing.T) {
-	var before, after zenthcloud.AccessGroup
+func TestAccAetherIdentityAccessGroup_UpdatedFromCommonNameToCommonNames(t *testing.T) {
+	var before, after aether-identity.AccessGroup
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -502,23 +502,23 @@ func TestAccZenthcloudAccessGroup_UpdatedFromCommonNameToCommonNames(t *testing.
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasicWithCommonName(rnd, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasicWithCommonName(rnd, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &before),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &before),
 				),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigBasicWithCommonNames(rnd, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessGroupConfigBasicWithCommonNames(rnd, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("include").AtSliceIndex(0).AtMapKey("common_name").AtMapKey("common_name"), knownvalue.StringExact("common")),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("include").AtSliceIndex(1).AtMapKey("common_name").AtMapKey("common_name"), knownvalue.StringExact("name")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &after),
-					testAccCheckZenthcloudAccessGroupIDUnchanged(&before, &after),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &after),
+					testAccCheckAetherIdentityAccessGroupIDUnchanged(&before, &after),
 				),
 			},
 			{
@@ -532,11 +532,11 @@ func TestAccZenthcloudAccessGroup_UpdatedFromCommonNameToCommonNames(t *testing.
 	})
 }
 
-func testAccZenthcloudAccessGroupConfigBasic(resourceName string, email string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessGroupConfigBasic(resourceName string, email string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessgroupconfigbasic.tf", resourceName, email, identifier.Type, identifier.Identifier)
 }
 
-func testAccZenthcloudAccessGroupConfigBasicWithUpdate(resourceName, accountID, email string) string {
+func testAccAetherIdentityAccessGroupConfigBasicWithUpdate(resourceName, accountID, email string) string {
 	return acctest.LoadTestCase("accessgroupconfigbasicwithupdate.tf", resourceName, accountID, email)
 }
 
@@ -552,55 +552,55 @@ func testAccessGroupConfigFullConfig(resourceName, accountID, email string) stri
 	return acctest.LoadTestCase("accessgroupconfigfullconfig.tf", resourceName, accountID, email)
 }
 
-func testAccZenthcloudAccessGroupWithIDP(accountID, rnd, githubOrg, team string) string {
+func testAccAetherIdentityAccessGroupWithIDP(accountID, rnd, githubOrg, team string) string {
 	return acctest.LoadTestCase("accessgroupwithidp.tf", accountID, rnd, githubOrg, team)
 }
 
-func testAccZenthcloudAccessGroupWithIDPAuthContext(accountID, rnd, authCtxID, authCtxACID string) string {
+func testAccAetherIdentityAccessGroupWithIDPAuthContext(accountID, rnd, authCtxID, authCtxACID string) string {
 	return acctest.LoadTestCase("accessgroupwithidpauthcontext.tf", accountID, rnd, authCtxID, authCtxACID)
 }
 
-func testAccZenthcloudAccessGroupConfigBasicWithCommonName(resourceName string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessGroupConfigBasicWithCommonName(resourceName string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessgroupconfigbasicwithcommonname.tf", resourceName, identifier.Type, identifier.Identifier)
 }
 
-func testAccZenthcloudAccessGroupConfigBasicWithCommonNames(resourceName string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessGroupConfigBasicWithCommonNames(resourceName string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessgroupconfigbasicwithcommonnames.tf", resourceName, identifier.Type, identifier.Identifier)
 }
 
-func testAccZenthcloudAccessGroupConfigEmailList(resourceName string, emailListName string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessGroupConfigEmailList(resourceName string, emailListName string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessgroupconfigemaillist.tf", resourceName, emailListName, identifier.Type, identifier.Identifier)
 }
 
-func testAccZenthcloudAccessGroupConfigMinimal(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigMinimal(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigminimal.tf", resourceName, accountID)
 }
 
-func testAccZenthcloudAccessGroupConfigUpdateRuleTypes(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigUpdateRuleTypes(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigupdateruletypes.tf", resourceName, accountID)
 }
 
-func testAccZenthcloudAccessGroupConfigWithIsDefault(resourceName, accountID string, isDefault bool) string {
+func testAccAetherIdentityAccessGroupConfigWithIsDefault(resourceName, accountID string, isDefault bool) string {
 	return acctest.LoadTestCase("accessgroupconfigwithisdefault.tf", resourceName, accountID, isDefault)
 }
 
-func testAccZenthcloudAccessGroupConfigComplexRules(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigComplexRules(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigcomplexrules.tf", resourceName, accountID)
 }
 
-func testAccZenthcloudAccessGroupConfigAllRuleTypes(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigAllRuleTypes(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigallruletypes.tf", resourceName, accountID)
 }
 
-func testAccZenthcloudAccessGroupConfigServiceTokens(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigServiceTokens(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigservicetokens.tf", resourceName, accountID)
 }
 
-func testAccZenthcloudAccessGroupConfigLoginMethod(resourceName, accountID string) string {
+func testAccAetherIdentityAccessGroupConfigLoginMethod(resourceName, accountID string) string {
 	return acctest.LoadTestCase("accessgroupconfigloginmethod.tf", resourceName, accountID)
 }
 
-func testAccCheckZenthcloudAccessGroupExists(n string, accessIdentifier *zenthcloud.ResourceContainer, accessGroup *zenthcloud.AccessGroup) resource.TestCheckFunc {
+func testAccCheckAetherIdentityAccessGroupExists(n string, accessIdentifier *aether-identity.ResourceContainer, accessGroup *aether-identity.AccessGroup) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -613,18 +613,18 @@ func testAccCheckZenthcloudAccessGroupExists(n string, accessIdentifier *zenthcl
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
-		var foundAccessGroup zenthcloud.AccessGroup
+		var foundAccessGroup aether-identity.AccessGroup
 		var err error
 
-		if accessIdentifier.Level == zenthcloud.AccountRouteLevel {
-			foundAccessGroup, err = client.GetAccessGroup(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+		if accessIdentifier.Level == aether-identity.AccountRouteLevel {
+			foundAccessGroup, err = client.GetAccessGroup(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 			if err != nil {
 				return err
 			}
 		} else {
-			foundAccessGroup, err = client.GetAccessGroup(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+			foundAccessGroup, err = client.GetAccessGroup(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 			if err != nil {
 				return err
 			}
@@ -640,23 +640,23 @@ func testAccCheckZenthcloudAccessGroupExists(n string, accessIdentifier *zenthcl
 	}
 }
 
-func testAccCheckZenthcloudAccessGroupDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccessGroupDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_access_group" {
+		if rs.Type != "aether-identity_zero_trust_access_group" {
 			continue
 		}
 
-		_, err := client.GetAccessGroup(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+		_, err := client.GetAccessGroup(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("AccessGroup still exists")
 		}
 
-		_, err = client.GetAccessGroup(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+		_, err = client.GetAccessGroup(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("AccessGroup still exists")
 		}
@@ -665,29 +665,29 @@ func testAccCheckZenthcloudAccessGroupDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudAccessGroupWithIDPDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccessGroupWithIDPDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
 		switch rs.Type {
-		case "zenthcloud_zero_trust_access_group":
+		case "aether-identity_zero_trust_access_group":
 			// Check access group is destroyed
-			_, err := client.GetAccessGroup(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+			_, err := client.GetAccessGroup(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 			if err == nil {
 				return fmt.Errorf("AccessGroup still exists")
 			}
 
-			_, err = client.GetAccessGroup(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+			_, err = client.GetAccessGroup(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 			if err == nil {
 				return fmt.Errorf("AccessGroup still exists")
 			}
 
-		case "zenthcloud_zero_trust_access_identity_provider":
+		case "aether-identity_zero_trust_access_identity_provider":
 			// Check identity provider is destroyed - but be resilient to API errors
-			_, err := client.GetAccessIdentityProvider(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+			_, err := client.GetAccessIdentityProvider(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 			if err == nil {
 				return fmt.Errorf("AccessIdentityProvider still exists")
 			}
@@ -699,7 +699,7 @@ func testAccCheckZenthcloudAccessGroupWithIDPDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudAccessGroupIDUnchanged(before, after *zenthcloud.AccessGroup) resource.TestCheckFunc {
+func testAccCheckAetherIdentityAccessGroupIDUnchanged(before, after *aether-identity.AccessGroup) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		if before.ID != after.ID {
 			return fmt.Errorf("ID should not change suring in place update, but got change %s -> %s", before.ID, after.ID)
@@ -717,10 +717,10 @@ func testAccManuallyDeleteAccessGroup(name string, initialID *string) resource.T
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		*initialID = rs.Primary.ID
-		err := client.DeleteAccessGroup(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+		err := client.DeleteAccessGroup(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 		if err != nil {
 			return err
 		}
@@ -728,7 +728,7 @@ func testAccManuallyDeleteAccessGroup(name string, initialID *string) resource.T
 	}
 }
 
-func testAccCheckZenthcloudAccessGroupRecreated(before, after *zenthcloud.AccessGroup) resource.TestCheckFunc {
+func testAccCheckAetherIdentityAccessGroupRecreated(before, after *aether-identity.AccessGroup) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		if before.ID == after.ID {
 			return fmt.Errorf("expected change of AccessGroup Ids, but both were %v", before.ID)
@@ -737,9 +737,9 @@ func testAccCheckZenthcloudAccessGroupRecreated(before, after *zenthcloud.Access
 	}
 }
 
-func TestAccZenthcloudAccessGroup_MinimalConfiguration(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_MinimalConfiguration(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -747,10 +747,10 @@ func TestAccZenthcloudAccessGroup_MinimalConfiguration(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -760,7 +760,7 @@ func TestAccZenthcloudAccessGroup_MinimalConfiguration(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -774,9 +774,9 @@ func TestAccZenthcloudAccessGroup_MinimalConfiguration(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_MultipleIncludeRuleTypes(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_MultipleIncludeRuleTypes(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -784,10 +784,10 @@ func TestAccZenthcloudAccessGroup_MultipleIncludeRuleTypes(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigUpdateRuleTypes(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigUpdateRuleTypes(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -797,7 +797,7 @@ func TestAccZenthcloudAccessGroup_MultipleIncludeRuleTypes(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -811,9 +811,9 @@ func TestAccZenthcloudAccessGroup_MultipleIncludeRuleTypes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_IsDefaultAttribute(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_IsDefaultAttribute(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -821,26 +821,26 @@ func TestAccZenthcloudAccessGroup_IsDefaultAttribute(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigWithIsDefault(rnd, accountID, true),
+				Config: testAccAetherIdentityAccessGroupConfigWithIsDefault(rnd, accountID, true),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Bool(true)),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigWithIsDefault(rnd, accountID, false),
+				Config: testAccAetherIdentityAccessGroupConfigWithIsDefault(rnd, accountID, false),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Bool(false)),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -854,9 +854,9 @@ func TestAccZenthcloudAccessGroup_IsDefaultAttribute(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_ComplexRuleCombinations(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_ComplexRuleCombinations(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -864,10 +864,10 @@ func TestAccZenthcloudAccessGroup_ComplexRuleCombinations(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigComplexRules(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigComplexRules(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -877,7 +877,7 @@ func TestAccZenthcloudAccessGroup_ComplexRuleCombinations(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require").AtSliceIndex(0).AtMapKey("email_domain").AtMapKey("domain"), knownvalue.StringExact("company.com")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -891,10 +891,10 @@ func TestAccZenthcloudAccessGroup_ComplexRuleCombinations(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_UpdateOptionalAttributes(t *testing.T) {
-	var before, after zenthcloud.AccessGroup
+func TestAccAetherIdentityAccessGroup_UpdateOptionalAttributes(t *testing.T) {
+	var before, after aether-identity.AccessGroup
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -902,38 +902,38 @@ func TestAccZenthcloudAccessGroup_UpdateOptionalAttributes(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("exclude"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("is_default"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &before),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &before),
 				),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigComplexRules(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigComplexRules(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("exclude").AtSliceIndex(0).AtMapKey("email").AtMapKey("email"), knownvalue.StringExact("exclude@example.com")),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require").AtSliceIndex(0).AtMapKey("email_domain").AtMapKey("domain"), knownvalue.StringExact("company.com")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &after),
-					testAccCheckZenthcloudAccessGroupIDUnchanged(&before, &after),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &after),
+					testAccCheckAetherIdentityAccessGroupIDUnchanged(&before, &after),
 				),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("exclude"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require"), knownvalue.Null()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &after),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &after),
 				),
 			},
 			{
@@ -947,9 +947,9 @@ func TestAccZenthcloudAccessGroup_UpdateOptionalAttributes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_AllRuleTypes(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_AllRuleTypes(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -957,10 +957,10 @@ func TestAccZenthcloudAccessGroup_AllRuleTypes(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigAllRuleTypes(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigAllRuleTypes(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -974,7 +974,7 @@ func TestAccZenthcloudAccessGroup_AllRuleTypes(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require").AtSliceIndex(2).AtMapKey("any_valid_service_token"), knownvalue.NotNull()),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -988,9 +988,9 @@ func TestAccZenthcloudAccessGroup_AllRuleTypes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_MultipleRuleTypesWithGeo(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_MultipleRuleTypesWithGeo(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -998,10 +998,10 @@ func TestAccZenthcloudAccessGroup_MultipleRuleTypesWithGeo(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigServiceTokens(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigServiceTokens(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -1011,7 +1011,7 @@ func TestAccZenthcloudAccessGroup_MultipleRuleTypesWithGeo(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require").AtSliceIndex(0).AtMapKey("auth_method").AtMapKey("auth_method"), knownvalue.StringExact("swk")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -1025,9 +1025,9 @@ func TestAccZenthcloudAccessGroup_MultipleRuleTypesWithGeo(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_IPRangeRules(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_IPRangeRules(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1035,10 +1035,10 @@ func TestAccZenthcloudAccessGroup_IPRangeRules(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigLoginMethod(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigLoginMethod(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -1048,7 +1048,7 @@ func TestAccZenthcloudAccessGroup_IPRangeRules(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require").AtSliceIndex(0).AtMapKey("email_domain").AtMapKey("domain"), knownvalue.StringExact("company.com")),
 				},
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -1062,9 +1062,9 @@ func TestAccZenthcloudAccessGroup_IPRangeRules(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessGroup_ImportEmptyArrayToNull(t *testing.T) {
+func TestAccAetherIdentityAccessGroup_ImportEmptyArrayToNull(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_group.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1072,12 +1072,12 @@ func TestAccZenthcloudAccessGroup_ImportEmptyArrayToNull(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessGroupDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudAccessGroupExists(name, zenthcloud.AccountIdentifier(accountID), &accessGroup),
+					testAccCheckAetherIdentityAccessGroupExists(name, aether-identity.AccountIdentifier(accountID), &accessGroup),
 				),
 			},
 			{
@@ -1088,14 +1088,14 @@ func TestAccZenthcloudAccessGroup_ImportEmptyArrayToNull(t *testing.T) {
 				ImportStateIdPrefix:     fmt.Sprintf("accounts/%s/", accountID),
 			},
 			{
-				Config: testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config: testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("require"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("exclude"), knownvalue.Null()),
 				},
 			},
 			{
-				Config:   testAccZenthcloudAccessGroupConfigMinimal(rnd, accountID),
+				Config:   testAccAetherIdentityAccessGroupConfigMinimal(rnd, accountID),
 				PlanOnly: true,
 			},
 		},
@@ -1105,7 +1105,7 @@ func TestAccZenthcloudAccessGroup_ImportEmptyArrayToNull(t *testing.T) {
 func TestAccUpgradeZeroTrustAccessGroup_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudAccessGroupConfigBasic(rnd, email, zenthcloud.AccountIdentifier(accountID))
+	config := testAccAetherIdentityAccessGroupConfigBasic(rnd, email, aether-identity.AccountIdentifier(accountID))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1115,8 +1115,8 @@ func TestAccUpgradeZeroTrustAccessGroup_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

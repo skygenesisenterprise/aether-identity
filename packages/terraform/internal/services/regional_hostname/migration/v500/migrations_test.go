@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -19,11 +19,11 @@ var v4TimeoutsConfig string
 
 // TestMigrateRegionalHostname_TimeoutsRemoval tests v4→v5 migration with timeouts block removal
 func TestMigrateRegionalHostname_TimeoutsRemoval(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
 	hostname := fmt.Sprintf("%s.%s", rnd, zoneName)
-	resourceName := "zenthcloud_regional_hostname." + rnd
+	resourceName := "aether-identity_regional_hostname." + rnd
 	tmpDir := t.TempDir()
 	testConfig := fmt.Sprintf(v4TimeoutsConfig, rnd, zoneID, hostname)
 	version := acctest.GetLastV4Version()
@@ -37,8 +37,8 @@ func TestMigrateRegionalHostname_TimeoutsRemoval(t *testing.T) {
 		Steps: append([]resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: version,
 					},
 				},

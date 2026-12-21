@@ -3,7 +3,7 @@ package magic_wan_gre_tunnel
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -58,17 +58,17 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 						Optional:    true,
 					},
 					"import_filter_id": schema.StringAttribute{
-						Description: "UUID of the BGP filter profile to apply to routes advertised to Zenthcloud.",
+						Description: "UUID of the BGP filter profile to apply to routes advertised to AetherIdentity.",
 						Optional:    true,
 					},
 					"export_filter_id": schema.StringAttribute{
-						Description: "UUID of the BGP filter profile to apply to routes advertised by Zenthcloud.",
+						Description: "UUID of the BGP filter profile to apply to routes advertised by AetherIdentity.",
 						Optional:    true,
 					},
 				},
 			},
-			"zenthcloud_gre_endpoint": schema.StringAttribute{
-				Description: "The IP address assigned to the Zenthcloud side of the GRE tunnel.",
+			"aether-identity_gre_endpoint": schema.StringAttribute{
+				Description: "The IP address assigned to the AetherIdentity side of the GRE tunnel.",
 				Required:    true,
 			},
 			"customer_gre_endpoint": schema.StringAttribute{
@@ -117,7 +117,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 				CustomType: customfield.NewNestedObjectType[MagicWANGRETunnelHealthCheckModel](ctx),
 				Attributes: map[string]schema.Attribute{
 					"direction": schema.StringAttribute{
-						Description: "The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Zenthcloud via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.\nAvailable values: \"unidirectional\", \"bidirectional\".",
+						Description: "The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherIdentity via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.\nAvailable values: \"unidirectional\", \"bidirectional\".",
 						Computed:    true,
 						Optional:    true,
 						Validators: []validator.String{
@@ -145,7 +145,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 						Default: stringdefault.StaticString("mid"),
 					},
 					"target": schema.SingleNestedAttribute{
-						Description: "The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Zenthcloud side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false.",
+						Description: "The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the AetherIdentity side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false.",
 						Computed:    true,
 						Optional:    true,
 						CustomType:  customfield.NewNestedObjectType[MagicWANGRETunnelHealthCheckTargetModel](ctx),

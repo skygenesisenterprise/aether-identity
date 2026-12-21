@@ -1,5 +1,5 @@
 
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id = "%[1]s"
   target  = "%[2]s/updated"
   actions = {

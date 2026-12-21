@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_dns_zone_transfers_tsigs Data Source - Zenthcloud"
+page_title: "aether-identity_dns_zone_transfers_tsigs Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings Write
 ---
 
-# zenthcloud_dns_zone_transfers_tsigs (Data Source)
+# aether-identity_dns_zone_transfers_tsigs (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_dns_zone_transfers_tsigs" "example_dns_zone_transfers_tsigs" {
+data "aether-identity_dns_zone_transfers_tsigs" "example_dns_zone_transfers_tsigs" {
   account_id = "01a7362d577a6c3019a474fd6f485823"
 }
 ```

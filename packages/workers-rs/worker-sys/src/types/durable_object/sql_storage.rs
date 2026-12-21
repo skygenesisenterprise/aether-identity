@@ -25,7 +25,7 @@ extern "C" {
     ) -> Result<SqlStorageCursor, JsValue>;
 
     // TODO: prepare, ingest, and setMaxPageCountForTest are experimental
-    // https://github.com/skygenesisenterprise/zenthcloud
+    // https://github.com/skygenesisenterprise/aether-identity
 }
 
 #[wasm_bindgen]
@@ -63,5 +63,5 @@ extern "C" {
     pub fn rows_written(this: &SqlStorageCursor) -> f64;
 
     // TODO: resusedCachedQueryForTest is experimental
-    // https://github.com/skygenesisenterprise/zenthcloud
+    // https://github.com/skygenesisenterprise/aether-identity
 }

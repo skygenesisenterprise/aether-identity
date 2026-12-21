@@ -5,9 +5,9 @@ package zero_trust_tunnel_warp_connector
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -40,35 +40,35 @@ func (m *ZeroTrustTunnelWARPConnectorsDataSourceModel) toListParams(_ context.Co
 	diags.Append(errs...)
 
 	params = zero_trust.TunnelWARPConnectorListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ExcludePrefix.IsNull() {
-		params.ExcludePrefix = zenthcloud.F(m.ExcludePrefix.ValueString())
+		params.ExcludePrefix = aether-identity.F(m.ExcludePrefix.ValueString())
 	}
 	if !m.ExistedAt.IsNull() {
-		params.ExistedAt = zenthcloud.F(m.ExistedAt.ValueString())
+		params.ExistedAt = aether-identity.F(m.ExistedAt.ValueString())
 	}
 	if !m.IncludePrefix.IsNull() {
-		params.IncludePrefix = zenthcloud.F(m.IncludePrefix.ValueString())
+		params.IncludePrefix = aether-identity.F(m.IncludePrefix.ValueString())
 	}
 	if !m.IsDeleted.IsNull() {
-		params.IsDeleted = zenthcloud.F(m.IsDeleted.ValueBool())
+		params.IsDeleted = aether-identity.F(m.IsDeleted.ValueBool())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(zero_trust.TunnelWARPConnectorListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(zero_trust.TunnelWARPConnectorListParamsStatus(m.Status.ValueString()))
 	}
 	if !m.UUID.IsNull() {
-		params.UUID = zenthcloud.F(m.UUID.ValueString())
+		params.UUID = aether-identity.F(m.UUID.ValueString())
 	}
 	if !m.WasActiveAt.IsNull() {
-		params.WasActiveAt = zenthcloud.F(mWasActiveAt)
+		params.WasActiveAt = aether-identity.F(mWasActiveAt)
 	}
 	if !m.WasInactiveAt.IsNull() {
-		params.WasInactiveAt = zenthcloud.F(mWasInactiveAt)
+		params.WasInactiveAt = aether-identity.F(mWasInactiveAt)
 	}
 
 	return

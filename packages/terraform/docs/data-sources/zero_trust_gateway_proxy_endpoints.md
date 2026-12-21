@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_gateway_proxy_endpoints Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_gateway_proxy_endpoints Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_gateway_proxy_endpoints (Data Source)
+# aether-identity_zero_trust_gateway_proxy_endpoints (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_gateway_proxy_endpoints" "example_zero_trust_gateway_proxy_endpoints" {
+data "aether-identity_zero_trust_gateway_proxy_endpoints" "example_zero_trust_gateway_proxy_endpoints" {
   account_id = "699d98642c564d2e855e9661899b7252"
   direction = "asc"
   filter = ["string"]
@@ -26,7 +26,7 @@ data "zenthcloud_zero_trust_gateway_proxy_endpoints" "example_zero_trust_gateway
 
 ### Optional
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `direction` (String) Sort direction. Only takes effect when `order_by` is also provided; it
 is ignored otherwise. When `direction` is omitted the effective
 direction is field-specific: `created_at` and `updated_at` default to

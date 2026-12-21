@@ -5,9 +5,9 @@ package zero_trust_resource_library_category
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,14 +26,14 @@ type ZeroTrustResourceLibraryCategoriesDataSourceModel struct {
 
 func (m *ZeroTrustResourceLibraryCategoriesDataSourceModel) toListParams(_ context.Context) (params zero_trust.ResourceLibraryCategoryListParams, diags diag.Diagnostics) {
 	params = zero_trust.ResourceLibraryCategoryListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Limit.ValueInt64())
 	}
 	if !m.Offset.IsNull() {
-		params.Offset = zenthcloud.F(m.Offset.ValueInt64())
+		params.Offset = aether-identity.F(m.Offset.ValueInt64())
 	}
 
 	return

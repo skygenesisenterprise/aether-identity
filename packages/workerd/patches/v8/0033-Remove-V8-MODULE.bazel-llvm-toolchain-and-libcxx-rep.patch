@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Workerd Maintainers <workers-dev@zenthcloud.com>
+From: Workerd Maintainers <workers-dev@aether-identity.com>
 Date: Wed, 4 Mar 2026 12:37:49 -0800
 Subject: Remove V8 MODULE.bazel llvm toolchain and libcxx repo rules
 

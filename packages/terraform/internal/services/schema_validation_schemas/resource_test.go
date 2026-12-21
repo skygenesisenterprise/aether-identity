@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/go-uuid"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
@@ -21,13 +21,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_schema_validation_schemas", &resource.Sweeper{
-		Name: "zenthcloud_schema_validation_schemas",
-		F:    testSweepZenthcloudSchemaValidationSchemas,
+	resource.AddTestSweepers("aether-identity_schema_validation_schemas", &resource.Sweeper{
+		Name: "aether-identity_schema_validation_schemas",
+		F:    testSweepAetherIdentitySchemaValidationSchemas,
 	})
 }
 
-func testSweepZenthcloudSchemaValidationSchemas(r string) error {
+func testSweepAetherIdentitySchemaValidationSchemas(r string) error {
 	ctx := context.Background()
 	// Schema Validation Schemas are API Shield schema uploads.
 	// These are managed as part of API Shield configuration.
@@ -36,12 +36,12 @@ func testSweepZenthcloudSchemaValidationSchemas(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudSchemaValidationSchemas(t *testing.T) {
+func TestAccAetherIdentitySchemaValidationSchemas(t *testing.T) {
 	rndResourceName := utils.GenerateRandomResourceName()
 
 	// resourceID is resourceIdentifier . resourceName
-	resourceID := "zenthcloud_schema_validation_schemas." + rndResourceName
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceID := "aether-identity_schema_validation_schemas." + rndResourceName
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest:               false,
@@ -50,7 +50,7 @@ func TestAccZenthcloudSchemaValidationSchemas(t *testing.T) {
 		Steps: []resource.TestStep{
 			// upload a schema but have it disabled
 			{
-				Config: testAccZenthcloudSchemaValidation(rndResourceName, zoneID, false),
+				Config: testAccAetherIdentitySchemaValidation(rndResourceName, zoneID, false),
 
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
@@ -75,7 +75,7 @@ func TestAccZenthcloudSchemaValidationSchemas(t *testing.T) {
 			},
 			// enable validation
 			{
-				Config: testAccZenthcloudSchemaValidation(rndResourceName, zoneID, true),
+				Config: testAccAetherIdentitySchemaValidation(rndResourceName, zoneID, true),
 
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
@@ -100,7 +100,7 @@ func TestAccZenthcloudSchemaValidationSchemas(t *testing.T) {
 			},
 			// plan the same thing again, this should be a noop
 			{
-				Config: testAccZenthcloudSchemaValidation(rndResourceName, zoneID, true),
+				Config: testAccAetherIdentitySchemaValidation(rndResourceName, zoneID, true),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttrWith(resourceID, "schema_id", func(value string) error {
@@ -140,6 +140,6 @@ func TestAccZenthcloudSchemaValidationSchemas(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudSchemaValidation(resourceName, zone string, validation_enabled bool) string {
+func testAccAetherIdentitySchemaValidation(resourceName, zone string, validation_enabled bool) string {
 	return acctest.LoadTestCase("schema.tf", resourceName, zone, fmt.Sprintf("%v", validation_enabled))
 }

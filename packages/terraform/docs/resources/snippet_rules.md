@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_snippet_rules Resource - Zenthcloud"
+page_title: "aether-identity_snippet_rules Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Snippets ReadSnippets Write
 ---
 
-# zenthcloud_snippet_rules (Resource)
+# aether-identity_snippet_rules (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_snippet_rules" "example_snippet_rules" {
+resource "aether-identity_snippet_rules" "example_snippet_rules" {
   zone_id = "9f1839b6152d298aca64c4e906b6d074"
   rules = [{
     expression = "ip.src eq 1.1.1.1"
@@ -62,7 +62,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_snippet_rules.example '<zone_id>'
+$ terraform import aether-identity_snippet_rules.example '<zone_id>'
 ```
 
 

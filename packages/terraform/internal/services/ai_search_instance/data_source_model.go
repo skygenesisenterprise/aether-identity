@@ -5,9 +5,9 @@ package ai_search_instance
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/ai_search"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/ai_search"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -63,7 +63,7 @@ type AISearchInstanceDataSourceModel struct {
 
 func (m *AISearchInstanceDataSourceModel) toReadParams(_ context.Context) (params ai_search.InstanceReadParams, diags diag.Diagnostics) {
 	params = ai_search.InstanceReadParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -71,23 +71,23 @@ func (m *AISearchInstanceDataSourceModel) toReadParams(_ context.Context) (param
 
 func (m *AISearchInstanceDataSourceModel) toListParams(_ context.Context) (params ai_search.InstanceListParams, diags diag.Diagnostics) {
 	params = ai_search.InstanceListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Filter.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Filter.Hostname.ValueString())
 	}
 	if !m.Filter.Namespace.IsNull() {
-		params.Namespace = zenthcloud.F(m.Filter.Namespace.ValueString())
+		params.Namespace = aether-identity.F(m.Filter.Namespace.ValueString())
 	}
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(ai_search.InstanceListParamsOrderBy(m.Filter.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(ai_search.InstanceListParamsOrderBy(m.Filter.OrderBy.ValueString()))
 	}
 	if !m.Filter.OrderByDirection.IsNull() {
-		params.OrderByDirection = zenthcloud.F(ai_search.InstanceListParamsOrderByDirection(m.Filter.OrderByDirection.ValueString()))
+		params.OrderByDirection = aether-identity.F(ai_search.InstanceListParamsOrderByDirection(m.Filter.OrderByDirection.ValueString()))
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	return

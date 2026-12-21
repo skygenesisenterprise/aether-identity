@@ -5,8 +5,8 @@ package zero_trust_device_subnet
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -24,8 +24,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud One Networks Read",
-				"Zenthcloud One Networks Write",
+				"AetherIdentity One Networks Read",
+				"AetherIdentity One Networks Write",
 			},
 		}.String(),
 		Version: 500,
@@ -36,7 +36,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
 			"account_id": schema.StringAttribute{
-				Description:   "Zenthcloud account ID",
+				Description:   "AetherIdentity account ID",
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
@@ -72,11 +72,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				CustomType:  timetypes.RFC3339Type{},
 			},
 			"subnet_type": schema.StringAttribute{
-				Description: "The type of subnet.\nAvailable values: \"zenthcloud_source\", \"initial_resolved_ip\", \"warp\".",
+				Description: "The type of subnet.\nAvailable values: \"aether-identity_source\", \"initial_resolved_ip\", \"warp\".",
 				Computed:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
-						"zenthcloud_source",
+						"aether-identity_source",
 						"initial_resolved_ip",
 						"warp",
 					),

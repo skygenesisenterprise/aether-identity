@@ -5,9 +5,9 @@ package custom_csr
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/custom_csrs"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/custom_csrs"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -42,9 +42,9 @@ func (m *CustomCsrDataSourceModel) toReadParams(_ context.Context) (params custo
 	params = custom_csrs.CustomCsrGetParams{}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return
@@ -54,9 +54,9 @@ func (m *CustomCsrDataSourceModel) toListParams(_ context.Context) (params custo
 	params = custom_csrs.CustomCsrListParams{}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return

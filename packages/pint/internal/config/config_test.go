@@ -13,11 +13,11 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v3"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/comments"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/config"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/comments"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/config"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 )
 
 func TestMain(t *testing.M) {

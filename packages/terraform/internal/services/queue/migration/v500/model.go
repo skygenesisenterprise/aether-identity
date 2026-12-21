@@ -1,20 +1,20 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudQueueModel represents the source zenthcloud_queue state structure.
-// This corresponds to schema_version=0 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityQueueModel represents the source aether-identity_queue state structure.
+// This corresponds to schema_version=0 from the legacy (SDKv2) aether-identity provider.
 // Used by UpgradeFromLegacyV0 to parse legacy state.
-type SourceZenthcloudQueueModel struct {
+type SourceAetherIdentityQueueModel struct {
 	ID        types.String `tfsdk:"id"`
 	AccountID types.String `tfsdk:"account_id"`
 	Name      types.String `tfsdk:"name"`
 }
 
-// TargetQueueModel represents the target zenthcloud_queue state structure (v500).
+// TargetQueueModel represents the target aether-identity_queue state structure (v500).
 // Must match the v5 QueueModel structure exactly.
 type TargetQueueModel struct {
 	ID                  types.String                                            `tfsdk:"id"`

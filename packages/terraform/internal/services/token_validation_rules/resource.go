@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/token_validation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/token_validation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // TokenValidationRulesResource defines the resource implementation.
 type TokenValidationRulesResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *TokenValidationRulesResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *TokenValidationRulesResource) Configure(ctx context.Context, req resour
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,7 +74,7 @@ func (r *TokenValidationRulesResource) Create(ctx context.Context, req resource.
 	_, err = r.client.TokenValidation.Rules.New(
 		ctx,
 		token_validation.RuleNewParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -123,7 +123,7 @@ func (r *TokenValidationRulesResource) Update(ctx context.Context, req resource.
 		ctx,
 		data.ID.ValueString(),
 		token_validation.RuleEditParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -159,7 +159,7 @@ func (r *TokenValidationRulesResource) Read(ctx context.Context, req resource.Re
 		ctx,
 		data.ID.ValueString(),
 		token_validation.RuleGetParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -197,7 +197,7 @@ func (r *TokenValidationRulesResource) Delete(ctx context.Context, req resource.
 		ctx,
 		data.ID.ValueString(),
 		token_validation.RuleDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -234,7 +234,7 @@ func (r *TokenValidationRulesResource) ImportState(ctx context.Context, req reso
 		ctx,
 		path_rule_id,
 		token_validation.RuleGetParams{
-			ZoneID: zenthcloud.F(path_zone_id),
+			ZoneID: aether-identity.F(path_zone_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

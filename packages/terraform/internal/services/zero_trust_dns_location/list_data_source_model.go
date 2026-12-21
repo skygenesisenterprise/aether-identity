@@ -5,9 +5,9 @@ package zero_trust_dns_location
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -36,18 +36,18 @@ func (m *ZeroTrustDNSLocationsDataSourceModel) toListParams(_ context.Context) (
 	}
 
 	params = zero_trust.GatewayLocationListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Filter:    zenthcloud.F(mFilter),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Filter:    aether-identity.F(mFilter),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.GatewayLocationListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.GatewayLocationListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(zero_trust.GatewayLocationListParamsOrderBy(m.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(zero_trust.GatewayLocationListParamsOrderBy(m.OrderBy.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

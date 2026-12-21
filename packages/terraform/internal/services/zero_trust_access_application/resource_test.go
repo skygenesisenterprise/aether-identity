@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -17,9 +17,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 	"github.com/pkg/errors"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -27,39 +27,39 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_application", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_application",
-		F:    testSweepZenthcloudAccessApplications,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_application", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_application",
+		F:    testSweepAetherIdentityAccessApplications,
 	})
 }
 
-func testSweepZenthcloudAccessApplications(r string) error {
+func testSweepAetherIdentityAccessApplications(r string) error {
 	ctx := context.Background()
 
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
 	// Zone level Access Applications.
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping zone-level Access Applications sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping zone-level Access Applications sweep: AETHERIDENTITY_ZONE_ID not set")
 		zoneID = "skip" // Use placeholder to skip zone sweep
 	}
-	zoneAccessApps, _, err := client.ListAccessApplications(context.Background(), zenthcloud.ZoneIdentifier(zoneID), zenthcloud.ListAccessApplicationsParams{})
+	zoneAccessApps, _, err := client.ListAccessApplications(context.Background(), aether-identity.ZoneIdentifier(zoneID), aether-identity.ListAccessApplicationsParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch zone level Access Applications: %s", err))
 	}
 
 	if len(zoneAccessApps) == 0 {
-		tflog.Info(ctx, "No Zenthcloud zone level Access Applications to sweep")
+		tflog.Info(ctx, "No AetherIdentity zone level Access Applications to sweep")
 	}
 
 	for _, accessApp := range zoneAccessApps {
 		tflog.Info(ctx, fmt.Sprintf("Deleting zone-level Access Application: %s (%s)", accessApp.Name, accessApp.ID))
-		if err := client.DeleteAccessApplication(context.Background(), zenthcloud.ZoneIdentifier(zoneID), accessApp.ID); err != nil {
+		if err := client.DeleteAccessApplication(context.Background(), aether-identity.ZoneIdentifier(zoneID), accessApp.ID); err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete zone-level Access Application %s (%s): %s", accessApp.Name, accessApp.ID, err))
 			continue
 		}
@@ -67,24 +67,24 @@ func testSweepZenthcloudAccessApplications(r string) error {
 	}
 
 	// Account level Access Applications.
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping account-level Access Applications sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping account-level Access Applications sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
-	accountAccessApps, _, err := client.ListAccessApplications(context.Background(), zenthcloud.AccountIdentifier(accountID), zenthcloud.ListAccessApplicationsParams{})
+	accountAccessApps, _, err := client.ListAccessApplications(context.Background(), aether-identity.AccountIdentifier(accountID), aether-identity.ListAccessApplicationsParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch account level Access Applications: %s", err))
 	}
 
 	if len(accountAccessApps) == 0 {
-		tflog.Info(ctx, "No Zenthcloud account level Access Applications to sweep")
+		tflog.Info(ctx, "No AetherIdentity account level Access Applications to sweep")
 		return nil
 	}
 
 	for _, accessApp := range accountAccessApps {
 		tflog.Info(ctx, fmt.Sprintf("Deleting account-level Access Application: %s (%s)", accessApp.Name, accessApp.ID))
-		if err := client.DeleteAccessApplication(context.Background(), zenthcloud.AccountIdentifier(accountID), accessApp.ID); err != nil {
+		if err := client.DeleteAccessApplication(context.Background(), aether-identity.AccountIdentifier(accountID), accessApp.ID); err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete account-level Access Application %s (%s): %s", accessApp.Name, accessApp.ID, err))
 			continue
 		}
@@ -95,14 +95,14 @@ func testSweepZenthcloudAccessApplications(r string) error {
 }
 
 var (
-	zoneID    = os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain    = os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	zoneID    = os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain    = os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 )
 
-func TestAccZenthcloudAccessApplication_BasicZone(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_BasicZone(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -110,10 +110,10 @@ func TestAccZenthcloudAccessApplication_BasicZone(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigBasic(rnd, domain, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAccAetherIdentityAccessApplicationConfigBasic(rnd, domain, aether-identity.ZoneIdentifier(zoneID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -140,16 +140,16 @@ func TestAccZenthcloudAccessApplication_BasicZone(t *testing.T) {
 			},
 			{
 				// Ensures no diff on second plan
-				Config:   testAccZenthcloudAccessApplicationConfigBasic(rnd, domain, zenthcloud.ZoneIdentifier(zoneID)),
+				Config:   testAccAetherIdentityAccessApplicationConfigBasic(rnd, domain, aether-identity.ZoneIdentifier(zoneID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_BasicAccount(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_BasicAccount(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -158,10 +158,10 @@ func TestAccZenthcloudAccessApplication_BasicAccount(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigBasic(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessApplicationConfigBasic(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -181,16 +181,16 @@ func TestAccZenthcloudAccessApplication_BasicAccount(t *testing.T) {
 			},
 			{
 				// Ensures no diff on second plan
-				Config:   testAccZenthcloudAccessApplicationConfigBasic(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config:   testAccAetherIdentityAccessApplicationConfigBasic(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigHttpBasic(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigHttpBasic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -198,10 +198,10 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigHttpBasic(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -232,16 +232,16 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigHttpBasic(t *testing.T) {
 			},
 			{
 				// Ensures no diff on second plan
-				Config:   testAccZenthcloudAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_UpdateSCIMConfig(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_UpdateSCIMConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -249,10 +249,10 @@ func TestAccZenthcloudAccessApplication_UpdateSCIMConfig(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -283,11 +283,11 @@ func TestAccZenthcloudAccessApplication_UpdateSCIMConfig(t *testing.T) {
 			},
 			{
 				// Ensures no diff on second plan
-				Config:   testAccZenthcloudAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 			{
-				Config: testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -304,14 +304,14 @@ func TestAccZenthcloudAccessApplication_UpdateSCIMConfig(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigInvalidMappingSchema(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigInvalidMappingSchema(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -319,17 +319,17 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigInvalidMappingSchema(t *te
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationSCIMConfigInvalidMappingSchema(rnd, accountID, domain),
+				Config:      testAccAetherIdentityAccessApplicationSCIMConfigInvalidMappingSchema(rnd, accountID, domain),
 				ExpectError: regexp.MustCompile(`.*invalid SCIM schema in mappings.*`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigHttpBasicMissingRequired(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigHttpBasicMissingRequired(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -337,19 +337,19 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigHttpBasicMissingRequired(t
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationSCIMConfigHttpBasicMissingRequired(rnd, accountID, domain),
+				Config:      testAccAetherIdentityAccessApplicationSCIMConfigHttpBasicMissingRequired(rnd, accountID, domain),
 				ExpectError: regexp.MustCompile(`.*password is a required field.*`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuthBearerToken(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigOAuthBearerToken(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -357,10 +357,10 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuthBearerToken(t *testin
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -390,16 +390,16 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuthBearerToken(t *testin
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuth2(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigOAuth2(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -407,10 +407,10 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuth2(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -444,14 +444,14 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuth2(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuth2MissingRequired(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSCIMConfigOAuth2MissingRequired(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -459,19 +459,19 @@ func TestAccZenthcloudAccessApplication_WithSCIMConfigOAuth2MissingRequired(t *t
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationSCIMConfigOAuth2MissingRequired(rnd, accountID, domain),
+				Config:      testAccAetherIdentityAccessApplicationSCIMConfigOAuth2MissingRequired(rnd, accountID, domain),
 				ExpectError: regexp.MustCompile(`.*token_url is a required field.*`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithCORS(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithCORS(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -479,10 +479,10 @@ func TestAccZenthcloudAccessApplication_WithCORS(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithCORS(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithCORS(rnd, zoneID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -504,28 +504,28 @@ func TestAccZenthcloudAccessApplication_WithCORS(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithCORS(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithCORS(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSAMLSaas(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSAMLSaas(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithSAMLSaas(rnd, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithSAMLSaas(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -559,18 +559,18 @@ func TestAccZenthcloudAccessApplication_WithSAMLSaas(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithSAMLSaas(rnd, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithSAMLSaas(rnd, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSAMLSaas_Import(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSAMLSaas_Import(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zero_trust_access_application." + rnd
+	name := "aether-identity_zero_trust_access_application." + rnd
 	resourceName := name
 
 	stateChecks := []statecheck.StateCheck{
@@ -602,7 +602,7 @@ func TestAccZenthcloudAccessApplication_WithSAMLSaas_Import(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:            testAccZenthcloudAccessApplicationConfigWithSAMLSaas(rnd, accountID),
+				Config:            testAccAetherIdentityAccessApplicationConfigWithSAMLSaas(rnd, accountID),
 				ConfigStateChecks: stateChecks,
 			},
 			{
@@ -613,27 +613,27 @@ func TestAccZenthcloudAccessApplication_WithSAMLSaas_Import(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithSAMLSaas(rnd, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithSAMLSaas(rnd, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithOIDCSaas(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithOIDCSaas(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithOIDCSaas(rnd, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithOIDCSaas(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -666,18 +666,18 @@ func TestAccZenthcloudAccessApplication_WithOIDCSaas(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithOIDCSaas(rnd, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithOIDCSaas(rnd, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithOIDCSaas_Import(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithOIDCSaas_Import(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zero_trust_access_application." + rnd
+	name := "aether-identity_zero_trust_access_application." + rnd
 
 	checkFn := resource.ComposeTestCheckFunc(
 		resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
@@ -715,7 +715,7 @@ func TestAccZenthcloudAccessApplication_WithOIDCSaas_Import(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithOIDCSaas(rnd, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithOIDCSaas(rnd, accountID),
 				Check:  checkFn,
 			},
 			{
@@ -728,26 +728,26 @@ func TestAccZenthcloudAccessApplication_WithOIDCSaas_Import(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithOIDCSaas(rnd, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithOIDCSaas(rnd, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithAutoRedirectToIdentity(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithAutoRedirectToIdentity(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -760,26 +760,26 @@ func TestAccZenthcloudAccessApplication_WithAutoRedirectToIdentity(t *testing.T)
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithEnableBindingCookie(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithEnableBindingCookie(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -791,26 +791,26 @@ func TestAccZenthcloudAccessApplication_WithEnableBindingCookie(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithCustomDenyFields(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithCustomDenyFields(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -818,32 +818,32 @@ func TestAccZenthcloudAccessApplication_WithCustomDenyFields(t *testing.T) {
 					resource.TestCheckResourceAttr(name, "type", "self_hosted"),
 					resource.TestCheckResourceAttr(name, "session_duration", "24h"),
 					resource.TestCheckResourceAttr(name, "custom_deny_message", "denied!"),
-					resource.TestCheckResourceAttr(name, "custom_deny_url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(name, "custom_deny_url", "https://github.com/skygenesisenterprise/aether-identity"),
 					resource.TestCheckResourceAttr(name, "custom_non_identity_deny_url", "https://www.blocked.com"),
 				),
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithADefinedIdp(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithADefinedIdp(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -856,14 +856,14 @@ func TestAccZenthcloudAccessApplication_WithADefinedIdp(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithMultipleIdpsReordered(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithMultipleIdpsReordered(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	idp1 := utils.GenerateRandomResourceName()
 	idp2 := utils.GenerateRandomResourceName()
@@ -873,36 +873,36 @@ func TestAccZenthcloudAccessApplication_WithMultipleIdpsReordered(t *testing.T) 
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp1, idp2),
+				Config: testAccAetherIdentityAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp1, idp2),
 			},
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp2, idp1),
+				Config: testAccAetherIdentityAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp2, idp1),
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp2, idp1),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp2, idp1),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithHttpOnlyCookieAttribute(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithHttpOnlyCookieAttribute(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -914,26 +914,26 @@ func TestAccZenthcloudAccessApplication_WithHttpOnlyCookieAttribute(t *testing.T
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithHTTPOnlyCookieAttributeSetToFalse(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithHTTPOnlyCookieAttributeSetToFalse(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -945,26 +945,26 @@ func TestAccZenthcloudAccessApplication_WithHTTPOnlyCookieAttributeSetToFalse(t 
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSameSiteCookieAttribute(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSameSiteCookieAttribute(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -976,57 +976,57 @@ func TestAccZenthcloudAccessApplication_WithSameSiteCookieAttribute(t *testing.T
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithLogoURL(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithLogoURL(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigLogoURL(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigLogoURL(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
 					resource.TestCheckResourceAttr(name, "domain", fmt.Sprintf("%s.%s", rnd, domain)),
 					resource.TestCheckResourceAttr(name, "type", "self_hosted"),
 					resource.TestCheckResourceAttr(name, "session_duration", "24h"),
-					resource.TestCheckResourceAttr(name, "logo_url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(name, "logo_url", "https://github.com/skygenesisenterprise/aether-identity"),
 				),
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigLogoURL(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigLogoURL(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSkipInterstitial(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSkipInterstitial(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -1038,26 +1038,26 @@ func TestAccZenthcloudAccessApplication_WithSkipInterstitial(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithAppLauncherVisible(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithAppLauncherVisible(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain),
+				Config: testAccAetherIdentityAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -1069,16 +1069,16 @@ func TestAccZenthcloudAccessApplication_WithAppLauncherVisible(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithSelfHostedDomains(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithSelfHostedDomains(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1086,10 +1086,10 @@ func TestAccZenthcloudAccessApplication_WithSelfHostedDomains(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationWithSelfHostedDomains(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessApplicationWithSelfHostedDomains(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -1103,27 +1103,27 @@ func TestAccZenthcloudAccessApplication_WithSelfHostedDomains(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationWithSelfHostedDomains(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config:   testAccAetherIdentityAccessApplicationWithSelfHostedDomains(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithDefinedTags(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithDefinedTags(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -1135,27 +1135,27 @@ func TestAccZenthcloudAccessApplication_WithDefinedTags(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithLegacyPolicies(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithLegacyPolicies(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithLegacyPolicies(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithLegacyPolicies(rnd, domain, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "name", rnd),
 					resource.TestCheckResourceAttr(name, "domain", fmt.Sprintf("%s.%s", rnd, domain)),
@@ -1165,18 +1165,18 @@ func TestAccZenthcloudAccessApplication_WithLegacyPolicies(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithLegacyPolicies(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithLegacyPolicies(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithReusablePolicies(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithReusablePolicies(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1184,10 +1184,10 @@ func TestAccZenthcloudAccessApplication_WithReusablePolicies(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithReusablePolicies(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithReusablePolicies(rnd, domain, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "name", rnd),
 					resource.TestCheckResourceAttr(name, "domain", fmt.Sprintf("%s.%s", rnd, domain)),
@@ -1243,43 +1243,43 @@ func TestAccZenthcloudAccessApplication_WithReusablePolicies(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationConfigWithReusablePolicies(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithReusablePolicies(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithReusablePolicies_InvalidPrecedence(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithReusablePolicies_InvalidPrecedence(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationConfigWithReusablePoliciesInvalidPrecedence(rnd, domain, accountID),
+				Config:      testAccAetherIdentityAccessApplicationConfigWithReusablePoliciesInvalidPrecedence(rnd, domain, accountID),
 				ExpectError: regexp.MustCompile(`Attribute policies\[0].precedence value must be at least 1, got: 0`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithAppLauncherCustomization(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithAppLauncherCustomization(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccessApplicationWithAppLauncherCustomizationFields(rnd, accountID),
@@ -1289,14 +1289,14 @@ func TestAccZenthcloudAccessApplication_WithAppLauncherCustomization(t *testing.
 					resource.TestCheckResourceAttr(name, "session_duration", "24h"),
 					resource.TestCheckResourceAttr(name, "header_bg_color", "#000000"),
 					resource.TestCheckResourceAttr(name, "bg_color", "#000000"),
-					resource.TestCheckResourceAttr(name, "app_launcher_logo_url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(name, "app_launcher_logo_url", "https://github.com/skygenesisenterprise/aether-identity"),
 					resource.TestCheckResourceAttr(name, "landing_page_design.title", "title"),
 					resource.TestCheckResourceAttr(name, "landing_page_design.message", "message"),
 					resource.TestCheckResourceAttr(name, "landing_page_design.button_color", "#000000"),
 					resource.TestCheckResourceAttr(name, "landing_page_design.button_text_color", "#000000"),
-					resource.TestCheckResourceAttr(name, "landing_page_design.image_url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(name, "landing_page_design.image_url", "https://github.com/skygenesisenterprise/aether-identity"),
 					resource.TestCheckResourceAttr(name, "footer_links.0.name", "footer link"),
-					resource.TestCheckResourceAttr(name, "footer_links.0.url", "https://github.com/skygenesisenterprise/zenthcloud"),
+					resource.TestCheckResourceAttr(name, "footer_links.0.url", "https://github.com/skygenesisenterprise/aether-identity"),
 				),
 			},
 			{
@@ -1308,20 +1308,20 @@ func TestAccZenthcloudAccessApplication_WithAppLauncherCustomization(t *testing.
 	})
 }
 
-func TestAccZenthcloudAccessApplication_Infrastructure(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_Infrastructure(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationInfrastructure(rnd, accountID, ""),
+				Config: testAccAetherIdentityAccessApplicationInfrastructure(rnd, accountID, ""),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "session_duration", "24h"),
@@ -1338,36 +1338,36 @@ func TestAccZenthcloudAccessApplication_Infrastructure(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationInfrastructure(rnd, accountID, ""),
+				Config:   testAccAetherIdentityAccessApplicationInfrastructure(rnd, accountID, ""),
 				PlanOnly: true,
 			},
 			{
-				Config: testAccZenthcloudAccessApplicationInfrastructure(rnd, accountID, "8h"),
+				Config: testAccAetherIdentityAccessApplicationInfrastructure(rnd, accountID, "8h"),
 				Check:  resource.TestCheckResourceAttr(name, "session_duration", "8h"),
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationInfrastructure(rnd, accountID, "8h"),
+				Config:   testAccAetherIdentityAccessApplicationInfrastructure(rnd, accountID, "8h"),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_RDP(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_RDP(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	appDomain := fmt.Sprintf("%[1]s.%[2]s", rnd, domain)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationRDP(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationRDP(rnd, accountID, domain),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "session_duration", "24h"),
@@ -1385,22 +1385,22 @@ func TestAccZenthcloudAccessApplication_RDP(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessApplicationRDP(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationRDP(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationConfigBasic(rnd string, domain string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessApplicationConfigBasic(rnd string, domain string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessapplicationconfigbasic.tf", rnd, domain, identifier.Type, identifier.Identifier)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithCORS(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithCORS(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithcors.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationInfrastructure(rnd, accID, duration string) string {
+func testAccAetherIdentityAccessApplicationInfrastructure(rnd, accID, duration string) string {
 	durationConfig := ""
 	if duration != "" {
 		durationConfig = fmt.Sprintf("session_duration = %q", duration)
@@ -1408,59 +1408,59 @@ func testAccZenthcloudAccessApplicationInfrastructure(rnd, accID, duration strin
 	return acctest.LoadTestCase("accessapplicationconfiginfrastructure.tf", rnd, accID, durationConfig)
 }
 
-func testAccZenthcloudAccessApplicationRDP(rnd, accID, domain string) string {
+func testAccAetherIdentityAccessApplicationRDP(rnd, accID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigrdp.tf", rnd, accID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithSAMLSaas(rnd, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithSAMLSaas(rnd, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithsamlsaas.tf", rnd, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithOIDCSaas(rnd, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithOIDCSaas(rnd, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithoidcsaas.tf", rnd, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithAutoRedirectToIdentity(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithautoredirecttoidentity.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithEnableBindingCookie(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithenablebindingcookie.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithCustomDenyFields(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithcustomdenyfields.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain string, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithADefinedIdp(rnd, zoneID, domain string, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithadefinedidp.tf", rnd, zoneID, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp1, idp2 string) string {
+func testAccAetherIdentityAccessApplicationConfigWithMultipleIdps(rnd, zoneID, domain, accountID, idp1, idp2 string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithmultipleidps.tf", rnd, zoneID, domain, accountID, idp1, idp2)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttribute(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithhttponlycookieattribute.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithHTTPOnlyCookieAttributeSetToFalse(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithhttponlycookieattributesettofalse.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigSameSiteCookieAttribute(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigsamesitecookieattribute.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigSkipInterstitial(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigskipinterstitial.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigWithAppLauncherVisible(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithapplaunchervisible.tf", rnd, zoneID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigLogoURL(rnd, zoneID, domain string) string {
+func testAccAetherIdentityAccessApplicationConfigLogoURL(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationconfiglogourl.tf", rnd, zoneID, domain)
 }
 
@@ -1468,32 +1468,32 @@ func testAccessApplicationWithAppLauncherCustomizationFields(rnd, accountID stri
 	return acctest.LoadTestCase("accessapplicationwithapplaunchercustomizationfields.tf", rnd, accountID)
 }
 
-func testAccZenthcloudAccessApplicationWithSelfHostedDomains(rnd string, domain string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessApplicationWithSelfHostedDomains(rnd string, domain string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessapplicationwithselfhosteddomains.tf", rnd, domain, identifier.Type, identifier.Identifier)
 }
 
-func testAccCheckZenthcloudAccessApplicationDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccessApplicationDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client for destroy check: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client for destroy check: %s", clientErr))
 		return clientErr
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_access_application" {
+		if rs.Type != "aether-identity_zero_trust_access_application" {
 			continue
 		}
 
-		var notFoundError *zenthcloud.NotFoundError
+		var notFoundError *aether-identity.NotFoundError
 		if rs.Primary.Attributes[consts.ZoneIDSchemaKey] != "" {
-			_, err := client.GetAccessApplication(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+			_, err := client.GetAccessApplication(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 			if !errors.As(err, &notFoundError) {
 				return fmt.Errorf("AccessApplication still exists")
 			}
 		}
 
 		if rs.Primary.Attributes[consts.AccountIDSchemaKey] != "" {
-			_, err := client.GetAccessApplication(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+			_, err := client.GetAccessApplication(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 			if !errors.As(err, &notFoundError) {
 				return fmt.Errorf("AccessApplication still exists")
 			}
@@ -1504,11 +1504,11 @@ func testAccCheckZenthcloudAccessApplicationDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccZenthcloudAccessApplicationWithZoneID(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithZoneID(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_zero_trust_access_application." + rnd
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := "aether-identity_zero_trust_access_application." + rnd
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	updatedName := fmt.Sprintf("%s-updated", rnd)
 
 	resource.Test(t, resource.TestCase{
@@ -1541,10 +1541,10 @@ func TestAccZenthcloudAccessApplicationWithZoneID(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithMissingCORSMethods(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithMissingCORSMethods(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1561,10 +1561,10 @@ func TestAccZenthcloudAccessApplicationWithMissingCORSMethods(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithMissingCORSOrigins(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithMissingCORSOrigins(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1581,10 +1581,10 @@ func TestAccZenthcloudAccessApplicationWithMissingCORSOrigins(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithInvalidSessionDuration(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithInvalidSessionDuration(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1601,7 +1601,7 @@ func TestAccZenthcloudAccessApplicationWithInvalidSessionDuration(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithInvalidPrivateDestination(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithInvalidPrivateDestination(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -1619,7 +1619,7 @@ func TestAccZenthcloudAccessApplicationWithInvalidPrivateDestination(t *testing.
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithInvalidWorkerDestination(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithInvalidWorkerDestination(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -1637,10 +1637,10 @@ func TestAccZenthcloudAccessApplicationWithInvalidWorkerDestination(t *testing.T
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithDestinations(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithDestinations(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	publicDomain := fmt.Sprintf("d1.%[1]s.%[2]s", rnd, domain)
 	privateDomain := fmt.Sprintf("%[1]s.private", rnd)
 
@@ -1650,10 +1650,10 @@ func TestAccZenthcloudAccessApplicationWithDestinations(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccessApplicationWithDestinations(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccessApplicationWithDestinations(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -1666,17 +1666,17 @@ func TestAccZenthcloudAccessApplicationWithDestinations(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccessApplicationWithDestinations(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config:   testAccessApplicationWithDestinations(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithWorkerDestinations(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithWorkerDestinations(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1684,7 +1684,7 @@ func TestAccZenthcloudAccessApplicationWithWorkerDestinations(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccessApplicationWithWorkerDestinations(rnd, accountID),
@@ -1711,10 +1711,10 @@ func TestAccZenthcloudAccessApplicationWithWorkerDestinations(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplicationMisconfiguredCORSCredentialsAllowingAllOrigins(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationMisconfiguredCORSCredentialsAllowingAllOrigins(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1731,9 +1731,9 @@ func TestAccZenthcloudAccessApplicationMisconfiguredCORSCredentialsAllowingAllOr
 	})
 }
 
-func TestAccZenthcloudAccessApplicationWithInvalidSaas(t *testing.T) {
+func TestAccAetherIdentityAccessApplicationWithInvalidSaas(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accoundID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accoundID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1750,19 +1750,19 @@ func TestAccZenthcloudAccessApplicationWithInvalidSaas(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WarpInvalid(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WarpInvalid(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accoundID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accoundID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationWarpInvalid(rnd, accoundID),
+				Config:      testAccAetherIdentityAccessApplicationWarpInvalid(rnd, accoundID),
 				ExpectError: regexp.MustCompile(`"allow_authenticate_via_warp" can only be set if "type" is one of:\s"self_hosted", "ssh", "vnc", "rdp", "saas", "dash_sso"`),
 			},
 		},
@@ -1797,7 +1797,7 @@ func testAccessApplicationWithInvalidWorkerDestination(resourceID, accountID str
 	return acctest.LoadTestCase("accessapplicationconfiginvalidworkerdestination.tf", resourceID, accountID)
 }
 
-func testAccessApplicationWithDestinations(rnd string, domain string, identifier *zenthcloud.ResourceContainer) string {
+func testAccessApplicationWithDestinations(rnd string, domain string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithdestinations.tf", rnd, domain, identifier.Type, identifier.Identifier)
 }
 
@@ -1809,47 +1809,47 @@ func testAccessApplicationMisconfiguredCORSAllowAllOriginsWithCredentials(resour
 	return acctest.LoadTestCase("accessapplicationmisconfiguredcorsallowalloriginswithcredentials.tf", resourceID, zone, zoneID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain string, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithADefinedTag(rnd, zoneID, domain string, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithadefinedtag.tf", rnd, zoneID, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigValidHttpBasic(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfigvalidhttpbasic.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerTokenNoMappings(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfigvalidoauthbearertokennomappings.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigValidOAuthBearerToken(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfigvalidoauthbearertoken.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigValidOAuth2(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfigvalidoauth2.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigOAuth2MissingRequired(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigOAuth2MissingRequired(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfigoauth2missingrequired.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigHttpBasicMissingRequired(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigHttpBasicMissingRequired(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfighttpbasicmissingrequired.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationSCIMConfigInvalidMappingSchema(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationSCIMConfigInvalidMappingSchema(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationscimconfiginvalidmappingschema.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithLegacyPolicies(rnd, domain string, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithLegacyPolicies(rnd, domain string, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithlegacypolicies.tf", rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithReusablePolicies(rnd, domain string, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithReusablePolicies(rnd, domain string, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithreusablepolicies.tf", rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigWithReusablePoliciesInvalidPrecedence(rnd, domain string, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithReusablePoliciesInvalidPrecedence(rnd, domain string, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithreusablepolicies_invalid_precedence.tf", rnd, domain, accountID)
 }
 
@@ -1857,13 +1857,13 @@ func testAccessApplicationWithInvalidSaas(resourceID, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithinvalidsaas.tf", resourceID, accountID)
 }
 
-func testAccZenthcloudAccessApplicationWarpInvalid(rnd, accountID string) string {
+func testAccAetherIdentityAccessApplicationWarpInvalid(rnd, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwarpinvalid.tf", rnd, accountID)
 }
 
-func TestAccZenthcloudAccessApplication_BooleanFieldsPersistence(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_BooleanFieldsPersistence(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -1872,10 +1872,10 @@ func TestAccZenthcloudAccessApplication_BooleanFieldsPersistence(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigBooleanFields(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigBooleanFields(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -1891,16 +1891,16 @@ func TestAccZenthcloudAccessApplication_BooleanFieldsPersistence(t *testing.T) {
 			},
 			{
 				// Ensures no diff on second plan - this is the key test for boolean persistence issues
-				Config:   testAccZenthcloudAccessApplicationConfigBooleanFields(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigBooleanFields(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_AllowIframeFalsePersistence(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_AllowIframeFalsePersistence(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -1909,17 +1909,17 @@ func TestAccZenthcloudAccessApplication_AllowIframeFalsePersistence(t *testing.T
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigAllowIframeFalse(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigAllowIframeFalse(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("allow_iframe"), knownvalue.Bool(false)),
 				},
 			},
 			{
 				// Test that omitting allow_iframe doesn't cause a diff when API returns false
-				Config: testAccZenthcloudAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Should be normalized to null without causing a diff
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("allow_iframe"), knownvalue.Null()),
@@ -1927,17 +1927,17 @@ func TestAccZenthcloudAccessApplication_AllowIframeFalsePersistence(t *testing.T
 			},
 			{
 				// Ensures no diff on subsequent plan
-				Config:   testAccZenthcloudAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_BooleanFieldTransitions(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_BooleanFieldTransitions(t *testing.T) {
 	t.Skip("Account-level WARP setting keep gets toggled off")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -1946,11 +1946,11 @@ func TestAccZenthcloudAccessApplication_BooleanFieldTransitions(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Start with boolean fields set to true
-				Config: testAccZenthcloudAccessApplicationConfigBooleanFieldsTrue(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigBooleanFieldsTrue(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("allow_iframe"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("skip_interstitial"), knownvalue.Bool(true)),
@@ -1958,7 +1958,7 @@ func TestAccZenthcloudAccessApplication_BooleanFieldTransitions(t *testing.T) {
 			},
 			{
 				// Change to false
-				Config: testAccZenthcloudAccessApplicationConfigBooleanFieldsFalse(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigBooleanFieldsFalse(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("allow_iframe"), knownvalue.Bool(false)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("skip_interstitial"), knownvalue.Bool(false)),
@@ -1966,7 +1966,7 @@ func TestAccZenthcloudAccessApplication_BooleanFieldTransitions(t *testing.T) {
 			},
 			{
 				// Remove the boolean fields entirely (should not cause drift)
-				Config: testAccZenthcloudAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Should be normalized to null without drift
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("allow_iframe"), knownvalue.Null()),
@@ -1975,16 +1975,16 @@ func TestAccZenthcloudAccessApplication_BooleanFieldTransitions(t *testing.T) {
 			},
 			{
 				// Ensures no diff on final plan
-				Config:   testAccZenthcloudAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationConfigBooleanFields(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigBooleanFields(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id                     = "%[3]s"
   name                           = "%[1]s"
   domain                         = "%[1]s.%[2]s"
@@ -2005,9 +2005,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigAllowIframeFalse(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigAllowIframeFalse(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id       = "%[3]s"
   name             = "%[1]s"
   domain           = "%[1]s.%[2]s"
@@ -2018,9 +2018,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigAllowIframeOmitted(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id       = "%[3]s"
   name             = "%[1]s"
   domain           = "%[1]s.%[2]s"
@@ -2030,9 +2030,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigBooleanFieldsTrue(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigBooleanFieldsTrue(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id                     = "%[3]s"
   name                           = "%[1]s"
   domain                         = "%[1]s.%[2]s"
@@ -2046,9 +2046,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigBooleanFieldsFalse(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigBooleanFieldsFalse(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id                     = "%[3]s"
   name                           = "%[1]s"
   domain                         = "%[1]s.%[2]s"
@@ -2062,9 +2062,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func testAccZenthcloudAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigBooleanFieldsOmitted(rnd, domain, accountID string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id       = "%[3]s"
   name             = "%[1]s"
   domain           = "%[1]s.%[2]s"
@@ -2074,9 +2074,9 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
 `, rnd, domain, accountID)
 }
 
-func TestAccZenthcloudAccessApplication_TagsOrderIgnored(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_TagsOrderIgnored(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -2085,10 +2085,10 @@ func TestAccZenthcloudAccessApplication_TagsOrderIgnored(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -2109,27 +2109,27 @@ func TestAccZenthcloudAccessApplication_TagsOrderIgnored(t *testing.T) {
 				ImportStateVerifyIgnore: []string{"service_auth_401_redirect", "destinations", "enable_binding_cookie", "options_preflight_bypass", "self_hosted_domains", "tags", "auto_redirect_to_identity"},
 			},
 			{
-				Config: testAccZenthcloudAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("tags"), knownvalue.SetSizeExact(3)),
 				},
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationConfigWithTagsOrdering(rnd, domain, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithtagsordering.tf", rnd, domain, accountID)
 }
 
-func TestAccZenthcloudAccessApplication_MCPSetup(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_MCPSetup(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	mcpAppName := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s_mcp_server", rnd)
-	mcpPortalAppName := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s_mcp_portal", rnd)
+	mcpAppName := fmt.Sprintf("aether-identity_zero_trust_access_application.%s_mcp_server", rnd)
+	mcpPortalAppName := fmt.Sprintf("aether-identity_zero_trust_access_application.%s_mcp_portal", rnd)
 	mcpPortalDomain := fmt.Sprintf("%[1]s.%[2]s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
@@ -2138,10 +2138,10 @@ func TestAccZenthcloudAccessApplication_MCPSetup(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationMCPConfig(rnd, domain, accountID),
+				Config: testAccAetherIdentityAccessApplicationMCPConfig(rnd, domain, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// check mcp server app
 					statecheck.ExpectKnownValue(mcpAppName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
@@ -2182,30 +2182,30 @@ func TestAccZenthcloudAccessApplication_MCPSetup(t *testing.T) {
 				ImportStateVerifyIgnore: []string{"service_auth_401_redirect", "destinations", "enable_binding_cookie", "options_preflight_bypass", "self_hosted_domains", "tags", "auto_redirect_to_identity"},
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationMCPConfig(rnd, domain, accountID),
+				Config:   testAccAetherIdentityAccessApplicationMCPConfig(rnd, domain, accountID),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationMCPConfig(rnd, domain, accountID string) string {
+func testAccAetherIdentityAccessApplicationMCPConfig(rnd, domain, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationmcpconfig.tf", rnd, domain, accountID)
 }
-func TestAccZenthcloudAccessApplication_ProxyEndpoint(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_ProxyEndpoint(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationProxyEndpoint(rnd, accountID),
+				Config: testAccAetherIdentityAccessApplicationProxyEndpoint(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", "Gateway Proxy"),
@@ -2218,14 +2218,14 @@ func TestAccZenthcloudAccessApplication_ProxyEndpoint(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudAccessApplicationProxyEndpoint(rnd, accID string) string {
+func testAccAetherIdentityAccessApplicationProxyEndpoint(rnd, accID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigproxyendpoint.tf", rnd, accID)
 }
 
 func TestAccUpgradeZeroTrustAccessApplication_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudAccessApplicationConfigBasic(rnd, domain, zenthcloud.ZoneIdentifier(zoneID))
+	config := testAccAetherIdentityAccessApplicationConfigBasic(rnd, domain, aether-identity.ZoneIdentifier(zoneID))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -2234,8 +2234,8 @@ func TestAccUpgradeZeroTrustAccessApplication_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -2254,19 +2254,19 @@ func TestAccUpgradeZeroTrustAccessApplication_FromPublishedV5(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithOAuthConfiguration(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithOAuthConfiguration(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -2288,26 +2288,26 @@ func TestAccZenthcloudAccessApplication_WithOAuthConfiguration(t *testing.T) {
 				ImportStateVerifyIgnore: []string{"service_auth_401_redirect", "destinations", "enable_binding_cookie", "options_preflight_bypass", "self_hosted_domains", "auto_redirect_to_identity"},
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_WithOAuthConfigurationMinimal(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithOAuthConfigurationMinimal(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("self_hosted")),
@@ -2315,26 +2315,26 @@ func TestAccZenthcloudAccessApplication_WithOAuthConfigurationMinimal(t *testing
 				},
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_UpdateOAuthConfiguration(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_UpdateOAuthConfiguration(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationWithOAuthConfiguration(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("oauth_configuration").AtMapKey("enabled"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("oauth_configuration").AtMapKey("dynamic_client_registration").AtMapKey("allow_any_on_localhost"), knownvalue.Bool(true)),
@@ -2345,7 +2345,7 @@ func TestAccZenthcloudAccessApplication_UpdateOAuthConfiguration(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain),
+				Config: testAccAetherIdentityAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("oauth_configuration").AtMapKey("enabled"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("oauth_configuration").AtMapKey("dynamic_client_registration").AtMapKey("allow_any_on_localhost"), knownvalue.Bool(false)),
@@ -2356,38 +2356,38 @@ func TestAccZenthcloudAccessApplication_UpdateOAuthConfiguration(t *testing.T) {
 				},
 			},
 			{
-				Config:   testAccZenthcloudAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain),
+				Config:   testAccAetherIdentityAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationWithOAuthConfiguration(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationWithOAuthConfiguration(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationwithoauthconfiguration.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationWithOAuthConfigurationUpdated(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationwithoauthconfigurationupdated.tf", rnd, accountID, domain)
 }
 
-func testAccZenthcloudAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain string) string {
+func testAccAetherIdentityAccessApplicationWithOAuthConfigurationMinimal(rnd, accountID, domain string) string {
 	return acctest.LoadTestCase("accessapplicationwithoauthconfigurationminimal.tf", rnd, accountID, domain)
 }
 
 // accessAppMFATestAuthDomain returns the Zero Trust auth domain to use in tests that need to
-// configure zenthcloud_zero_trust_organization (org-level mfa_config is a prerequisite for
+// configure aether-identity_zero_trust_organization (org-level mfa_config is a prerequisite for
 // app-level mfa_config). Mirrors the helper in the zero_trust_organization package.
 func accessAppMFATestAuthDomain() string {
-	if v := os.Getenv("ZENTHCLOUD_ZERO_TRUST_ORGANIZATION_AUTH_DOMAIN"); v != "" {
+	if v := os.Getenv("AETHERIDENTITY_ZERO_TRUST_ORGANIZATION_AUTH_DOMAIN"); v != "" {
 		return v
 	}
-	return "terraform-cfapi.zenthcloudaccess.com"
+	return "terraform-cfapi.aether-identityaccess.com"
 }
 
-func TestAccZenthcloudAccessApplication_WithMFAConfig(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_WithMFAConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -2396,10 +2396,10 @@ func TestAccZenthcloudAccessApplication_WithMFAConfig(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationWithMFAConfig(rnd, domain, accountID, accessAppMFATestAuthDomain()),
+				Config: testAccAetherIdentityAccessApplicationWithMFAConfig(rnd, domain, accountID, accessAppMFATestAuthDomain()),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("self_hosted")),
@@ -2413,14 +2413,14 @@ func TestAccZenthcloudAccessApplication_WithMFAConfig(t *testing.T) {
 			},
 			{
 				// Ensures no diff on replan
-				Config:   testAccZenthcloudAccessApplicationWithMFAConfig(rnd, domain, accountID, accessAppMFATestAuthDomain()),
+				Config:   testAccAetherIdentityAccessApplicationWithMFAConfig(rnd, domain, accountID, accessAppMFATestAuthDomain()),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessApplication_MFAConfigInvalidType(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_MFAConfigInvalidType(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -2428,28 +2428,28 @@ func TestAccZenthcloudAccessApplication_MFAConfigInvalidType(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudAccessApplicationMFAConfigInvalidType(rnd, accountID),
+				Config:      testAccAetherIdentityAccessApplicationMFAConfigInvalidType(rnd, accountID),
 				ExpectError: regexp.MustCompile(`"mfa_config" can only be set if "type" is one of:\s+"self_hosted",\s+"ssh",\s+"vnc",\s+"rdp"`),
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationWithMFAConfig(rnd, domain, accountID, authDomain string) string {
+func testAccAetherIdentityAccessApplicationWithMFAConfig(rnd, domain, accountID, authDomain string) string {
 	return acctest.LoadTestCase("accessapplicationconfigwithmfaconfig.tf", rnd, domain, accountID, authDomain)
 }
 
-func testAccZenthcloudAccessApplicationMFAConfigInvalidType(rnd, accountID string) string {
+func testAccAetherIdentityAccessApplicationMFAConfigInvalidType(rnd, accountID string) string {
 	return acctest.LoadTestCase("accessapplicationconfigmfaconfiginvalidtype.tf", rnd, accountID)
 }
 
-func TestAccZenthcloudAccessApplication_InfrastructureWithPolicyMFAConfig(t *testing.T) {
+func TestAccAetherIdentityAccessApplication_InfrastructureWithPolicyMFAConfig(t *testing.T) {
 	t.Skip("skipping: API rejects MFA authenticator type used in test config (invalid mfa authenticator type)")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_application.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_application.%s", rnd)
 	resourceName := name
 
 	resource.Test(t, resource.TestCase{
@@ -2458,10 +2458,10 @@ func TestAccZenthcloudAccessApplication_InfrastructureWithPolicyMFAConfig(t *tes
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessApplicationDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessApplicationDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accountID, accessAppMFATestAuthDomain()),
+				Config: testAccAetherIdentityAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accountID, accessAppMFATestAuthDomain()),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("infrastructure")),
@@ -2477,13 +2477,13 @@ func TestAccZenthcloudAccessApplication_InfrastructureWithPolicyMFAConfig(t *tes
 			},
 			{
 				// Ensures no diff on replan
-				Config:   testAccZenthcloudAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accountID, accessAppMFATestAuthDomain()),
+				Config:   testAccAetherIdentityAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accountID, accessAppMFATestAuthDomain()),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accID, authDomain string) string {
+func testAccAetherIdentityAccessApplicationInfrastructureWithPolicyMFAConfig(rnd, accID, authDomain string) string {
 	return acctest.LoadTestCase("accessapplicationconfiginfrastructurewithmfa.tf", rnd, accID, authDomain)
 }

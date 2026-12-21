@@ -1,4 +1,4 @@
-resource "zenthcloud_teams_rule" "%[1]s" {
+resource "aether-identity_teams_rule" "%[1]s" {
   account_id  = "%[2]s"
   name        = "tf-test-empty-%[1]s"
   description = "Policy without rule settings"

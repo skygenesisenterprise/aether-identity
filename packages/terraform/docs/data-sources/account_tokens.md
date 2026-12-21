@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_tokens Data Source - Zenthcloud"
+page_title: "aether-identity_account_tokens Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API Tokens ReadAccount API Tokens Write
 ---
 
-# zenthcloud_account_tokens (Data Source)
+# aether-identity_account_tokens (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_account_tokens" "example_account_tokens" {
+data "aether-identity_account_tokens" "example_account_tokens" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   direction = "desc"
 }

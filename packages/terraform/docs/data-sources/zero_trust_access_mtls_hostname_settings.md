@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_mtls_hostname_settings Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_mtls_hostname_settings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates Write
 ---
 
-# zenthcloud_zero_trust_access_mtls_hostname_settings (Data Source)
+# aether-identity_zero_trust_access_mtls_hostname_settings (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_mtls_hostname_settings" "example_zero_trust_access_mtls_hostname_settings" {
+data "aether-identity_zero_trust_access_mtls_hostname_settings" "example_zero_trust_access_mtls_hostname_settings" {
   account_id = "account_id"
   zone_id = "zone_id"
 }

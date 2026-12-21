@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_dns_settings_internal_view Resource - Zenthcloud"
+page_title: "aether-identity_account_dns_settings_internal_view Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   DNS View ReadDNS View Write
 ---
 
-# zenthcloud_account_dns_settings_internal_view (Resource)
+# aether-identity_account_dns_settings_internal_view (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_account_dns_settings_internal_view" "example_account_dns_settings_internal_view" {
+resource "aether-identity_account_dns_settings_internal_view" "example_account_dns_settings_internal_view" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "my view"
   zones = ["372e67954025e0ba6aaa6d586b9e0b59"]
@@ -43,7 +43,7 @@ resource "zenthcloud_account_dns_settings_internal_view" "example_account_dns_se
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_account_dns_settings_internal_view.example '<account_id>/<view_id>'
+$ terraform import aether-identity_account_dns_settings_internal_view.example '<account_id>/<view_id>'
 ```
 
 

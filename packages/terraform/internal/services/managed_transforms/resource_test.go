@@ -9,12 +9,12 @@ import (
 	"strconv"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/managed_transforms"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/managed_transforms"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -30,31 +30,31 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_managed_headers", &resource.Sweeper{
-		Name: "zenthcloud_managed_headers",
-		F:    testSweepZenthcloudManagedTransforms,
+	resource.AddTestSweepers("aether-identity_managed_headers", &resource.Sweeper{
+		Name: "aether-identity_managed_headers",
+		F:    testSweepAetherIdentityManagedTransforms,
 	})
 }
 
-func testSweepZenthcloudManagedTransforms(r string) error {
+func testSweepAetherIdentityManagedTransforms(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
 	if client == nil {
-		tflog.Error(ctx, "Failed to create Zenthcloud client")
+		tflog.Error(ctx, "Failed to create AetherIdentity client")
 		return errors.New("failed to create client")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		return errors.New("ZENTHCLOUD_ZONE_ID must be set")
+		return errors.New("AETHERIDENTITY_ZONE_ID must be set")
 	}
 
 	tflog.Info(ctx, fmt.Sprintf("Deleting managed transforms (zone: %s)", zoneID))
 	err := client.ManagedTransforms.Delete(
 		ctx,
 		managed_transforms.ManagedTransformDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		},
 	)
 
@@ -68,7 +68,7 @@ func testSweepZenthcloudManagedTransforms(r string) error {
 }
 
 func cleanup(t *testing.T) {
-	err := testSweepZenthcloudManagedTransforms("")
+	err := testSweepAetherIdentityManagedTransforms("")
 
 	if err != nil {
 		t.Fatal("failed to cleanup resource for testing")
@@ -82,10 +82,10 @@ func makeTransform(id string, enabled bool) map[string]string {
 	}
 }
 
-func TestAccZenthcloudManagedHeaders(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -93,10 +93,10 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransforms(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransforms(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "2"),
@@ -117,7 +117,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsReorder(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsReorder(rnd, zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -143,7 +143,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsRemovedHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsRemovedHeader(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "1"),
@@ -160,7 +160,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransforms(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransforms(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "2"),
@@ -186,7 +186,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsDisabledHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsDisabledHeader(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "2"),
@@ -207,7 +207,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsEnabledReorderHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsEnabledReorderHeader(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "2"),
@@ -228,7 +228,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsDisabledReorderHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsDisabledReorderHeader(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "2"),
@@ -249,7 +249,7 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsRemovedHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsRemovedHeader(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "managed_request_headers.#", "1"),
@@ -270,10 +270,10 @@ func TestAccZenthcloudManagedHeaders(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_Basic(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -281,10 +281,10 @@ func TestAccZenthcloudManagedHeaders_Basic(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsBasic(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsBasic(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -296,7 +296,7 @@ func TestAccZenthcloudManagedHeaders_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsRemovedHeader(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsRemovedHeader(rnd, zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -341,10 +341,10 @@ func TestAccZenthcloudManagedHeaders_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_Disabled(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_Disabled(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -352,10 +352,10 @@ func TestAccZenthcloudManagedHeaders_Disabled(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsDisabled(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsDisabled(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -369,10 +369,10 @@ func TestAccZenthcloudManagedHeaders_Disabled(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_RequestOnly(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_RequestOnly(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -380,10 +380,10 @@ func TestAccZenthcloudManagedHeaders_RequestOnly(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsRequestOnly(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsRequestOnly(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -400,10 +400,10 @@ func TestAccZenthcloudManagedHeaders_RequestOnly(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_ResponseOnly(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_ResponseOnly(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -411,10 +411,10 @@ func TestAccZenthcloudManagedHeaders_ResponseOnly(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsResponseOnly(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsResponseOnly(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers"), knownvalue.ListSizeExact(0)),
@@ -431,10 +431,10 @@ func TestAccZenthcloudManagedHeaders_ResponseOnly(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_VisitorLocationHeaders(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_VisitorLocationHeaders(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -442,10 +442,10 @@ func TestAccZenthcloudManagedHeaders_VisitorLocationHeaders(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsVisitorLocation(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsVisitorLocation(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_visitor_location_headers")),
@@ -462,10 +462,10 @@ func TestAccZenthcloudManagedHeaders_VisitorLocationHeaders(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_LeakedCredentialsCheck(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_LeakedCredentialsCheck(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -473,10 +473,10 @@ func TestAccZenthcloudManagedHeaders_LeakedCredentialsCheck(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsMixedRequestResponse(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsMixedRequestResponse(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_visitor_location_headers")),
@@ -489,10 +489,10 @@ func TestAccZenthcloudManagedHeaders_LeakedCredentialsCheck(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_RemoveVisitorIP(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_RemoveVisitorIP(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -500,10 +500,10 @@ func TestAccZenthcloudManagedHeaders_RemoveVisitorIP(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsRemoveVisitorIP(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsRemoveVisitorIP(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("remove_visitor_ip_headers")),
@@ -520,10 +520,10 @@ func TestAccZenthcloudManagedHeaders_RemoveVisitorIP(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_ResponseHeaderDisabled(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_ResponseHeaderDisabled(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -531,10 +531,10 @@ func TestAccZenthcloudManagedHeaders_ResponseHeaderDisabled(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsResponseHeaderDisabled(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsResponseHeaderDisabled(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers"), knownvalue.ListSizeExact(0)),
@@ -547,10 +547,10 @@ func TestAccZenthcloudManagedHeaders_ResponseHeaderDisabled(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_MultipleRequestHeaders(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_MultipleRequestHeaders(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -558,10 +558,10 @@ func TestAccZenthcloudManagedHeaders_MultipleRequestHeaders(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsMultipleRequest(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsMultipleRequest(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_visitor_location_headers")),
@@ -579,10 +579,10 @@ func TestAccZenthcloudManagedHeaders_MultipleRequestHeaders(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_MixedEnabledDisabled(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_MixedEnabledDisabled(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -590,10 +590,10 @@ func TestAccZenthcloudManagedHeaders_MixedEnabledDisabled(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsMixedState(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsMixedState(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -609,10 +609,10 @@ func TestAccZenthcloudManagedHeaders_MixedEnabledDisabled(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_UpdateTransforms(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_UpdateTransforms(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -620,10 +620,10 @@ func TestAccZenthcloudManagedHeaders_UpdateTransforms(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsVisitorLocation(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsVisitorLocation(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_visitor_location_headers")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("enabled"), knownvalue.Bool(true)),
@@ -631,7 +631,7 @@ func TestAccZenthcloudManagedHeaders_UpdateTransforms(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudManagedTransformsResponseHeaderDisabled(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsResponseHeaderDisabled(rnd, zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -664,9 +664,9 @@ func TestAccZenthcloudManagedHeaders_UpdateTransforms(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_ConflictDetection(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_ConflictDetection(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -674,19 +674,19 @@ func TestAccZenthcloudManagedHeaders_ConflictDetection(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudManagedTransformsConflictTest(rnd, zoneID),
+				Config:      testAccCheckAetherIdentityManagedTransformsConflictTest(rnd, zoneID),
 				ExpectError: regexp.MustCompile("404"),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_ConflictingTransforms(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_ConflictingTransforms(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -694,20 +694,20 @@ func TestAccZenthcloudManagedHeaders_ConflictingTransforms(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudManagedTransformsConflictingHeaders(rnd, zoneID),
+				Config:      testAccCheckAetherIdentityManagedTransformsConflictingHeaders(rnd, zoneID),
 				ExpectError: regexp.MustCompile("403|Forbidden|conflict"),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudManagedHeaders_NonConflictingTransforms(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_NonConflictingTransforms(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -715,10 +715,10 @@ func TestAccZenthcloudManagedHeaders_NonConflictingTransforms(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsNonConflictingHeaders(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsNonConflictingHeaders(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -737,15 +737,15 @@ func TestAccZenthcloudManagedHeaders_NonConflictingTransforms(t *testing.T) {
 }
 
 // This test will only run if the environment has Enterprise plan access
-func TestAccZenthcloudManagedHeaders_Enterprise(t *testing.T) {
+func TestAccAetherIdentityManagedHeaders_Enterprise(t *testing.T) {
 	// Skip if not Enterprise environment
-	//if os.Getenv("ZENTHCLOUD_ENTERPRISE_TEST") == "" {
-	//	t.Skip("Skipping Enterprise test - set ZENTHCLOUD_ENTERPRISE_TEST=1 to run")
+	//if os.Getenv("AETHERIDENTITY_ENTERPRISE_TEST") == "" {
+	//	t.Skip("Skipping Enterprise test - set AETHERIDENTITY_ENTERPRISE_TEST=1 to run")
 	//}
 
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_managed_transforms." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_managed_transforms." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -753,10 +753,10 @@ func TestAccZenthcloudManagedHeaders_Enterprise(t *testing.T) {
 			cleanup(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudManagedTransformsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityManagedTransformsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudManagedTransformsEnterprise(rnd, zoneID),
+				Config: testAccCheckAetherIdentityManagedTransformsEnterprise(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("managed_request_headers").AtSliceIndex(0).AtMapKey("id"), knownvalue.StringExact("add_true_client_ip_headers")),
@@ -773,105 +773,105 @@ func TestAccZenthcloudManagedHeaders_Enterprise(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudManagedTransforms(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransforms(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransforms.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsReorder(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsReorder(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsreorder.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsRemovedHeader(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsRemovedHeader(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsremovedheader.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsDisabledHeader(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsDisabledHeader(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsdisabledheader.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsEnabledReorderHeader(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsEnabledReorderHeader(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsenabledreorderheader.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsDisabledReorderHeader(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsDisabledReorderHeader(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsdisabledreorderheader.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsDisabled(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsDisabled(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsdisabled.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsRequestOnly(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsRequestOnly(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsrequestonly.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsResponseOnly(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsResponseOnly(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsresponseonly.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsBasic(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsBasic(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransforms.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsVisitorLocation(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsVisitorLocation(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsvisitorlocation.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsMixedRequestResponse(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsMixedRequestResponse(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformstlsauth.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsRemoveVisitorIP(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsRemoveVisitorIP(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsremovevisitorip.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsResponseHeaderDisabled(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsResponseHeaderDisabled(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsremovexpoweredby.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsMultipleRequest(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsMultipleRequest(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsmultiplerequest.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsMixedState(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsMixedState(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsmixedstate.tf", rnd, zoneID)
 }
 
 // Test for potential conflicting transforms - this uses transforms that should be safe to use together
-func testAccCheckZenthcloudManagedTransformsConflictTest(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsConflictTest(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsconflicttest.tf", rnd, zoneID)
 }
 
 // Test data for Enterprise-only transforms
-func testAccCheckZenthcloudManagedTransformsEnterprise(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsEnterprise(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsenterprise.tf", rnd, zoneID)
 }
 
 // Test data for conflicting headers
-func testAccCheckZenthcloudManagedTransformsConflictingHeaders(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsConflictingHeaders(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsconflictingheaders.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudManagedTransformsNonConflictingHeaders(rnd, zoneID string) string {
+func testAccCheckAetherIdentityManagedTransformsNonConflictingHeaders(rnd, zoneID string) string {
 	return acctest.LoadTestCase("managedtransformsnonconflictingheaders.tf", rnd, zoneID)
 }
 
 // Destroy verification function
-func testAccCheckZenthcloudManagedTransformsDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityManagedTransformsDestroy(s *terraform.State) error {
 
-	client := zenthcloud.NewClient(
-		option.WithAPIKey(os.Getenv("ZENTHCLOUD_API_KEY")),
-		option.WithAPIEmail(os.Getenv("ZENTHCLOUD_EMAIL")),
+	client := aether-identity.NewClient(
+		option.WithAPIKey(os.Getenv("AETHERIDENTITY_API_KEY")),
+		option.WithAPIEmail(os.Getenv("AETHERIDENTITY_EMAIL")),
 	)
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_managed_transforms" {
+		if rs.Type != "aether-identity_managed_transforms" {
 			continue
 		}
 
 		zoneID := rs.Primary.Attributes[consts.ZoneIDSchemaKey]
 		managedHeaders, err := client.ManagedTransforms.List(context.Background(), managed_transforms.ManagedTransformListParams{
-			ZoneID: zenthcloud.String(zoneID),
+			ZoneID: aether-identity.String(zoneID),
 		})
 		if err != nil {
 			return fmt.Errorf("error listing managed headers: %w", err)
@@ -901,9 +901,9 @@ func testAccCheckZenthcloudManagedTransformsDestroy(s *terraform.State) error {
 
 func TestAccUpgradeManagedTransforms_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
-	config := testAccCheckZenthcloudManagedTransforms(rnd, zoneID)
+	config := testAccCheckAetherIdentityManagedTransforms(rnd, zoneID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -913,8 +913,8 @@ func TestAccUpgradeManagedTransforms_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

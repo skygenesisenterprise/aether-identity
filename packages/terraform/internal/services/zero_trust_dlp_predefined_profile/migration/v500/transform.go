@@ -3,7 +3,7 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -11,7 +11,7 @@ import (
 // Transform converts source (legacy v4 DLP profile with type="predefined") state
 // to target (current v5 predefined profile) state.
 // This function is shared by both UpgradeFromV0 and MoveState handlers.
-func Transform(ctx context.Context, source SourceZenthcloudDLPProfileModel) (*TargetZeroTrustDLPPredefinedProfileModel, diag.Diagnostics) {
+func Transform(ctx context.Context, source SourceAetherIdentityDLPProfileModel) (*TargetZeroTrustDLPPredefinedProfileModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	if source.AccountID.IsNull() || source.AccountID.IsUnknown() {

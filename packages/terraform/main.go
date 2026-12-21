@@ -7,7 +7,7 @@ import (
 	"flag"
 	"log"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 )
 
@@ -22,7 +22,7 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		Address: "registry.terraform.io/zenthcloud/zenthcloud",
+		Address: "registry.terraform.io/aether-identity/aether-identity",
 		Debug:   debug,
 	}
 

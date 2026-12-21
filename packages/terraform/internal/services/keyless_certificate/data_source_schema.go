@@ -5,8 +5,8 @@ package keyless_certificate
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -95,7 +95,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"port": schema.Float64Attribute{
-				Description: "The keyless SSL port used to communicate between Zenthcloud and the client's Keyless SSL server.",
+				Description: "The keyless SSL port used to communicate between AetherIdentity and the client's Keyless SSL server.",
 				Computed:    true,
 			},
 			"status": schema.StringAttribute{
@@ -112,7 +112,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				ElementType: types.StringType,
 			},
 			"tunnel": schema.SingleNestedAttribute{
-				Description: "Configuration for using Keyless SSL through a Zenthcloud Tunnel.",
+				Description: "Configuration for using Keyless SSL through a AetherIdentity Tunnel.",
 				Computed:    true,
 				CustomType:  customfield.NewNestedObjectType[KeylessCertificateTunnelDataSourceModel](ctx),
 				Attributes: map[string]schema.Attribute{
@@ -121,7 +121,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"vnet_id": schema.StringAttribute{
-						Description: "Zenthcloud Tunnel Virtual Network ID.",
+						Description: "AetherIdentity Tunnel Virtual Network ID.",
 						Computed:    true,
 					},
 				},

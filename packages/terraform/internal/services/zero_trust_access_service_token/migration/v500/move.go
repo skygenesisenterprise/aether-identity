@@ -3,7 +3,7 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/migrations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/migrations"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
@@ -12,17 +12,17 @@ import (
 // This is triggered by Terraform 1.8+ when it encounters a `moved` block:
 //
 //	moved {
-//	  from = zenthcloud_access_service_token.example
-//	  to   = zenthcloud_zero_trust_access_service_token.example
+//	  from = aether-identity_access_service_token.example
+//	  to   = aether-identity_zero_trust_access_service_token.example
 //	}
 //
 // For Terraform < 1.8, users must manually run:
 //
-//	terraform state mv zenthcloud_access_service_token.example zenthcloud_zero_trust_access_service_token.example
+//	terraform state mv aether-identity_access_service_token.example aether-identity_zero_trust_access_service_token.example
 //
 // which will preserve the source schema_version and trigger UpgradeFromV4 instead.
 func MoveState(ctx context.Context, req resource.MoveStateRequest, resp *resource.MoveStateResponse) {
-	tflog.Info(ctx, "Moving state from legacy zenthcloud_access_service_token to zenthcloud_zero_trust_access_service_token")
+	tflog.Info(ctx, "Moving state from legacy aether-identity_access_service_token to aether-identity_zero_trust_access_service_token")
 
 	// Parse the source state (legacy v4 format)
 	var sourceState SourceAccessServiceTokenModel
@@ -44,5 +44,5 @@ func MoveState(ctx context.Context, req resource.MoveStateRequest, resp *resourc
 	// Set the moved state
 	resp.Diagnostics.Append(resp.TargetState.Set(ctx, targetState)...)
 
-	tflog.Info(ctx, "State move from legacy zenthcloud_access_service_token completed successfully")
+	tflog.Info(ctx, "State move from legacy aether-identity_access_service_token completed successfully")
 }

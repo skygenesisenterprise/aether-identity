@@ -5,8 +5,8 @@ package schema_validation_schemas
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/schema_validation"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/schema_validation"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,11 +31,11 @@ type SchemaValidationSchemasDataSourceModel struct {
 
 func (m *SchemaValidationSchemasDataSourceModel) toReadParams(_ context.Context) (params schema_validation.SchemaGetParams, diags diag.Diagnostics) {
 	params = schema_validation.SchemaGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.OmitSource.IsNull() {
-		params.OmitSource = zenthcloud.F(m.OmitSource.ValueBool())
+		params.OmitSource = aether-identity.F(m.OmitSource.ValueBool())
 	}
 
 	return
@@ -43,14 +43,14 @@ func (m *SchemaValidationSchemasDataSourceModel) toReadParams(_ context.Context)
 
 func (m *SchemaValidationSchemasDataSourceModel) toListParams(_ context.Context) (params schema_validation.SchemaListParams, diags diag.Diagnostics) {
 	params = schema_validation.SchemaListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.OmitSource.IsNull() {
-		params.OmitSource = zenthcloud.F(m.OmitSource.ValueBool())
+		params.OmitSource = aether-identity.F(m.OmitSource.ValueBool())
 	}
 	if !m.Filter.ValidationEnabled.IsNull() {
-		params.ValidationEnabled = zenthcloud.F(m.Filter.ValidationEnabled.ValueBool())
+		params.ValidationEnabled = aether-identity.F(m.Filter.ValidationEnabled.ValueBool())
 	}
 
 	return

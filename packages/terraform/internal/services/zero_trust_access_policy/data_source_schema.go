@@ -5,8 +5,8 @@ package zero_trust_access_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -460,9 +460,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 						},
-						"zenthcloud_account_member": schema.SingleNestedAttribute{
+						"aether-identity_account_member": schema.SingleNestedAttribute{
 							Computed:   true,
-							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyExcludeZenthcloudAccountMemberDataSourceModel](ctx),
+							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyExcludeAetherIdentityAccountMemberDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"account_id": schema.StringAttribute{
 									Description: "Identifier.",
@@ -780,9 +780,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 						},
-						"zenthcloud_account_member": schema.SingleNestedAttribute{
+						"aether-identity_account_member": schema.SingleNestedAttribute{
 							Computed:   true,
-							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyIncludeZenthcloudAccountMemberDataSourceModel](ctx),
+							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyIncludeAetherIdentityAccountMemberDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"account_id": schema.StringAttribute{
 									Description: "Identifier.",
@@ -1130,9 +1130,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 						},
-						"zenthcloud_account_member": schema.SingleNestedAttribute{
+						"aether-identity_account_member": schema.SingleNestedAttribute{
 							Computed:   true,
-							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyRequireZenthcloudAccountMemberDataSourceModel](ctx),
+							CustomType: customfield.NewNestedObjectType[ZeroTrustAccessPolicyRequireAetherIdentityAccountMemberDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"account_id": schema.StringAttribute{
 									Description: "Identifier.",

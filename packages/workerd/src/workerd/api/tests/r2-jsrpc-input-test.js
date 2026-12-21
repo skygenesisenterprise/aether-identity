@@ -1,9 +1,9 @@
-// Copyright (c) 2017-2026 Zenthcloud, Inc.
+// Copyright (c) 2017-2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import assert from 'node:assert';
-import { WorkerEntrypoint } from 'zenthcloud:workers';
+import { WorkerEntrypoint } from 'aether-identity:workers';
 
 const REMOTE_RELEASED_MESSAGE =
   'ReadableStream sent over RPC was canceled or released by the remote execution context.';

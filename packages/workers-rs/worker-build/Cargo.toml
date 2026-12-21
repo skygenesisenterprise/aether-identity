@@ -1,13 +1,13 @@
 [package]
-authors = ["Zenthcloud Workers Team <workers@zenthcloud.com>"]
+authors = ["AetherIdentity Workers Team <workers@aether-identity.com>"]
 edition = "2021"
 rust-version.workspace = true
 name = "worker-build"
 version = "0.8.7"
 license = "Apache-2.0"
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
+repository = "https://github.com/skygenesisenterprise/aether-identity"
 readme = "README.md"
-description = "This is a tool to be used as a custom build command for a Zenthcloud Workers `workers-rs` project."
+description = "This is a tool to be used as a custom build command for a AetherIdentity Workers `workers-rs` project."
 
 [dependencies]
 anyhow = "1.0.98"

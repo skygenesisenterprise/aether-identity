@@ -1,4 +1,4 @@
-resource "zenthcloud_pipeline_stream" "%[1]s" {
+resource "aether-identity_pipeline_stream" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
   format = {

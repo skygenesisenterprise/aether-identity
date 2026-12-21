@@ -5,7 +5,7 @@ package zero_trust_device_default_profile_local_domain_fallback
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_default_profile_local_domain_fallback/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_default_profile_local_domain_fallback/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -16,7 +16,7 @@ var _ resource.ResourceWithMoveState = (*ZeroTrustDeviceDefaultProfileLocalDomai
 // This enables Terraform 1.8+ `moved` blocks to automatically trigger state migration
 // from legacy fallback domain resources (without policy_id) to this default profile resource.
 func (r *ZeroTrustDeviceDefaultProfileLocalDomainFallbackResource) MoveState(ctx context.Context) []resource.StateMover {
-	sourceSchema := v500.SourceZenthcloudFallbackDomainSchema()
+	sourceSchema := v500.SourceAetherIdentityFallbackDomainSchema()
 
 	return []resource.StateMover{
 		{
@@ -36,11 +36,11 @@ func (r *ZeroTrustDeviceDefaultProfileLocalDomainFallbackResource) MoveState(ctx
 // dual-format detection that was required in earlier implementations.
 func (r *ZeroTrustDeviceDefaultProfileLocalDomainFallbackResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
-	sourceSchema := v500.SourceZenthcloudFallbackDomainSchema()
+	sourceSchema := v500.SourceAetherIdentityFallbackDomainSchema()
 
 	return map[int64]resource.StateUpgrader{
 		// Handle state from v4 SDKv2 provider (schema_version=0)
-		// This upgrades legacy zenthcloud_zero_trust_local_fallback_domain / zenthcloud_fallback_domain
+		// This upgrades legacy aether-identity_zero_trust_local_fallback_domain / aether-identity_fallback_domain
 		// resources WITHOUT policy_id to this default profile resource
 		0: {
 			PriorSchema:   &sourceSchema,

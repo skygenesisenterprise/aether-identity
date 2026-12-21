@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_cloudforce_one_request_priority Resource - Zenthcloud"
+page_title: "aether-identity_cloudforce_one_request_priority Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloudforce One ReadCloudforce One Write
 ---
 
-# zenthcloud_cloudforce_one_request_priority (Resource)
+# aether-identity_cloudforce_one_request_priority (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_cloudforce_one_request_priority" "example_cloudforce_one_request_priority" {
+resource "aether-identity_cloudforce_one_request_priority" "example_cloudforce_one_request_priority" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   labels = ["DoS", "CVE"]
   priority = 1
@@ -57,7 +57,7 @@ Available values: "open", "accepted", "reported", "approved", "completed", "decl
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_cloudforce_one_request_priority.example '<account_id>/<priority_id>'
+$ terraform import aether-identity_cloudforce_one_request_priority.example '<account_id>/<priority_id>'
 ```
 
 

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_api_shield_operation Resource - Zenthcloud"
+page_title: "aether-identity_api_shield_operation Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_api_shield_operation (Resource)
+# aether-identity_api_shield_operation (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_api_shield_operation" "example_api_shield_operation" {
+resource "aether-identity_api_shield_operation" "example_api_shield_operation" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   endpoint = "/api/v1/users/{var1}"
   host = "www.example.com"
@@ -31,7 +31,7 @@ resource "zenthcloud_api_shield_operation" "example_api_shield_operation" {
 
 ### Required
 
-- `endpoint` (String) The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Zenthcloud-normalized upon insertion. See: https://github.com/skygenesisenterprise/zenthcloud
+- `endpoint` (String) The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be AetherIdentity-normalized upon insertion. See: https://github.com/skygenesisenterprise/aether-identity
 - `host` (String) RFC3986-compliant host.
 - `method` (String) The HTTP method used to access the endpoint.
 Available values: "GET", "POST", "HEAD", "OPTIONS", "PUT", "DELETE", "CONNECT", "PATCH", "TRACE".
@@ -43,7 +43,7 @@ Available values: "GET", "POST", "HEAD", "OPTIONS", "PUT", "DELETE", "CONNECT", 
 - `id` (String) UUID.
 - `last_updated` (String)
 - `operation_id` (String) UUID.
-- `schemas` (Attributes) OpenAPI JSON schemas for an operation, including both user-uploaded and Zenthcloud-learned schemas. (see [below for nested schema](#nestedatt--schemas))
+- `schemas` (Attributes) OpenAPI JSON schemas for an operation, including both user-uploaded and AetherIdentity-learned schemas. (see [below for nested schema](#nestedatt--schemas))
 
 <a id="nestedatt--features"></a>
 ### Nested Schema for `features`
@@ -205,7 +205,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_api_shield_operation.example '<zone_id>/<operation_id>'
+$ terraform import aether-identity_api_shield_operation.example '<zone_id>/<operation_id>'
 ```
 
 

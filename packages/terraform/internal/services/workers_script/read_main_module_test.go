@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_script"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_script"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -37,7 +37,7 @@ type readTestPart struct {
 func newWorkersScriptResource(t *testing.T, baseURL string) *workers_script.WorkersScriptResource {
 	t.Helper()
 	r := workers_script.NewResource().(*workers_script.WorkersScriptResource)
-	client := zenthcloud.NewClient(
+	client := aether-identity.NewClient(
 		option.WithBaseURL(baseURL),
 		option.WithAPIToken("test-token"),
 		option.WithMaxRetries(0),

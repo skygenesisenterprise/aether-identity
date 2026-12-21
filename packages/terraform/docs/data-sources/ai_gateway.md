@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_ai_gateway Data Source - Zenthcloud"
+page_title: "aether-identity_ai_gateway Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   AI Gateway ReadAI Gateway Write
 ---
 
-# zenthcloud_ai_gateway (Data Source)
+# aether-identity_ai_gateway (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_ai_gateway" "example_ai_gateway" {
+data "aether-identity_ai_gateway" "example_ai_gateway" {
   account_id = "3ebbcb006d4d46d7bb6a8c7f14676cb0"
   id = "my-gateway"
 }

@@ -1,4 +1,4 @@
-resource "zenthcloud_healthcheck" "%s" {
+resource "aether-identity_healthcheck" "%s" {
   zone_id = "%s"
   name    = "%s"
   address = "example.com"
@@ -17,7 +17,7 @@ resource "zenthcloud_healthcheck" "%s" {
     # v5 format: header as map
     header = {
       "Host"       = ["example.com"]
-      "User-Agent" = ["Zenthcloud-Healthcheck/1.0"]
+      "User-Agent" = ["AetherIdentity-Healthcheck/1.0"]
     }
   }
 }

@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -14,11 +14,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_FullLifecycle(t *testing.T) {
+func TestAccAetherIdentityCertificateAuthoritiesHostnameAssociations_FullLifecycle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_certificate_authorities_hostname_associations.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := fmt.Sprintf("aether-identity_certificate_authorities_hostname_associations.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	hostname := fmt.Sprintf("%s.%s", rnd, domain)
 	hostnameUpdated := fmt.Sprintf("%s-updated.%s", rnd, domain)
@@ -31,7 +31,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_FullLifecycle(t
 		Steps: []resource.TestStep{
 			// Create and Read
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
@@ -40,7 +40,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_FullLifecycle(t
 			},
 			// Re-apply same config to verify no drift
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -49,7 +49,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_FullLifecycle(t
 			},
 			// Update hostnames
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostnameUpdated),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostnameUpdated),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("hostnames"), knownvalue.ListExact(
@@ -68,20 +68,20 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_FullLifecycle(t
 	})
 }
 
-func testAccZenthcloudCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname string) string {
+func testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsConfig(rnd, zoneID, hostname string) string {
 	return acctest.LoadTestCase("certificateauthoritieshostnameassociationslifecycle.tf", rnd, zoneID, hostname)
 }
 
-func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_WithMTLSCertificate(t *testing.T) {
-	mtlsCertID := os.Getenv("ZENTHCLOUD_MTLS_CERTIFICATE_ID")
+func TestAccAetherIdentityCertificateAuthoritiesHostnameAssociations_WithMTLSCertificate(t *testing.T) {
+	mtlsCertID := os.Getenv("AETHERIDENTITY_MTLS_CERTIFICATE_ID")
 	if mtlsCertID == "" {
-		t.Skip("ZENTHCLOUD_MTLS_CERTIFICATE_ID not set, skipping mTLS certificate test")
+		t.Skip("AETHERIDENTITY_MTLS_CERTIFICATE_ID not set, skipping mTLS certificate test")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_certificate_authorities_hostname_associations.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := fmt.Sprintf("aether-identity_certificate_authorities_hostname_associations.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 	hostname := fmt.Sprintf("%s.%s", rnd, domain)
 	hostnameUpdated := fmt.Sprintf("%s-updated.%s", rnd, domain)
 
@@ -93,7 +93,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_WithMTLSCertifi
 		Steps: []resource.TestStep{
 			// Create and Read
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
@@ -102,7 +102,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_WithMTLSCertifi
 			},
 			// Re-apply same config to verify no drift
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -111,7 +111,7 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_WithMTLSCertifi
 			},
 			// Update hostnames
 			{
-				Config: testAccZenthcloudCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostnameUpdated, mtlsCertID),
+				Config: testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostnameUpdated, mtlsCertID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("hostnames"), knownvalue.ListExact(
@@ -131,6 +131,6 @@ func TestAccZenthcloudCertificateAuthoritiesHostnameAssociations_WithMTLSCertifi
 	})
 }
 
-func testAccZenthcloudCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID string) string {
+func testAccAetherIdentityCertificateAuthoritiesHostnameAssociationsWithMTLSConfig(rnd, zoneID, hostname, mtlsCertID string) string {
 	return acctest.LoadTestCase("certificateauthoritieshostnameassociationswithmtls.tf", rnd, zoneID, hostname, mtlsCertID)
 }

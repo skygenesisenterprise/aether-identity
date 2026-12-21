@@ -1,4 +1,4 @@
-resource "zenthcloud_access_group" "%s" {
+resource "aether-identity_access_group" "%s" {
   account_id = "%s"
   name       = "%s"
 

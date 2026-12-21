@@ -8,15 +8,15 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 )
 
 type ZoneDataSource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 var _ datasource.DataSourceWithConfigure = (*ZoneDataSource)(nil)
@@ -34,12 +34,12 @@ func (d *ZoneDataSource) Configure(ctx context.Context, req datasource.Configure
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -91,10 +91,10 @@ func (d *ZoneDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 		resp.Diagnostics.AddError(
 			"Invalid zone configuration: empty or null zone ID",
 			"zone_id resolved to an empty or null value. "+
-				"This can occur when zone_id references a zenthcloud_zone resource whose ID is empty or null in state.\n\n"+
+				"This can occur when zone_id references a aether-identity_zone resource whose ID is empty or null in state.\n\n"+
 				"If specifying zone_id directly, ensure it is not empty or null.\n"+
-				"If zone_id references a zenthcloud_zone resource, re-import that zone:\n"+
-				"  terraform import zenthcloud_zone.<name> <zone_id>\n"+
+				"If zone_id references a aether-identity_zone resource, re-import that zone:\n"+
+				"  terraform import aether-identity_zone.<name> <zone_id>\n"+
 				"then run terraform plan again.",
 		)
 		return

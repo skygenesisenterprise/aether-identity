@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_filter Data Source - Zenthcloud"
+page_title: "aether-identity_filter Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Firewall Services ReadFirewall Services Write
 ---
 
-# zenthcloud_filter (Data Source)
+# aether-identity_filter (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_filter" "example_filter" {
+data "aether-identity_filter" "example_filter" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   filter_id = "372e67954025e0ba6aaa6d586b9e0b61"
 }
@@ -34,7 +34,7 @@ data "zenthcloud_filter" "example_filter" {
 ### Read-Only
 
 - `description` (String) An informative summary of the filter.
-- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/zenthcloud).
+- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/aether-identity).
 - `id` (String) The unique identifier of the filter.
 - `paused` (Boolean) When true, indicates that the filter is currently paused.
 - `ref` (String) A short reference tag. Allows you to select related filters.

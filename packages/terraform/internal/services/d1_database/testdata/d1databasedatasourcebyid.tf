@@ -1,4 +1,4 @@
-resource "zenthcloud_d1_database" "%[1]s" {
+resource "aether-identity_d1_database" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
   read_replication = {
@@ -6,7 +6,7 @@ resource "zenthcloud_d1_database" "%[1]s" {
   }
 }
 
-data "zenthcloud_d1_database" "%[1]s" {
+data "aether-identity_d1_database" "%[1]s" {
   account_id  = "%[2]s"
-  database_id = zenthcloud_d1_database.%[1]s.id
+  database_id = aether-identity_d1_database.%[1]s.id
 }

@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -59,7 +59,7 @@ func TestMigrateRegionalTieredCache_V4ToV5_On(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, zoneID)
@@ -75,8 +75,8 @@ func TestMigrateRegionalTieredCache_V4ToV5_On(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -93,19 +93,19 @@ func TestMigrateRegionalTieredCache_V4ToV5_On(t *testing.T) {
 						[]statecheck.StateCheck{
 							// Verify core fields
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New(consts.ZoneIDSchemaKey),
 								knownvalue.StringExact(zoneID),
 							),
 							// Verify value migrated correctly
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New("value"),
 								knownvalue.StringExact("on"),
 							),
 							// Verify ID equals zone_id (critical transformation)
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New("id"),
 								knownvalue.StringExact(zoneID),
 							),
@@ -145,7 +145,7 @@ func TestMigrateRegionalTieredCache_V4ToV5_Off(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, zoneID)
@@ -161,8 +161,8 @@ func TestMigrateRegionalTieredCache_V4ToV5_Off(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -179,19 +179,19 @@ func TestMigrateRegionalTieredCache_V4ToV5_Off(t *testing.T) {
 						[]statecheck.StateCheck{
 							// Verify core fields
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New(consts.ZoneIDSchemaKey),
 								knownvalue.StringExact(zoneID),
 							),
 							// Verify value migrated correctly
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New("value"),
 								knownvalue.StringExact("off"),
 							),
 							// Verify ID equals zone_id (critical transformation)
 							statecheck.ExpectKnownValue(
-								"zenthcloud_regional_tiered_cache."+rnd,
+								"aether-identity_regional_tiered_cache."+rnd,
 								tfjsonpath.New("id"),
 								knownvalue.StringExact(zoneID),
 							),

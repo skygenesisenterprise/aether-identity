@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_risk_scoring_integration Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_risk_scoring_integration Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_risk_scoring_integration (Data Source)
+# aether-identity_zero_trust_risk_scoring_integration (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_risk_scoring_integration" "example_zero_trust_risk_scoring_integration" {
+data "aether-identity_zero_trust_risk_scoring_integration" "example_zero_trust_risk_scoring_integration" {
   account_id = "account_id"
   integration_id = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
 }
@@ -35,7 +35,7 @@ data "zenthcloud_zero_trust_risk_scoring_integration" "example_zero_trust_risk_s
 
 ### Read-Only
 
-- `account_tag` (String) The Zenthcloud account tag.
+- `account_tag` (String) The AetherIdentity account tag.
 - `active` (Boolean) Whether this integration is enabled and should export changes in risk score.
 - `created_at` (String) When the integration was created in RFC3339 format.
 - `id` (String) The ID of this resource.

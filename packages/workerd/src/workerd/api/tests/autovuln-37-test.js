@@ -1,10 +1,10 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import { deepStrictEqual, strictEqual, throws } from 'node:assert';
 
-// Regression test for AUTOVULN-ZENTHCLOUD-WORKERD-37.
+// Regression test for AUTOVULN-AETHERIDENTITY-WORKERD-37.
 // When a BYOB request is invalidated (branch canceled) but sibling consumers
 // still exist, respond(bytesWritten) should forward only the first
 // bytesWritten bytes to the surviving branch — not the entire view.

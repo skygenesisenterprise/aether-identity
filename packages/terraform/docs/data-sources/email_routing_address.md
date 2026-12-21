@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_routing_address Data Source - Zenthcloud"
+page_title: "aether-identity_email_routing_address Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Email Routing Addresses ReadEmail Routing Addresses Write
 ---
 
-# zenthcloud_email_routing_address (Data Source)
+# aether-identity_email_routing_address (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_routing_address" "example_email_routing_address" {
+data "aether-identity_email_routing_address" "example_email_routing_address" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   destination_address_identifier = "ea95132c15732412d22c1476fa83f27a"
 }

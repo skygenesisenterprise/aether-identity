@@ -16,7 +16,7 @@ https://docs.rs/foundations-metrics-registry/
 
 ## License
 
-BSD-3 licensed. See the [LICENSE](https://github.com/skygenesisenterprise/zenthcloud)
+BSD-3 licensed. See the [LICENSE](https://github.com/skygenesisenterprise/aether-identity)
 file for details.
 
 [`prometheus/client_model`]: https://github.com/prometheus/client_model

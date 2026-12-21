@@ -4,7 +4,7 @@
  * rail's curves instead of cutting across.
  */
 
-import { mount } from "@zenthcloud/nimbus-docs/client";
+import { mount } from "@aether-identity/nimbus-docs/client";
 
 const READING_BAND = 0.25;
 const BOTTOM_EPSILON = 2;

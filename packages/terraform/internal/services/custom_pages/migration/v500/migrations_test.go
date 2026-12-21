@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -72,8 +72,8 @@ func TestMigrateCustomPages_AccountLevel_Basic(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_custom_pages." + rnd
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			resourceName := "aether-identity_custom_pages." + rnd
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			tmpDir := t.TempDir()
 
 			identifier := "500_errors"
@@ -96,8 +96,8 @@ func TestMigrateCustomPages_AccountLevel_Basic(t *testing.T) {
 					{
 						// Step 1: Create with specific provider version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -143,8 +143,8 @@ func TestMigrateCustomPages_ZoneLevel_Basic(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_custom_pages." + rnd
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			resourceName := "aether-identity_custom_pages." + rnd
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			tmpDir := t.TempDir()
 
 			identifier := "500_errors"
@@ -167,8 +167,8 @@ func TestMigrateCustomPages_ZoneLevel_Basic(t *testing.T) {
 					{
 						// Step 1: Create with specific provider version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},

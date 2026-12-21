@@ -1,4 +1,4 @@
-resource "zenthcloud_authenticated_origin_pulls_certificate" "%s" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "%s" {
   zone_id     = "%s"
   certificate = <<-EOT
 %s
@@ -9,7 +9,7 @@ resource "zenthcloud_authenticated_origin_pulls_certificate" "%s" {
   type        = "per-hostname"
 }
 
-resource "zenthcloud_authenticated_origin_pulls_certificate" "%s" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "%s" {
   zone_id     = "%s"
   certificate = <<-EOT
 %s
@@ -20,16 +20,16 @@ resource "zenthcloud_authenticated_origin_pulls_certificate" "%s" {
   type        = "per-hostname"
 }
 
-resource "zenthcloud_authenticated_origin_pulls" "%s" {
+resource "aether-identity_authenticated_origin_pulls" "%s" {
   zone_id                                = "%s"
   hostname                               = "%s"
-  authenticated_origin_pulls_certificate = zenthcloud_authenticated_origin_pulls_certificate.%s.id
+  authenticated_origin_pulls_certificate = aether-identity_authenticated_origin_pulls_certificate.%s.id
   enabled                                = true
 }
 
-resource "zenthcloud_authenticated_origin_pulls" "%s" {
+resource "aether-identity_authenticated_origin_pulls" "%s" {
   zone_id                                = "%s"
   hostname                               = "%s"
-  authenticated_origin_pulls_certificate = zenthcloud_authenticated_origin_pulls_certificate.%s.id
+  authenticated_origin_pulls_certificate = aether-identity_authenticated_origin_pulls_certificate.%s.id
   enabled                                = false
 }

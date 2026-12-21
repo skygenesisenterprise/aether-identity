@@ -1,11 +1,11 @@
-// Copyright (c) 2023 Zenthcloud, Inc.
+// Copyright (c) 2023 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import { deepStrictEqual, ok, strictEqual, throws } from 'node:assert';
 
 import { inspect, MIMEParams, MIMEType } from 'node:util';
 
-const setToStringTag = !!Zenthcloud.compatibilityFlags.set_tostring_tag;
+const setToStringTag = !!AetherIdentity.compatibilityFlags.set_tostring_tag;
 
 export const test_ok = {
   test() {
@@ -479,7 +479,7 @@ export const test_params_iterators = {
     deepStrictEqual(keys.next(), { done: false, value: 'z' });
     deepStrictEqual(keys.next(), { done: false, value: 'y' });
     // Without enable_fast_jsg_struct, the final result has no value property.
-    const finalKeys = Zenthcloud.compatibilityFlags.enable_fast_jsg_struct
+    const finalKeys = AetherIdentity.compatibilityFlags.enable_fast_jsg_struct
       ? ['done', 'value']
       : ['done'];
     deepStrictEqual(Object.keys(keys.next()).sort(), finalKeys);
@@ -580,7 +580,7 @@ export const test_shape = {
         '  params: [MIMEParams]\n}'
     );
 
-    const internalClass = Symbol.for('zenthcloud:internal-class');
+    const internalClass = Symbol.for('aether-identity:internal-class');
     for (const proto of [
       MIMEType.prototype,
       MIMEParams.prototype,

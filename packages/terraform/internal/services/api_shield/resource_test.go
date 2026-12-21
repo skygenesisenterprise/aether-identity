@@ -6,12 +6,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/api_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/api_gateway"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -23,19 +23,19 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_api_shield", &resource.Sweeper{
-		Name: "zenthcloud_api_shield",
-		F:    testSweepZenthcloudAPIShield,
+	resource.AddTestSweepers("aether-identity_api_shield", &resource.Sweeper{
+		Name: "aether-identity_api_shield",
+		F:    testSweepAetherIdentityAPIShield,
 	})
 }
 
-func testSweepZenthcloudAPIShield(r string) error {
+func testSweepAetherIdentityAPIShield(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping API Shield sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping API Shield sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
@@ -43,7 +43,7 @@ func testSweepZenthcloudAPIShield(r string) error {
 	_, err := client.APIGateway.Configurations.Update(
 		ctx,
 		api_gateway.ConfigurationUpdateParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		},
 		option.WithRequestBody("application/json", []byte(`{"auth_id_characteristics":[]}`)),
 	)
@@ -56,16 +56,16 @@ func testSweepZenthcloudAPIShield(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the API token
+func TestAccAetherIdentityAPIShieldBasic(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the API token
 	// endpoint does not yet support the API tokens without an explicit scope.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceID := "zenthcloud_api_shield." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceID := "aether-identity_api_shield." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -73,7 +73,7 @@ func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Step 1: Create the resource with a single header-based auth characteristic
 			{
-				Config: testAccZenthcloudAPIShieldBasic(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldBasic(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "auth_id_characteristics.#", "1"),
@@ -85,7 +85,7 @@ func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
 			// Step 2: Update the resource to use a cookie-based auth characteristic instead
 			// Tests that we can change both the type and name of characteristics
 			{
-				Config: testAccZenthcloudAPIShieldUpdate(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldUpdate(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "auth_id_characteristics.#", "1"),
@@ -97,7 +97,7 @@ func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
 			// Step 3: Remove all auth characteristics by just setting to an empty array
 			// Tests that we can remove auth characteristics
 			{
-				Config: testAccZenthcloudAPIShieldDeleteEmpty(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldDeleteEmpty(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "auth_id_characteristics.#", "0"),
@@ -106,7 +106,7 @@ func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
 			// Step 4: Add multiple auth characteristics
 			// Tests that we can have multiple auth characteristics of different types
 			{
-				Config: testAccZenthcloudAPIShieldMultipleCharacteristics(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldMultipleCharacteristics(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "auth_id_characteristics.#", "2"),
@@ -131,35 +131,35 @@ func TestAccZenthcloudAPIShieldBasic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudAPIShieldBasic(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldBasic(resourceName, zone string) string {
 	return acctest.LoadTestCase("basic.tf", resourceName, zone)
 }
 
-func testAccZenthcloudAPIShieldUpdate(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldUpdate(resourceName, zone string) string {
 	return acctest.LoadTestCase("update.tf", resourceName, zone)
 }
 
-func testAccZenthcloudAPIShieldMultipleCharacteristics(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldMultipleCharacteristics(resourceName, zone string) string {
 	return acctest.LoadTestCase("multiple.tf", resourceName, zone)
 }
 
-func testAccZenthcloudAPIShieldDeleteEmpty(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldDeleteEmpty(resourceName, zone string) string {
 	return acctest.LoadTestCase("delete_empty.tf", resourceName, zone)
 }
 
 func TestAccUpgradeApiShield_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
-	config := testAccZenthcloudAPIShieldBasic(rnd, zoneID)
+	config := testAccAetherIdentityAPIShieldBasic(rnd, zoneID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -1,7 +1,7 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
-import { DurableObject, WorkerEntrypoint } from 'zenthcloud:workers';
+import { DurableObject, WorkerEntrypoint } from 'aether-identity:workers';
 import assert from 'node:assert';
 
 export class AbortTracker extends DurableObject {

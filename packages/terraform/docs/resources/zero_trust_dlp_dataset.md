@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_dlp_dataset Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_dlp_dataset Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dlp_dataset (Resource)
+# aether-identity_zero_trust_dlp_dataset (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_dlp_dataset" "example_zero_trust_dlp_dataset" {
+resource "aether-identity_zero_trust_dlp_dataset" "example_zero_trust_dlp_dataset" {
   account_id = "account_id"
   name = "name"
   case_sensitive = true

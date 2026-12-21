@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/git"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/git"
 )
 
 func TestPathFilterIsPathAllowed(t *testing.T) {

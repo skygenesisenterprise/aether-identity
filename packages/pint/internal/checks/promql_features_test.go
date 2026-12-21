@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser/source"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser/source"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 )
 
 func newFeaturesCheck(prom *promapi.FailoverGroup) checks.RuleChecker {

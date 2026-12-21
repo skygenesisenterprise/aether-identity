@@ -4,20 +4,20 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudGoogleTagGatewayDataSource_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityGoogleTagGatewayDataSource_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_google_tag_gateway." + rnd
-	dataSourceName := "data.zenthcloud_google_tag_gateway." + rnd
+	resourceName := "aether-identity_google_tag_gateway." + rnd
+	dataSourceName := "data.aether-identity_google_tag_gateway." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

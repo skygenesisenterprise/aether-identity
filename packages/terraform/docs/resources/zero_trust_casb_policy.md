@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_casb_policy Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_casb_policy Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_casb_policy (Resource)
+# aether-identity_zero_trust_casb_policy (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_casb_policy" "example_zero_trust_casb_policy" {
+resource "aether-identity_zero_trust_casb_policy" "example_zero_trust_casb_policy" {
   account_id = "46148281d8a93d002ef242d8b0d5f9f6"
   actions = {
     remediation_types = [{
@@ -94,7 +94,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_casb_policy.example '<account_id>/<policy_id>'
+$ terraform import aether-identity_zero_trust_casb_policy.example '<account_id>/<policy_id>'
 ```
 
 

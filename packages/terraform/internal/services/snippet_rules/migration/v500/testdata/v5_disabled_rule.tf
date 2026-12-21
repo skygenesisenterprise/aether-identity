@@ -1,4 +1,4 @@
-resource "zenthcloud_snippet" "%[1]s" {
+resource "aether-identity_snippet" "%[1]s" {
   zone_id      = "%[2]s"
   snippet_name = "rules_set_snippet"
   files = [
@@ -12,7 +12,7 @@ resource "zenthcloud_snippet" "%[1]s" {
   }
 }
 
-resource "zenthcloud_snippet_rules" "%[1]s" {
+resource "aether-identity_snippet_rules" "%[1]s" {
   zone_id = "%[2]s"
   rules = [
     {
@@ -22,5 +22,5 @@ resource "zenthcloud_snippet_rules" "%[1]s" {
       description  = ""
     }
   ]
-  depends_on = [zenthcloud_snippet.%[1]s]
+  depends_on = [aether-identity_snippet.%[1]s]
 }

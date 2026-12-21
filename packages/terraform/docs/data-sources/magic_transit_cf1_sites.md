@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_magic_transit_cf1_sites Data Source - Zenthcloud"
+page_title: "aether-identity_magic_transit_cf1_sites Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Magic Transit ReadMagic Transit WriteMagic WAN ReadMagic WAN Write
 ---
 
-# zenthcloud_magic_transit_cf1_sites (Data Source)
+# aether-identity_magic_transit_cf1_sites (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_magic_transit_cf1_sites" "example_magic_transit_cf1_sites" {
+data "aether-identity_magic_transit_cf1_sites" "example_magic_transit_cf1_sites" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -5,27 +5,27 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudAccountRoles_Datasource(t *testing.T) {
+func TestAccAetherIdentityAccountRoles_Datasource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	listDataName := fmt.Sprintf("data.zenthcloud_account_roles.%s", rnd)
-	singleDataName := fmt.Sprintf("data.zenthcloud_account_role.%s", rnd)
+	listDataName := fmt.Sprintf("data.aether-identity_account_roles.%s", rnd)
+	singleDataName := fmt.Sprintf("data.aether-identity_account_role.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccountRolesBasic(rnd, accountID),
+				Config: testAccAetherIdentityAccountRolesBasic(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// verify LIST api call
 					statecheck.ExpectKnownValue(listDataName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -46,15 +46,15 @@ func TestAccZenthcloudAccountRoles_Datasource(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudAccountRolesBasic(rnd, accountID string) string {
+func testAccAetherIdentityAccountRolesBasic(rnd, accountID string) string {
 	return fmt.Sprintf(`
-		data "zenthcloud_account_roles" "%[1]s" {
+		data "aether-identity_account_roles" "%[1]s" {
 		  account_id = "%[2]s"
 		}
 		
-		data "zenthcloud_account_role" "%[1]s" {
+		data "aether-identity_account_role" "%[1]s" {
 		  account_id = "%[2]s"
-		  role_id    = data.zenthcloud_account_roles.%[1]s.result[0].id
+		  role_id    = data.aether-identity_account_roles.%[1]s.result[0].id
 		}`, rnd, accountID,
 	)
 }

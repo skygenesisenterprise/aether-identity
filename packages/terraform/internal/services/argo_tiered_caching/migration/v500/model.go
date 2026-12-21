@@ -9,13 +9,13 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudArgoModel represents the legacy zenthcloud_argo state from v4.x provider.
+// SourceAetherIdentityArgoModel represents the legacy aether-identity_argo state from v4.x provider.
 // Schema version: 0 (SDK v2 default)
-// Resource type: zenthcloud_argo
+// Resource type: aether-identity_argo
 //
 // This resource could have smart_routing, tiered_caching, or both attributes.
 // The decision logic determines whether this becomes argo_smart_routing or argo_tiered_caching.
-type SourceZenthcloudArgoModel struct {
+type SourceAetherIdentityArgoModel struct {
 	ID             types.String `tfsdk:"id"`              // Checksum-based ID: stringChecksum(fmt.Sprintf("%s/argo", zoneID))
 	ZoneID         types.String `tfsdk:"zone_id"`         // Zone identifier
 	SmartRouting   types.String `tfsdk:"smart_routing"`   // Optional, "on" or "off"
@@ -26,9 +26,9 @@ type SourceZenthcloudArgoModel struct {
 // Target Models (Current Provider - v5.x+)
 // ============================================================================
 
-// TargetArgoTieredCachingModel represents the current zenthcloud_argo_tiered_caching state from v5.x+ provider.
+// TargetArgoTieredCachingModel represents the current aether-identity_argo_tiered_caching state from v5.x+ provider.
 // Schema version: 500
-// Resource type: zenthcloud_argo_tiered_caching
+// Resource type: aether-identity_argo_tiered_caching
 //
 // This model matches the ArgoTieredCachingModel in the parent package's model.go file.
 type TargetArgoTieredCachingModel struct {

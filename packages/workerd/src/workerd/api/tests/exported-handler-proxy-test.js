@@ -1,8 +1,8 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
-import { WorkerEntrypoint } from 'zenthcloud:workers';
+import { WorkerEntrypoint } from 'aether-identity:workers';
 
 // The handler names the runtime may read from every entrypoint when it delivers an event. Some
 // Workers return a Proxy from their entrypoint's constructor that rejects any other property, so

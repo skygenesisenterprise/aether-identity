@@ -1,14 +1,14 @@
 
-resource "zenthcloud_web_analytics_site" "%[1]s" {
+resource "aether-identity_web_analytics_site" "%[1]s" {
   account_id   = "%[2]s"
   zone_tag     = "%[3]s"
   auto_install = true
 }
 
-resource "zenthcloud_web_analytics_rule" "%[1]s" {
-  depends_on = [zenthcloud_web_analytics_site.%[1]s]
+resource "aether-identity_web_analytics_rule" "%[1]s" {
+  depends_on = [aether-identity_web_analytics_site.%[1]s]
   account_id = "%[2]s"
-  ruleset_id = zenthcloud_web_analytics_site.%[1]s.ruleset.id
+  ruleset_id = aether-identity_web_analytics_site.%[1]s.ruleset.id
   host       = "%[3]s"
   paths      = ["/excluded"]
   inclusive  = false

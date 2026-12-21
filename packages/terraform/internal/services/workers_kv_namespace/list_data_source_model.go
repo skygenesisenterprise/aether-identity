@@ -5,9 +5,9 @@ package workers_kv_namespace
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/kv"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/kv"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,14 +26,14 @@ type WorkersKVNamespacesDataSourceModel struct {
 
 func (m *WorkersKVNamespacesDataSourceModel) toListParams(_ context.Context) (params kv.NamespaceListParams, diags diag.Diagnostics) {
 	params = kv.NamespaceListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(kv.NamespaceListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(kv.NamespaceListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(kv.NamespaceListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(kv.NamespaceListParamsOrder(m.Order.ValueString()))
 	}
 
 	return

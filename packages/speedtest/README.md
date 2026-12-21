@@ -1,25 +1,25 @@
-# ZenthCloud Speedtest
+# AetherIdentity Speedtest
 
-[![npm](https://img.shields.io/npm/v/@zenthcloud/speedtest.svg)](https://www.npmjs.com/package/@zenthcloud/speedtest)
-[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/zenthcloud)
+[![npm](https://img.shields.io/npm/v/@aether-identity/speedtest.svg)](https://www.npmjs.com/package/@aether-identity/speedtest)
+[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/aether-identity)
 [![TypeScript](https://img.shields.io/badge/TypeScript-browser--only-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 > A browser-side measurement engine for Internet connection quality.
 
-**`@zenthcloud/speedtest`** is a JavaScript module that measures the quality of a client's Internet connection. It is the measurement engine that powers the ZenthCloud speedtest measurement application. The module performs test requests against the [ZenthCloud](https://github.com/skygenesisenterprise/zenthcloud) edge network and relies on the [PerformanceResourceTiming browser API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming) to extract timing results.
+**`@aether-identity/speedtest`** is a JavaScript module that measures the quality of a client's Internet connection. It is the measurement engine that powers the AetherIdentity speedtest measurement application. The module performs test requests against the [AetherIdentity](https://github.com/skygenesisenterprise/aether-identity) edge network and relies on the [PerformanceResourceTiming browser API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming) to extract timing results.
 
 The network connection is characterized by items such as download/upload bandwidth, latency and packet loss.
 
 **Perfect for:** browser applications that need connection quality measurements, network diagnostics, and products that want to score a connection for streaming, gaming or real-time communication.
 
-> Please note that measurement results are collected by ZenthCloud on completion for the purpose of calculating aggregated insights regarding Internet connection quality.
+> Please note that measurement results are collected by AetherIdentity on completion for the purpose of calculating aggregated insights regarding Internet connection quality.
 
 ## Contents
 
-- [ZenthCloud Speedtest](#zenthcloud-speedtest)
+- [AetherIdentity Speedtest](#aether-identity-speedtest)
   - [Contents](#contents)
-  - [Why ZenthCloud Speedtest matters](#why-zenthcloud-speedtest-matters)
+  - [Why AetherIdentity Speedtest matters](#why-aether-identity-speedtest-matters)
   - [What you can do](#what-you-can-do)
   - [Quick start](#quick-start)
   - [API reference](#api-reference)
@@ -32,7 +32,7 @@ The network connection is characterized by items such as download/upload bandwid
       - [download / upload](#download--upload)
       - [packetLoss](#packetloss)
     - [Results object](#results-object)
-  - [How ZenthCloud Speedtest is built](#how-zenthcloud-speedtest-is-built)
+  - [How AetherIdentity Speedtest is built](#how-aether-identity-speedtest-is-built)
   - [Development](#development)
   - [FAQ](#faq)
   - [Related resources](#related-resources)
@@ -41,7 +41,7 @@ The network connection is characterized by items such as download/upload bandwid
   - [License](#license)
   - [Note](#note)
 
-## Why ZenthCloud Speedtest matters
+## Why AetherIdentity Speedtest matters
 
 🎯 **Real measurements** — Uses actual requests against the edge network and browser timing APIs rather than synthetic estimates.
 
@@ -67,11 +67,11 @@ The network connection is characterized by items such as download/upload bandwid
 Add the package to your `package.json`:
 
 ```bash
-npm install @zenthcloud/speedtest
+npm install @aether-identity/speedtest
 ```
 
 ```js
-import SpeedTest from '@zenthcloud/speedtest';
+import SpeedTest from '@aether-identity/speedtest';
 
 new SpeedTest().onFinish = results => console.log(results.getSummary());
 ```
@@ -94,9 +94,9 @@ Options marked 🧪 are **experimental and unstable**: they may change behaviour
 | **measurementTargets**: *string[]* | The origins to send latency, download and upload requests to, at `measurementDownloadPath` and `measurementUploadPath`. The test iterates over the targets. When empty, `downloadApiUrl` and `uploadApiUrl` are used instead. An entry that isn't a bare `http(s)` origin throws a `TypeError` when the engine is created. Targets on a different origin from the page must send a `Timing-Allow-Origin` header: requests to a target without it are reported through `onError` and skipped. | `[]` |
 | **measurementDownloadPath**: *string* | The path for latency and download requests on each of the `measurementTargets`. It may include a query string. A path that doesn't start with `/` throws a `TypeError` when the engine is created. | `/__down` |
 | **measurementUploadPath**: *string* | The path for upload requests on each of the `measurementTargets`. It may include a query string. A path that doesn't start with `/` throws a `TypeError` when the engine is created. | `/__up` |
-| **downloadApiUrl**: *string* | *Deprecated: use `measurementTargets`.* The URL of the API for performing download GET requests, used when `measurementTargets` is empty. | `https://github.com/skygenesisenterprise/zenthcloud` |
-| **uploadApiUrl**: *string* | *Deprecated: use `measurementTargets`.* The URL of the API for performing upload POST requests, used when `measurementTargets` is empty. | `https://github.com/skygenesisenterprise/zenthcloud` |
-| **turnServerUri**: *string* | The URI of the TURN server used to measure packet loss, e.g. `turn.zenthcloud.com:3478`. See [packetLoss](#packetloss). | `null` |
+| **downloadApiUrl**: *string* | *Deprecated: use `measurementTargets`.* The URL of the API for performing download GET requests, used when `measurementTargets` is empty. | `https://github.com/skygenesisenterprise/aether-identity` |
+| **uploadApiUrl**: *string* | *Deprecated: use `measurementTargets`.* The URL of the API for performing upload POST requests, used when `measurementTargets` is empty. | `https://github.com/skygenesisenterprise/aether-identity` |
+| **turnServerUri**: *string* | The URI of the TURN server used to measure packet loss, e.g. `turn.aether-identity.com:3478`. See [packetLoss](#packetloss). | `null` |
 | **turnServerCredsApiUrl**: *string* | A URI that returns TURN server credentials. Expects a JSON response with `username` and `credential` keys. See [packetLoss](#packetloss). | `null` |
 | **turnServerUser**: *string* | The username for the TURN server credentials. | - |
 | **turnServerPass**: *string* | The password for the TURN server credentials. | - |
@@ -191,12 +191,12 @@ Packet loss is measured by submitting a set of UDP packets to a WebRTC TURN serv
 
 Packet loss is opt-in: it is not part of the default measurements, and it needs your own TURN server configuration. To enable it, add a `packetLoss` measurement and either:
 
-- set `turnServerCredsApiUrl` to an endpoint you host that returns TURN credentials, plus `turnServerUri` (e.g. `turn.zenthcloud.com:3478`) unless the endpoint also returns a `server` field, or
+- set `turnServerCredsApiUrl` to an endpoint you host that returns TURN credentials, plus `turnServerUri` (e.g. `turn.aether-identity.com:3478`) unless the endpoint also returns a `server` field, or
 - set `turnServerUri` together with your own `turnServerUser` and `turnServerPass`.
 
 ```js
 new SpeedTest({
-  turnServerUri: 'turn.zenthcloud.com:3478',
+  turnServerUri: 'turn.aether-identity.com:3478',
   turnServerCredsApiUrl: 'https://turn.example.com/turn-credentials',
   measurements: [
     // ...
@@ -207,7 +207,7 @@ new SpeedTest({
 
 A `packetLoss` measurement without either option fails with an error, and the engine moves on to the next measurement.
 
-Example code to serve TURN credentials from a ZenthCloud Worker, using a [ZenthCloud Realtime TURN server](https://github.com/skygenesisenterprise/zenthcloud), is available at [example/turn-worker](example/turn-worker). Refer to the worker's [documentation](example/turn-worker/README.md) for setup and deployment instructions.
+Example code to serve TURN credentials from a AetherIdentity Worker, using a [AetherIdentity Realtime TURN server](https://github.com/skygenesisenterprise/aether-identity), is available at [example/turn-worker](example/turn-worker). Refer to the worker's [documentation](example/turn-worker/README.md) for setup and deployment instructions.
 
 | Field | Required | Description | Default |
 | --- | :--: | --- | :--: |
@@ -240,9 +240,9 @@ An instance object used to access the results of the speedtest measurements. The
 | **getPacketLoss()** | Returns the reduced value of the measured packet loss ratio (between 0 and 1). Requires a `packetLoss` measurement set. |
 | **getPacketLossDetails()** | Returns an object with the details of the packet loss measurement. Includes `{ packetLoss, totalMessages, numMessagesSent, lostMessages }`. Requires a `packetLoss` measurement set. |
 | **getTotalDurationMs()** | Returns the total time (in milliseconds) the engine spent running, excluding any time spent paused. Only available after the engine has finished. |
-| **getScores()** | Returns the computed [AIM scores](https://github.com/skygenesisenterprise/zenthcloud) that categorize the quality of the network connection according to use cases such as streaming, gaming or real-time communications. This score is only available after the engine has finished performing all of the measurements. Without a `packetLoss` measurement, packet loss is left out of the scores, so they come out lower than for a connection measured with under 5% loss. A failed `packetLoss` measurement counts as 0 points. |
+| **getScores()** | Returns the computed [AIM scores](https://github.com/skygenesisenterprise/aether-identity) that categorize the quality of the network connection according to use cases such as streaming, gaming or real-time communications. This score is only available after the engine has finished performing all of the measurements. Without a `packetLoss` measurement, packet loss is left out of the scores, so they come out lower than for a connection measured with under 5% loss. A failed `packetLoss` measurement counts as 0 points. |
 
-## How ZenthCloud Speedtest is built
+## How AetherIdentity Speedtest is built
 
 The package is a browser-only TypeScript library with zero runtime dependencies. It ships ESM output and auto-generated declarations.
 
@@ -300,20 +300,20 @@ A request with zero or negative duration, or no resource timing entry, has no me
 - Measurement targets and configuration: [`src/config/`](src/config/)
 - TURN worker example: [example/turn-worker](example/turn-worker)
 - PerformanceResourceTiming: [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating. Do not push directly to `main`; all changes go through a pull request.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating. Do not push directly to `main`; all changes go through a pull request.
 
 ## Security
 
-The authorization token is experimental. Never enable `allowInsecureAuthorizationToken` in production; a token seen over plaintext is treated as compromised and revoked. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+The authorization token is experimental. Never enable `allowInsecureAuthorizationToken` in production; a token seen over plaintext is treated as compromised and revoked. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
-See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
+See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-identity) for licensing terms.
 
 ## Note
 
-ZenthCloud Speedtest is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.
+AetherIdentity Speedtest is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.

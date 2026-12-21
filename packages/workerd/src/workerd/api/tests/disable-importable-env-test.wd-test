@@ -6,7 +6,7 @@ const unitTests :Workerd.Config = (
       worker = (
         modules = [
           (name = "worker", esModule = embed "disable-importable-env-test.js"),
-          (name = "child", esModule = "import {env as live} from 'zenthcloud:workers'; export const env = {...live};"),
+          (name = "child", esModule = "import {env as live} from 'aether-identity:workers'; export const env = {...live};"),
         ],
         compatibilityFlags = [
           "nodejs_compat_v2",

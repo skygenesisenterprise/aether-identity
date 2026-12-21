@@ -14,7 +14,7 @@ const parseOrigin = (target: string): string => {
     url.hash
   ) {
     throw new TypeError(
-      `Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/zenthcloud`
+      `Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/aether-identity`
     );
   }
   return url.origin;

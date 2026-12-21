@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -26,7 +26,7 @@ var v5BasicConfig string
 
 // TestMigrateZoneSubscription_V5 tests zone_subscription state version bump within v5.
 //
-// zenthcloud_zone_subscription is a new v5 resource with no v4 counterpart.
+// aether-identity_zone_subscription is a new v5 resource with no v4 counterpart.
 // This test verifies that existing v5 state at version 0 is correctly bumped
 // to version 500 without any transformation.
 func TestMigrateZoneSubscription_V5(t *testing.T) {
@@ -34,7 +34,7 @@ func TestMigrateZoneSubscription_V5(t *testing.T) {
 		t.Skip("Skipping migration test: migration mode is not set")
 	}
 
-	zoneID := "5a870ecfe7d96ad6c056fdaf44a72556" //os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
+	zoneID := "5a870ecfe7d96ad6c056fdaf44a72556" //os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	tmpDir := t.TempDir()
 	testConfig := fmt.Sprintf(v5BasicConfig, rnd, zoneID)
@@ -56,13 +56,13 @@ func TestMigrateZoneSubscription_V5(t *testing.T) {
 				[]statecheck.StateCheck{
 					// Verify zone_id is preserved after version bump
 					statecheck.ExpectKnownValue(
-						"zenthcloud_zone_subscription."+rnd,
+						"aether-identity_zone_subscription."+rnd,
 						tfjsonpath.New("zone_id"),
 						knownvalue.StringExact(zoneID),
 					),
 					// Verify id is preserved (id == zone_id for zone_subscription)
 					statecheck.ExpectKnownValue(
-						"zenthcloud_zone_subscription."+rnd,
+						"aether-identity_zone_subscription."+rnd,
 						tfjsonpath.New("id"),
 						knownvalue.StringExact(zoneID),
 					),

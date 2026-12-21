@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_mtls_certificates Data Source - Zenthcloud"
+page_title: "aether-identity_mtls_certificates Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_mtls_certificates (Data Source)
+# aether-identity_mtls_certificates (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_mtls_certificates" "example_mtls_certificates" {
+data "aether-identity_mtls_certificates" "example_mtls_certificates" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

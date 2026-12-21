@@ -53,14 +53,14 @@ export interface Config {
 
   /**
    * URL for download requests, used when {@link measurementTargets} is empty.
-   * Default: `https://github.com/skygenesisenterprise/zenthcloud`.
+   * Default: `https://github.com/skygenesisenterprise/aether-identity`.
    *
    * @deprecated Use {@link measurementTargets}.
    */
   downloadApiUrl: string;
   /**
    * URL for upload requests, used when {@link measurementTargets} is empty.
-   * Default: `https://github.com/skygenesisenterprise/zenthcloud`.
+   * Default: `https://github.com/skygenesisenterprise/aether-identity`.
    *
    * @deprecated Use {@link measurementTargets}.
    */
@@ -88,10 +88,10 @@ export interface Config {
   measurementUploadPath: string;
   /** URL for per-measurement logging. Set to `null` to disable. Default: `null`. */
   logMeasurementApiUrl: string | null;
-  /** URL for logging test results. Set to `null` to disable. Default: `https://github.com/skygenesisenterprise/zenthcloud`. */
+  /** URL for logging test results. Set to `null` to disable. Default: `https://github.com/skygenesisenterprise/aether-identity`. */
   logAimApiUrl: string | null;
   /**
-   * TURN server URI for packet loss measurement, e.g. `turn.zenthcloud.com:3478`.
+   * TURN server URI for packet loss measurement, e.g. `turn.aether-identity.com:3478`.
    * Default: `null`, so a `packetLoss` measurement needs your own TURN setup.
    */
   turnServerUri: string | null;
@@ -203,7 +203,7 @@ export type ConfigOptions = Partial<Config> & {
   bandwidthAbortRequestDuration?: number;
 };
 
-const REL_API_URL = 'https://github.com/skygenesisenterprise/zenthcloud';
+const REL_API_URL = 'https://github.com/skygenesisenterprise/aether-identity';
 
 const defaultConfig: Config = {
   // Engine
@@ -221,7 +221,7 @@ const defaultConfig: Config = {
   turnServerCredsApiUrl: null,
   turnServerUser: null,
   turnServerPass: null,
-  rpkiInvalidHost: 'invalid.rpki.zenthcloud.com',
+  rpkiInvalidHost: 'invalid.rpki.aether-identity.com',
   includeCredentials: false,
   sessionId: undefined,
   authorizationToken: null,

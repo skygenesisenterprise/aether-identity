@@ -10,14 +10,14 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/list"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/list"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -33,7 +33,7 @@ func NewResource() resource.Resource {
 
 // ListItemResource defines the resource implementation.
 type ListItemResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *ListItemResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -45,12 +45,12 @@ func (r *ListItemResource) Configure(ctx context.Context, req resource.Configure
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -82,7 +82,7 @@ func (r *ListItemResource) Create(ctx context.Context, req resource.CreateReques
 		ctx,
 		data.ListID.ValueString(),
 		rules.ListItemNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", wrappedBytes),
 		option.WithResponseBodyInto(&res),
@@ -111,8 +111,8 @@ func (r *ListItemResource) Create(ctx context.Context, req resource.CreateReques
 		ctx,
 		data.ListID.ValueString(),
 		rules.ListItemListParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
-			Search:    zenthcloud.F(searchTerm),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
+			Search:    aether-identity.F(searchTerm),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -148,7 +148,7 @@ func (r *ListItemResource) Create(ctx context.Context, req resource.CreateReques
 		data.ListID.ValueString(),
 		data.ID.ValueString(),
 		rules.ListItemGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&listItemRes),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -187,7 +187,7 @@ func (r *ListItemResource) Read(ctx context.Context, req resource.ReadRequest, r
 		ctx,
 		data.ListID.ValueString(),
 		data.ID.ValueString(),
-		rules.ListItemGetParams{AccountID: zenthcloud.F(data.AccountID.ValueString())},
+		rules.ListItemGetParams{AccountID: aether-identity.F(data.AccountID.ValueString())},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -231,7 +231,7 @@ func (r *ListItemResource) Delete(ctx context.Context, req resource.DeleteReques
 		ctx,
 		data.ListID.ValueString(),
 		rules.ListItemDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 		option.WithRequestBody("application/json", deleteBody),
@@ -273,7 +273,7 @@ func (r *ListItemResource) ImportState(ctx context.Context, req resource.ImportS
 		path_list_id,
 		path_item_id,
 		rules.ListItemGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

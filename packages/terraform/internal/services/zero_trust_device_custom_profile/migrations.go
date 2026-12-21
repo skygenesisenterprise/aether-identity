@@ -5,7 +5,7 @@ package zero_trust_device_custom_profile
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_custom_profile/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_custom_profile/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -40,7 +40,7 @@ func (r *ZeroTrustDeviceCustomProfileResource) UpgradeState(ctx context.Context)
 
 	return map[int64]resource.StateUpgrader{
 		// Handle state from v4 SDKv2 provider (schema_version=0)
-		// This upgrades legacy zenthcloud_zero_trust_device_profiles / zenthcloud_device_settings_policy
+		// This upgrades legacy aether-identity_zero_trust_device_profiles / aether-identity_device_settings_policy
 		// resources WITH match AND precedence to this custom profile resource
 		0: {
 			PriorSchema:   &sourceSchema,

@@ -5,9 +5,9 @@ package flagship_flag
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/flagship"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/flagship"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -36,7 +36,7 @@ type FlagshipFlagDataSourceModel struct {
 
 func (m *FlagshipFlagDataSourceModel) toReadParams(_ context.Context) (params flagship.AppFlagGetParams, diags diag.Diagnostics) {
 	params = flagship.AppFlagGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -44,11 +44,11 @@ func (m *FlagshipFlagDataSourceModel) toReadParams(_ context.Context) (params fl
 
 func (m *FlagshipFlagDataSourceModel) toListParams(_ context.Context) (params flagship.AppFlagListParams, diags diag.Diagnostics) {
 	params = flagship.AppFlagListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Filter.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Filter.Limit.ValueInt64())
 	}
 
 	return

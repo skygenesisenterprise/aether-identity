@@ -1,7 +1,7 @@
 import {
   getIndexedEntries,
   isDiscoverable,
-} from "@zenthcloud/nimbus-docs/runtime";
+} from "@aether-identity/nimbus-docs/runtime";
 import { OGImageRoute } from "astro-og-canvas";
 import { ogCardConfig } from "./_og-card-config";
 

@@ -5,9 +5,9 @@ package zone
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zones"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zones"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -47,7 +47,7 @@ type ZoneDataSourceModel struct {
 
 func (m *ZoneDataSourceModel) toReadParams(_ context.Context) (params zones.ZoneGetParams, diags diag.Diagnostics) {
 	params = zones.ZoneGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return
@@ -62,33 +62,33 @@ func (m *ZoneDataSourceModel) toListParams(_ context.Context) (params zones.Zone
 	}
 
 	params = zones.ZoneListParams{
-		Type: zenthcloud.F(mFilterType),
+		Type: aether-identity.F(mFilterType),
 	}
 
 	if m.Filter.Account != nil {
 		paramsAccount := zones.ZoneListParamsAccount{}
 		if !m.Filter.Account.ID.IsNull() {
-			paramsAccount.ID = zenthcloud.F(m.Filter.Account.ID.ValueString())
+			paramsAccount.ID = aether-identity.F(m.Filter.Account.ID.ValueString())
 		}
 		if !m.Filter.Account.Name.IsNull() {
-			paramsAccount.Name = zenthcloud.F(m.Filter.Account.Name.ValueString())
+			paramsAccount.Name = aether-identity.F(m.Filter.Account.Name.ValueString())
 		}
-		params.Account = zenthcloud.F(paramsAccount)
+		params.Account = aether-identity.F(paramsAccount)
 	}
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zones.ZoneListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(zones.ZoneListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.Match.IsNull() {
-		params.Match = zenthcloud.F(zones.ZoneListParamsMatch(m.Filter.Match.ValueString()))
+		params.Match = aether-identity.F(zones.ZoneListParamsMatch(m.Filter.Match.ValueString()))
 	}
 	if !m.Filter.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Filter.Name.ValueString())
+		params.Name = aether-identity.F(m.Filter.Name.ValueString())
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(zones.ZoneListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(zones.ZoneListParamsOrder(m.Filter.Order.ValueString()))
 	}
 	if !m.Filter.Status.IsNull() {
-		params.Status = zenthcloud.F(zones.ZoneListParamsStatus(m.Filter.Status.ValueString()))
+		params.Status = aether-identity.F(zones.ZoneListParamsStatus(m.Filter.Status.ValueString()))
 	}
 
 	return

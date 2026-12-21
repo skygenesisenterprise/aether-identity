@@ -4,13 +4,13 @@ package load_balancer_pool
 
 import (
 	"context"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/load_balancer_pool/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/load_balancer_pool/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
 var _ resource.ResourceWithUpgradeState = (*LoadBalancerPoolResource)(nil)
 
-// UpgradeState handles schema version upgrades for zenthcloud_load_balancer_pool.
+// UpgradeState handles schema version upgrades for aether-identity_load_balancer_pool.
 //
 // Schema version history:
 // - v4 (SDKv2): schema_version=0 (implicit, no explicit version set)

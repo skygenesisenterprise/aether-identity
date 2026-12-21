@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -67,13 +67,13 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_Basic(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Zero Trust resources require API key, not token
-			if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-				t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+			if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+				t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_certificate." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_certificate." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -89,8 +89,8 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_Basic(t *testing.T) {
 				// Use external v4 provider (creates version=0 state)
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -149,13 +149,13 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_WithActivate(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Zero Trust resources require API key, not token
-			if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-				t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+			if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+				t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_certificate." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_certificate." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -169,8 +169,8 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_WithActivate(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -224,13 +224,13 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_WithExplicitValidity(t *testi
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Zero Trust resources require API key, not token
-			if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-				t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+			if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+				t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_certificate." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_certificate." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -244,8 +244,8 @@ func TestMigrateZeroTrustGatewayCertificate_V4ToV5_WithExplicitValidity(t *testi
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},

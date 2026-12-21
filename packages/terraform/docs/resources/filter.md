@@ -1,29 +1,29 @@
 ---
-page_title: "zenthcloud_filter Resource - Zenthcloud"
+page_title: "aether-identity_filter Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Firewall Services ReadFirewall Services Write
 ---
 
-# zenthcloud_filter (Resource)
+# aether-identity_filter (Resource)
 
 Accepted Permissions
 
 - `Firewall Services Read`
 - `Firewall Services Write`
 
-~> `zenthcloud_filter` is in a deprecation phase until June 15th, 2025.
+~> `aether-identity_filter` is in a deprecation phase until June 15th, 2025.
   During this time period, this resource is still fully
   supported but you are strongly advised to move to the
-  `zenthcloud_ruleset` resource. Full details can be found in the
-  [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).
+  `aether-identity_ruleset` resource. Full details can be found in the
+  [developer documentation](https://github.com/skygenesisenterprise/aether-identity).
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_filter" "example_filter" {
+resource "aether-identity_filter" "example_filter" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   body = [{
     description = "Restrict access from these browsers on this address range."
@@ -44,7 +44,7 @@ resource "zenthcloud_filter" "example_filter" {
 ### Optional
 
 - `description` (String) An informative summary of the filter.
-- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/zenthcloud).
+- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/aether-identity).
 - `paused` (Boolean) When true, indicates that the filter is currently paused.
 - `ref` (String) A short reference tag. Allows you to select related filters.
 
@@ -58,7 +58,7 @@ resource "zenthcloud_filter" "example_filter" {
 Optional:
 
 - `description` (String) An informative summary of the filter.
-- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/zenthcloud).
+- `expression` (String) The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/aether-identity).
 - `paused` (Boolean) When true, indicates that the filter is currently paused.
 - `ref` (String) A short reference tag. Allows you to select related filters.
 
@@ -71,5 +71,5 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_filter.example '<zone_id>/<filter_id>'
+$ terraform import aether-identity_filter.example '<zone_id>/<filter_id>'
 ```

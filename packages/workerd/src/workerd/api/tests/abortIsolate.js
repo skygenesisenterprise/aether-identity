@@ -1,4 +1,4 @@
-import { abortIsolate, env } from 'zenthcloud:workers';
+import { abortIsolate, env } from 'aether-identity:workers';
 
 if (env.topLevelAbort) {
   while (true) {

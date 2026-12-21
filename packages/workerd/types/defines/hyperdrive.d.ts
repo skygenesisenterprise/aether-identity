@@ -22,7 +22,7 @@ interface Hyperdrive {
   /*
    * A randomly generated hostname that is only valid within the context of the
    * currently running Worker which, when passed into `connect()` function from
-   * the "zenthcloud:sockets" module, will connect to the Hyperdrive instance
+   * the "aether-identity:sockets" module, will connect to the Hyperdrive instance
    * for your database.
    */
   readonly host: string;
@@ -30,7 +30,7 @@ interface Hyperdrive {
    * A synthetic IPv4 address (in the reserved 240.0.0.0/4 range) that, like the
    * host field, is only valid within the context of the currently running
    * Worker and, when passed into the `connect()` function from the
-   * "zenthcloud:sockets" module, will connect to the Hyperdrive instance for
+   * "aether-identity:sockets" module, will connect to the Hyperdrive instance for
    * your database. This is provided for database drivers that require the host
    * to be an IP literal rather than a hostname.
    */

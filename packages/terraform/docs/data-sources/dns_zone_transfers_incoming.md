@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_dns_zone_transfers_incoming Data Source - Zenthcloud"
+page_title: "aether-identity_dns_zone_transfers_incoming Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   DNS ReadDNS WriteZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_dns_zone_transfers_incoming (Data Source)
+# aether-identity_dns_zone_transfers_incoming (Data Source)
 
 Accepted Permissions
 
@@ -19,7 +19,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_dns_zone_transfers_incoming" "example_dns_zone_transfers_incoming" {
+data "aether-identity_dns_zone_transfers_incoming" "example_dns_zone_transfers_incoming" {
   zone_id = "269d8f4853475ca241c4e730be286b20"
 }
 ```

@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/config"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/config"
 )
 
 func TestDetectCurrentBranch(t *testing.T) {

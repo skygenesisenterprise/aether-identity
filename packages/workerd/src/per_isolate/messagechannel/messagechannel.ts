@@ -79,7 +79,7 @@ const {
 // JSG's messages, so that misuse reads the same as with the C++ classes.
 const kIllegalInvocation =
   'Illegal invocation: function called with incorrect `this` reference. ' +
-  'See https://github.com/skygenesisenterprise/zenthcloud' +
+  'See https://github.com/skygenesisenterprise/aether-identity' +
   '#illegal-invocation-errors for details.';
 const kBadOptions =
   "Failed to execute 'postMessage' on 'MessagePort': parameter 2 is not " +
@@ -332,7 +332,7 @@ class MessageChannel {
 
 const kSpecCompliantPropertyAttributes =
   compatFlags['spec_compliant_property_attributes'] === true;
-const kInternalClass = SymbolFor('zenthcloud:internal-class');
+const kInternalClass = SymbolFor('aether-identity:internal-class');
 const kResourceTypeInspect = getApiSymbol('kResourceTypeInspect');
 const kNoInspectProperties = ObjectFreeze({ __proto__: null });
 

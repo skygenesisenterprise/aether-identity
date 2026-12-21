@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/r2"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/r2"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -27,7 +27,7 @@ func NewResource() resource.Resource {
 
 // R2CustomDomainResource defines the resource implementation.
 type R2CustomDomainResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *R2CustomDomainResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -39,12 +39,12 @@ func (r *R2CustomDomainResource) Configure(ctx context.Context, req resource.Con
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -73,7 +73,7 @@ func (r *R2CustomDomainResource) Create(ctx context.Context, req resource.Create
 		ctx,
 		data.BucketName.ValueString(),
 		r2.BucketDomainCustomNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 		option.WithRequestBody("application/json", dataBytes),
@@ -103,7 +103,7 @@ func (r *R2CustomDomainResource) Create(ctx context.Context, req resource.Create
 			data.BucketName.ValueString(),
 			data.Domain.ValueString(),
 			r2.BucketDomainCustomGetParams{
-				AccountID: zenthcloud.F(data.AccountID.ValueString()),
+				AccountID: aether-identity.F(data.AccountID.ValueString()),
 			},
 			option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 			option.WithResponseBodyInto(&res),
@@ -149,7 +149,7 @@ func (r *R2CustomDomainResource) Update(ctx context.Context, req resource.Update
 		data.BucketName.ValueString(),
 		data.Domain.ValueString(),
 		r2.BucketDomainCustomUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 		option.WithRequestBody("application/json", dataBytes),
@@ -179,7 +179,7 @@ func (r *R2CustomDomainResource) Update(ctx context.Context, req resource.Update
 			data.BucketName.ValueString(),
 			data.Domain.ValueString(),
 			r2.BucketDomainCustomGetParams{
-				AccountID: zenthcloud.F(data.AccountID.ValueString()),
+				AccountID: aether-identity.F(data.AccountID.ValueString()),
 			},
 			option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 			option.WithResponseBodyInto(&res),
@@ -217,7 +217,7 @@ func (r *R2CustomDomainResource) Read(ctx context.Context, req resource.ReadRequ
 		data.BucketName.ValueString(),
 		data.Domain.ValueString(),
 		r2.BucketDomainCustomGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 		option.WithResponseBodyInto(&res),
@@ -262,7 +262,7 @@ func (r *R2CustomDomainResource) Delete(ctx context.Context, req resource.Delete
 		data.BucketName.ValueString(),
 		data.Domain.ValueString(),
 		r2.BucketDomainCustomDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithHeader(consts.R2JurisdictionHTTPHeaderName, data.Jurisdiction.ValueString()),
 		option.WithMiddleware(logging.Middleware(ctx)),

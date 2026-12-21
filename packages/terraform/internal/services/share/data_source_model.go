@@ -5,9 +5,9 @@ package share
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/resource_sharing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/resource_sharing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -42,14 +42,14 @@ type ShareDataSourceModel struct {
 
 func (m *ShareDataSourceModel) toReadParams(_ context.Context) (params resource_sharing.ResourceSharingGetParams, diags diag.Diagnostics) {
 	params = resource_sharing.ResourceSharingGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.IncludeRecipientCounts.IsNull() {
-		params.IncludeRecipientCounts = zenthcloud.F(m.IncludeRecipientCounts.ValueBool())
+		params.IncludeRecipientCounts = aether-identity.F(m.IncludeRecipientCounts.ValueBool())
 	}
 	if !m.IncludeResources.IsNull() {
-		params.IncludeResources = zenthcloud.F(m.IncludeResources.ValueBool())
+		params.IncludeResources = aether-identity.F(m.IncludeResources.ValueBool())
 	}
 
 	return
@@ -70,31 +70,31 @@ func (m *ShareDataSourceModel) toListParams(_ context.Context) (params resource_
 	}
 
 	params = resource_sharing.ResourceSharingListParams{
-		AccountID:     zenthcloud.F(m.AccountID.ValueString()),
-		ResourceTypes: zenthcloud.F(mFilterResourceTypes),
-		Tag:           zenthcloud.F(mFilterTag),
+		AccountID:     aether-identity.F(m.AccountID.ValueString()),
+		ResourceTypes: aether-identity.F(mFilterResourceTypes),
+		Tag:           aether-identity.F(mFilterTag),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(resource_sharing.ResourceSharingListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(resource_sharing.ResourceSharingListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.IncludeRecipientCounts.IsNull() {
-		params.IncludeRecipientCounts = zenthcloud.F(m.IncludeRecipientCounts.ValueBool())
+		params.IncludeRecipientCounts = aether-identity.F(m.IncludeRecipientCounts.ValueBool())
 	}
 	if !m.IncludeResources.IsNull() {
-		params.IncludeResources = zenthcloud.F(m.IncludeResources.ValueBool())
+		params.IncludeResources = aether-identity.F(m.IncludeResources.ValueBool())
 	}
 	if !m.Filter.Kind.IsNull() {
-		params.Kind = zenthcloud.F(resource_sharing.ResourceSharingListParamsKind(m.Filter.Kind.ValueString()))
+		params.Kind = aether-identity.F(resource_sharing.ResourceSharingListParamsKind(m.Filter.Kind.ValueString()))
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(resource_sharing.ResourceSharingListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(resource_sharing.ResourceSharingListParamsOrder(m.Filter.Order.ValueString()))
 	}
 	if !m.Filter.Status.IsNull() {
-		params.Status = zenthcloud.F(resource_sharing.ResourceSharingListParamsStatus(m.Filter.Status.ValueString()))
+		params.Status = aether-identity.F(resource_sharing.ResourceSharingListParamsStatus(m.Filter.Status.ValueString()))
 	}
 	if !m.Filter.TargetType.IsNull() {
-		params.TargetType = zenthcloud.F(resource_sharing.ResourceSharingListParamsTargetType(m.Filter.TargetType.ValueString()))
+		params.TargetType = aether-identity.F(resource_sharing.ResourceSharingListParamsTargetType(m.Filter.TargetType.ValueString()))
 	}
 
 	return

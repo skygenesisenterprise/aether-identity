@@ -5,9 +5,9 @@ package zero_trust_access_infrastructure_target
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -71,59 +71,59 @@ func (m *ZeroTrustAccessInfrastructureTargetsDataSourceModel) toListParams(_ con
 	diags.Append(errs...)
 
 	params = zero_trust.AccessInfrastructureTargetListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		IPs:       zenthcloud.F(mIPs),
-		Tag:       zenthcloud.F(mTag),
-		TargetIDs: zenthcloud.F(mTargetIDs),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		IPs:       aether-identity.F(mIPs),
+		Tag:       aether-identity.F(mTag),
+		TargetIDs: aether-identity.F(mTargetIDs),
 	}
 
 	if !m.CreatedAfter.IsNull() {
-		params.CreatedAfter = zenthcloud.F(mCreatedAfter)
+		params.CreatedAfter = aether-identity.F(mCreatedAfter)
 	}
 	if !m.CreatedBefore.IsNull() {
-		params.CreatedBefore = zenthcloud.F(mCreatedBefore)
+		params.CreatedBefore = aether-identity.F(mCreatedBefore)
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.AccessInfrastructureTargetListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.AccessInfrastructureTargetListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Hostname.ValueString())
 	}
 	if !m.HostnameContains.IsNull() {
-		params.HostnameContains = zenthcloud.F(m.HostnameContains.ValueString())
+		params.HostnameContains = aether-identity.F(m.HostnameContains.ValueString())
 	}
 	if !m.IPLike.IsNull() {
-		params.IPLike = zenthcloud.F(m.IPLike.ValueString())
+		params.IPLike = aether-identity.F(m.IPLike.ValueString())
 	}
 	if !m.IPV4.IsNull() {
-		params.IPV4 = zenthcloud.F(m.IPV4.ValueString())
+		params.IPV4 = aether-identity.F(m.IPV4.ValueString())
 	}
 	if !m.IPV6.IsNull() {
-		params.IPV6 = zenthcloud.F(m.IPV6.ValueString())
+		params.IPV6 = aether-identity.F(m.IPV6.ValueString())
 	}
 	if !m.IPV4End.IsNull() {
-		params.IPV4End = zenthcloud.F(m.IPV4End.ValueString())
+		params.IPV4End = aether-identity.F(m.IPV4End.ValueString())
 	}
 	if !m.IPV4Start.IsNull() {
-		params.IPV4Start = zenthcloud.F(m.IPV4Start.ValueString())
+		params.IPV4Start = aether-identity.F(m.IPV4Start.ValueString())
 	}
 	if !m.IPV6End.IsNull() {
-		params.IPV6End = zenthcloud.F(m.IPV6End.ValueString())
+		params.IPV6End = aether-identity.F(m.IPV6End.ValueString())
 	}
 	if !m.IPV6Start.IsNull() {
-		params.IPV6Start = zenthcloud.F(m.IPV6Start.ValueString())
+		params.IPV6Start = aether-identity.F(m.IPV6Start.ValueString())
 	}
 	if !m.ModifiedAfter.IsNull() {
-		params.ModifiedAfter = zenthcloud.F(mModifiedAfter)
+		params.ModifiedAfter = aether-identity.F(mModifiedAfter)
 	}
 	if !m.ModifiedBefore.IsNull() {
-		params.ModifiedBefore = zenthcloud.F(mModifiedBefore)
+		params.ModifiedBefore = aether-identity.F(mModifiedBefore)
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(zero_trust.AccessInfrastructureTargetListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(zero_trust.AccessInfrastructureTargetListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.VirtualNetworkID.IsNull() {
-		params.VirtualNetworkID = zenthcloud.F(m.VirtualNetworkID.ValueString())
+		params.VirtualNetworkID = aether-identity.F(m.VirtualNetworkID.ValueString())
 	}
 
 	return

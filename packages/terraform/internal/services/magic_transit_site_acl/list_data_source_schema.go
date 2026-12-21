@@ -5,8 +5,8 @@ package magic_transit_site_acl
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -59,7 +59,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"forward_locally": schema.BoolAttribute{
-							Description: `The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Zenthcloud. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false.`,
+							Description: `The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to AetherIdentity. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false.`,
 							Computed:    true,
 						},
 						"lan_1": schema.SingleNestedAttribute{

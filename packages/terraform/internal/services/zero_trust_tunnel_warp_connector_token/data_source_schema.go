@@ -5,7 +5,7 @@ package zero_trust_tunnel_warp_connector_token
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 )
@@ -16,14 +16,14 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud One Connector: zenthcloudd Write",
-				"Zenthcloud One Connectors Write",
-				"Zenthcloud Tunnel Write",
+				"AetherIdentity One Connector: aether-identityd Write",
+				"AetherIdentity One Connectors Write",
+				"AetherIdentity Tunnel Write",
 			},
 		}.String(),
 		Attributes: map[string]schema.Attribute{
 			"account_id": schema.StringAttribute{
-				Description: "Zenthcloud account ID",
+				Description: "AetherIdentity account ID",
 				Required:    true,
 			},
 			"tunnel_id": schema.StringAttribute{

@@ -1,11 +1,11 @@
 // PubSubMessage represents an incoming PubSub message.
 // The message includes metadata about the broker, the client, and the payload
 // itself.
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-identity
 interface PubSubMessage {
     // Message ID
     readonly mid: number;
-    // MQTT broker FQDN in the form mqtts://BROKER.NAMESPACE.zenthcloudpubsub.com:PORT
+    // MQTT broker FQDN in the form mqtts://BROKER.NAMESPACE.aether-identitypubsub.com:PORT
     readonly broker: string;
     // The MQTT topic the message was sent on.
     readonly topic: string;

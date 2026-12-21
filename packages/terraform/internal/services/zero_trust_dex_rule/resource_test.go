@@ -5,19 +5,19 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudDexRule(t *testing.T) {
+func TestAccAetherIdentityDexRule(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_dex_rule.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dex_rule.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	match := `group_policy_id == \"bd2f8f7b-d0b0-4d24-ba2b-bdfdf244d9f9\"`
 	matchEscaped := "group_policy_id == \"bd2f8f7b-d0b0-4d24-ba2b-bdfdf244d9f9\""
@@ -36,7 +36,7 @@ func TestAccZenthcloudDexRule(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Create rule
 			{
-				Config: testAccZenthcloudDexRule(accountID, rnd, match, "description"),
+				Config: testAccAetherIdentityDexRule(accountID, rnd, match, "description"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectNonEmptyPlan(),
@@ -50,7 +50,7 @@ func TestAccZenthcloudDexRule(t *testing.T) {
 			},
 			// Update rule
 			{
-				Config: testAccZenthcloudDexRule(accountID, rnd, match, "description updated"),
+				Config: testAccAetherIdentityDexRule(accountID, rnd, match, "description updated"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectNonEmptyPlan(),
@@ -79,6 +79,6 @@ func TestAccZenthcloudDexRule(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudDexRule(accountID, rnd, match, description string) string {
+func testAccAetherIdentityDexRule(accountID, rnd, match, description string) string {
 	return acctest.LoadTestCase("dexrulestest.tf", rnd, accountID, match, description)
 }

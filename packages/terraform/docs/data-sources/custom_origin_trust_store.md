@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_origin_trust_store Data Source - Zenthcloud"
+page_title: "aether-identity_custom_origin_trust_store Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_custom_origin_trust_store (Data Source)
+# aether-identity_custom_origin_trust_store (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_origin_trust_store" "example_custom_origin_trust_store" {
+data "aether-identity_custom_origin_trust_store" "example_custom_origin_trust_store" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   custom_origin_trust_store_id = "2458ce5a-0c35-4c7f-82c7-8e9487d3ff60"
 }
@@ -41,7 +41,7 @@ data "zenthcloud_custom_origin_trust_store" "example_custom_origin_trust_store" 
 - `status` (String) Status of the zone's custom SSL.
 Available values: "initializing", "pending_deployment", "active", "pending_deletion", "deleted", "expired".
 - `updated_at` (String) When the certificate was last modified.
-- `uploaded_on` (String) When the certificate was uploaded to Zenthcloud.
+- `uploaded_on` (String) When the certificate was uploaded to AetherIdentity.
 
 <a id="nestedatt--filter"></a>
 ### Nested Schema for `filter`

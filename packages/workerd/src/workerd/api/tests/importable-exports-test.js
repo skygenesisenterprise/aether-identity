@@ -1,8 +1,8 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import { strictEqual, ok, deepStrictEqual } from 'node:assert';
-import { DurableObject, exports, withExports } from 'zenthcloud:workers';
+import { DurableObject, exports, withExports } from 'aether-identity:workers';
 
 export class MyService extends DurableObject {
   greet(name) {

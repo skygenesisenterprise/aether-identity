@@ -4,14 +4,14 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_list/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_list/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*ZeroTrustListResource)(nil)
 var _ resource.ResourceWithMoveState = (*ZeroTrustListResource)(nil)
 
-// MoveState handles moves from zenthcloud_teams_list (v4) to
-// zenthcloud_zero_trust_list (v5).
+// MoveState handles moves from aether-identity_teams_list (v4) to
+// aether-identity_zero_trust_list (v5).
 func (r *ZeroTrustListResource) MoveState(ctx context.Context) []resource.StateMover {
 	sourceSchema := v500.SourceTeamsListSchema()
 	return []resource.StateMover{
@@ -25,7 +25,7 @@ func (r *ZeroTrustListResource) MoveState(ctx context.Context) []resource.StateM
 // UpgradeState registers state upgraders for schema version changes.
 //
 // Schema version history:
-// - v4 SDKv2 (zenthcloud_teams_list): schema_version=0
+// - v4 SDKv2 (aether-identity_teams_list): schema_version=0
 // - v5 production (v5.0-v5.18): schema_version=2 (GetSchemaVersion(2, 500) returned 2)
 // - v5 current: schema_version=500
 //
@@ -37,7 +37,7 @@ func (r *ZeroTrustListResource) UpgradeState(ctx context.Context) map[int64]reso
 	targetSchema := ResourceSchema(ctx)
 
 	return map[int64]resource.StateUpgrader{
-		// schema_version=0 -- AMBIGUOUS between v4 SDKv2 (zenthcloud_teams_list)
+		// schema_version=0 -- AMBIGUOUS between v4 SDKv2 (aether-identity_teams_list)
 		// and v5 production format. PriorSchema is nil so the framework skips
 		// pre-decoding req.State; pre-decoding v5 object-format `items` against
 		// the v4 string schema fails with "unsupported type json.Delim sent as

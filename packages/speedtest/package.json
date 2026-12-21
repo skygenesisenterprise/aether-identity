@@ -1,7 +1,7 @@
 {
-  "name": "@zenthcloud/speedtest",
+  "name": "@aether-identity/speedtest",
   "version": "1.16.0",
-  "description": "Component to perform network speed tests against Zenthcloud's edge network",
+  "description": "Component to perform network speed tests against AetherIdentity's edge network",
   "type": "module",
   "exports": "./dist/speedtest.js",
   "main": "dist/speedtest.js",
@@ -10,11 +10,11 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "git+https://github.com/skygenesisenterprise/aether-identity"
   },
-  "homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+  "homepage": "https://github.com/skygenesisenterprise/aether-identity",
   "keywords": [
-    "zenthcloud",
+    "aether-identity",
     "speed",
     "network quality",
     "bandwidth",
@@ -23,11 +23,11 @@
   ],
   "author": {
     "name": "Vasco Asturiano",
-    "email": "vasco@zenthcloud.com"
+    "email": "vasco@aether-identity.com"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
   "scripts": {
     "build": "tsdown",

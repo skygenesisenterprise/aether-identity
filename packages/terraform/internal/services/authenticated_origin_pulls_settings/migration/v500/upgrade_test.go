@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls_settings/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls_settings/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -18,7 +18,7 @@ import (
 
 func TestUpgradeFromLegacyV0(t *testing.T) {
 	ctx := context.Background()
-	sourceSchema := v500.SourceZenthcloudAuthenticatedOriginPullsSchema()
+	sourceSchema := v500.SourceAetherIdentityAuthenticatedOriginPullsSchema()
 
 	tests := []struct {
 		name           string

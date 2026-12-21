@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_user_group Resource - Zenthcloud"
+page_title: "aether-identity_user_group Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings WriteSCIM Provisioning
 ---
 
-# zenthcloud_user_group (Resource)
+# aether-identity_user_group (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_user_group" "example_user_group" {
+resource "aether-identity_user_group" "example_user_group" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "My New User Group"
   policies = [{
@@ -82,7 +82,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_user_group.example '<account_id>/<user_group_id>'
+$ terraform import aether-identity_user_group.example '<account_id>/<user_group_id>'
 ```
 
 

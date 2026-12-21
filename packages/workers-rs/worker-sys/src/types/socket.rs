@@ -1,12 +1,12 @@
 use wasm_bindgen::prelude::*;
 
-#[wasm_bindgen(module = "zenthcloud:sockets")]
+#[wasm_bindgen(module = "aether-identity:sockets")]
 extern "C" {
     #[wasm_bindgen(catch)]
     pub fn connect(address: JsValue, options: JsValue) -> Result<Socket, JsValue>;
 }
 
-#[wasm_bindgen(module = "zenthcloud:node")]
+#[wasm_bindgen(module = "aether-identity:node")]
 extern "C" {
     /// Routes an inbound socket to the Node-style server listening on its
     /// local port; resolves once the connection closes.

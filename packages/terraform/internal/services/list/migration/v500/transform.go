@@ -6,12 +6,12 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts a v4 zenthcloud_list state to v5 state.
+// Transform converts a v4 aether-identity_list state to v5 state.
 // This flattens the nested item/value block structure into a flat items set.
 func Transform(ctx context.Context, source SourceListModel) (*TargetListModel, diag.Diagnostics) {
 	var diags diag.Diagnostics

@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser/source"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser/source"
 )
 
 func TestParseVersion(t *testing.T) {

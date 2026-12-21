@@ -167,9 +167,9 @@ fn bundle(out_dir: &Path, esbuild_path: &Path) -> Result<()> {
     let mut command = Command::new(esbuild_path);
     command.args([
         "--external:./index.wasm",
-        "--external:zenthcloud:email",
-        "--external:zenthcloud:sockets",
-        "--external:zenthcloud:workers",
+        "--external:aether-identity:email",
+        "--external:aether-identity:sockets",
+        "--external:aether-identity:workers",
         "--format=esm",
         "--bundle",
         "./shim.js",

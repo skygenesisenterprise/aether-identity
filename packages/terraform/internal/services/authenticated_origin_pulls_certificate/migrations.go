@@ -5,7 +5,7 @@ package authenticated_origin_pulls_certificate
 import (
 	"context"
 
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls_certificate/migration/v500"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls_certificate/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 

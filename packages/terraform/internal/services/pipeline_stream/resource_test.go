@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/pipelines"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/pipelines"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -19,10 +19,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudPipelineStream_Basic(t *testing.T) {
+func TestAccAetherIdentityPipelineStream_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_pipeline_stream." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_pipeline_stream." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -30,7 +30,7 @@ func TestAccZenthcloudPipelineStream_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPipelineStreamDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPipelineStreamDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccPipelineStreamConfig(rnd, accountID),
@@ -62,11 +62,11 @@ func TestAccZenthcloudPipelineStream_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudPipelineStreamDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityPipelineStreamDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_pipeline_stream" {
+		if rs.Type != "aether-identity_pipeline_stream" {
 			continue
 		}
 
@@ -77,7 +77,7 @@ func testAccCheckZenthcloudPipelineStreamDestroy(s *terraform.State) error {
 			context.Background(),
 			streamID,
 			pipelines.StreamGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err == nil {

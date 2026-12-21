@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_stream_audio_track Resource - Zenthcloud"
+page_title: "aether-identity_stream_audio_track Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Stream ReadStream Write
 ---
 
-# zenthcloud_stream_audio_track (Resource)
+# aether-identity_stream_audio_track (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_stream_audio_track" "example_stream_audio_track" {
+resource "aether-identity_stream_audio_track" "example_stream_audio_track" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   identifier = "ea95132c15732412d22c1476fa83f27a"
   audio_identifier = "ea95132c15732412d22c1476fa83f27a"
@@ -31,7 +31,7 @@ resource "zenthcloud_stream_audio_track" "example_stream_audio_track" {
 ### Required
 
 - `account_id` (String) The account identifier tag.
-- `identifier` (String) A Zenthcloud-generated unique identifier for a media item.
+- `identifier` (String) A AetherIdentity-generated unique identifier for a media item.
 
 ### Optional
 
@@ -44,7 +44,7 @@ resource "zenthcloud_stream_audio_track" "example_stream_audio_track" {
 - `audio` (Attributes List) Array of audio tracks for the video. (see [below for nested schema](#nestedatt--audio))
 - `status` (String) Specifies the processing status of the video.
 Available values: "queued", "ready", "error".
-- `uid` (String) A Zenthcloud-generated unique identifier for a media item.
+- `uid` (String) A AetherIdentity-generated unique identifier for a media item.
 
 <a id="nestedatt--audio"></a>
 ### Nested Schema for `audio`
@@ -55,7 +55,7 @@ Read-Only:
 - `label` (String) A string to uniquely identify the track amongst other audio track labels for the specified video.
 - `status` (String) Specifies the processing status of the video.
 Available values: "queued", "ready", "error".
-- `uid` (String) A Zenthcloud-generated unique identifier for a media item.
+- `uid` (String) A AetherIdentity-generated unique identifier for a media item.
 
 ## Import
 

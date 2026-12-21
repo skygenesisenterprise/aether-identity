@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_sso_connector Resource - Zenthcloud"
+page_title: "aether-identity_sso_connector Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSO Connector ReadSSO Connector Write
 ---
 
-# zenthcloud_sso_connector (Resource)
+# aether-identity_sso_connector (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_sso_connector" "example_sso_connector" {
+resource "aether-identity_sso_connector" "example_sso_connector" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   email_domain = "example.com"
   begin_verification = true
@@ -59,7 +59,7 @@ Available values: "awaiting", "pending", "failed", "verified".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_sso_connector.example '<account_id>/<sso_connector_id>'
+$ terraform import aether-identity_sso_connector.example '<account_id>/<sso_connector_id>'
 ```
 
 

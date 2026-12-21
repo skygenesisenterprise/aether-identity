@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_dlp_sensitivity_groups Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_dlp_sensitivity_groups Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dlp_sensitivity_groups (Data Source)
+# aether-identity_zero_trust_dlp_sensitivity_groups (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_dlp_sensitivity_groups" "example_zero_trust_dlp_sensitivity_groups" {
+data "aether-identity_zero_trust_dlp_sensitivity_groups" "example_zero_trust_dlp_sensitivity_groups" {
   account_id = "account_id"
 }
 ```

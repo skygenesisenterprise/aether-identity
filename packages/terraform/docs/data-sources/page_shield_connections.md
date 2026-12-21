@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_page_shield_connections Data Source - Zenthcloud"
+page_title: "aether-identity_page_shield_connections Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Domain Page ShieldDomain Page Shield ReadPage ShieldPage Shield ReadZone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_page_shield_connections (Data Source)
+# aether-identity_page_shield_connections (Data Source)
 
 Accepted Permissions
 
@@ -20,7 +20,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_page_shield_connections" "example_page_shield_connections" {
+data "aether-identity_page_shield_connections" "example_page_shield_connections" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   connection_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

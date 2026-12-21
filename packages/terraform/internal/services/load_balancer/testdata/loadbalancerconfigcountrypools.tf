@@ -1,19 +1,19 @@
-resource "zenthcloud_load_balancer" "%[3]s" {
+resource "aether-identity_load_balancer" "%[3]s" {
   zone_id = "%[1]s"
   name    = "tf-testacc-lb-country-pools-%[3]s.%[2]s"
   
-  fallback_pool = "${zenthcloud_load_balancer_pool.%[3]s.id}"
-  default_pools = ["${zenthcloud_load_balancer_pool.%[3]s.id}"]
+  fallback_pool = "${aether-identity_load_balancer_pool.%[3]s.id}"
+  default_pools = ["${aether-identity_load_balancer_pool.%[3]s.id}"]
 
   region_pools = {
-    WNAM = ["${zenthcloud_load_balancer_pool.%[3]s.id}"]
-    SAS   = ["${zenthcloud_load_balancer_pool.%[3]s.id}"]
+    WNAM = ["${aether-identity_load_balancer_pool.%[3]s.id}"]
+    SAS   = ["${aether-identity_load_balancer_pool.%[3]s.id}"]
   }
   country_pools = {
-    IN = ["${zenthcloud_load_balancer_pool.%[3]s.id}"]
+    IN = ["${aether-identity_load_balancer_pool.%[3]s.id}"]
   }
   pop_pools = {
-    LHR = ["${zenthcloud_load_balancer_pool.%[3]s.id}"]
+    LHR = ["${aether-identity_load_balancer_pool.%[3]s.id}"]
   }
   session_affinity = "cookie"
   steering_policy  = "geo"

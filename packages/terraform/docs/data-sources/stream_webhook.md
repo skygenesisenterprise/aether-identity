@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_stream_webhook Data Source - Zenthcloud"
+page_title: "aether-identity_stream_webhook Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Stream ReadStream Write
 ---
 
-# zenthcloud_stream_webhook (Data Source)
+# aether-identity_stream_webhook (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_stream_webhook" "example_stream_webhook" {
+data "aether-identity_stream_webhook" "example_stream_webhook" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -5,9 +5,9 @@ package resource_group
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,14 +26,14 @@ type ResourceGroupsDataSourceModel struct {
 
 func (m *ResourceGroupsDataSourceModel) toListParams(_ context.Context) (params iam.ResourceGroupListParams, diags diag.Diagnostics) {
 	params = iam.ResourceGroupListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 
 	return

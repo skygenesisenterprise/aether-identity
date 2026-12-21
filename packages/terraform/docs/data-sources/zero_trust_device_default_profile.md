@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_device_default_profile Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_default_profile Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_device_default_profile (Data Source)
+# aether-identity_zero_trust_device_default_profile (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_device_default_profile" "example_zero_trust_device_default_profile" {
+data "aether-identity_zero_trust_device_default_profile" "example_zero_trust_device_default_profile" {
   account_id = "699d98642c564d2e855e9661899b7252"
 }
 ```

@@ -1,4 +1,4 @@
-resource "zenthcloud_account_token" "%[1]s" {
+resource "aether-identity_account_token" "%[1]s" {
   account_id = "%[2]s"
   name = "%[1]s-v510"
 
@@ -8,7 +8,7 @@ resource "zenthcloud_account_token" "%[1]s" {
       id = "82e64a83756745bbbb1c9c2701bf816b"
     }]
     resources = {
-      "com.zenthcloud.api.account.%[2]s" = "*"
+      "com.aether-identity.api.account.%[2]s" = "*"
     }
   }]
 }

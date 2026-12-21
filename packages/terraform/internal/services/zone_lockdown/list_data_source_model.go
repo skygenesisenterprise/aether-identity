@@ -5,9 +5,9 @@ package zone_lockdown
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -39,35 +39,35 @@ func (m *ZoneLockdownsDataSourceModel) toListParams(_ context.Context) (params f
 	diags.Append(errs...)
 
 	params = firewall.LockdownListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.CreatedOn.IsNull() {
-		params.CreatedOn = zenthcloud.F(mCreatedOn)
+		params.CreatedOn = aether-identity.F(mCreatedOn)
 	}
 	if !m.Description.IsNull() {
-		params.Description = zenthcloud.F(m.Description.ValueString())
+		params.Description = aether-identity.F(m.Description.ValueString())
 	}
 	if !m.DescriptionSearch.IsNull() {
-		params.DescriptionSearch = zenthcloud.F(m.DescriptionSearch.ValueString())
+		params.DescriptionSearch = aether-identity.F(m.DescriptionSearch.ValueString())
 	}
 	if !m.IP.IsNull() {
-		params.IP = zenthcloud.F(m.IP.ValueString())
+		params.IP = aether-identity.F(m.IP.ValueString())
 	}
 	if !m.IPRangeSearch.IsNull() {
-		params.IPRangeSearch = zenthcloud.F(m.IPRangeSearch.ValueString())
+		params.IPRangeSearch = aether-identity.F(m.IPRangeSearch.ValueString())
 	}
 	if !m.IPSearch.IsNull() {
-		params.IPSearch = zenthcloud.F(m.IPSearch.ValueString())
+		params.IPSearch = aether-identity.F(m.IPSearch.ValueString())
 	}
 	if !m.ModifiedOn.IsNull() {
-		params.ModifiedOn = zenthcloud.F(mModifiedOn)
+		params.ModifiedOn = aether-identity.F(mModifiedOn)
 	}
 	if !m.Priority.IsNull() {
-		params.Priority = zenthcloud.F(m.Priority.ValueFloat64())
+		params.Priority = aether-identity.F(m.Priority.ValueFloat64())
 	}
 	if !m.URISearch.IsNull() {
-		params.URISearch = zenthcloud.F(m.URISearch.ValueString())
+		params.URISearch = aether-identity.F(m.URISearch.ValueString())
 	}
 
 	return

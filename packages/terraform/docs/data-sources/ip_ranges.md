@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_ip_ranges Data Source - Zenthcloud"
+page_title: "aether-identity_ip_ranges Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_ip_ranges (Data Source)
+# aether-identity_ip_ranges (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_ip_ranges" "example_ip_ranges" {
+data "aether-identity_ip_ranges" "example_ip_ranges" {
   networks = "networks"
 }
 ```
@@ -27,8 +27,8 @@ data "zenthcloud_ip_ranges" "example_ip_ranges" {
 ### Read-Only
 
 - `etag` (String) A digest of the IP data. Useful for determining if the data has changed.
-- `ipv4_cidrs` (List of String) List of Zenthcloud IPv4 CIDR addresses.
-- `ipv6_cidrs` (List of String) List of Zenthcloud IPv6 CIDR addresses.
+- `ipv4_cidrs` (List of String) List of AetherIdentity IPv4 CIDR addresses.
+- `ipv6_cidrs` (List of String) List of AetherIdentity IPv6 CIDR addresses.
 - `jdcloud_cidrs` (List of String) List IPv4 and IPv6 CIDRs, only populated if `?networks=jdcloud` is used.
 
 

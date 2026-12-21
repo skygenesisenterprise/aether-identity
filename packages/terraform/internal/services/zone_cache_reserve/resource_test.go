@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -18,13 +18,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_cache_reserve", &resource.Sweeper{
-		Name: "zenthcloud_zone_cache_reserve",
-		F:    testSweepZenthcloudZoneCacheReserve,
+	resource.AddTestSweepers("aether-identity_zone_cache_reserve", &resource.Sweeper{
+		Name: "aether-identity_zone_cache_reserve",
+		F:    testSweepAetherIdentityZoneCacheReserve,
 	})
 }
 
-func testSweepZenthcloudZoneCacheReserve(r string) error {
+func testSweepAetherIdentityZoneCacheReserve(r string) error {
 	ctx := context.Background()
 	// Zone Cache Reserve is a zone-level caching configuration setting.
 	// It's a singleton setting per zone, not something that accumulates.
@@ -33,10 +33,10 @@ func testSweepZenthcloudZoneCacheReserve(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneCacheReserve_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneCacheReserve_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zone_cache_reserve.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zone_cache_reserve.%s", rnd)
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -45,35 +45,35 @@ func TestAccZenthcloudZoneCacheReserve_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneCacheReserveConfig(zoneID, rnd, "on"),
+				Config: testAccAetherIdentityZoneCacheReserveConfig(zoneID, rnd, "on"),
 				Check: resource.ComposeTestCheckFunc(
-					// testAccCheckZenthcloudZoneCacheReserveValuesUpdated(zoneID, true),
+					// testAccCheckAetherIdentityZoneCacheReserveValuesUpdated(zoneID, true),
 					resource.TestCheckResourceAttrSet(name, consts.ZoneIDSchemaKey),
 					resource.TestCheckResourceAttr(name, "value", "on"),
 				),
 			},
 			{
-				Config: testAccZenthcloudZoneCacheReserveConfig(zoneID, rnd, "off"),
+				Config: testAccAetherIdentityZoneCacheReserveConfig(zoneID, rnd, "off"),
 				Check: resource.ComposeTestCheckFunc(
-					// testAccCheckZenthcloudZoneCacheReserveValuesUpdated(zoneID, false),
+					// testAccCheckAetherIdentityZoneCacheReserveValuesUpdated(zoneID, false),
 					resource.TestCheckResourceAttrSet(name, consts.ZoneIDSchemaKey),
 					resource.TestCheckResourceAttr(name, "value", "off"),
 				),
 			},
 		},
-		// CheckDestroy: testAccCheckZenthcloudZoneCacheReserveDestroy(zoneID),
+		// CheckDestroy: testAccCheckAetherIdentityZoneCacheReserveDestroy(zoneID),
 	})
 }
 
-// func testAccCheckZenthcloudZoneCacheReserveValuesUpdated(zoneID string, enable bool) resource.TestCheckFunc {
+// func testAccCheckAetherIdentityZoneCacheReserveValuesUpdated(zoneID string, enable bool) resource.TestCheckFunc {
 // 	return func(s *terraform.State) error {
 // 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 // 		if clientErr != nil {
-// 			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+// 			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 // 		}
 
-// 		params := zenthcloud.GetCacheReserveParams{}
-// 		output, err := client.GetCacheReserve(context.Background(), zenthcloud.ZoneIdentifier(zoneID), params)
+// 		params := aether-identity.GetCacheReserveParams{}
+// 		output, err := client.GetCacheReserve(context.Background(), aether-identity.ZoneIdentifier(zoneID), params)
 // 		if err != nil {
 // 			return fmt.Errorf("unable to read Cache Reserve for zone %q: %w", zoneID, err)
 // 		}
@@ -92,15 +92,15 @@ func TestAccZenthcloudZoneCacheReserve_Basic(t *testing.T) {
 // 	}
 // }
 
-// func testAccCheckZenthcloudZoneCacheReserveDestroy(zoneID string) resource.TestCheckFunc {
+// func testAccCheckAetherIdentityZoneCacheReserveDestroy(zoneID string) resource.TestCheckFunc {
 // 	return func(s *terraform.State) error {
 // 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 // 		if clientErr != nil {
-// 			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+// 			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 // 		}
 
-// 		params := zenthcloud.GetCacheReserveParams{}
-// 		output, err := client.GetCacheReserve(context.Background(), zenthcloud.ZoneIdentifier(zoneID), params)
+// 		params := aether-identity.GetCacheReserveParams{}
+// 		output, err := client.GetCacheReserve(context.Background(), aether-identity.ZoneIdentifier(zoneID), params)
 // 		if err != nil {
 // 			return fmt.Errorf("unable to read Cache Reserve for zone %q: %w", zoneID, err)
 // 		}
@@ -115,25 +115,25 @@ func TestAccZenthcloudZoneCacheReserve_Basic(t *testing.T) {
 // 	}
 // }
 
-// func testAccZenthcloudZoneCacheReserveUpdate(t *testing.T, zoneID string, enable bool) {
+// func testAccAetherIdentityZoneCacheReserveUpdate(t *testing.T, zoneID string, enable bool) {
 // 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 // 	if clientErr != nil {
-// 		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+// 		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 // 	}
 
-// 	params := zenthcloud.UpdateCacheReserveParams{
+// 	params := aether-identity.UpdateCacheReserveParams{
 // 		Value: cacheReserveDisabled,
 // 	}
 // 	if enable {
 // 		params.Value = cacheReserveEnabled
 // 	}
 
-// 	_, err := client.UpdateCacheReserve(context.Background(), zenthcloud.ZoneIdentifier(zoneID), params)
+// 	_, err := client.UpdateCacheReserve(context.Background(), aether-identity.ZoneIdentifier(zoneID), params)
 // 	if err != nil {
 // 		t.Errorf("unable to set Cache Reserve for zone %q: %s", zoneID, err)
 // 	}
 // }
 
-func testAccZenthcloudZoneCacheReserveConfig(zoneID, name, enable string) string {
+func testAccAetherIdentityZoneCacheReserveConfig(zoneID, name, enable string) string {
 	return acctest.LoadTestCase("zonecachereserveconfig.tf", zoneID, name, enable)
 }

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_flagship_app Resource - Zenthcloud"
+page_title: "aether-identity_flagship_app Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Flagship ReadFlagship Write
 ---
 
-# zenthcloud_flagship_app (Resource)
+# aether-identity_flagship_app (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_flagship_app" "example_flagship_app" {
+resource "aether-identity_flagship_app" "example_flagship_app" {
   account_id = "account_id"
   name = "x"
 }
@@ -27,7 +27,7 @@ resource "zenthcloud_flagship_app" "example_flagship_app" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID that owns the Flagship app.
+- `account_id` (String) AetherIdentity account ID that owns the Flagship app.
 - `name` (String) Name of the Flagship app (1–64 letters, numbers, hyphens, or underscores).
 
 ### Read-Only
@@ -42,7 +42,7 @@ resource "zenthcloud_flagship_app" "example_flagship_app" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_flagship_app.example '<account_id>/<app_id>'
+$ terraform import aether-identity_flagship_app.example '<account_id>/<app_id>'
 ```
 
 

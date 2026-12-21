@@ -5,8 +5,8 @@ package api_shield_operation_schema_validation_settings
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/api_gateway"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/api_gateway"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -19,7 +19,7 @@ type APIShieldOperationSchemaValidationSettingsDataSourceModel struct {
 
 func (m *APIShieldOperationSchemaValidationSettingsDataSourceModel) toReadParams(_ context.Context) (params api_gateway.OperationSchemaValidationGetParams, diags diag.Diagnostics) {
 	params = api_gateway.OperationSchemaValidationGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return

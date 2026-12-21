@@ -1,4 +1,4 @@
-// Regression test for https://github.com/skygenesisenterprise/zenthcloud
+// Regression test for https://github.com/skygenesisenterprise/aether-identity
 // `Url::parse` returns `Result<Url, ParseError>`, and `Error` has a
 // `From<url::ParseError>` impl, so the error type must be nameable through
 // `::worker::` without `url` as a direct dependency.

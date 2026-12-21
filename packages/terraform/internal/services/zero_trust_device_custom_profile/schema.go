@@ -5,8 +5,8 @@ package zero_trust_device_custom_profile
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -156,7 +156,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"global_acceleration": schema.SingleNestedAttribute{
-				Description: "Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://github.com/skygenesisenterprise/zenthcloud",
+				Description: "Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://github.com/skygenesisenterprise/aether-identity",
 				Optional:    true,
 				Attributes: map[string]schema.Attribute{
 					"api_endpoints": schema.ListAttribute{

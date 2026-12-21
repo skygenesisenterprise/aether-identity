@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_custom_domain Resource - Zenthcloud"
+page_title: "aether-identity_workers_custom_domain Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts Write
 ---
 
-# zenthcloud_workers_custom_domain (Resource)
+# aether-identity_workers_custom_domain (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workers_custom_domain" "example_workers_custom_domain" {
+resource "aether-identity_workers_custom_domain" "example_workers_custom_domain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   hostname = "app.example.com"
   service = "my-worker"
@@ -50,7 +50,7 @@ resource "zenthcloud_workers_custom_domain" "example_workers_custom_domain" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workers_custom_domain.example '<account_id>/<domain_id>'
+$ terraform import aether-identity_workers_custom_domain.example '<account_id>/<domain_id>'
 ```
 
 

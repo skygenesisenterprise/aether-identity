@@ -5,8 +5,8 @@ package account_api_token_permission_groups
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -57,7 +57,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"category": schema.StringAttribute{
-							Description: "Product category that this permission group belongs to.\nAvailable values: \"developer_platform\", \"ai_and_machine_learning\", \"dns_and_zones\", \"app_security\", \"rules_and_configuration\", \"zenthcloud_one_and_zero_trust\", \"analytics_and_logs\", \"network_services\", \"media\", \"email_and_messaging\", \"cache_and_performance\", \"account_and_billing\", \"other\".",
+							Description: "Product category that this permission group belongs to.\nAvailable values: \"developer_platform\", \"ai_and_machine_learning\", \"dns_and_zones\", \"app_security\", \"rules_and_configuration\", \"aether-identity_one_and_zero_trust\", \"analytics_and_logs\", \"network_services\", \"media\", \"email_and_messaging\", \"cache_and_performance\", \"account_and_billing\", \"other\".",
 							Computed:    true,
 							Validators: []validator.String{
 								stringvalidator.OneOfCaseInsensitive(
@@ -66,7 +66,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 									"dns_and_zones",
 									"app_security",
 									"rules_and_configuration",
-									"zenthcloud_one_and_zero_trust",
+									"aether-identity_one_and_zero_trust",
 									"analytics_and_logs",
 									"network_services",
 									"media",
@@ -91,10 +91,10 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Validators: []validator.List{
 								listvalidator.ValueStringsAre(
 									stringvalidator.OneOfCaseInsensitive(
-										"com.zenthcloud.api.account",
-										"com.zenthcloud.api.account.zone",
-										"com.zenthcloud.api.user",
-										"com.zenthcloud.edge.r2.bucket",
+										"com.aether-identity.api.account",
+										"com.aether-identity.api.account.zone",
+										"com.aether-identity.api.user",
+										"com.aether-identity.edge.r2.bucket",
 									),
 								),
 							},

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_magic_transit_site Resource - Zenthcloud"
+page_title: "aether-identity_magic_transit_site Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Magic Transit ReadMagic Transit WriteMagic WAN ReadMagic WAN Write
 ---
 
-# zenthcloud_magic_transit_site (Resource)
+# aether-identity_magic_transit_site (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_magic_transit_site" "example_magic_transit_site" {
+resource "aether-identity_magic_transit_site" "example_magic_transit_site" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "site_1"
   connector_id = "ac60d3d0435248289d446cedd870bcf4"
@@ -65,7 +65,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_magic_transit_site.example '<account_id>/<site_id>'
+$ terraform import aether-identity_magic_transit_site.example '<account_id>/<site_id>'
 ```
 
 

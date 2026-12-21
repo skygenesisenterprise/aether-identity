@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_waiting_room_rules Data Source - Zenthcloud"
+page_title: "aether-identity_waiting_room_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Waiting Rooms ReadWaiting Rooms Write
 ---
 
-# zenthcloud_waiting_room_rules (Data Source)
+# aether-identity_waiting_room_rules (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_waiting_room_rules" "example_waiting_room_rules" {
+data "aether-identity_waiting_room_rules" "example_waiting_room_rules" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   waiting_room_id = "699d98642c564d2e855e9661899b7252"
 }

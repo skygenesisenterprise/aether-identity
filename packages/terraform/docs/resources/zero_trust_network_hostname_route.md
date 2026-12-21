@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_network_hostname_route Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_network_hostname_route Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Networks ReadZenthcloud One Networks WriteZenthcloud Tunnel ReadZenthcloud Tunnel Write
+  AetherIdentity One Networks ReadAetherIdentity One Networks WriteAetherIdentity Tunnel ReadAetherIdentity Tunnel Write
 ---
 
-# zenthcloud_zero_trust_network_hostname_route (Resource)
+# aether-identity_zero_trust_network_hostname_route (Resource)
 
 Accepted Permissions
 
-- `Zenthcloud One Networks Read`
-- `Zenthcloud One Networks Write`
-- `Zenthcloud Tunnel Read`
-- `Zenthcloud Tunnel Write`
+- `AetherIdentity One Networks Read`
+- `AetherIdentity One Networks Write`
+- `AetherIdentity Tunnel Read`
+- `AetherIdentity Tunnel Write`
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_network_hostname_route" "example_zero_trust_network_hostname_route" {
+resource "aether-identity_zero_trust_network_hostname_route" "example_zero_trust_network_hostname_route" {
   account_id = "699d98642c564d2e855e9661899b7252"
   comment = "example comment"
   hostname = "office-1.local"
@@ -31,7 +31,7 @@ resource "zenthcloud_zero_trust_network_hostname_route" "example_zero_trust_netw
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 
 ### Optional
 
@@ -53,7 +53,7 @@ Available values: "cfd_tunnel", "warp_connector", "warp", "magic", "ip_sec", "gr
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_network_hostname_route.example '<account_id>/<hostname_route_id>'
+$ terraform import aether-identity_zero_trust_network_hostname_route.example '<account_id>/<hostname_route_id>'
 ```
 
 

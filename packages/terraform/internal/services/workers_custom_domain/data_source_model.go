@@ -5,8 +5,8 @@ package workers_custom_domain
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -30,7 +30,7 @@ type WorkersCustomDomainDataSourceModel struct {
 
 func (m *WorkersCustomDomainDataSourceModel) toReadParams(_ context.Context) (params workers.DomainGetParams, diags diag.Diagnostics) {
 	params = workers.DomainGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -38,23 +38,23 @@ func (m *WorkersCustomDomainDataSourceModel) toReadParams(_ context.Context) (pa
 
 func (m *WorkersCustomDomainDataSourceModel) toListParams(_ context.Context) (params workers.DomainListParams, diags diag.Diagnostics) {
 	params = workers.DomainListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Environment.IsNull() {
-		params.Environment = zenthcloud.F(m.Filter.Environment.ValueString())
+		params.Environment = aether-identity.F(m.Filter.Environment.ValueString())
 	}
 	if !m.Filter.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Filter.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Filter.Hostname.ValueString())
 	}
 	if !m.Filter.Service.IsNull() {
-		params.Service = zenthcloud.F(m.Filter.Service.ValueString())
+		params.Service = aether-identity.F(m.Filter.Service.ValueString())
 	}
 	if !m.Filter.ZoneID.IsNull() {
-		params.ZoneID = zenthcloud.F(m.Filter.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.Filter.ZoneID.ValueString())
 	}
 	if !m.Filter.ZoneName.IsNull() {
-		params.ZoneName = zenthcloud.F(m.Filter.ZoneName.ValueString())
+		params.ZoneName = aether-identity.F(m.Filter.ZoneName.ValueString())
 	}
 
 	return

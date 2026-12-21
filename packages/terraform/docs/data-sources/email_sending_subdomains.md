@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_email_sending_subdomains Data Source - Zenthcloud"
+page_title: "aether-identity_email_sending_subdomains Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_email_sending_subdomains (Data Source)
+# aether-identity_email_sending_subdomains (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_sending_subdomains" "example_email_sending_subdomains" {
+data "aether-identity_email_sending_subdomains" "example_email_sending_subdomains" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

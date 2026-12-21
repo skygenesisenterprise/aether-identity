@@ -4,33 +4,33 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-// TestAccZenthcloudUserGroupMembers_DataSource verifies the data source returns a proper list of members.
-func TestAccZenthcloudUserGroupMembers_DataSource(t *testing.T) {
+// TestAccAetherIdentityUserGroupMembers_DataSource verifies the data source returns a proper list of members.
+func TestAccAetherIdentityUserGroupMembers_DataSource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	memberID := findDSREnabledMember(t, accountID)
 
-	dataName := "data.zenthcloud_user_group_members." + rnd
-	resourceName := "zenthcloud_user_group_members." + rnd
+	dataName := "data.aether-identity_user_group_members." + rnd
+	resourceName := "aether-identity_user_group_members." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudUserGroupMembersDataSourceConfig(rnd, accountID, memberID),
+				Config: testAccAetherIdentityUserGroupMembersDataSourceConfig(rnd, accountID, memberID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Basic attributes
 					statecheck.ExpectKnownValue(dataName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
@@ -55,23 +55,23 @@ func TestAccZenthcloudUserGroupMembers_DataSource(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudUserGroupMembers_DataSourceWithFilter tests data source with direction filter.
-func TestAccZenthcloudUserGroupMembers_DataSourceWithFilter(t *testing.T) {
+// TestAccAetherIdentityUserGroupMembers_DataSourceWithFilter tests data source with direction filter.
+func TestAccAetherIdentityUserGroupMembers_DataSourceWithFilter(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	memberID := findDSREnabledMember(t, accountID)
 
-	dataName := "data.zenthcloud_user_group_members." + rnd
+	dataName := "data.aether-identity_user_group_members." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudUserGroupMembersDataSourceWithFilterConfig(rnd, accountID, memberID),
+				Config: testAccAetherIdentityUserGroupMembersDataSourceWithFilterConfig(rnd, accountID, memberID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(dataName, tfjsonpath.New("direction"), knownvalue.StringExact("desc")),
@@ -82,10 +82,10 @@ func TestAccZenthcloudUserGroupMembers_DataSourceWithFilter(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudUserGroupMembersDataSourceConfig(rnd, accountID, memberID string) string {
+func testAccAetherIdentityUserGroupMembersDataSourceConfig(rnd, accountID, memberID string) string {
 	return acctest.LoadTestCase("usergroupmembersdatasource.tf", rnd, accountID, memberID)
 }
 
-func testAccZenthcloudUserGroupMembersDataSourceWithFilterConfig(rnd, accountID, memberID string) string {
+func testAccAetherIdentityUserGroupMembersDataSourceWithFilterConfig(rnd, accountID, memberID string) string {
 	return acctest.LoadTestCase("usergroupmembersdatasourcewithfilter.tf", rnd, accountID, memberID)
 }

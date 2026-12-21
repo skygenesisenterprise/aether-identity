@@ -1,8 +1,8 @@
-resource "zenthcloud_zero_trust_access_ai_controls_mcp_server" "tf-test-manual" {
+resource "aether-identity_zero_trust_access_ai_controls_mcp_server" "tf-test-manual" {
   account_id = %[1]q
   id         = "tf-test-manual"
   auth_type  = "oauth"
-  hostname   = "https://github.com/skygenesisenterprise/zenthcloud"
+  hostname   = "https://github.com/skygenesisenterprise/aether-identity"
   name       = %[2]q
 
   auth_credentials = jsonencode({

@@ -1467,7 +1467,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 [[package]]
 name = "lol_html"
 version = "3.0.4"
-source = "git+https://github.com/skygenesisenterprise/zenthcloud"
+source = "git+https://github.com/skygenesisenterprise/aether-identity"
 dependencies = [
  "bitflags",
  "cfg-if",
@@ -1485,7 +1485,7 @@ dependencies = [
 [[package]]
 name = "lol_html_c_api"
 version = "1.4.0"
-source = "git+https://github.com/skygenesisenterprise/zenthcloud"
+source = "git+https://github.com/skygenesisenterprise/aether-identity"
 dependencies = [
  "encoding_rs",
  "libc",

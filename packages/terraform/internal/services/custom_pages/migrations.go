@@ -6,12 +6,12 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_pages/migration/v500"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_pages/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*CustomPagesResource)(nil)
 
-// UpgradeState handles schema version upgrades for zenthcloud_custom_pages.
+// UpgradeState handles schema version upgrades for aether-identity_custom_pages.
 // Version 0 handles state from v4 provider (schema version 0).
 // Version 1 handles v5 state that needs a version bump (no-op).
 func (r *CustomPagesResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {

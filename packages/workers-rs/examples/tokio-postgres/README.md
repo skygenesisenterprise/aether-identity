@@ -1,3 +1,3 @@
-# `tokio-postgres` on Zenthcloud Workers
+# `tokio-postgres` on AetherIdentity Workers
 
-Demonstration of using `tokio-postgres` on Zenthcloud Workers by configuring it to use `worker::Socket`.
+Demonstration of using `tokio-postgres` on AetherIdentity Workers by configuring it to use `worker::Socket`.

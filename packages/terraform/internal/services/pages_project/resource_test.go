@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/pages"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/pages"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -17,9 +17,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -27,25 +27,25 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_pages_project", &resource.Sweeper{
-		Name: "zenthcloud_pages_project",
-		F:    testSweepZenthcloudPagesProjects,
+	resource.AddTestSweepers("aether-identity_pages_project", &resource.Sweeper{
+		Name: "aether-identity_pages_project",
+		F:    testSweepAetherIdentityPagesProjects,
 	})
 }
 
-func testSweepZenthcloudPagesProjects(r string) error {
+func testSweepAetherIdentityPagesProjects(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping Pages projects sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping Pages projects sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	// List all pages projects in the account (this actually returns deployments)
 	list, err := client.Pages.Projects.List(ctx, pages.ProjectListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list pages projects: %s", err))
@@ -72,7 +72,7 @@ func testSweepZenthcloudPagesProjects(r string) error {
 			projectNames[project.Name] = true
 			tflog.Info(ctx, fmt.Sprintf("Deleting Pages project: %s (account: %s)", project.Name, accountID))
 			_, err := client.Pages.Projects.Delete(ctx, project.Name, pages.ProjectDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete Pages project %s: %s", project.Name, err))
@@ -145,17 +145,17 @@ func testPagesProjectPartialBuildConfig(resourceID, accountID, projectName strin
 	return acctest.LoadTestCase("pagesprojectpartialbuildconfig.tf", resourceID, accountID, projectName)
 }
 
-func testAccCheckZenthcloudPageProjectDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityPageProjectDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_pages_project" {
+		if rs.Type != "aether-identity_pages_project" {
 			continue
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
 		_, err := client.Pages.Projects.Get(context.Background(), rs.Primary.ID, pages.ProjectGetParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err == nil {
 			return fmt.Errorf("pages project still exists")
@@ -165,13 +165,13 @@ func testAccCheckZenthcloudPageProjectDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccZenthcloudPagesProject_Basic(t *testing.T) {
+func TestAccAetherIdentityPagesProject_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	pagesOwner := os.Getenv("ZENTHCLOUD_PAGES_OWNER")
-	pagesRepo := os.Getenv("ZENTHCLOUD_PAGES_REPO")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	pagesOwner := os.Getenv("AETHERIDENTITY_PAGES_OWNER")
+	pagesRepo := os.Getenv("AETHERIDENTITY_PAGES_REPO")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -179,7 +179,7 @@ func TestAccZenthcloudPagesProject_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_Pages(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectSource(rnd, accountID, projectName, pagesOwner, pagesRepo),
@@ -213,11 +213,11 @@ func TestAccZenthcloudPagesProject_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_BuildConfig(t *testing.T) {
+func TestAccAetherIdentityPagesProject_BuildConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -225,7 +225,7 @@ func TestAccZenthcloudPagesProject_BuildConfig(t *testing.T) {
 			acctest.TestAccPreCheck_Pages(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectBuildConfig(rnd, accountID, projectName),
@@ -250,18 +250,18 @@ func TestAccZenthcloudPagesProject_BuildConfig(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_DeploymentConfig(t *testing.T) {
+func TestAccAetherIdentityPagesProject_DeploymentConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_Pages(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectDeploymentConfig(rnd, accountID, projectName),
@@ -338,18 +338,18 @@ func TestAccZenthcloudPagesProject_DeploymentConfig(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_DirectUpload(t *testing.T) {
+func TestAccAetherIdentityPagesProject_DirectUpload(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectDirectUpload(rnd, accountID, projectName),
@@ -372,18 +372,18 @@ func TestAccZenthcloudPagesProject_DirectUpload(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_Update_AddOptionalAttributes(t *testing.T) {
+func TestAccAetherIdentityPagesProject_Update_AddOptionalAttributes(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectMinimal(rnd, accountID, projectName),
@@ -424,18 +424,18 @@ func TestAccZenthcloudPagesProject_Update_AddOptionalAttributes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_Update_RemoveOptionalAttributes(t *testing.T) {
+func TestAccAetherIdentityPagesProject_Update_RemoveOptionalAttributes(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectUpdated(rnd, accountID, projectName),
@@ -472,13 +472,13 @@ func TestAccZenthcloudPagesProject_Update_RemoveOptionalAttributes(t *testing.T)
 		},
 	})
 }
-func TestAccZenthcloudPagesProject_FullConfiguration(t *testing.T) {
+func TestAccAetherIdentityPagesProject_FullConfiguration(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	pagesOwner := os.Getenv("ZENTHCLOUD_PAGES_OWNER")
-	pagesRepo := os.Getenv("ZENTHCLOUD_PAGES_REPO")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	pagesOwner := os.Getenv("AETHERIDENTITY_PAGES_OWNER")
+	pagesRepo := os.Getenv("AETHERIDENTITY_PAGES_REPO")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -486,7 +486,7 @@ func TestAccZenthcloudPagesProject_FullConfiguration(t *testing.T) {
 			acctest.TestAccPreCheck_Pages(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectFullConfig(rnd, accountID, projectName, pagesOwner, pagesRepo),
@@ -553,18 +553,18 @@ func TestAccZenthcloudPagesProject_FullConfiguration(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_EnvVarTypes(t *testing.T) {
+func TestAccAetherIdentityPagesProject_EnvVarTypes(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectEnvVars(rnd, accountID, projectName),
@@ -591,13 +591,13 @@ func TestAccZenthcloudPagesProject_EnvVarTypes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_PreviewDeploymentSettings(t *testing.T) {
+func TestAccAetherIdentityPagesProject_PreviewDeploymentSettings(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	pagesOwner := os.Getenv("ZENTHCLOUD_PAGES_OWNER")
-	pagesRepo := os.Getenv("ZENTHCLOUD_PAGES_REPO")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	pagesOwner := os.Getenv("AETHERIDENTITY_PAGES_OWNER")
+	pagesRepo := os.Getenv("AETHERIDENTITY_PAGES_REPO")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -605,7 +605,7 @@ func TestAccZenthcloudPagesProject_PreviewDeploymentSettings(t *testing.T) {
 			acctest.TestAccPreCheck_Pages(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testPagesProjectPreviewSettings(rnd, accountID, projectName, pagesOwner, pagesRepo, "all", ""),
@@ -651,18 +651,18 @@ func TestAccZenthcloudPagesProject_PreviewDeploymentSettings(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_RemoveEnvVarsAndBindings(t *testing.T) {
+func TestAccAetherIdentityPagesProject_RemoveEnvVarsAndBindings(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: Create with env_vars and bindings
@@ -703,18 +703,18 @@ func TestAccZenthcloudPagesProject_RemoveEnvVarsAndBindings(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPagesProject_RemoveSpecificEnvVar(t *testing.T) {
+func TestAccAetherIdentityPagesProject_RemoveSpecificEnvVar(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: Create with multiple env_vars
@@ -751,21 +751,21 @@ func TestAccZenthcloudPagesProject_RemoveSpecificEnvVar(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudPagesProject_NoDriftWithSecretEnvVars tests the fix for issue #6526.
+// TestAccAetherIdentityPagesProject_NoDriftWithSecretEnvVars tests the fix for issue #6526.
 // It verifies that applying the same config with secret env vars does not cause
 // "inconsistent result after apply" errors.
-func TestAccZenthcloudPagesProject_NoDriftWithSecretEnvVars(t *testing.T) {
+func TestAccAetherIdentityPagesProject_NoDriftWithSecretEnvVars(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Initial apply with secret env vars
@@ -788,22 +788,22 @@ func TestAccZenthcloudPagesProject_NoDriftWithSecretEnvVars(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudPagesProject_CompleteBuildConfig tests that specifying build_config
+// TestAccAetherIdentityPagesProject_CompleteBuildConfig tests that specifying build_config
 // with all required fields (including build_caching) works correctly after import.
 // This addresses the issue where users needed to add build_caching to their config
 // to avoid "Provider produced invalid plan" errors.
-func TestAccZenthcloudPagesProject_CompleteBuildConfig(t *testing.T) {
+func TestAccAetherIdentityPagesProject_CompleteBuildConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Create with complete build_config (including build_caching)
@@ -845,22 +845,22 @@ func TestAccZenthcloudPagesProject_CompleteBuildConfig(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudPagesProject_DeploymentConfigsWithoutBuildConfig tests the fix for
+// TestAccAetherIdentityPagesProject_DeploymentConfigsWithoutBuildConfig tests the fix for
 // the issue where specifying deployment_configs without build_config would cause
 // "Provider produced invalid plan" errors because the API returns empty strings for
 // build_config fields, which weren't being properly normalized to null.
-func TestAccZenthcloudPagesProject_DeploymentConfigsWithoutBuildConfig(t *testing.T) {
+func TestAccAetherIdentityPagesProject_DeploymentConfigsWithoutBuildConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Initial create with deployment_configs but NO build_config
@@ -905,21 +905,21 @@ func TestAccZenthcloudPagesProject_DeploymentConfigsWithoutBuildConfig(t *testin
 	})
 }
 
-// TestAccZenthcloudPagesProject_NoDriftWithMinimalConfig tests the fix for issue #5928.
+// TestAccAetherIdentityPagesProject_NoDriftWithMinimalConfig tests the fix for issue #5928.
 // It verifies that a minimal config (without build_config or deployment_configs) does not
 // show drift on subsequent plans.
-func TestAccZenthcloudPagesProject_NoDriftWithMinimalConfig(t *testing.T) {
+func TestAccAetherIdentityPagesProject_NoDriftWithMinimalConfig(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_pages_project." + rnd
+	name := "aether-identity_pages_project." + rnd
 	projectName := rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageProjectDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageProjectDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Initial apply with minimal config
@@ -946,7 +946,7 @@ func TestAccZenthcloudPagesProject_NoDriftWithMinimalConfig(t *testing.T) {
 
 func TestAccUpgradePagesProject_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	config := testPagesProjectDirectUpload(rnd, accountID, rnd)
 
@@ -956,8 +956,8 @@ func TestAccUpgradePagesProject_FromPublishedV5(t *testing.T) {
 			{
 				// Step 1: Create with v5.16.0 (schema version 0)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -968,8 +968,8 @@ func TestAccUpgradePagesProject_FromPublishedV5(t *testing.T) {
 				// This is required because schema version 0 -> 1 state upgrader
 				// expects v4 SDKv2 format, but v5.16.0 state is v5 Plugin Framework format
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.17.0",
 					},
 				},

@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -184,7 +184,7 @@ export function TLSSocket(
 
   if (tlsOptions.requestCert) {
     // Servers will request certificate from clients.
-    // Does not apply to Zenthcloud Workers.
+    // Does not apply to AetherIdentity Workers.
     throw new ERR_OPTION_NOT_IMPLEMENTED('options.requestCert');
   }
 
@@ -194,12 +194,12 @@ export function TLSSocket(
   }
 
   if (tlsOptions.ALPNProtocols !== undefined) {
-    // Does not apply to Zenthcloud Workers.
+    // Does not apply to AetherIdentity Workers.
     throw new ERR_OPTION_NOT_IMPLEMENTED('options.ALPNProtocols');
   }
 
   if (tlsOptions.SNICallback !== undefined) {
-    // Does not apply to Zenthcloud Workers.
+    // Does not apply to AetherIdentity Workers.
     throw new ERR_OPTION_NOT_IMPLEMENTED('options.SNICallback');
   }
 
@@ -599,7 +599,7 @@ TLSSocket.prototype.setKeyCert = function (
 };
 
 // We have this syntax because of the original Node.js implementation.
-// They are not supported by Zenthcloud Workers but in Node.js
+// They are not supported by AetherIdentity Workers but in Node.js
 // they are all properties of this._handle[PROP_NAME]
 [
   'getCipher',
@@ -700,7 +700,7 @@ export function connect(...args: unknown[]): TLSSocket {
 
   if (options.pskCallback !== undefined) {
     // Used for TLS-PSK negotiation.
-    // Does not make sense for Zenthcloud Workers.
+    // Does not make sense for AetherIdentity Workers.
     throw new ERR_OPTION_NOT_IMPLEMENTED('options.pskCallback');
   }
 

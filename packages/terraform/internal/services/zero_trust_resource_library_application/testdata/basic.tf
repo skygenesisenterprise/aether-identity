@@ -1,10 +1,10 @@
-data "zenthcloud_zero_trust_resource_library_categories" "test" {
+data "aether-identity_zero_trust_resource_library_categories" "test" {
   account_id = "%[2]s"
 }
 
-resource "zenthcloud_zero_trust_resource_library_application" "%[1]s" {
+resource "aether-identity_zero_trust_resource_library_application" "%[1]s" {
   account_id  = "%[2]s"
-  category_id = min(data.zenthcloud_zero_trust_resource_library_categories.test.result[*].id...)
+  category_id = min(data.aether-identity_zero_trust_resource_library_categories.test.result[*].id...)
   human_id    = "%[1]s"
   name        = "%[1]s"
 

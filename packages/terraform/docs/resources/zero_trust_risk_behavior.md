@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_risk_behavior Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_risk_behavior Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_risk_behavior (Resource)
+# aether-identity_zero_trust_risk_behavior (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_risk_behavior" "example_zero_trust_risk_behavior" {
+resource "aether-identity_zero_trust_risk_behavior" "example_zero_trust_risk_behavior" {
   account_id = "account_id"
   behaviors = {
     foo = {

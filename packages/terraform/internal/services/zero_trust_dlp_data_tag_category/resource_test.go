@@ -11,16 +11,16 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestAccZenthcloudZeroTrustDLPDataTagCategory_Basic verifies basic CRUD for
+// TestAccAetherIdentityZeroTrustDLPDataTagCategory_Basic verifies basic CRUD for
 // a data tag category: apply, read, import, destroy.
-func TestAccZenthcloudZeroTrustDLPDataTagCategory_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPDataTagCategory_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_data_tag_category.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_data_tag_category.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -60,11 +60,11 @@ func TestAccZenthcloudZeroTrustDLPDataTagCategory_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudZeroTrustDLPDataTagCategory_Update verifies in-place update.
-func TestAccZenthcloudZeroTrustDLPDataTagCategory_Update(t *testing.T) {
+// TestAccAetherIdentityZeroTrustDLPDataTagCategory_Update verifies in-place update.
+func TestAccAetherIdentityZeroTrustDLPDataTagCategory_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_data_tag_category.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_data_tag_category.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

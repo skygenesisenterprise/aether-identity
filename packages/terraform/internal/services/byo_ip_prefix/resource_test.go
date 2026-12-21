@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"testing"
 
-	cfv3 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/addressing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	cfv3 "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/addressing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -24,19 +24,19 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_byo_ip_prefix", &resource.Sweeper{
-		Name: "zenthcloud_byo_ip_prefix",
-		F:    testSweepZenthcloudBYOIPPrefixes,
+	resource.AddTestSweepers("aether-identity_byo_ip_prefix", &resource.Sweeper{
+		Name: "aether-identity_byo_ip_prefix",
+		F:    testSweepAetherIdentityBYOIPPrefixes,
 	})
 }
 
-func testSweepZenthcloudBYOIPPrefixes(r string) error {
+func testSweepAetherIdentityBYOIPPrefixes(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping BYO IP prefixes sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping BYO IP prefixes sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -73,19 +73,19 @@ func testSweepZenthcloudBYOIPPrefixes(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudBYOIPPrefix(t *testing.T) {
+func TestAccAetherIdentityBYOIPPrefix(t *testing.T) {
 	t.Skip("Skipping BYO IP Prefix resource acceptance test - new test that has not been validated by the team yet")
 
 	t.Parallel()
 
 	var (
 		rnd  = utils.GenerateRandomResourceName()
-		name = fmt.Sprintf("zenthcloud_byo_ip_prefix.%s", rnd)
+		name = fmt.Sprintf("aether-identity_byo_ip_prefix.%s", rnd)
 
-		accountID     = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-		loaDocumentID = os.Getenv("ZENTHCLOUD_BYO_IP_LOA_DOCUMENT_ID")
-		cidr          = os.Getenv("ZENTHCLOUD_BYO_IP_CIDR")
-		asn, _        = strconv.ParseInt(os.Getenv("ZENTHCLOUD_BYO_IP_ASN"), 10, 64)
+		accountID     = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+		loaDocumentID = os.Getenv("AETHERIDENTITY_BYO_IP_LOA_DOCUMENT_ID")
+		cidr          = os.Getenv("AETHERIDENTITY_BYO_IP_CIDR")
+		asn, _        = strconv.ParseInt(os.Getenv("AETHERIDENTITY_BYO_IP_ASN"), 10, 64)
 	)
 
 	resource.Test(t, resource.TestCase{
@@ -97,7 +97,7 @@ func TestAccZenthcloudBYOIPPrefix(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix old", rnd),
+				Config: testAccCheckAetherIdentityBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix old", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(
 						name,
@@ -123,7 +123,7 @@ func TestAccZenthcloudBYOIPPrefix(t *testing.T) {
 				PreventDiskCleanup: true,
 			},
 			{
-				Config: testAccCheckZenthcloudBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix new", rnd),
+				Config: testAccCheckAetherIdentityBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix new", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(
 						name,
@@ -159,7 +159,7 @@ func TestAccZenthcloudBYOIPPrefix(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudBYOIPPrefixConfig(accountID string, asn int64, cidr string, loaDocumentID string, description, name string) string {
+func testAccCheckAetherIdentityBYOIPPrefixConfig(accountID string, asn int64, cidr string, loaDocumentID string, description, name string) string {
 	return acctest.LoadTestCase("byoipprefixconfig.tf", accountID, asn, cidr, loaDocumentID, description, name)
 }
 
@@ -169,13 +169,13 @@ func TestAccUpgradeByoIpPrefix_FromPublishedV5(t *testing.T) {
 	var (
 		rnd = utils.GenerateRandomResourceName()
 
-		accountID     = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-		loaDocumentID = os.Getenv("ZENTHCLOUD_BYO_IP_LOA_DOCUMENT_ID")
-		cidr          = os.Getenv("ZENTHCLOUD_BYO_IP_CIDR")
-		asn, _        = strconv.ParseInt(os.Getenv("ZENTHCLOUD_BYO_IP_ASN"), 10, 64)
+		accountID     = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+		loaDocumentID = os.Getenv("AETHERIDENTITY_BYO_IP_LOA_DOCUMENT_ID")
+		cidr          = os.Getenv("AETHERIDENTITY_BYO_IP_CIDR")
+		asn, _        = strconv.ParseInt(os.Getenv("AETHERIDENTITY_BYO_IP_ASN"), 10, 64)
 	)
 
-	config := testAccCheckZenthcloudBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix old", rnd)
+	config := testAccCheckAetherIdentityBYOIPPrefixConfig(accountID, asn, cidr, loaDocumentID, "This is my BYOIP prefix old", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -186,8 +186,8 @@ func TestAccUpgradeByoIpPrefix_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

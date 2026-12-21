@@ -6,42 +6,42 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/addressing"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/addressing"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-var zoneID = os.Getenv("ZENTHCLOUD_ZONE_ID")
+var zoneID = os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 func TestMain(m *testing.M) {
 	resource.TestMain(m)
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_regional_hostname", &resource.Sweeper{
-		Name: "zenthcloud_regional_hostname",
-		F:    testSweepZenthcloudRegionalHostname,
+	resource.AddTestSweepers("aether-identity_regional_hostname", &resource.Sweeper{
+		Name: "aether-identity_regional_hostname",
+		F:    testSweepAetherIdentityRegionalHostname,
 	})
 }
 
-func testSweepZenthcloudRegionalHostname(r string) error {
+func testSweepAetherIdentityRegionalHostname(r string) error {
 	ctx := context.Background()
-	client := zenthcloud.NewClient(option.WithAPIKey(os.Getenv("ZENTHCLOUD_API_KEY")), option.WithAPIEmail(os.Getenv("ZENTHCLOUD_EMAIL")))
+	client := aether-identity.NewClient(option.WithAPIKey(os.Getenv("AETHERIDENTITY_API_KEY")), option.WithAPIEmail(os.Getenv("AETHERIDENTITY_EMAIL")))
 
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping regional hostnames sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping regional hostnames sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	// Get all regional hostnames for the test zone
 	hostnames, err := client.Addressing.RegionalHostnames.List(ctx, addressing.RegionalHostnameListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list regional hostnames: %s", err))
@@ -61,7 +61,7 @@ func testSweepZenthcloudRegionalHostname(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting regional hostname: %s (zone: %s)", hostname.Hostname, zoneID))
 		_, err := client.Addressing.RegionalHostnames.Delete(ctx, hostname.Hostname, addressing.RegionalHostnameDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete regional hostname %s: %s", hostname.Hostname, err))
@@ -73,16 +73,16 @@ func testSweepZenthcloudRegionalHostname(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudRegionalHostname_Basic(t *testing.T) {
+func TestAccAetherIdentityRegionalHostname_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_hostname." + rnd
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	resourceName := "aether-identity_regional_hostname." + rnd
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	hostname := fmt.Sprintf("%s.%s", rnd, zoneName) // Expected hostname
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRegionalHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRegionalHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testRegionalHostnameBasicConfig(rnd, zoneName, "ca"),
@@ -97,23 +97,23 @@ func TestAccZenthcloudRegionalHostname_Basic(t *testing.T) {
 				ResourceName:            resourceName,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudRegionalHostnameImportStateIdFunc(resourceName),
+				ImportStateIdFunc:       testAccAetherIdentityRegionalHostnameImportStateIdFunc(resourceName),
 				ImportStateVerifyIgnore: []string{"created_on"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudRegionalHostname_UpdateRegion(t *testing.T) {
+func TestAccAetherIdentityRegionalHostname_UpdateRegion(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_hostname." + rnd
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	resourceName := "aether-identity_regional_hostname." + rnd
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	hostname := fmt.Sprintf("%s.%s", rnd, zoneName) // Expected hostname
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRegionalHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRegionalHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testRegionalHostnameConfig(rnd, zoneName, "ca", "dns"),
@@ -135,23 +135,23 @@ func TestAccZenthcloudRegionalHostname_UpdateRegion(t *testing.T) {
 				ResourceName:            resourceName,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudRegionalHostnameImportStateIdFunc(resourceName),
+				ImportStateIdFunc:       testAccAetherIdentityRegionalHostnameImportStateIdFunc(resourceName),
 				ImportStateVerifyIgnore: []string{"created_on"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudRegionalHostname_DifferentRegions(t *testing.T) {
+func TestAccAetherIdentityRegionalHostname_DifferentRegions(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_hostname." + rnd
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	resourceName := "aether-identity_regional_hostname." + rnd
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	hostname := fmt.Sprintf("%s.%s", rnd, zoneName) // Expected hostname
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRegionalHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRegionalHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testRegionalHostnameConfig(rnd, zoneName, "us", "dns"),
@@ -167,7 +167,7 @@ func TestAccZenthcloudRegionalHostname_DifferentRegions(t *testing.T) {
 				ResourceName:            resourceName,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudRegionalHostnameImportStateIdFunc(resourceName),
+				ImportStateIdFunc:       testAccAetherIdentityRegionalHostnameImportStateIdFunc(resourceName),
 				ImportStateVerifyIgnore: []string{"created_on"},
 			},
 		},
@@ -186,7 +186,7 @@ func testRegionalHostnameBasicConfig(name string, zoneName, regionKey string) st
 	return acctest.LoadTestCase("regionalhostname_basic.tf", name, zoneID, hostname, regionKey)
 }
 
-func testAccZenthcloudRegionalHostnameImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
+func testAccAetherIdentityRegionalHostnameImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
 	return func(s *terraform.State) (string, error) {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {
@@ -200,11 +200,11 @@ func testAccZenthcloudRegionalHostnameImportStateIdFunc(resourceName string) res
 	}
 }
 
-func testAccCheckZenthcloudRegionalHostnameDestroy(s *terraform.State) error {
-	client := zenthcloud.NewClient(option.WithAPIKey(os.Getenv("ZENTHCLOUD_API_KEY")), option.WithAPIEmail(os.Getenv("ZENTHCLOUD_EMAIL")))
+func testAccCheckAetherIdentityRegionalHostnameDestroy(s *terraform.State) error {
+	client := aether-identity.NewClient(option.WithAPIKey(os.Getenv("AETHERIDENTITY_API_KEY")), option.WithAPIEmail(os.Getenv("AETHERIDENTITY_EMAIL")))
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_regional_hostname" {
+		if rs.Type != "aether-identity_regional_hostname" {
 			continue
 		}
 
@@ -215,7 +215,7 @@ func testAccCheckZenthcloudRegionalHostnameDestroy(s *terraform.State) error {
 			context.Background(),
 			hostname,
 			addressing.RegionalHostnameGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 		if err == nil {
@@ -228,7 +228,7 @@ func testAccCheckZenthcloudRegionalHostnameDestroy(s *terraform.State) error {
 
 func TestAccUpgradeRegionalHostname_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	config := testRegionalHostnameBasicConfig(rnd, zoneName, "ca")
 
@@ -237,8 +237,8 @@ func TestAccUpgradeRegionalHostname_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

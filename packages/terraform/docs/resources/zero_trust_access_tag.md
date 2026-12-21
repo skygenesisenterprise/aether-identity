@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_access_tag Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_tag Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_access_tag (Resource)
+# aether-identity_zero_trust_access_tag (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_tag" "example_zero_trust_access_tag" {
+resource "aether-identity_zero_trust_access_tag" "example_zero_trust_access_tag" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "engineers"
 }
@@ -35,7 +35,7 @@ resource "zenthcloud_zero_trust_access_tag" "example_zero_trust_access_tag" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_tag.example '<account_id>/<tag_name>'
+$ terraform import aether-identity_zero_trust_access_tag.example '<account_id>/<tag_name>'
 ```
 
 

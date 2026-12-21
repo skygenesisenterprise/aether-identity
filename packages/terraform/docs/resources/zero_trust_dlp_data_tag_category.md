@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_dlp_data_tag_category Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_dlp_data_tag_category Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dlp_data_tag_category (Resource)
+# aether-identity_zero_trust_dlp_data_tag_category (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_dlp_data_tag_category" "example_zero_trust_dlp_data_tag_category" {
+resource "aether-identity_zero_trust_dlp_data_tag_category" "example_zero_trust_dlp_data_tag_category" {
   account_id = "account_id"
   name = "name"
   description = "description"
@@ -59,7 +59,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_dlp_data_tag_category.example '<account_id>/<category_id>'
+$ terraform import aether-identity_zero_trust_dlp_data_tag_category.example '<account_id>/<category_id>'
 ```
 
 

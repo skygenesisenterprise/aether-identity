@@ -12,17 +12,17 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestAccZenthcloudZeroTrustDLPSensitivityLevel_Basic verifies basic CRUD for
+// TestAccAetherIdentityZeroTrustDLPSensitivityLevel_Basic verifies basic CRUD for
 // a sensitivity level nested under a sensitivity group.
-func TestAccZenthcloudZeroTrustDLPSensitivityLevel_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSensitivityLevel_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_sensitivity_level.%s", rnd)
-	groupName := fmt.Sprintf("zenthcloud_zero_trust_dlp_sensitivity_group.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_sensitivity_level.%s", rnd)
+	groupName := fmt.Sprintf("aether-identity_zero_trust_dlp_sensitivity_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -79,12 +79,12 @@ func TestAccZenthcloudZeroTrustDLPSensitivityLevel_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudZeroTrustDLPSensitivityLevel_Update verifies in-place update
+// TestAccAetherIdentityZeroTrustDLPSensitivityLevel_Update verifies in-place update
 // of name and description on a sensitivity level.
-func TestAccZenthcloudZeroTrustDLPSensitivityLevel_Update(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSensitivityLevel_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_sensitivity_level.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_sensitivity_level.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

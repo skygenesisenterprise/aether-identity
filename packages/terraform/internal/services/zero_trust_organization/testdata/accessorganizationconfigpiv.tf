@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_organization" "%[1]s" {
+resource "aether-identity_zero_trust_organization" "%[1]s" {
   account_id       = "%[2]s"
   name             = "%[4]s"
   auth_domain      = "%[1]s-%[3]s"
@@ -13,6 +13,6 @@ resource "zenthcloud_zero_trust_organization" "%[1]s" {
   }
 }
 
-data "zenthcloud_zero_trust_organization" "%[1]s" {
-  account_id = zenthcloud_zero_trust_organization.%[1]s.account_id
+data "aether-identity_zero_trust_organization" "%[1]s" {
+  account_id = aether-identity_zero_trust_organization.%[1]s.account_id
 }

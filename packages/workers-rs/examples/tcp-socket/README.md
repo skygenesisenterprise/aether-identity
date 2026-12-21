@@ -1,6 +1,6 @@
 # TCP Socket Example
 
-This example demonstrates handling inbound TCP connections in a Zenthcloud Worker using the `#[event(connect)]` handler.
+This example demonstrates handling inbound TCP connections in a AetherIdentity Worker using the `#[event(connect)]` handler.
 
 ## Usage
 

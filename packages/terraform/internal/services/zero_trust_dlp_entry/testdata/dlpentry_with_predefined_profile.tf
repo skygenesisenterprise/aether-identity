@@ -1,13 +1,13 @@
-data "zenthcloud_zero_trust_dlp_predefined_entries" "example" {
+data "aether-identity_zero_trust_dlp_predefined_entries" "example" {
   account_id = "%[2]s"
 }
 
 locals {
   # Find the first custom profile that accepts custom entries
-  first_custom_entry = [for entry in data.zenthcloud_zero_trust_dlp_predefined_entries.example.result : entry if entry.type == "predefined"][0]
+  first_custom_entry = [for entry in data.aether-identity_zero_trust_dlp_predefined_entries.example.result : entry if entry.type == "predefined"][0]
 }
 
-resource "zenthcloud_zero_trust_dlp_entry" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_entry" "%[1]s" {
   account_id = "%[2]s"
   profile_id = local.first_custom_entry.profile_id
   name       = "test-dlp-entry-%[1]s"

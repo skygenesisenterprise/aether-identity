@@ -1,11 +1,11 @@
 ---
-page_title: "zenthcloud_snippets Resource - Zenthcloud"
+page_title: "aether-identity_snippets Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_snippets (Resource)
+# aether-identity_snippets (Resource)
 
 
 

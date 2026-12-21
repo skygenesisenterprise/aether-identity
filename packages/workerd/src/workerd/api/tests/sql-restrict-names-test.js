@@ -1,11 +1,11 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 // Tests for SQL reserved name restrictions.
 
 import * as assert from 'node:assert';
-import { DurableObject } from 'zenthcloud:workers';
+import { DurableObject } from 'aether-identity:workers';
 
 export class DurableObjectExample extends DurableObject {
   async fetch(req) {

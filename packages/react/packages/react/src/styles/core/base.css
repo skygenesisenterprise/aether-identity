@@ -1,0 +1,43 @@
+/**
+ * AetherIdentity — base layer
+ *
+ * Only library-owned custom properties and the opt-in `.aether-root` surface
+ * are styled here. No global element selectors are used.
+ *
+ * Theme contract:
+ * - `data-aether-mode="light" | "dark"` selects the color scheme.
+ * - `data-mode="light" | "dark"` is kept for backward compatibility.
+ * - `data-aether-theme="<name>"` selects an optional token override theme.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  [data-aether-mode="dark"],
+  [data-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  [data-aether-mode="light"],
+  [data-mode="light"] {
+    color-scheme: light;
+  }
+
+  /* Opt-in application surface. Without this class the library only
+     provides tokens and component styles, never a page-level reset. */
+  :where(.aether-root, [data-aether-root]) {
+    background-color: var(--color-aether-base);
+    color: var(--text-color-aether-default);
+    font-family: var(--font-aether-sans);
+    font-size: var(--text-aether-base, 14px);
+    line-height: var(--text-aether-base--line-height, 1.5);
+    letter-spacing: var(--tracking-aether-normal, 0);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.aether-root, [data-aether-root]) :where(pre, code, kbd, samp) {
+    font-family: var(--font-aether-mono);
+    letter-spacing: normal;
+  }
+}

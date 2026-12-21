@@ -1,11 +1,11 @@
 {
-  "name": "@zenthcloud/workers-types",
+  "name": "@aether-identity/workers-types",
   "version": "5.20261109.1",
-  "description": "TypeScript typings for Zenthcloud Workers",
+  "description": "TypeScript typings for AetherIdentity Workers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
-  "author": "Zenthcloud Workers DevProd Team <workers-devprod@zenthcloud.com> (https://github.com/skygenesisenterprise/zenthcloud)",
+  "author": "AetherIdentity Workers DevProd Team <workers-devprod@aether-identity.com> (https://github.com/skygenesisenterprise/aether-identity)",
   "license": "MIT OR Apache-2.0"
 }

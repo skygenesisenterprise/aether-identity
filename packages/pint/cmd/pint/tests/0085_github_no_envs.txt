@@ -1,9 +1,9 @@
 http method github GET /api/v3/user 200 {"id":42,"login":"ci-user"}
-http method github GET /api/v3/repos/zenthcloud/pint/pulls/123/reviews 200 []
-http method github POST /api/v3/repos/zenthcloud/pint/pulls/123/reviews 200 {}
-http method github GET /api/v3/repos/zenthcloud/pint/pulls/123/comments 200 []
-http method github GET /api/v3/repos/zenthcloud/pint/issues/123/comments 200 []
-http method github POST /api/v3/repos/zenthcloud/pint/pulls/123/comments 200 {}
+http method github GET /api/v3/repos/aether-identity/pint/pulls/123/reviews 200 []
+http method github POST /api/v3/repos/aether-identity/pint/pulls/123/reviews 200 {}
+http method github GET /api/v3/repos/aether-identity/pint/pulls/123/comments 200 []
+http method github GET /api/v3/repos/aether-identity/pint/issues/123/comments 200 []
+http method github POST /api/v3/repos/aether-identity/pint/pulls/123/comments 200 {}
 http start github 127.0.0.1:6085
 
 mkdir testrepo
@@ -57,7 +57,7 @@ repository {
   github {
     baseuri = "http://127.0.0.1:6085"
     uploaduri = "http://127.0.0.1:6085"
-    owner     = "zenthcloud"
+    owner     = "aether-identity"
     repo      = "pint"
   }
 }
@@ -69,19 +69,19 @@ GET /api/v3/user
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-GET /api/v3/repos/zenthcloud/pint/pulls/123/comments
+GET /api/v3/repos/aether-identity/pint/pulls/123/comments
   Accept: application/vnd.github.squirrel-girl-preview, application/vnd.github.comfort-fade-preview+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-GET /api/v3/repos/zenthcloud/pint/issues/123/comments
+GET /api/v3/repos/aether-identity/pint/issues/123/comments
   Accept: application/vnd.github.squirrel-girl-preview
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-POST /api/v3/repos/zenthcloud/pint/pulls/123/comments
+POST /api/v3/repos/aether-identity/pint/pulls/123/comments
   Accept: application/vnd.github.squirrel-girl-preview, application/vnd.github.comfort-fade-preview+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
@@ -89,7 +89,7 @@ POST /api/v3/repos/zenthcloud/pint/pulls/123/comments
   X-Github-Api-Version: 2022-11-28
 --- BODY ---
 body: |-
-    :warning: **Warning** reported by [pint](https://github.com/skygenesisenterprise/zenthcloud) **alerts/comparison** check.
+    :warning: **Warning** reported by [pint](https://github.com/skygenesisenterprise/aether-identity) **alerts/comparison** check.
 
     <details>
     <summary>always firing alert</summary>
@@ -111,7 +111,7 @@ body: |-
 
     ------
 
-    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/zenthcloud).
+    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/aether-identity).
 
     <!-- pint -->
 commit_id: <COMMIT ID>
@@ -120,7 +120,7 @@ line: 6
 side: RIGHT
 --- END ---
 
-POST /api/v3/repos/zenthcloud/pint/pulls/123/comments
+POST /api/v3/repos/aether-identity/pint/pulls/123/comments
   Accept: application/vnd.github.squirrel-girl-preview, application/vnd.github.comfort-fade-preview+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
@@ -128,7 +128,7 @@ POST /api/v3/repos/zenthcloud/pint/pulls/123/comments
   X-Github-Api-Version: 2022-11-28
 --- BODY ---
 body: |-
-    :information_source: **Information** reported by [pint](https://github.com/skygenesisenterprise/zenthcloud) **alerts/for** check.
+    :information_source: **Information** reported by [pint](https://github.com/skygenesisenterprise/aether-identity) **alerts/for** check.
 
     <details>
     <summary>redundant field with default value</summary>
@@ -144,7 +144,7 @@ body: |-
 
     ------
 
-    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/zenthcloud).
+    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/aether-identity).
 
     <!-- pint -->
 commit_id: <COMMIT ID>
@@ -153,13 +153,13 @@ line: 6
 side: RIGHT
 --- END ---
 
-GET /api/v3/repos/zenthcloud/pint/pulls/123/reviews
+GET /api/v3/repos/aether-identity/pint/pulls/123/reviews
   Accept: application/vnd.github.v3+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-POST /api/v3/repos/zenthcloud/pint/pulls/123/reviews
+POST /api/v3/repos/aether-identity/pint/pulls/123/reviews
   Accept: application/vnd.github.v3+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
@@ -168,7 +168,7 @@ POST /api/v3/repos/zenthcloud/pint/pulls/123/reviews
 --- BODY ---
 commit_id: <COMMIT ID>
 body: |+
-    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/zenthcloud).
+    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/aether-identity).
     :heavy_exclamation_mark:	Problems found.
     | Severity | Number of problems |
     | --- | --- |

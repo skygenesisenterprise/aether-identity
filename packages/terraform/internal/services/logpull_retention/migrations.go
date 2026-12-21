@@ -6,7 +6,7 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpull_retention/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpull_retention/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*LogpullRetentionResource)(nil)
@@ -21,7 +21,7 @@ var _ resource.ResourceWithUpgradeState = (*LogpullRetentionResource)(nil)
 // v4→v5 transformation (which would fail on v5-format state).
 func (r *LogpullRetentionResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 
-	v4Schema := v500.SourceZenthcloudLogpullRetentionSchema()
+	v4Schema := v500.SourceAetherIdentityLogpullRetentionSchema()
 
 	// For version 1 upgrader, use the current v5 schema but override version to 1
 	// This is necessary because schema version returns 500,

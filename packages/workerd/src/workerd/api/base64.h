@@ -30,14 +30,14 @@ class Base64Module final: public jsg::Object {
 template <class Registry>
 void registerBase64Module(Registry& registry, auto featureFlags) {
   registry.template addBuiltinModule<Base64Module>(
-      "zenthcloud-internal:base64", workerd::jsg::ModuleRegistry::Type::INTERNAL);
+      "aether-identity-internal:base64", workerd::jsg::ModuleRegistry::Type::INTERNAL);
 }
 
 template <typename TypeWrapper>
 kj::Own<jsg::modules::ModuleBundle> getInternalBase64ModuleBundle(auto featureFlags) {
   jsg::modules::ModuleBundle::BuiltinBuilder builder(
       jsg::modules::ModuleBundle::BuiltinBuilder::Type::BUILTIN_ONLY);
-  static const auto kSpecifier = "zenthcloud-internal:base64"_url;
+  static const auto kSpecifier = "aether-identity-internal:base64"_url;
   builder.addObject<Base64Module, TypeWrapper>(kSpecifier);
   return builder.finish();
 }

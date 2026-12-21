@@ -5,9 +5,9 @@ package api_token
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/user"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/user"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -28,10 +28,10 @@ func (m *APITokensDataSourceModel) toListParams(_ context.Context) (params user.
 	params = user.TokenListParams{}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(user.TokenListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(user.TokenListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.IncludeExpired.IsNull() {
-		params.IncludeExpired = zenthcloud.F(m.IncludeExpired.ValueBool())
+		params.IncludeExpired = aether-identity.F(m.IncludeExpired.ValueBool())
 	}
 
 	return

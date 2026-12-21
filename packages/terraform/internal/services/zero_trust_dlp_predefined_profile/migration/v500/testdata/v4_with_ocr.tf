@@ -1,4 +1,4 @@
-resource "zenthcloud_dlp_profile" "%[1]s" {
+resource "aether-identity_dlp_profile" "%[1]s" {
   account_id          = "%[2]s"
   name                = "OCR Predefined"
   type                = "predefined"

@@ -1,4 +1,4 @@
-resource "zenthcloud_custom_ssl" "%[2]s" {
+resource "aether-identity_custom_ssl" "%[2]s" {
   zone_id       = "%[1]s"
   certificate   = <<EOT
 %[3]s

@@ -11,10 +11,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/client_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/client_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,25 +25,25 @@ import (
 )
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_client_certificate", &resource.Sweeper{
-		Name: "zenthcloud_client_certificate",
-		F:    testSweepZenthcloudClientCertificates,
+	resource.AddTestSweepers("aether-identity_client_certificate", &resource.Sweeper{
+		Name: "aether-identity_client_certificate",
+		F:    testSweepAetherIdentityClientCertificates,
 	})
 }
 
-func testSweepZenthcloudClientCertificates(r string) error {
+func testSweepAetherIdentityClientCertificates(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	if zoneID == "" {
-		tflog.Info(ctx, "ZENTHCLOUD_ZONE_ID not set, skipping client certificate sweep")
+		tflog.Info(ctx, "AETHERIDENTITY_ZONE_ID not set, skipping client certificate sweep")
 		return nil
 	}
 
 	certs, err := client.ClientCertificates.List(ctx, client_certificates.ClientCertificateListParams{
-		ZoneID: zenthcloud.F(zoneID),
-		Status: zenthcloud.F(client_certificates.ClientCertificateListParamsStatusActive),
+		ZoneID: aether-identity.F(zoneID),
+		Status: aether-identity.F(client_certificates.ClientCertificateListParamsStatusActive),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list client certificates: %s", err))
@@ -53,7 +53,7 @@ func testSweepZenthcloudClientCertificates(r string) error {
 	for _, cert := range certs.Result {
 		tflog.Info(ctx, fmt.Sprintf("Revoking client certificate: %s", cert.ID))
 		_, err := client.ClientCertificates.Delete(ctx, cert.ID, client_certificates.ClientCertificateDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to revoke client certificate %s: %s", cert.ID, err))
@@ -67,11 +67,11 @@ func TestMain(m *testing.M) {
 	resource.TestMain(m)
 }
 
-func TestAccZenthcloudClientCertificate_FullLifecycle(t *testing.T) {
+func TestAccAetherIdentityClientCertificate_FullLifecycle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_client_certificate.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := fmt.Sprintf("aether-identity_client_certificate.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	csr, err := generateCSR(domain)
 	if err != nil {
@@ -84,11 +84,11 @@ func TestAccZenthcloudClientCertificate_FullLifecycle(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudClientCertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityClientCertificateDestroy,
 		Steps: []resource.TestStep{
 			// Create and Read
 			{
-				Config: testAccZenthcloudClientCertificateConfig(rnd, zoneID, csr, 3650),
+				Config: testAccAetherIdentityClientCertificateConfig(rnd, zoneID, csr, 3650),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("validity_days"), knownvalue.Int64Exact(3650)),
@@ -104,7 +104,7 @@ func TestAccZenthcloudClientCertificate_FullLifecycle(t *testing.T) {
 			},
 			// Re-apply same config to verify no drift
 			{
-				Config: testAccZenthcloudClientCertificateConfig(rnd, zoneID, csr, 3650),
+				Config: testAccAetherIdentityClientCertificateConfig(rnd, zoneID, csr, 3650),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -115,7 +115,7 @@ func TestAccZenthcloudClientCertificate_FullLifecycle(t *testing.T) {
 			{
 				ResourceName:            name,
 				ImportState:             true,
-				ImportStateIdFunc:       testAccZenthcloudClientCertificateImportStateIdFunc(name),
+				ImportStateIdFunc:       testAccAetherIdentityClientCertificateImportStateIdFunc(name),
 				ImportStateVerify:       true,
 				ImportStateVerifyIgnore: []string{"reactivate"},
 			},
@@ -123,11 +123,11 @@ func TestAccZenthcloudClientCertificate_FullLifecycle(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudClientCertificateDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityClientCertificateDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_client_certificate" {
+		if rs.Type != "aether-identity_client_certificate" {
 			continue
 		}
 
@@ -138,7 +138,7 @@ func testAccCheckZenthcloudClientCertificateDestroy(s *terraform.State) error {
 			context.Background(),
 			certID,
 			client_certificates.ClientCertificateGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 
@@ -157,7 +157,7 @@ func testAccCheckZenthcloudClientCertificateDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudClientCertificateImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
+func testAccAetherIdentityClientCertificateImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
 	return func(s *terraform.State) (string, error) {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {
@@ -193,19 +193,19 @@ func generateCSR(domain string) (string, error) {
 	return string(csrPem), nil
 }
 
-func testAccZenthcloudClientCertificateConfig(rnd, zoneID, csr string, validityDays int) string {
+func testAccAetherIdentityClientCertificateConfig(rnd, zoneID, csr string, validityDays int) string {
 	return acctest.LoadTestCase("clientcertificatelifecycle.tf", rnd, zoneID, csr, validityDays)
 }
 
-// TestAccZenthcloudClientCertificate_CRLFNormalization tests that the provider
+// TestAccAetherIdentityClientCertificate_CRLFNormalization tests that the provider
 // properly handles CSRs with different line endings (\n vs \r\n) and doesn't
 // detect drift. The API returns CSRs with \r\n line endings, but user configs
 // typically use \n (Unix style). This verifies the normalization logic.
-func TestAccZenthcloudClientCertificate_CRLFNormalization(t *testing.T) {
+func TestAccAetherIdentityClientCertificate_CRLFNormalization(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_client_certificate.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := fmt.Sprintf("aether-identity_client_certificate.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	csr, err := generateCSR(domain)
 	if err != nil {
@@ -221,18 +221,18 @@ func TestAccZenthcloudClientCertificate_CRLFNormalization(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudClientCertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityClientCertificateDestroy,
 		Steps: []resource.TestStep{
 			// Create with LF line endings
 			{
-				Config: testAccZenthcloudClientCertificateCRLFConfig(rnd, zoneID, csr, 3650),
+				Config: testAccAetherIdentityClientCertificateCRLFConfig(rnd, zoneID, csr, 3650),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("status"), knownvalue.StringExact("active")),
 				},
 			},
 			// Re-apply same config - should detect no drift despite API returning \r\n
 			{
-				Config: testAccZenthcloudClientCertificateCRLFConfig(rnd, zoneID, csr, 3650),
+				Config: testAccAetherIdentityClientCertificateCRLFConfig(rnd, zoneID, csr, 3650),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -243,6 +243,6 @@ func TestAccZenthcloudClientCertificate_CRLFNormalization(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudClientCertificateCRLFConfig(rnd, zoneID, csr string, validityDays int) string {
+func testAccAetherIdentityClientCertificateCRLFConfig(rnd, zoneID, csr string, validityDays int) string {
 	return acctest.LoadTestCase("clientcertificatecrlfnormalization.tf", rnd, zoneID, csr, validityDays)
 }

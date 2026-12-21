@@ -1,10 +1,10 @@
 {
-  "name": "@zenthcloud/capnweb",
+  "name": "@aether-identity/capnweb",
   "version": "0.12.0",
   "description": "JavaScript/TypeScript-native RPC library with Promise Pipelining",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "author": "Kenton Varda <kenton@zenthcloud.com>",
+  "author": "Kenton Varda <kenton@aether-identity.com>",
   "license": "MIT",
   "files": [
     "dist"
@@ -50,8 +50,8 @@
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.2",
     "@changesets/cli": "^2.29.8",
-    "@zenthcloud/vitest-pool-workers": "npm:@zenthcloud/vitest-pool-workers@^0.12.10",
-    "@zenthcloud/workers-types": "workspace:*",
+    "@aether-identity/vitest-pool-workers": "npm:@aether-identity/vitest-pool-workers@^0.12.10",
+    "@aether-identity/workers-types": "workspace:*",
     "@types/bun": "^1.2.0",
     "@types/ws": "^8.18.1",
     "@vitest/browser": "^3.2.7",
@@ -67,10 +67,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
   "bugs": {
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
   "homepage": "https://capnweb.com",
   "pnpm": {

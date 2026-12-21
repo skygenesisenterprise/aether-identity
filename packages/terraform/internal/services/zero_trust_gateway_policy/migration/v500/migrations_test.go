@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -53,8 +53,8 @@ var v5EmptyRuleSettingsConfig string
 // TestMigrateZeroTrustGatewayPolicy_V4ToV5_Minimal tests basic field migrations with dual test cases
 func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Minimal(t *testing.T) {
 	// Zero Trust resources don't support API token authentication yet
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	testCases := []struct {
@@ -83,9 +83,9 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Minimal(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_policy." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_policy." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -99,8 +99,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Minimal(t *testing.T) {
 			} else {
 				step1 = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -136,8 +136,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Minimal(t *testing.T) {
 
 // TestMigrateZeroTrustGatewayPolicy_V4ToV5_RuleSettings tests migration with rule_settings and field rename (block_page_reason → block_reason)
 func TestMigrateZeroTrustGatewayPolicy_V4ToV5_RuleSettings(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	testCases := []struct {
@@ -165,9 +165,9 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_RuleSettings(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_policy." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_policy." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -181,8 +181,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_RuleSettings(t *testing.T) {
 			} else {
 				step1 = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -224,8 +224,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_RuleSettings(t *testing.T) {
 
 // TestMigrateZeroTrustGatewayPolicy_V4ToV5_Nested tests migration with nested blocks and field rename (message → msg)
 func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Nested(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	testCases := []struct {
@@ -253,9 +253,9 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Nested(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_policy." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_policy." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -269,8 +269,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Nested(t *testing.T) {
 			} else {
 				step1 = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -313,8 +313,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_Nested(t *testing.T) {
 
 // TestMigrateZeroTrustGatewayPolicy_V4ToV5_ComplexSettings tests migration with check_session and payload_log
 func TestMigrateZeroTrustGatewayPolicy_V4ToV5_ComplexSettings(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	testCases := []struct {
@@ -342,9 +342,9 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_ComplexSettings(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_policy." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_policy." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -361,8 +361,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_ComplexSettings(t *testing.T) {
 			} else {
 				step1 = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -400,8 +400,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_ComplexSettings(t *testing.T) {
 
 // TestMigrateZeroTrustGatewayPolicy_V4ToV5_EmptyRuleSettings tests migration without rule_settings
 func TestMigrateZeroTrustGatewayPolicy_V4ToV5_EmptyRuleSettings(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	testCases := []struct {
@@ -429,9 +429,9 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_EmptyRuleSettings(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_zero_trust_gateway_policy." + rnd
+			resourceName := "aether-identity_zero_trust_gateway_policy." + rnd
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, accountID)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -445,8 +445,8 @@ func TestMigrateZeroTrustGatewayPolicy_V4ToV5_EmptyRuleSettings(t *testing.T) {
 			} else {
 				step1 = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},

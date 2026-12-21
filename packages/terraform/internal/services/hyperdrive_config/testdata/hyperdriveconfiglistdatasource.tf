@@ -1,4 +1,4 @@
-resource "zenthcloud_hyperdrive_config" "%[1]s" {
+resource "aether-identity_hyperdrive_config" "%[1]s" {
 	account_id = "%[2]s"
 	name       = "%[3]s"
 	origin     = {
@@ -14,7 +14,7 @@ resource "zenthcloud_hyperdrive_config" "%[1]s" {
 	}
 }
 
-data "zenthcloud_hyperdrive_configs" "%[1]s" {
+data "aether-identity_hyperdrive_configs" "%[1]s" {
 	account_id = "%[2]s"
-	depends_on = [zenthcloud_hyperdrive_config.%[1]s]
+	depends_on = [aether-identity_hyperdrive_config.%[1]s]
 }

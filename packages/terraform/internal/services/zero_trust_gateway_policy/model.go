@@ -3,8 +3,8 @@
 package zero_trust_gateway_policy
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -78,7 +78,7 @@ type ZeroTrustGatewayPolicyRuleSettingsModel struct {
 	Quarantine                      *ZeroTrustGatewayPolicyRuleSettingsQuarantineModel           `tfsdk:"quarantine" json:"quarantine,optional"`
 	Redirect                        *ZeroTrustGatewayPolicyRuleSettingsRedirectModel             `tfsdk:"redirect" json:"redirect,optional"`
 	ResolveDNSInternally            *ZeroTrustGatewayPolicyRuleSettingsResolveDNSInternallyModel `tfsdk:"resolve_dns_internally" json:"resolve_dns_internally,optional"`
-	ResolveDNSThroughZenthcloud     types.Bool                                                   `tfsdk:"resolve_dns_through_zenthcloud" json:"resolve_dns_through_zenthcloud,optional"`
+	ResolveDNSThroughAetherIdentity     types.Bool                                                   `tfsdk:"resolve_dns_through_aether-identity" json:"resolve_dns_through_aether-identity,optional"`
 	SetHeaders                      *map[string]*[]types.String                                  `tfsdk:"set_headers" json:"set_headers,optional"`
 	UntrustedCERT                   *ZeroTrustGatewayPolicyRuleSettingsUntrustedCERTModel        `tfsdk:"untrusted_cert" json:"untrusted_cert,optional"`
 }

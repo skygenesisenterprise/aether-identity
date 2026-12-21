@@ -5,9 +5,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -15,10 +15,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudGoogleTagGateway_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityGoogleTagGateway_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_google_tag_gateway.%s", rnd)
+	name := fmt.Sprintf("aether-identity_google_tag_gateway.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -159,10 +159,10 @@ func TestAccZenthcloudGoogleTagGateway_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudGoogleTagGateway_Minimal(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityGoogleTagGateway_Minimal(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_google_tag_gateway.%s", rnd)
+	name := fmt.Sprintf("aether-identity_google_tag_gateway.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -192,10 +192,10 @@ func TestAccZenthcloudGoogleTagGateway_Minimal(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudGoogleTagGateway_UpdateIndividualFields(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityGoogleTagGateway_UpdateIndividualFields(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_google_tag_gateway.%s", rnd)
+	name := fmt.Sprintf("aether-identity_google_tag_gateway.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -280,10 +280,10 @@ func TestAccZenthcloudGoogleTagGateway_UpdateIndividualFields(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudGoogleTagGateway_RefreshPlanEmpty(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityGoogleTagGateway_RefreshPlanEmpty(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_google_tag_gateway.%s", rnd)
+	name := fmt.Sprintf("aether-identity_google_tag_gateway.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

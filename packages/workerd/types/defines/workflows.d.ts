@@ -1,4 +1,4 @@
-declare module 'zenthcloud:workflows' {
+declare module 'aether-identity:workflows' {
   /**
    * NonRetryableError allows for a user to throw a fatal error
    * that makes a Workflow instance fail immediately without triggering a retry

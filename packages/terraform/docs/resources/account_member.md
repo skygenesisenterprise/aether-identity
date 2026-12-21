@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_member Resource - Zenthcloud"
+page_title: "aether-identity_account_member Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings WriteSCIM Provisioning
 ---
 
-# zenthcloud_account_member (Resource)
+# aether-identity_account_member (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_account_member" "example_account_member" {
+resource "aether-identity_account_member" "example_account_member" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   email = "user@example.com"
   roles = ["3536bcfad5faccb999b47003c79917fb"]
@@ -89,7 +89,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_account_member.example '<account_id>/<member_id>'
+$ terraform import aether-identity_account_member.example '<account_id>/<member_id>'
 ```
 
 

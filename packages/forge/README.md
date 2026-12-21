@@ -1,4 +1,4 @@
-# ZenthCloud Forge
+# AetherIdentity Forge
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-OpenAPI%203.x-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
@@ -12,7 +12,7 @@
 
 ## Contents
 
-- [ZenthCloud Forge](#zenthcloud-forge)
+- [AetherIdentity Forge](#aether-identity-forge)
   - [Contents](#contents)
   - [Why Forge matters](#why-forge-matters)
   - [What you can do](#what-you-can-do)
@@ -57,7 +57,7 @@ pnpm install
 pnpm test
 ```
 
-Its first production output is the [`cf` CLI](../cli). The framework is still early, and additional targets (TypeScript, Go, Python, Terraform, and docs for each) will follow as Zenthcloud releases those targets for its own SDKs.
+Its first production output is the [`cf` CLI](../cli). The framework is still early, and additional targets (TypeScript, Go, Python, Terraform, and docs for each) will follow as AetherIdentity releases those targets for its own SDKs.
 
 ## How Forge is built
 
@@ -70,9 +70,9 @@ Forge is organized as a set of packages with a generic core and target-specific 
 | `packages/astro-fern` | Generic Astro engine for rendering Fern-based API documentation |
 | `packages/fern-forge` | `astro-fern` extension that validates and adapts Forge OpenAPI metadata |
 | `packages/docs-site` | API documentation website consuming the two packages above |
-| `packages/zenthcloud-terraform-docs` | Temporary generator for Terraform documentation data |
+| `packages/aether-identity-terraform-docs` | Temporary generator for Terraform documentation data |
 
-Generic packages must remain free of Zenthcloud-specific dependencies.
+Generic packages must remain free of AetherIdentity-specific dependencies.
 
 ### RFCs
 
@@ -95,11 +95,11 @@ Formatting and linting use `oxfmt` and `oxlint`, configured at the root. TypeScr
 
 ### Is Forge stable?
 
-It is still early. The first production output is the `cf` CLI, and other targets are added as Zenthcloud ships them.
+It is still early. The first production output is the `cf` CLI, and other targets are added as AetherIdentity ships them.
 
 ### Can I add a target?
 
-Yes. Targets are plugins. Keep generic packages free of Zenthcloud-specific dependencies, and propose significant changes through an RFC.
+Yes. Targets are plugins. Keep generic packages free of AetherIdentity-specific dependencies, and propose significant changes through an RFC.
 
 ### Why commit generated output?
 
@@ -109,20 +109,20 @@ It keeps generation observable in review and makes the pipeline reproducible.
 
 - RFCs: [`rfcs/`](rfcs/)
 - `cf` CLI: [`packages/cli`](../cli)
-- Forge CLI launch: [blog.zenthcloud.com](https://blog.zenthcloud.com/zenthcloud-cf-cli-launch)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- Forge CLI launch: [blog.aether-identity.com](https://blog.aether-identity.com/aether-identity-cf-cli-launch)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating, and keep generic packages free of Zenthcloud-specific dependencies.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating, and keep generic packages free of AetherIdentity-specific dependencies.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
-Apache-2.0 © zenthcloud, Inc. See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for details.
+Apache-2.0 © aether-identity, Inc. See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-identity) for details.
 
 ## Note
 

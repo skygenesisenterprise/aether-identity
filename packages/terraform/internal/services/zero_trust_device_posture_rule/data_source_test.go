@@ -6,17 +6,17 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-func TestAccZenthcloudDevicePostureRules_DataSource(t *testing.T) {
+func TestAccAetherIdentityDevicePostureRules_DataSource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("data.zenthcloud_zero_trust_device_posture_rules.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("data.aether-identity_zero_trust_device_posture_rules.%s", rnd)
 
 	var lastAddedResourceIDX string
 	resource.Test(t, resource.TestCase{
@@ -24,7 +24,7 @@ func TestAccZenthcloudDevicePostureRules_DataSource(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRulesConfig(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRulesConfig(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					func(state *terraform.State) error {
 						var err error
@@ -54,7 +54,7 @@ func TestAccZenthcloudDevicePostureRules_DataSource(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudDevicePostureRulesConfig(name, accountID string) string {
+func testAccAetherIdentityDevicePostureRulesConfig(name, accountID string) string {
 	return acctest.LoadTestCase("deviceposturerulesconfig.tf", name, accountID)
 }
 

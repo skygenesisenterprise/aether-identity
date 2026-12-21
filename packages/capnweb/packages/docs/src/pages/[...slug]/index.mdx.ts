@@ -2,7 +2,7 @@ import {
   getMarkdownPayload,
   getMarkdownStaticPaths,
   type MarkdownEndpointReference,
-} from "@zenthcloud/nimbus-docs/agent-endpoints";
+} from "@aether-identity/nimbus-docs/agent-endpoints";
 import { agentEndpointResponse } from "../../utils/agent-endpoint-response";
 
 export const prerender = true;

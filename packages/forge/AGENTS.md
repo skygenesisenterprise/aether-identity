@@ -7,11 +7,11 @@ API documentation site for Forge OpenAPI specs, built on Astro.
 - **`packages/astro-fern`**: Generic Astro engine for rendering Fern-based API documentation.
 - **`packages/fern-forge`**: `astro-fern` extension that validates and adapts Forge OpenAPI metadata.
 - **`packages/docs-site`**: API documentation website consuming `astro-fern` and `fern-forge`. The OpenAPI spec is fetched from the `openapi.forge.json` GitHub release asset (or a local file via `FORGE_OPENAPI_SPEC`).
-- **`packages/zenthcloud-terraform-docs`**: Generator for the site's Terraform documentation data, derived from the released zenthcloud Terraform provider. Temporary: removed once Forge supports Terraform natively (see the site's README).
+- **`packages/aether-identity-terraform-docs`**: Generator for the site's Terraform documentation data, derived from the released aether-identity Terraform provider. Temporary: removed once Forge supports Terraform natively (see the site's README).
 
 ## Conventions
 
-- **Open Source Separation**: Generic packages (`astro-fern`, `fern-forge`) must remain free of zenthcloud-specific dependencies.
+- **Open Source Separation**: Generic packages (`astro-fern`, `fern-forge`) must remain free of aether-identity-specific dependencies.
 - **Formatting & Linting**: `oxfmt` and `oxlint`, configured only at the root (`.oxfmtrc.json`, `.oxlintrc.json`). `pnpm check` verifies; `pnpm format` rewrites.
 - **Type Checking**: Strict TypeScript compiler settings across all packages via `pnpm typecheck`.
 - **Tests**: Node-native test runner via `pnpm test` (or `pnpm -r run test`).
@@ -26,7 +26,7 @@ API documentation site for Forge OpenAPI specs, built on Astro.
 
 ## Public Repository
 
-Never publish links to zenthcloud-internal systems (anything behind zenthcloud's network or login) in files, commits, branch names, or PR and issue text. Bare ticket IDs (`FORGE-1`) are fine. A pushed link stays in history even after a later commit removes it: tell the maintainers.
+Never publish links to aether-identity-internal systems (anything behind aether-identity's network or login) in files, commits, branch names, or PR and issue text. Bare ticket IDs (`FORGE-1`) are fine. A pushed link stays in history even after a later commit removes it: tell the maintainers.
 
 ## Commands
 

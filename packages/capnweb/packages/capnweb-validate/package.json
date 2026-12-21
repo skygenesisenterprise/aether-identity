@@ -75,11 +75,11 @@
     "test": "vitest run --root ../.. --project node packages/capnweb-validate/__tests__"
   },
   "peerDependencies": {
-    "@zenthcloud/capnweb": ">=0.7.0"
+    "@aether-identity/capnweb": ">=0.7.0"
   },
   "devDependencies": {
     "@typescript/vfs": "^1.6.4",
-    "@zenthcloud/capnweb": "workspace:^",
+    "@aether-identity/capnweb": "workspace:^",
     "tsdown": "^0.22.0"
   },
   "publishConfig": {
@@ -87,14 +87,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
   "dependencies": {
     "typescript": "5.9.3",
     "unplugin": "^3.0.0"
   },
   "peerDependenciesMeta": {
-    "@zenthcloud/capnweb": {
+    "@aether-identity/capnweb": {
       "optional": true
     }
   }

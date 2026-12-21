@@ -1,4 +1,4 @@
-resource "zenthcloud_zone_auto_origin_tls_kex" "%[2]s" {
+resource "aether-identity_zone_auto_origin_tls_kex" "%[2]s" {
   zone_id = "%[1]s"
   enabled = true
 }

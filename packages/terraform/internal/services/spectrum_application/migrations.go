@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/spectrum_application/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/spectrum_application/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*SpectrumApplicationResource)(nil)

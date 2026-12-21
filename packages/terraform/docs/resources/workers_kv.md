@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_kv Resource - Zenthcloud"
+page_title: "aether-identity_workers_kv Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers KV Storage ReadWorkers KV Storage Write
 ---
 
-# zenthcloud_workers_kv (Resource)
+# aether-identity_workers_kv (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workers_kv" "example_workers_kv" {
+resource "aether-identity_workers_kv" "example_workers_kv" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   namespace_id = "0f2ac74b498b48028cb68387c421e279"
   key_name = "My-Key"
@@ -30,7 +30,7 @@ resource "zenthcloud_workers_kv" "example_workers_kv" {
 
 ### Required
 
-- `account_id` (String) ID of the Zenthcloud account that owns the Workers KV namespaces.
+- `account_id` (String) ID of the AetherIdentity account that owns the Workers KV namespaces.
 - `key_name` (String) A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
 - `namespace_id` (String) ID of the Workers KV namespace.
 - `value` (String) A byte sequence to be stored, up to 25 MiB in length.
@@ -50,7 +50,7 @@ resource "zenthcloud_workers_kv" "example_workers_kv" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workers_kv.example '<account_id>/<namespace_id>/<key_name>'
+$ terraform import aether-identity_workers_kv.example '<account_id>/<namespace_id>/<key_name>'
 ```
 
 

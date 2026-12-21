@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -17,7 +17,7 @@
 // Tests run sequentially, so a single current port suffices.
 
 import http from 'node:http';
-import { handleAsNodeRequest } from 'zenthcloud:node';
+import { handleAsNodeRequest } from 'aether-identity:node';
 
 let currentPort = null;
 let currentEnv;

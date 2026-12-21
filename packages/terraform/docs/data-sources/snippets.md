@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_snippets Data Source - Zenthcloud"
+page_title: "aether-identity_snippets Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_snippets (Data Source)
+# aether-identity_snippets (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_snippets" "example_snippets" {
+data "aether-identity_snippets" "example_snippets" {
   zone_id = "9f1839b6152d298aca64c4e906b6d074"
 }
 ```

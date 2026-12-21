@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	cfv1 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	cfv1 "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -20,20 +20,20 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workers_for_platforms_dispatch_namespace", &resource.Sweeper{
-		Name: "zenthcloud_workers_for_platforms_dispatch_namespace",
+	resource.AddTestSweepers("aether-identity_workers_for_platforms_dispatch_namespace", &resource.Sweeper{
+		Name: "aether-identity_workers_for_platforms_dispatch_namespace",
 		F: func(region string) error {
 			ctx := context.Background()
 			client, err := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 			if err != nil {
-				tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", err))
+				tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", err))
 				return fmt.Errorf("error establishing client: %w", err)
 			}
 
 			if accountID == "" {
-				tflog.Info(ctx, "Skipping Workers for Platforms dispatch namespaces sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+				tflog.Info(ctx, "Skipping Workers for Platforms dispatch namespaces sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 				return nil
 			}
 
@@ -67,17 +67,17 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudWorkersForPlatforms_NamespaceManagement(t *testing.T) {
+func TestAccAetherIdentityWorkersForPlatforms_NamespaceManagement(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_workers_for_platforms_dispatch_namespace." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_workers_for_platforms_dispatch_namespace." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudWorkersForPlatformsNamespaceManagement(rnd, accountID),
+				Config: testAccCheckAetherIdentityWorkersForPlatformsNamespaceManagement(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttrSet(resourceName, "id"),
@@ -93,23 +93,23 @@ func TestAccZenthcloudWorkersForPlatforms_NamespaceManagement(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWorkersForPlatformsNamespaceManagement(rnd, accountID string) string {
+func testAccCheckAetherIdentityWorkersForPlatformsNamespaceManagement(rnd, accountID string) string {
 	return acctest.LoadTestCase("workersforplatformsnamespacemanagement.tf", rnd, accountID)
 }
 
 func TestAccUpgradeWorkersForPlatformsDispatchNamespace_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccCheckZenthcloudWorkersForPlatformsNamespaceManagement(rnd, accountID)
+	config := testAccCheckAetherIdentityWorkersForPlatformsNamespaceManagement(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -128,11 +128,11 @@ func TestAccUpgradeWorkersForPlatformsDispatchNamespace_FromPublishedV5(t *testi
 	})
 }
 
-func testAccCheckZenthcloudWorkerScriptDestroy(s *terraform.State) error {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func testAccCheckAetherIdentityWorkerScriptDestroy(s *terraform.State) error {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_workers_script" {
+		if rs.Type != "aether-identity_workers_script" {
 			continue
 		}
 

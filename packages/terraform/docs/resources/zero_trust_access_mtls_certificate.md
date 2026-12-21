@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_mtls_certificate Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_mtls_certificate Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates Write
 ---
 
-# zenthcloud_zero_trust_access_mtls_certificate (Resource)
+# aether-identity_zero_trust_access_mtls_certificate (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_mtls_certificate" "example_zero_trust_access_mtls_certificate" {
+resource "aether-identity_zero_trust_access_mtls_certificate" "example_zero_trust_access_mtls_certificate" {
   certificate = <<EOT
   -----BEGIN CERTIFICATE-----
   MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10
@@ -55,5 +55,5 @@ Note: The "certificate" field cannot be imported by this module and must be manu
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_mtls_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<certificate_id>'
+$ terraform import aether-identity_zero_trust_access_mtls_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<certificate_id>'
 ```

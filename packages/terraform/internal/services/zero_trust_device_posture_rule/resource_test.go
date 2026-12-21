@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -23,23 +23,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_device_posture_rule", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_device_posture_rule",
-		F:    testSweepZenthcloudDevicePostureRule,
+	resource.AddTestSweepers("aether-identity_zero_trust_device_posture_rule", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_device_posture_rule",
+		F:    testSweepAetherIdentityDevicePostureRule,
 	})
 }
 
-func testSweepZenthcloudDevicePostureRule(r string) error {
+func testSweepAetherIdentityDevicePostureRule(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
-		return fmt.Errorf("failed to create Zenthcloud client: %w", clientErr)
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
+		return fmt.Errorf("failed to create AetherIdentity client: %w", clientErr)
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		return fmt.Errorf("ZENTHCLOUD_ACCOUNT_ID must be set")
+		return fmt.Errorf("AETHERIDENTITY_ACCOUNT_ID must be set")
 	}
 
 	tflog.Info(ctx, "Starting to list Device Posture Rules for sweeping")
@@ -81,27 +81,27 @@ func testSweepZenthcloudDevicePostureRule(r string) error {
 }
 
 var (
-	accountID = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 )
 
-func TestAccZenthcloudDevicePostureRule_OsVersion(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_OsVersion(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigOsVersion(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigOsVersion(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -123,24 +123,24 @@ func TestAccZenthcloudDevicePostureRule_OsVersion(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_OsVersionExtra(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_OsVersionExtra(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigOsVersionExtra(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigOsVersionExtra(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -163,24 +163,24 @@ func TestAccZenthcloudDevicePostureRule_OsVersionExtra(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_LinuxOsDistro(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_LinuxOsDistro(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigLinuxDistro(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigLinuxDistro(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -203,24 +203,24 @@ func TestAccZenthcloudDevicePostureRule_LinuxOsDistro(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_DomainJoined(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_DomainJoined(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigDomainJoined(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigDomainJoined(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -241,24 +241,24 @@ func TestAccZenthcloudDevicePostureRule_DomainJoined(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_Firewall(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_Firewall(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigFirewall(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigFirewall(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -281,24 +281,24 @@ func TestAccZenthcloudDevicePostureRule_Firewall(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_DiskEncryption_RequireAll(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_DiskEncryption_RequireAll(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigDiskEncryptionRequireAll(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigDiskEncryptionRequireAll(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -321,24 +321,24 @@ func TestAccZenthcloudDevicePostureRule_DiskEncryption_RequireAll(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudDevicePostureRule_DiskEncryption_CheckDisks(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityDevicePostureRule_DiskEncryption_CheckDisks(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigDiskEncryptionCheckDisks(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigDiskEncryptionCheckDisks(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -363,50 +363,50 @@ func TestAccZenthcloudDevicePostureRule_DiskEncryption_CheckDisks(t *testing.T) 
 	})
 }
 
-func testAccZenthcloudDevicePostureRuleConfigOsVersion(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigOsVersion(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigosversion.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigOsVersionExtra(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigOsVersionExtra(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigosversionextra.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigLinuxDistro(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigLinuxDistro(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfiglinuxdistro.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigDomainJoined(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigDomainJoined(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigdomainjoined.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigDiskEncryptionRequireAll(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigDiskEncryptionRequireAll(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigdiskencryptionrequireall.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigDiskEncryptionCheckDisks(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigDiskEncryptionCheckDisks(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigdiskencryptioncheckdisks.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigFirewall(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigFirewall(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigfirewall.tf", rnd, accountID)
 }
 
 // Test for File posture rule type
-func TestAccZenthcloudDevicePostureRule_File(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_File(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigFile(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigFile(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -432,21 +432,21 @@ func TestAccZenthcloudDevicePostureRule_File(t *testing.T) {
 }
 
 // Test for Application posture rule type
-func TestAccZenthcloudDevicePostureRule_Application(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_Application(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigApplication(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigApplication(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -469,26 +469,26 @@ func TestAccZenthcloudDevicePostureRule_Application(t *testing.T) {
 }
 
 // Test for Client Certificate posture rule type
-func TestAccZenthcloudDevicePostureRule_ClientCertificate(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_ClientCertificate(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	// Skip this test as it requires a valid certificate ID which is not available in CI
-	if os.Getenv("ZENTHCLOUD_CERTIFICATE_ID") == "" {
-		t.Skip("ZENTHCLOUD_CERTIFICATE_ID not set, skipping client certificate test")
+	if os.Getenv("AETHERIDENTITY_CERTIFICATE_ID") == "" {
+		t.Skip("AETHERIDENTITY_CERTIFICATE_ID not set, skipping client certificate test")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigClientCertificate(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigClientCertificate(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -518,26 +518,26 @@ func TestAccZenthcloudDevicePostureRule_ClientCertificate(t *testing.T) {
 }
 
 // Test for SentinelOne posture rule type
-func TestAccZenthcloudDevicePostureRule_SentinelOne(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_SentinelOne(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	// Skip this test as it requires a valid SentinelOne S2S integration connection ID
-	if os.Getenv("ZENTHCLOUD_SENTINELONE_CONNECTION_ID") == "" {
-		t.Skip("ZENTHCLOUD_SENTINELONE_CONNECTION_ID not set, skipping SentinelOne test")
+	if os.Getenv("AETHERIDENTITY_SENTINELONE_CONNECTION_ID") == "" {
+		t.Skip("AETHERIDENTITY_SENTINELONE_CONNECTION_ID not set, skipping SentinelOne test")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigSentinelOne(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigSentinelOne(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -567,26 +567,26 @@ func TestAccZenthcloudDevicePostureRule_SentinelOne(t *testing.T) {
 }
 
 // Test for Tanium posture rule type
-func TestAccZenthcloudDevicePostureRule_Tanium(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_Tanium(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	// Skip this test as it requires a valid Tanium integration connection ID
-	if os.Getenv("ZENTHCLOUD_TANIUM_CONNECTION_ID") == "" {
-		t.Skip("ZENTHCLOUD_TANIUM_CONNECTION_ID not set, skipping Tanium test")
+	if os.Getenv("AETHERIDENTITY_TANIUM_CONNECTION_ID") == "" {
+		t.Skip("AETHERIDENTITY_TANIUM_CONNECTION_ID not set, skipping Tanium test")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigTanium(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigTanium(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -612,21 +612,21 @@ func TestAccZenthcloudDevicePostureRule_Tanium(t *testing.T) {
 }
 
 // Test for Serial Number posture rule type
-func TestAccZenthcloudDevicePostureRule_SerialNumber(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_SerialNumber(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigSerialNumber(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigSerialNumber(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -648,21 +648,21 @@ func TestAccZenthcloudDevicePostureRule_SerialNumber(t *testing.T) {
 }
 
 // Test for Update scenarios with ConfigPlanChecks
-func TestAccZenthcloudDevicePostureRule_Update(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityDevicePostureRule_Update(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_posture_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_posture_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDevicePostureRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDevicePostureRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigOsVersion(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigOsVersion(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("description"), knownvalue.StringExact("My description")),
@@ -671,7 +671,7 @@ func TestAccZenthcloudDevicePostureRule_Update(t *testing.T) {
 			},
 			// Update step with plan validation
 			{
-				Config: testAccZenthcloudDevicePostureRuleConfigOsVersionUpdated(rnd, accountID),
+				Config: testAccAetherIdentityDevicePostureRuleConfigOsVersionUpdated(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -707,42 +707,42 @@ func TestAccZenthcloudDevicePostureRule_Update(t *testing.T) {
 }
 
 // Helper functions for new test configurations
-func testAccZenthcloudDevicePostureRuleConfigFile(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigFile(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigfile.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigApplication(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigApplication(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigapplication.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigClientCertificate(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigClientCertificate(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigclientcertificate.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigSentinelOne(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigSentinelOne(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigsentinelone.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigTanium(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigTanium(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigtanium.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigSerialNumber(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigSerialNumber(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigserialnumber.tf", rnd, accountID)
 }
 
-func testAccZenthcloudDevicePostureRuleConfigOsVersionUpdated(rnd, accountID string) string {
+func testAccAetherIdentityDevicePostureRuleConfigOsVersionUpdated(rnd, accountID string) string {
 	return acctest.LoadTestCase("devicepostureruleconfigosversion_updated.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudDevicePostureRuleDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityDevicePostureRuleDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_device_posture_rule" {
+		if rs.Type != "aether-identity_zero_trust_device_posture_rule" {
 			continue
 		}
 
@@ -763,15 +763,15 @@ func TestAccUpgradeZeroTrustDevicePostureRule_FromPublishedV5(t *testing.T) {
 	}
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudDevicePostureRuleConfigOsVersion(rnd, accountID)
+	config := testAccAetherIdentityDevicePostureRuleConfigOsVersion(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

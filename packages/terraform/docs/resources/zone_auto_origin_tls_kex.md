@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_auto_origin_tls_kex Resource - Zenthcloud"
+page_title: "aether-identity_zone_auto_origin_tls_kex Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_auto_origin_tls_kex (Resource)
+# aether-identity_zone_auto_origin_tls_kex (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone_auto_origin_tls_kex" "example_zone_auto_origin_tls_kex" {
+resource "aether-identity_zone_auto_origin_tls_kex" "example_zone_auto_origin_tls_kex" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enabled = true
 }
@@ -36,7 +36,7 @@ resource "zenthcloud_zone_auto_origin_tls_kex" "example_zone_auto_origin_tls_kex
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone_auto_origin_tls_kex.example '<zone_id>'
+$ terraform import aether-identity_zone_auto_origin_tls_kex.example '<zone_id>'
 ```
 
 

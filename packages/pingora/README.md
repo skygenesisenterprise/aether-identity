@@ -1,4 +1,4 @@
-# ZenthCloud Pingora
+# AetherIdentity Pingora
 
 [![crates.io](https://img.shields.io/crates/v/pingora.svg)](https://crates.io/crates/pingora)
 [![docs.rs](https://docs.rs/pingora/badge.svg)](https://docs.rs/pingora)
@@ -9,13 +9,13 @@
 
 > A Rust framework for building fast, reliable and programmable networked systems.
 
-**Pingora** is a Rust framework to [build fast, reliable and programmable networked systems](https://github.com/skygenesisenterprise/zenthcloud). It is battle tested, having served more than 40 million Internet requests per second for [more than a few years](https://github.com/skygenesisenterprise/zenthcloud).
+**Pingora** is a Rust framework to [build fast, reliable and programmable networked systems](https://github.com/skygenesisenterprise/aether-identity). It is battle tested, having served more than 40 million Internet requests per second for [more than a few years](https://github.com/skygenesisenterprise/aether-identity).
 
 **Perfect for:** teams that need a memory-safe alternative to C/C++ proxy services, performance-sensitive gateways, and networked systems that require extensive customization.
 
 ## Contents
 
-- [ZenthCloud Pingora](#zenthcloud-pingora)
+- [AetherIdentity Pingora](#aether-identity-pingora)
   - [Contents](#contents)
   - [Why Pingora matters](#why-pingora-matters)
   - [What you can do](#what-you-can-do)
@@ -141,7 +141,7 @@ Rust 1.85 at the time of writing, with a rolling 6-month policy.
 - User guide: [docs/user_guide/index.md](./docs/user_guide/index.md)
 - TinyUfo: [`tinyufo/`](tinyufo/)
 - Ketama: [github.com/RJ/ketama](https://github.com/RJ/ketama)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
@@ -149,7 +149,7 @@ Contributions and suggestions are welcome. Please see the [contribution guidelin
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 

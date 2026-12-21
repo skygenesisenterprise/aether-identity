@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_accounts Data Source - Zenthcloud"
+page_title: "aether-identity_accounts Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_accounts (Data Source)
+# aether-identity_accounts (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_accounts" "example_accounts" {
+data "aether-identity_accounts" "example_accounts" {
   direction = "desc"
   name = "example.com"
 }

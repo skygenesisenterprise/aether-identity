@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/custom_csrs"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/custom_csrs"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,8 +25,8 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_custom_csr", &resource.Sweeper{
-		Name: "zenthcloud_custom_csr",
+	resource.AddTestSweepers("aether-identity_custom_csr", &resource.Sweeper{
+		Name: "aether-identity_custom_csr",
 		F:    testSweepCustomCsrs,
 	})
 }
@@ -35,14 +35,14 @@ func testSweepCustomCsrs(_ string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping custom CSR sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping custom CSR sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	csrs, err := client.CustomCsrs.List(ctx, custom_csrs.CustomCsrListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list custom CSRs: %s", err))
@@ -55,7 +55,7 @@ func testSweepCustomCsrs(_ string) error {
 		}
 		tflog.Info(ctx, fmt.Sprintf("Deleting custom CSR: %s", csr.ID))
 		_, err := client.CustomCsrs.Delete(ctx, csr.ID, custom_csrs.CustomCsrDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete custom CSR %s: %s", csr.ID, err))
@@ -65,11 +65,11 @@ func testSweepCustomCsrs(_ string) error {
 	return nil
 }
 
-func TestAccZenthcloudCustomCsr_ZoneWorkflow(t *testing.T) {
+func TestAccAetherIdentityCustomCsr_ZoneWorkflow(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_custom_csr." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_custom_csr." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -128,11 +128,11 @@ func TestAccZenthcloudCustomCsr_ZoneWorkflow(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudCustomCsr_ZoneP256(t *testing.T) {
+func TestAccAetherIdentityCustomCsr_ZoneP256(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_custom_csr." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_custom_csr." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -160,11 +160,11 @@ func TestAccZenthcloudCustomCsr_ZoneP256(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudCustomCsr_AccountWorkflow(t *testing.T) {
+func TestAccAetherIdentityCustomCsr_AccountWorkflow(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_custom_csr." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_custom_csr." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -224,7 +224,7 @@ func testAccCheckCustomCsrDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_custom_csr" {
+		if rs.Type != "aether-identity_custom_csr" {
 			continue
 		}
 
@@ -233,9 +233,9 @@ func testAccCheckCustomCsrDestroy(s *terraform.State) error {
 
 		params := custom_csrs.CustomCsrGetParams{}
 		if accountID != "" {
-			params.AccountID = zenthcloud.F(accountID)
+			params.AccountID = aether-identity.F(accountID)
 		} else {
-			params.ZoneID = zenthcloud.F(zoneID)
+			params.ZoneID = aether-identity.F(zoneID)
 		}
 
 		_, err := client.CustomCsrs.Get(

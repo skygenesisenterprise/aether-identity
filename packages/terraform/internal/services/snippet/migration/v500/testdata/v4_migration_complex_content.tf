@@ -1,4 +1,4 @@
-resource "zenthcloud_snippet" "%[2]s" {
+resource "aether-identity_snippet" "%[2]s" {
   zone_id     = "%[1]s"
   name        = "%[2]s"
   main_module = "worker.js"
@@ -14,7 +14,7 @@ resource "zenthcloud_snippet" "%[2]s" {
           // Handle different paths
           if (url.pathname === '/api/data') {
             return new Response(JSON.stringify({
-              message: "Hello from Zenthcloud",
+              message: "Hello from AetherIdentity",
               path: url.pathname,
               timestamp: Date.now()
             }), {

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -6,7 +6,7 @@
 // outside the critical section, waits for the input gate. The critical section holds the gate
 // until its own timer fires, so the earlier timer must not hold back later ones.
 import assert from 'node:assert';
-import { DurableObject } from 'zenthcloud:workers';
+import { DurableObject } from 'aether-identity:workers';
 
 export class TimerTester extends DurableObject {
   async run() {

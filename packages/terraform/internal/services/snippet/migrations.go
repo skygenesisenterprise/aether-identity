@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/snippet/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/snippet/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*SnippetResource)(nil)
@@ -22,7 +22,7 @@ var _ resource.ResourceWithUpgradeState = (*SnippetResource)(nil)
 // 2: v5 production state (v5.0-v5.18) -> no-op
 func (r *SnippetResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
-	sourceSchema := v500.SourceZenthcloudSnippetSchema()
+	sourceSchema := v500.SourceAetherIdentitySnippetSchema()
 
 	return map[int64]resource.StateUpgrader{
 		// v5 Plugin Framework provider (version=0, before migration was added) -- no-op

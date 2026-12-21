@@ -4,7 +4,7 @@ package(default_visibility = ["//visibility:public"])
 
 # Headers needed to compile the workerd-lint clang-tidy plugin
 # out-of-tree against the clang-tidy binary published by
-# zenthcloud/workerd-tools. workerd-lint.c++ uses the C++ API directly but
+# aether-identity/workerd-tools. workerd-lint.c++ uses the C++ API directly but
 # transitively pulls in llvm-c headers (e.g. llvm-c/DataTypes.h via
 # llvm/Support/DataTypes.h), so the C-API directories are kept.
 # clang-tools-extra includes the plugin API, analysis utilities, and the upstream

@@ -5,9 +5,9 @@ package token_validation_rules
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/token_validation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/token_validation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -34,7 +34,7 @@ type TokenValidationRulesDataSourceModel struct {
 
 func (m *TokenValidationRulesDataSourceModel) toReadParams(_ context.Context) (params token_validation.RuleGetParams, diags diag.Diagnostics) {
 	params = token_validation.RuleGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return
@@ -49,24 +49,24 @@ func (m *TokenValidationRulesDataSourceModel) toListParams(_ context.Context) (p
 	}
 
 	params = token_validation.RuleListParams{
-		ZoneID:             zenthcloud.F(m.ZoneID.ValueString()),
-		TokenConfiguration: zenthcloud.F(mFilterTokenConfiguration),
+		ZoneID:             aether-identity.F(m.ZoneID.ValueString()),
+		TokenConfiguration: aether-identity.F(mFilterTokenConfiguration),
 	}
 
 	if !m.Filter.ID.IsNull() {
-		params.ID = zenthcloud.F(m.Filter.ID.ValueString())
+		params.ID = aether-identity.F(m.Filter.ID.ValueString())
 	}
 	if !m.Filter.Action.IsNull() {
-		params.Action = zenthcloud.F(token_validation.RuleListParamsAction(m.Filter.Action.ValueString()))
+		params.Action = aether-identity.F(token_validation.RuleListParamsAction(m.Filter.Action.ValueString()))
 	}
 	if !m.Filter.Enabled.IsNull() {
-		params.Enabled = zenthcloud.F(m.Filter.Enabled.ValueBool())
+		params.Enabled = aether-identity.F(m.Filter.Enabled.ValueBool())
 	}
 	if !m.Filter.Host.IsNull() {
-		params.Host = zenthcloud.F(m.Filter.Host.ValueString())
+		params.Host = aether-identity.F(m.Filter.Host.ValueString())
 	}
 	if !m.Filter.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Filter.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Filter.Hostname.ValueString())
 	}
 
 	return

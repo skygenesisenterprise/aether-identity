@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -10,7 +10,7 @@ import { throws } from 'node:assert';
 
 const kIllegalInvocation =
   'Illegal invocation: function called with incorrect `this` reference. ' +
-  'See https://github.com/skygenesisenterprise/zenthcloud' +
+  'See https://github.com/skygenesisenterprise/aether-identity' +
   '#illegal-invocation-errors for details.';
 
 export const membersAreBrandChecked = {

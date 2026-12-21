@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_r2_bucket Resource - Zenthcloud"
+page_title: "aether-identity_r2_bucket Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers R2 Storage Write
 ---
 
-# zenthcloud_r2_bucket (Resource)
+# aether-identity_r2_bucket (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_r2_bucket" "example_r2_bucket" {
+resource "aether-identity_r2_bucket" "example_r2_bucket" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "example-bucket"
   location = "apac"
@@ -28,7 +28,7 @@ resource "zenthcloud_r2_bucket" "example_r2_bucket" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID that owns the R2 resource.
+- `account_id` (String) AetherIdentity account ID that owns the R2 resource.
 - `name` (String) Name of the bucket.
 
 ### Optional
@@ -50,7 +50,7 @@ Available values: "Standard", "InfrequentAccess".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_r2_bucket.example '<account_id>/<bucket_name>/<jurisdiction>'
+$ terraform import aether-identity_r2_bucket.example '<account_id>/<bucket_name>/<jurisdiction>'
 ```
 
 

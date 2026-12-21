@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_page_shield_policy Data Source - Zenthcloud"
+page_title: "aether-identity_page_shield_policy Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Domain Page ShieldDomain Page Shield ReadPage ShieldPage Shield ReadZone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_page_shield_policy (Data Source)
+# aether-identity_page_shield_policy (Data Source)
 
 Accepted Permissions
 
@@ -20,7 +20,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_page_shield_policy" "example_page_shield_policy" {
+data "aether-identity_page_shield_policy" "example_page_shield_policy" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   policy_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
@@ -43,7 +43,7 @@ data "zenthcloud_page_shield_policy" "example_page_shield_policy" {
 Available values: "allow", "log", "add_reporting_directives".
 - `description` (String) A description for the policy
 - `enabled` (Boolean) Whether the policy is enabled
-- `expression` (String) The expression which must match for the policy to be applied, using the Zenthcloud Firewall rule expression syntax
+- `expression` (String) The expression which must match for the policy to be applied, using the AetherIdentity Firewall rule expression syntax
 - `id` (String) Identifier
 - `value` (String) The policy which will be applied
 

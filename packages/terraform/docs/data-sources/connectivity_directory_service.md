@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_connectivity_directory_service Data Source - Zenthcloud"
+page_title: "aether-identity_connectivity_directory_service Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_connectivity_directory_service (Data Source)
+# aether-identity_connectivity_directory_service (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_connectivity_directory_service" "example_connectivity_directory_service" {
+data "aether-identity_connectivity_directory_service" "example_connectivity_directory_service" {
   account_id = "account_id"
   service_id = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
 }

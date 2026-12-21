@@ -1,5 +1,5 @@
 
-resource "zenthcloud_origin_ca_certificate" "%[1]s" {
+resource "aether-identity_origin_ca_certificate" "%[1]s" {
 	csr                = <<EOT
 %[3]sEOT
 	hostnames          = [ "%[2]s" ]

@@ -5,9 +5,9 @@ package zero_trust_access_application
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -33,25 +33,25 @@ func (m *ZeroTrustAccessApplicationsDataSourceModel) toListParams(_ context.Cont
 	params = zero_trust.AccessApplicationListParams{}
 
 	if !m.AUD.IsNull() {
-		params.AUD = zenthcloud.F(m.AUD.ValueString())
+		params.AUD = aether-identity.F(m.AUD.ValueString())
 	}
 	if !m.Domain.IsNull() {
-		params.Domain = zenthcloud.F(m.Domain.ValueString())
+		params.Domain = aether-identity.F(m.Domain.ValueString())
 	}
 	if !m.Exact.IsNull() {
-		params.Exact = zenthcloud.F(m.Exact.ValueBool())
+		params.Exact = aether-identity.F(m.Exact.ValueBool())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return

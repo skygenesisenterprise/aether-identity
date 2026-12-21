@@ -5,9 +5,9 @@ package access_rule
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -36,9 +36,9 @@ func (m *AccessRuleDataSourceModel) toReadParams(_ context.Context) (params fire
 	params = firewall.AccessRuleGetParams{}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return
@@ -50,33 +50,33 @@ func (m *AccessRuleDataSourceModel) toListParams(_ context.Context) (params fire
 	if m.Filter.Configuration != nil {
 		paramsConfiguration := firewall.AccessRuleListParamsConfiguration{}
 		if !m.Filter.Configuration.Target.IsNull() {
-			paramsConfiguration.Target = zenthcloud.F(firewall.AccessRuleListParamsConfigurationTarget(m.Filter.Configuration.Target.ValueString()))
+			paramsConfiguration.Target = aether-identity.F(firewall.AccessRuleListParamsConfigurationTarget(m.Filter.Configuration.Target.ValueString()))
 		}
 		if !m.Filter.Configuration.Value.IsNull() {
-			paramsConfiguration.Value = zenthcloud.F(m.Filter.Configuration.Value.ValueString())
+			paramsConfiguration.Value = aether-identity.F(m.Filter.Configuration.Value.ValueString())
 		}
-		params.Configuration = zenthcloud.F(paramsConfiguration)
+		params.Configuration = aether-identity.F(paramsConfiguration)
 	}
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(firewall.AccessRuleListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(firewall.AccessRuleListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.Match.IsNull() {
-		params.Match = zenthcloud.F(firewall.AccessRuleListParamsMatch(m.Filter.Match.ValueString()))
+		params.Match = aether-identity.F(firewall.AccessRuleListParamsMatch(m.Filter.Match.ValueString()))
 	}
 	if !m.Filter.Mode.IsNull() {
-		params.Mode = zenthcloud.F(firewall.AccessRuleListParamsMode(m.Filter.Mode.ValueString()))
+		params.Mode = aether-identity.F(firewall.AccessRuleListParamsMode(m.Filter.Mode.ValueString()))
 	}
 	if !m.Filter.Notes.IsNull() {
-		params.Notes = zenthcloud.F(m.Filter.Notes.ValueString())
+		params.Notes = aether-identity.F(m.Filter.Notes.ValueString())
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(firewall.AccessRuleListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(firewall.AccessRuleListParamsOrder(m.Filter.Order.ValueString()))
 	}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return

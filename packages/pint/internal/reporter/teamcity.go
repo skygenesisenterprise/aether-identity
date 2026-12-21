@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
 )
 
 func NewTeamCityReporter(output io.Writer) TeamCityReporter {

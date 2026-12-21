@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_device_managed_networks Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_managed_networks Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust Write
 ---
 
-# zenthcloud_zero_trust_device_managed_networks (Resource)
+# aether-identity_zero_trust_device_managed_networks (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_device_managed_networks" "example_zero_trust_device_managed_networks" {
+resource "aether-identity_zero_trust_device_managed_networks" "example_zero_trust_device_managed_networks" {
   account_id = "699d98642c564d2e855e9661899b7252"
   config = {
     tls_sockaddr = "foo.bar:1234"
@@ -58,7 +58,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_device_managed_networks.example '<account_id>/<network_id>'
+$ terraform import aether-identity_zero_trust_device_managed_networks.example '<account_id>/<network_id>'
 ```
 
 

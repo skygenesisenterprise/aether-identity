@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -16,13 +16,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_predefined_entry", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_predefined_entry",
-		F:    testSweepZenthcloudZeroTrustDLPPredefinedEntry,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_predefined_entry", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_predefined_entry",
+		F:    testSweepAetherIdentityZeroTrustDLPPredefinedEntry,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDLPPredefinedEntry(r string) error {
+func testSweepAetherIdentityZeroTrustDLPPredefinedEntry(r string) error {
 	ctx := context.Background()
 	// DLP Predefined Entry just enables/disables predefined entries.
 	// It doesn't create new resources that accumulate.
@@ -31,13 +31,13 @@ func testSweepZenthcloudZeroTrustDLPPredefinedEntry(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDlpPredefinedEntry_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpPredefinedEntry_Basic(t *testing.T) {
 	// Generate a random resource name to avoid conflicts during testing
 	rnd := utils.GenerateRandomResourceName()
 	// Define the full resource name for checks
-	resourceName := "zenthcloud_zero_trust_dlp_predefined_entry." + rnd
+	resourceName := "aether-identity_zero_trust_dlp_predefined_entry." + rnd
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	// Define a predefined entry ID (e.g., VISA Card number)
 	entryID := "5b1d5035-8c53-4bc9-a151-404eb32b34b4" // VISA Card number predefined entry ID
 
@@ -74,7 +74,7 @@ func TestAccZenthcloudZeroTrustDlpPredefinedEntry_Basic(t *testing.T) {
 // testAccZeroTrustDlpPredefinedEntryConfig generates the Terraform configuration string.
 // It assumes acctest.LoadTestCase loads a template like:
 //
-//	resource "zenthcloud_zero_trust_dlp_predefined_entry" "{{ .Rnd }}" {
+//	resource "aether-identity_zero_trust_dlp_predefined_entry" "{{ .Rnd }}" {
 //	  account_id = "{{ .AccountID }}"
 //	  entry_id   = "{{ .EntryID }}"
 //	  enabled    = {{ .Enabled }}

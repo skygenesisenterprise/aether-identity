@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_oauth_clients Data Source - Zenthcloud"
+page_title: "aether-identity_oauth_clients Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   OAuth Client Read
 ---
 
-# zenthcloud_oauth_clients (Data Source)
+# aether-identity_oauth_clients (Data Source)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_oauth_clients" "example_oauth_clients" {
+data "aether-identity_oauth_clients" "example_oauth_clients" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

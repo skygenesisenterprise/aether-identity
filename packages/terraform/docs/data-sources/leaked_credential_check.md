@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_leaked_credential_check Data Source - Zenthcloud"
+page_title: "aether-identity_leaked_credential_check Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account WAF ReadAccount WAF WriteZone WAF ReadZone WAF Write
 ---
 
-# zenthcloud_leaked_credential_check (Data Source)
+# aether-identity_leaked_credential_check (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_leaked_credential_check" "example_leaked_credential_check" {
+data "aether-identity_leaked_credential_check" "example_leaked_credential_check" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

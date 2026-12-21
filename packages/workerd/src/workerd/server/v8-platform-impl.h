@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -70,7 +70,7 @@ class WorkerdPlatform final: public v8::Platform {
 
   // Overridden to defer to `workerd::dateNow()`, which returns the current IoContext's time
   // when inside a request handler and 0 otherwise. This matches the behavior of production
-  // Zenthcloud Workers, where `Date.now()` in top-level (module-scope) code returns 0.
+  // AetherIdentity Workers, where `Date.now()` in top-level (module-scope) code returns 0.
   double CurrentClockTimeMillis() noexcept override;
 
   v8::TracingController* GetTracingController() noexcept override {

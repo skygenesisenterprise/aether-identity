@@ -5,9 +5,9 @@ package zero_trust_device_ip_profile
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -25,11 +25,11 @@ type ZeroTrustDeviceIPProfilesDataSourceModel struct {
 
 func (m *ZeroTrustDeviceIPProfilesDataSourceModel) toListParams(_ context.Context) (params zero_trust.DeviceIPProfileListParams, diags diag.Diagnostics) {
 	params = zero_trust.DeviceIPProfileListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.PerPage.IsNull() {
-		params.PerPage = zenthcloud.F(m.PerPage.ValueInt64())
+		params.PerPage = aether-identity.F(m.PerPage.ValueInt64())
 	}
 
 	return

@@ -5,15 +5,15 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudCustomSSLSchema returns the legacy zenthcloud_custom_ssl schema (schema_version=1).
+// SourceAetherIdentityCustomSSLSchema returns the legacy aether-identity_custom_ssl schema (schema_version=1).
 // This is used by UpgradeFromV4 to parse state from the legacy SDKv2 provider.
 //
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_custom_ssl.go
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_custom_ssl.go
 // SchemaVersion: 1 (after the v0→v1 internal upgrader that converted custom_ssl_options from TypeMap to TypeList).
 //
 // Only Required, Optional, Computed, and ElementType are set. Validators, PlanModifiers,
 // and Descriptions are intentionally omitted — this schema is only used for reading state.
-func SourceZenthcloudCustomSSLSchema() schema.Schema {
+func SourceAetherIdentityCustomSSLSchema() schema.Schema {
 	return schema.Schema{
 		Version: 1,
 		Attributes: map[string]schema.Attribute{

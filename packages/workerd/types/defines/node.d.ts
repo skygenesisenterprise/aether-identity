@@ -1,4 +1,4 @@
-declare module 'zenthcloud:node' {
+declare module 'aether-identity:node' {
   interface NodeStyleServer {
     listen(...args: unknown[]): this;
     address(): { port?: number | null | undefined } | null;

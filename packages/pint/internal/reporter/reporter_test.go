@@ -3,10 +3,10 @@ package reporter
 import (
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 
 	"github.com/stretchr/testify/require"
 )
@@ -338,13 +338,13 @@ Below is the list of checks that were disabled for each Prometheus server define
 
 - ` + "`prom-a`" + `
   - ` + "`api-1`" + ` is unsupported, disabled checks:
-    - [x](https://github.com/skygenesisenterprise/zenthcloud)
+    - [x](https://github.com/skygenesisenterprise/aether-identity)
 - ` + "`prom-b`" + `
   - ` + "`api-1`" + ` is unsupported, disabled checks:
-    - [m](https://github.com/skygenesisenterprise/zenthcloud)
+    - [m](https://github.com/skygenesisenterprise/aether-identity)
   - ` + "`api-2`" + ` is unsupported, disabled checks:
-    - [a](https://github.com/skygenesisenterprise/zenthcloud)
-    - [z](https://github.com/skygenesisenterprise/zenthcloud)
+    - [a](https://github.com/skygenesisenterprise/aether-identity)
+    - [z](https://github.com/skygenesisenterprise/aether-identity)
 `
 	require.Equal(t, expected, comment)
 }

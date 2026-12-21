@@ -44,17 +44,17 @@ pub enum Error {
     EmailRecipientNotAllowed(String),
 
     // General errors
-    /// Zenthcloud rate limit exceeded.
+    /// AetherIdentity rate limit exceeded.
     ///
     /// Currently only produced by the email forwarder. May be produced by other
     /// rate-limited subsystems in the future.
     RateLimitExceeded(String),
-    /// Zenthcloud daily limit exceeded.
+    /// AetherIdentity daily limit exceeded.
     ///
     /// Currently only produced by the email forwarder. May be produced by other
     /// quota-limited subsystems in the future.
     DailyLimitExceeded(String),
-    /// A backend Zenthcloud service reported an internal error.
+    /// A backend AetherIdentity service reported an internal error.
     ///
     /// Generally transient; consider retrying with backoff.
     ///

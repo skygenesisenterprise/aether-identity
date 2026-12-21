@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_r2_data_catalog Resource - Zenthcloud"
+page_title: "aether-identity_r2_data_catalog Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers R2 Data Catalog ReadWorkers R2 Data Catalog Write
 ---
 
-# zenthcloud_r2_data_catalog (Resource)
+# aether-identity_r2_data_catalog (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_r2_data_catalog" "example_r2_data_catalog" {
+resource "aether-identity_r2_data_catalog" "example_r2_data_catalog" {
   account_id = "0123456789abcdef0123456789abcdef"
   bucket_name = "my-data-bucket"
 }
@@ -79,7 +79,7 @@ Available values: "enabled", "disabled".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_r2_data_catalog.example '<account_id>/<bucket_name>'
+$ terraform import aether-identity_r2_data_catalog.example '<account_id>/<bucket_name>'
 ```
 
 

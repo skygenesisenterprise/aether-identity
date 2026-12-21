@@ -1,4 +1,4 @@
-resource "zenthcloud_google_tag_gateway" "%[2]s" {
+resource "aether-identity_google_tag_gateway" "%[2]s" {
   zone_id          = "%[1]s"
   enabled          = true
   endpoint         = "/gtm"
@@ -7,7 +7,7 @@ resource "zenthcloud_google_tag_gateway" "%[2]s" {
   set_up_tag       = true
 }
 
-data "zenthcloud_google_tag_gateway" "%[2]s" {
-  zone_id    = zenthcloud_google_tag_gateway.%[2]s.zone_id
-  depends_on = [zenthcloud_google_tag_gateway.%[2]s]
+data "aether-identity_google_tag_gateway" "%[2]s" {
+  zone_id    = aether-identity_google_tag_gateway.%[2]s.zone_id
+  depends_on = [aether-identity_google_tag_gateway.%[2]s]
 }

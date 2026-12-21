@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -21,20 +21,20 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_gateway_proxy_endpoint", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_gateway_proxy_endpoint",
-		F:    testSweepZenthcloudZeroTrustGatewayProxyEndpoint,
+	resource.AddTestSweepers("aether-identity_zero_trust_gateway_proxy_endpoint", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_gateway_proxy_endpoint",
+		F:    testSweepAetherIdentityZeroTrustGatewayProxyEndpoint,
 	})
 }
 
-func testSweepZenthcloudZeroTrustGatewayProxyEndpoint(r string) error {
+func testSweepAetherIdentityZeroTrustGatewayProxyEndpoint(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	endpoints, _, err := client.TeamsProxyEndpoints(ctx, accountID)
 	if err != nil {
@@ -57,27 +57,27 @@ func testSweepZenthcloudZeroTrustGatewayProxyEndpoint(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudTeamsProxyEndpoint_Basic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsProxyEndpoint_Basic(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_proxy_endpoint.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_proxy_endpoint.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsProxyEndpointDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsProxyEndpointDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsProxyEndpointConfigBasic(rnd, accountID),
+				Config: testAccAetherIdentityTeamsProxyEndpointConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", rnd),
@@ -89,18 +89,18 @@ func TestAccZenthcloudTeamsProxyEndpoint_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudTeamsProxyEndpointConfigBasic(rnd, accountID string) string {
+func testAccAetherIdentityTeamsProxyEndpointConfigBasic(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsproxyendpointconfigbasic.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTeamsProxyEndpointDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityTeamsProxyEndpointDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_gateway_proxy_endpoint" {
+		if rs.Type != "aether-identity_zero_trust_gateway_proxy_endpoint" {
 			continue
 		}
 
@@ -115,9 +115,9 @@ func testAccCheckZenthcloudTeamsProxyEndpointDestroy(s *terraform.State) error {
 
 func TestAccUpgradeZeroTrustGatewayProxyEndpoint_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudTeamsProxyEndpointConfigBasic(rnd, accountID)
+	config := testAccAetherIdentityTeamsProxyEndpointConfigBasic(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -126,8 +126,8 @@ func TestAccUpgradeZeroTrustGatewayProxyEndpoint_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

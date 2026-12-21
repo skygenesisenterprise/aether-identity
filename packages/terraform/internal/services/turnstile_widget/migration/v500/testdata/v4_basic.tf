@@ -1,4 +1,4 @@
-resource "zenthcloud_turnstile_widget" "%s" {
+resource "aether-identity_turnstile_widget" "%s" {
   account_id = "%s"
   name       = "%s"
   domains    = toset(["example.com"])

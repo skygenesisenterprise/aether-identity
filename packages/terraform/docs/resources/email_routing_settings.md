@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_routing_settings Resource - Zenthcloud"
+page_title: "aether-identity_email_routing_settings Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_email_routing_settings (Resource)
+# aether-identity_email_routing_settings (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_email_routing_settings" "example_email_routing_settings" {
+resource "aether-identity_email_routing_settings" "example_email_routing_settings" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -49,7 +49,7 @@ Available values: "ready", "unconfigured", "misconfigured", "misconfigured/locke
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_email_routing_settings.example '<zone_id>'
+$ terraform import aether-identity_email_routing_settings.example '<zone_id>'
 ```
 
 

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_device_ip_profile Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_ip_profile Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_device_ip_profile (Data Source)
+# aether-identity_zero_trust_device_ip_profile (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_device_ip_profile" "example_zero_trust_device_ip_profile" {
+data "aether-identity_zero_trust_device_ip_profile" "example_zero_trust_device_ip_profile" {
   account_id = "account_id"
   profile_id = "profile_id"
 }

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_list_items Data Source - Zenthcloud"
+page_title: "aether-identity_list_items Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Filter Lists EditAccount Filter Lists Read
 ---
 
-# zenthcloud_list_items (Data Source)
+# aether-identity_list_items (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_list_items" "example_list_items" {
+data "aether-identity_list_items" "example_list_items" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   list_id = "2c0fc9fa937b11eaa1b71c4d701ab86e"
   per_page = 1

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_user Resource - Zenthcloud"
+page_title: "aether-identity_user Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   User Details ReadUser Details Write
 ---
 
-# zenthcloud_user (Resource)
+# aether-identity_user (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_user" "example_user" {
+resource "aether-identity_user" "example_user" {
   country = "US"
   first_name = "John"
   last_name = "Appleseed"

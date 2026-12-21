@@ -9,12 +9,12 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/kv"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/kv"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,7 +31,7 @@ func NewResource() resource.Resource {
 
 // WorkersKVResource defines the resource implementation.
 type WorkersKVResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *WorkersKVResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -43,12 +43,12 @@ func (r *WorkersKVResource) Configure(ctx context.Context, req resource.Configur
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -67,15 +67,15 @@ func (r *WorkersKVResource) Create(ctx context.Context, req resource.CreateReque
 	}
 
 	params := kv.NamespaceValueUpdateParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Expiration.IsNull() && !data.Expiration.IsUnknown() {
-		params.Expiration = zenthcloud.F(data.Expiration.ValueFloat64())
+		params.Expiration = aether-identity.F(data.Expiration.ValueFloat64())
 	}
 
 	if !data.ExpirationTTL.IsNull() && !data.ExpirationTTL.IsUnknown() {
-		params.ExpirationTTL = zenthcloud.F(data.ExpirationTTL.ValueFloat64())
+		params.ExpirationTTL = aether-identity.F(data.ExpirationTTL.ValueFloat64())
 	}
 
 	dataBytes, contentType, err := data.MarshalMultipart()
@@ -128,15 +128,15 @@ func (r *WorkersKVResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	params := kv.NamespaceValueUpdateParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Expiration.IsNull() && !data.Expiration.IsUnknown() {
-		params.Expiration = zenthcloud.F(data.Expiration.ValueFloat64())
+		params.Expiration = aether-identity.F(data.Expiration.ValueFloat64())
 	}
 
 	if !data.ExpirationTTL.IsNull() && !data.ExpirationTTL.IsUnknown() {
-		params.ExpirationTTL = zenthcloud.F(data.ExpirationTTL.ValueFloat64())
+		params.ExpirationTTL = aether-identity.F(data.ExpirationTTL.ValueFloat64())
 	}
 
 	dataBytes, contentType, err := data.MarshalMultipart()
@@ -186,7 +186,7 @@ func (r *WorkersKVResource) Read(ctx context.Context, req resource.ReadRequest, 
 		data.NamespaceID.ValueString(),
 		url.PathEscape(data.KeyName.ValueString()),
 		kv.NamespaceValueGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -213,7 +213,7 @@ func (r *WorkersKVResource) Read(ctx context.Context, req resource.ReadRequest, 
 		data.NamespaceID.ValueString(),
 		url.PathEscape(data.KeyName.ValueString()),
 		kv.NamespaceMetadataGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&metadataRes),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -250,7 +250,7 @@ func (r *WorkersKVResource) Delete(ctx context.Context, req resource.DeleteReque
 		data.NamespaceID.ValueString(),
 		url.PathEscape(data.KeyName.ValueString()),
 		kv.NamespaceValueDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -291,7 +291,7 @@ func (r *WorkersKVResource) ImportState(ctx context.Context, req resource.Import
 		path_namespace_id,
 		url.PathEscape(path_key_name),
 		kv.NamespaceValueGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -309,7 +309,7 @@ func (r *WorkersKVResource) ImportState(ctx context.Context, req resource.Import
 		path_namespace_id,
 		url.PathEscape(path_key_name),
 		kv.NamespaceMetadataGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&metadataRes),
 		option.WithMiddleware(logging.Middleware(ctx)),

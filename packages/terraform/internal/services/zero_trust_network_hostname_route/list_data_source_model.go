@@ -5,9 +5,9 @@ package zero_trust_network_hostname_route
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,26 +31,26 @@ type ZeroTrustNetworkHostnameRoutesDataSourceModel struct {
 
 func (m *ZeroTrustNetworkHostnameRoutesDataSourceModel) toListParams(_ context.Context) (params zero_trust.NetworkHostnameRouteListParams, diags diag.Diagnostics) {
 	params = zero_trust.NetworkHostnameRouteListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.Comment.IsNull() {
-		params.Comment = zenthcloud.F(m.Comment.ValueString())
+		params.Comment = aether-identity.F(m.Comment.ValueString())
 	}
 	if !m.ExistedAt.IsNull() {
-		params.ExistedAt = zenthcloud.F(m.ExistedAt.ValueString())
+		params.ExistedAt = aether-identity.F(m.ExistedAt.ValueString())
 	}
 	if !m.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Hostname.ValueString())
 	}
 	if !m.IsDeleted.IsNull() {
-		params.IsDeleted = zenthcloud.F(m.IsDeleted.ValueBool())
+		params.IsDeleted = aether-identity.F(m.IsDeleted.ValueBool())
 	}
 	if !m.TunnelID.IsNull() {
-		params.TunnelID = zenthcloud.F(m.TunnelID.ValueString())
+		params.TunnelID = aether-identity.F(m.TunnelID.ValueString())
 	}
 
 	return

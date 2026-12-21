@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_r2_bucket_sippy Resource - Zenthcloud"
+page_title: "aether-identity_r2_bucket_sippy Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers R2 Storage Write
 ---
 
-# zenthcloud_r2_bucket_sippy (Resource)
+# aether-identity_r2_bucket_sippy (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
+resource "aether-identity_r2_bucket_sippy" "example_r2_bucket_sippy" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   bucket_name = "example-bucket"
   destination = {
@@ -38,7 +38,7 @@ resource "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID that owns the R2 resource.
+- `account_id` (String) AetherIdentity account ID that owns the R2 resource.
 - `bucket_name` (String) Name of the bucket.
 
 ### Optional
@@ -56,16 +56,16 @@ resource "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
 
 Optional:
 
-- `access_key_id` (String) ID of a Zenthcloud API token.
+- `access_key_id` (String) ID of a AetherIdentity API token.
 This is the value labelled "Access Key ID" when creating an API.
-token from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).
+token from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-identity).
 
 Sippy will use this token when writing objects to R2, so it is
 best to scope this token to the bucket you're enabling Sippy for.
 - `cloud_provider` (String) Available values: "r2".
-- `secret_access_key` (String, Sensitive) Value of a Zenthcloud API token.
+- `secret_access_key` (String, Sensitive) Value of a AetherIdentity API token.
 This is the value labelled "Secret Access Key" when creating an API.
-token from the [R2 dashboard](https://github.com/skygenesisenterprise/zenthcloud).
+token from the [R2 dashboard](https://github.com/skygenesisenterprise/aether-identity).
 
 Sippy will use this token when writing objects to R2, so it is
 best to scope this token to the bucket you're enabling Sippy for.

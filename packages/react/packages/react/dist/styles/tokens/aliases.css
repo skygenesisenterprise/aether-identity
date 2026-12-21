@@ -1,0 +1,23 @@
+/**
+ * AetherIdentity — semantic aliases
+ *
+ * Convenience aliases for the higher-level vocabulary requested by the
+ * design system (background, surface, border, primary, secondary, disabled).
+ * They point at the generated semantic tokens, so themes and mode switching
+ * keep working without duplicating values.
+ */
+@theme {
+  --color-aether-background: var(--color-aether-canvas);
+  --color-aether-surface: var(--color-aether-base);
+  --color-aether-surface-elevated: var(--color-aether-elevated);
+  --color-aether-surface-muted: var(--color-aether-recessed);
+  --color-aether-border: var(--color-aether-line);
+  --color-aether-border-subtle: var(--color-aether-hairline);
+  --color-aether-primary: var(--color-aether-brand);
+  --color-aether-secondary: var(--color-aether-fill);
+  --color-aether-disabled: var(--color-aether-interact);
+
+  --text-color-aether-foreground: var(--text-color-aether-default);
+  --text-color-aether-muted: var(--text-color-aether-subtle);
+  --text-color-aether-disabled: var(--text-color-aether-inactive);
+}

@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -16,10 +16,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudContentScanning_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityContentScanning_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_content_scanning.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_content_scanning.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -30,7 +30,7 @@ func TestAccZenthcloudContentScanning_Basic(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Step 1: Create + Read
 			{
-				Config: testAccZenthcloudContentScanningEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityContentScanningEnabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("value"), knownvalue.StringExact("enabled")),
@@ -39,7 +39,7 @@ func TestAccZenthcloudContentScanning_Basic(t *testing.T) {
 			},
 			// Step 2: Update + Read
 			{
-				Config: testAccZenthcloudContentScanningDisabled(zoneID, rnd),
+				Config: testAccAetherIdentityContentScanningDisabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("value"), knownvalue.StringExact("disabled")),
 				},
@@ -48,8 +48,8 @@ func TestAccZenthcloudContentScanning_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudContentScanning_InvalidValue(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityContentScanning_InvalidValue(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -60,17 +60,17 @@ func TestAccZenthcloudContentScanning_InvalidValue(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudContentScanningInvalidValue(zoneID, rnd),
+				Config:      testAccAetherIdentityContentScanningInvalidValue(zoneID, rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("Invalid Attribute Value Match")),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudContentScanning_StateConsistency(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityContentScanning_StateConsistency(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_content_scanning.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_content_scanning.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -80,14 +80,14 @@ func TestAccZenthcloudContentScanning_StateConsistency(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudContentScanningEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityContentScanningEnabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("value"), knownvalue.StringExact("enabled")),
 				},
 			},
 			{
-				Config: testAccZenthcloudContentScanningEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityContentScanningEnabled(zoneID, rnd),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -102,14 +102,14 @@ func TestAccZenthcloudContentScanning_StateConsistency(t *testing.T) {
 }
 
 // Helper functions to load test case configurations
-func testAccZenthcloudContentScanningEnabled(zoneID, name string) string {
+func testAccAetherIdentityContentScanningEnabled(zoneID, name string) string {
 	return acctest.LoadTestCase("enabled.tf", zoneID, name)
 }
 
-func testAccZenthcloudContentScanningDisabled(zoneID, name string) string {
+func testAccAetherIdentityContentScanningDisabled(zoneID, name string) string {
 	return acctest.LoadTestCase("disabled.tf", zoneID, name)
 }
 
-func testAccZenthcloudContentScanningInvalidValue(zoneID, name string) string {
+func testAccAetherIdentityContentScanningInvalidValue(zoneID, name string) string {
 	return acctest.LoadTestCase("invalid_value.tf", zoneID, name)
 }

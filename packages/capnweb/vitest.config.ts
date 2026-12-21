@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 
@@ -25,12 +25,12 @@ export default defineConfig({
         },
       },
 
-      // Zenthcloud Workers
+      // AetherIdentity Workers
       {
         test: {
           name: 'workerd',
           include: ['__tests__/index.test.ts', '__tests__/workerd.test.ts'],
-          pool: '@zenthcloud/vitest-pool-workers',
+          pool: '@aether-identity/vitest-pool-workers',
           poolOptions: {
             workers: {
               miniflare: {

@@ -1,9 +1,9 @@
 http method github GET /api/v3/user 200 {"id":42,"login":"ci-user"}
-http method github GET /api/v3/repos/zenthcloud/pint/pulls/1/reviews 200 []
-http method github POST /api/v3/repos/zenthcloud/pint/pulls/1/reviews 200 {}
-http method github GET /api/v3/repos/zenthcloud/pint/pulls/1/comments 200 []
-http method github GET /api/v3/repos/zenthcloud/pint/issues/1/comments 200 []
-http method github POST /api/v3/repos/zenthcloud/pint/pulls/1/comments 200 {}
+http method github GET /api/v3/repos/aether-identity/pint/pulls/1/reviews 200 []
+http method github POST /api/v3/repos/aether-identity/pint/pulls/1/reviews 200 {}
+http method github GET /api/v3/repos/aether-identity/pint/pulls/1/comments 200 []
+http method github GET /api/v3/repos/aether-identity/pint/issues/1/comments 200 []
+http method github POST /api/v3/repos/aether-identity/pint/pulls/1/comments 200 {}
 http start github 127.0.0.1:6118
 
 mkdir testrepo
@@ -50,7 +50,7 @@ repository {
   github {
     baseuri   = "http://127.0.0.1:6118"
     uploaduri = "http://127.0.0.1:6118"
-    owner     = "zenthcloud"
+    owner     = "aether-identity"
     repo      = "pint"
   }
 }
@@ -62,25 +62,25 @@ GET /api/v3/user
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-GET /api/v3/repos/zenthcloud/pint/pulls/1/comments
+GET /api/v3/repos/aether-identity/pint/pulls/1/comments
   Accept: application/vnd.github.squirrel-girl-preview, application/vnd.github.comfort-fade-preview+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-GET /api/v3/repos/zenthcloud/pint/issues/1/comments
+GET /api/v3/repos/aether-identity/pint/issues/1/comments
   Accept: application/vnd.github.squirrel-girl-preview
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-GET /api/v3/repos/zenthcloud/pint/pulls/1/reviews
+GET /api/v3/repos/aether-identity/pint/pulls/1/reviews
   Accept: application/vnd.github.v3+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
   X-Github-Api-Version: 2022-11-28
 
-POST /api/v3/repos/zenthcloud/pint/pulls/1/reviews
+POST /api/v3/repos/aether-identity/pint/pulls/1/reviews
   Accept: application/vnd.github.v3+json
   Accept-Encoding: gzip
   Authorization: Bearer 12345
@@ -89,7 +89,7 @@ POST /api/v3/repos/zenthcloud/pint/pulls/1/reviews
 --- BODY ---
 commit_id: <COMMIT ID>
 body: |+
-    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/zenthcloud).
+    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/aether-identity).
     :heavy_check_mark: No problems found
     <details><summary>Stats</summary>
     <p>

@@ -5,8 +5,8 @@ package cloudforce_one_request_asset
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/cloudforce_one"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/cloudforce_one"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -29,7 +29,7 @@ type CloudforceOneRequestAssetDataSourceModel struct {
 
 func (m *CloudforceOneRequestAssetDataSourceModel) toReadParams(_ context.Context) (params cloudforce_one.RequestAssetGetParams, diags diag.Diagnostics) {
 	params = cloudforce_one.RequestAssetGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return

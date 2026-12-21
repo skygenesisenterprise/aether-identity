@@ -1,4 +1,4 @@
-resource "zenthcloud_client_certificate" "%[1]s" {
+resource "aether-identity_client_certificate" "%[1]s" {
   zone_id = "%[2]s"
   csr     = <<EOT
 %[3]s

@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_r2_bucket_sippy Data Source - Zenthcloud"
+page_title: "aether-identity_r2_bucket_sippy Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_r2_bucket_sippy (Data Source)
+# aether-identity_r2_bucket_sippy (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
+data "aether-identity_r2_bucket_sippy" "example_r2_bucket_sippy" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   bucket_name = "example-bucket"
 }
@@ -23,7 +23,7 @@ data "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID that owns the R2 resource.
+- `account_id` (String) AetherIdentity account ID that owns the R2 resource.
 - `bucket_name` (String) Name of the bucket.
 
 ### Read-Only
@@ -37,7 +37,7 @@ data "zenthcloud_r2_bucket_sippy" "example_r2_bucket_sippy" {
 
 Read-Only:
 
-- `access_key_id` (String) ID of the Zenthcloud API token used when writing objects to this
+- `access_key_id` (String) ID of the AetherIdentity API token used when writing objects to this
 bucket.
 - `account` (String)
 - `bucket` (String) Name of the bucket on the provider.

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_routing_rule Resource - Zenthcloud"
+page_title: "aether-identity_email_routing_rule Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Email Routing Rules ReadEmail Routing Rules Write
 ---
 
-# zenthcloud_email_routing_rule (Resource)
+# aether-identity_email_routing_rule (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_email_routing_rule" "example_email_routing_rule" {
+resource "aether-identity_email_routing_rule" "example_email_routing_rule" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   actions = [{
     type = "forward"
@@ -93,7 +93,7 @@ Available values: "to".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_email_routing_rule.example '<zone_id>/<rule_identifier>'
+$ terraform import aether-identity_email_routing_rule.example '<zone_id>/<rule_identifier>'
 ```
 
 

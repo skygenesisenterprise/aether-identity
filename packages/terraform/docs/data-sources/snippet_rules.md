@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_snippet_rules Data Source - Zenthcloud"
+page_title: "aether-identity_snippet_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Snippets ReadSnippets Write
 ---
 
-# zenthcloud_snippet_rules (Data Source)
+# aether-identity_snippet_rules (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_snippet_rules" "example_snippet_rules" {
+data "aether-identity_snippet_rules" "example_snippet_rules" {
   zone_id = "9f1839b6152d298aca64c4e906b6d074"
 }
 ```

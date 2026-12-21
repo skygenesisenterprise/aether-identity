@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   %[3]s_id                  = "%[4]s"
   name                      = "%[1]s"
   type                      = "self_hosted"

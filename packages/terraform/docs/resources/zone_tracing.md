@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_tracing Resource - Zenthcloud"
+page_title: "aether-identity_zone_tracing Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_tracing (Resource)
+# aether-identity_zone_tracing (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone_tracing" "example_zone_tracing" {
+resource "aether-identity_zone_tracing" "example_zone_tracing" {
   zone_id = "zone_id"
   destinations = ["x"]
   enabled = true
@@ -33,9 +33,9 @@ resource "zenthcloud_zone_tracing" "example_zone_tracing" {
 ### Optional
 
 - `destinations` (List of String) Up to 100 OpenTelemetry destination identifiers that receive traces.
-- `enabled` (Boolean) Whether Zenthcloud Traces is enabled for the zone.
+- `enabled` (Boolean) Whether AetherIdentity Traces is enabled for the zone.
 - `forward_context` (Boolean) Whether trace context is sent externally or across a zone boundary.
-- `persist` (Boolean) Whether traces are persisted in Zenthcloud.
+- `persist` (Boolean) Whether traces are persisted in AetherIdentity.
 - `propagation_policy` (String) When inbound trace context may be continued. Authenticated propagation is not supported yet.
 Available values: "accept", "authenticated", "reject".
 - `sampling_ratio` (Number) The ratio of requests sampled for tracing, from 0 to 1.
@@ -49,7 +49,7 @@ Available values: "accept", "authenticated", "reject".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone_tracing.example '<zone_id>'
+$ terraform import aether-identity_zone_tracing.example '<zone_id>'
 ```
 
 

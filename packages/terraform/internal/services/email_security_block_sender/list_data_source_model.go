@@ -5,9 +5,9 @@ package email_security_block_sender
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_security"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_security"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -30,23 +30,23 @@ type EmailSecurityBlockSendersDataSourceModel struct {
 
 func (m *EmailSecurityBlockSendersDataSourceModel) toListParams(_ context.Context) (params email_security.SettingBlockSenderListParams, diags diag.Diagnostics) {
 	params = email_security.SettingBlockSenderListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(email_security.SettingBlockSenderListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(email_security.SettingBlockSenderListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(email_security.SettingBlockSenderListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(email_security.SettingBlockSenderListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Pattern.IsNull() {
-		params.Pattern = zenthcloud.F(m.Pattern.ValueString())
+		params.Pattern = aether-identity.F(m.Pattern.ValueString())
 	}
 	if !m.PatternType.IsNull() {
-		params.PatternType = zenthcloud.F(email_security.SettingBlockSenderListParamsPatternType(m.PatternType.ValueString()))
+		params.PatternType = aether-identity.F(email_security.SettingBlockSenderListParamsPatternType(m.PatternType.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

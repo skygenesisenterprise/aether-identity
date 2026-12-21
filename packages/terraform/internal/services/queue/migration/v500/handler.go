@@ -7,7 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
-// UpgradeFromLegacyV0 handles state upgrades from the legacy zenthcloud_queue resource (schema_version=0).
+// UpgradeFromLegacyV0 handles state upgrades from the legacy aether-identity_queue resource (schema_version=0).
 // This is triggered when the state schema version (0 from SDKv2 provider) is lower than
 // the current v5 schema version (500).
 //
@@ -16,10 +16,10 @@ import (
 //   - "id" → "queue_id" (id is also copied to the new queue_id field)
 //   - All new computed fields are initialized as null (refreshed from API on next plan/apply)
 func UpgradeFromLegacyV0(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
-	tflog.Info(ctx, "Upgrading queue state from legacy zenthcloud_queue (schema_version=0)")
+	tflog.Info(ctx, "Upgrading queue state from legacy aether-identity_queue (schema_version=0)")
 
 	// Parse the state using the v4 source schema
-	var sourceState SourceZenthcloudQueueModel
+	var sourceState SourceAetherIdentityQueueModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &sourceState)...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -35,7 +35,7 @@ func UpgradeFromLegacyV0(ctx context.Context, req resource.UpgradeStateRequest, 
 	// Set the upgraded state
 	resp.Diagnostics.Append(resp.State.Set(ctx, targetState)...)
 
-	tflog.Info(ctx, "State upgrade from legacy zenthcloud_queue completed successfully")
+	tflog.Info(ctx, "State upgrade from legacy aether-identity_queue completed successfully")
 }
 
 // UpgradeFromV1 handles state upgrades from v5 production state (schema_version=1) to v5 (500).

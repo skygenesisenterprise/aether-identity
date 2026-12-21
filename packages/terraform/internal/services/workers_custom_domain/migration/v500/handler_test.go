@@ -63,8 +63,8 @@ func TestMoveStateV4toV500(t *testing.T) {
 
 	sourceState := tfsdk.State{Raw: raw, Schema: sourceSchema}
 	req := resource.MoveStateRequest{
-		SourceTypeName:        "zenthcloud_worker_domain",
-		SourceProviderAddress: "registry.terraform.io/zenthcloud/zenthcloud",
+		SourceTypeName:        "aether-identity_worker_domain",
+		SourceProviderAddress: "registry.terraform.io/aether-identity/aether-identity",
 		SourceSchemaVersion:   0,
 		SourceState:           &sourceState,
 	}
@@ -176,8 +176,8 @@ func TestMoveStateV4toV500_IgnoresUnknownSourceType(t *testing.T) {
 
 	sourceState := tfsdk.State{Raw: raw, Schema: sourceSchema}
 	req := resource.MoveStateRequest{
-		SourceTypeName:        "zenthcloud_workers_custom_domain",
-		SourceProviderAddress: "registry.terraform.io/zenthcloud/zenthcloud",
+		SourceTypeName:        "aether-identity_workers_custom_domain",
+		SourceProviderAddress: "registry.terraform.io/aether-identity/aether-identity",
 		SourceSchemaVersion:   0,
 		SourceState:           &sourceState,
 	}
@@ -194,7 +194,7 @@ func TestMoveStateV4toV500_IgnoresUnknownSourceType(t *testing.T) {
 	}
 }
 
-func TestMoveStateV4toV500_IgnoresNonZenthcloudProvider(t *testing.T) {
+func TestMoveStateV4toV500_IgnoresNonAetherIdentityProvider(t *testing.T) {
 	ctx := context.Background()
 	sourceSchema := SourceSchemaV0()
 
@@ -210,7 +210,7 @@ func TestMoveStateV4toV500_IgnoresNonZenthcloudProvider(t *testing.T) {
 
 	sourceState := tfsdk.State{Raw: raw, Schema: sourceSchema}
 	req := resource.MoveStateRequest{
-		SourceTypeName:        "zenthcloud_worker_domain",
+		SourceTypeName:        "aether-identity_worker_domain",
 		SourceProviderAddress: "registry.terraform.io/hashicorp/random",
 		SourceSchemaVersion:   0,
 		SourceState:           &sourceState,
@@ -224,25 +224,25 @@ func TestMoveStateV4toV500_IgnoresNonZenthcloudProvider(t *testing.T) {
 	}
 
 	if !resp.TargetState.Raw.IsNull() {
-		t.Fatalf("expected target state to remain unset for non-zenthcloud provider")
+		t.Fatalf("expected target state to remain unset for non-aether-identity provider")
 	}
 }
 
-func TestIsZenthcloudProvider(t *testing.T) {
+func TestIsAetherIdentityProvider(t *testing.T) {
 	testCases := []struct {
 		name string
 		addr string
 		want bool
 	}{
-		{name: "registry address", addr: "registry.terraform.io/zenthcloud/zenthcloud", want: true},
-		{name: "short zenthcloud address", addr: "zenthcloud/zenthcloud", want: true},
+		{name: "registry address", addr: "registry.terraform.io/aether-identity/aether-identity", want: true},
+		{name: "short aether-identity address", addr: "aether-identity/aether-identity", want: true},
 		{name: "different provider", addr: "registry.terraform.io/hashicorp/random", want: false},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := isZenthcloudProvider(tc.addr); got != tc.want {
-				t.Fatalf("isZenthcloudProvider(%q) = %t, want %t", tc.addr, got, tc.want)
+			if got := isAetherIdentityProvider(tc.addr); got != tc.want {
+				t.Fatalf("isAetherIdentityProvider(%q) = %t, want %t", tc.addr, got, tc.want)
 			}
 		})
 	}

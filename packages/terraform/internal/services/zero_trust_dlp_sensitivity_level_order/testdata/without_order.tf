@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_dlp_sensitivity_group" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_sensitivity_group" "%[1]s" {
   account_id  = "%[2]s"
   name        = "tf-acc-%[1]s"
   description = "Acceptance test group for sensitivity_level_order"
@@ -7,27 +7,27 @@ resource "zenthcloud_zero_trust_dlp_sensitivity_group" "%[1]s" {
 # Levels are created serially via depends_on. The API assigns each new
 # level the next order position, but parallel creates collide because
 # they all attempt to claim the same default position.
-resource "zenthcloud_zero_trust_dlp_sensitivity_level" "%[1]s_public" {
+resource "aether-identity_zero_trust_dlp_sensitivity_level" "%[1]s_public" {
   account_id           = "%[2]s"
-  sensitivity_group_id = zenthcloud_zero_trust_dlp_sensitivity_group.%[1]s.id
+  sensitivity_group_id = aether-identity_zero_trust_dlp_sensitivity_group.%[1]s.id
   name                 = "Public"
 }
 
-resource "zenthcloud_zero_trust_dlp_sensitivity_level" "%[1]s_internal" {
+resource "aether-identity_zero_trust_dlp_sensitivity_level" "%[1]s_internal" {
   account_id           = "%[2]s"
-  sensitivity_group_id = zenthcloud_zero_trust_dlp_sensitivity_group.%[1]s.id
+  sensitivity_group_id = aether-identity_zero_trust_dlp_sensitivity_group.%[1]s.id
   name                 = "Internal"
-  depends_on           = [zenthcloud_zero_trust_dlp_sensitivity_level.%[1]s_public]
+  depends_on           = [aether-identity_zero_trust_dlp_sensitivity_level.%[1]s_public]
 }
 
-resource "zenthcloud_zero_trust_dlp_sensitivity_level" "%[1]s_confidential" {
+resource "aether-identity_zero_trust_dlp_sensitivity_level" "%[1]s_confidential" {
   account_id           = "%[2]s"
-  sensitivity_group_id = zenthcloud_zero_trust_dlp_sensitivity_group.%[1]s.id
+  sensitivity_group_id = aether-identity_zero_trust_dlp_sensitivity_group.%[1]s.id
   name                 = "Confidential"
-  depends_on           = [zenthcloud_zero_trust_dlp_sensitivity_level.%[1]s_internal]
+  depends_on           = [aether-identity_zero_trust_dlp_sensitivity_level.%[1]s_internal]
 }
 
-# No `zenthcloud_zero_trust_dlp_sensitivity_level_order` resource.
+# No `aether-identity_zero_trust_dlp_sensitivity_level_order` resource.
 # Used by destroy tests to verify removing the order resource doesn't
 # call any DELETE API (the order is a singleton owned by the parent
 # group; its lifecycle is read/update only).

@@ -5,7 +5,7 @@ package workers_route
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -35,7 +35,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"pattern": schema.StringAttribute{
-				Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/aether-identity).",
 				Required:    true,
 			},
 			"script": schema.StringAttribute{

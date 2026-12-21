@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_script_subdomain Data Source - Zenthcloud"
+page_title: "aether-identity_workers_script_subdomain Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workers_script_subdomain (Data Source)
+# aether-identity_workers_script_subdomain (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers_script_subdomain" "example_workers_script_subdomain" {
+data "aether-identity_workers_script_subdomain" "example_workers_script_subdomain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   script_name = "this-is_my_script-01"
 }

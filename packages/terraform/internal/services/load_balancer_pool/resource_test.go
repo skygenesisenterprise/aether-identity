@@ -8,18 +8,18 @@ import (
 	"testing"
 	"time"
 
-	cfold "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/load_balancers"
+	cfold "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/load_balancers"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/pkg/errors"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -27,38 +27,38 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_load_balancer_pool", &resource.Sweeper{
-		Name: "zenthcloud_load_balancer_pool",
-		F:    testSweepZenthcloudLoadBalancerPool,
+	resource.AddTestSweepers("aether-identity_load_balancer_pool", &resource.Sweeper{
+		Name: "aether-identity_load_balancer_pool",
+		F:    testSweepAetherIdentityLoadBalancerPool,
 	})
 }
 
-func testSweepZenthcloudLoadBalancerPool(r string) error {
+func testSweepAetherIdentityLoadBalancerPool(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping load balancer pools sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping load balancer pools sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	pools, err := client.ListLoadBalancerPools(ctx, cfold.AccountIdentifier(accountID), cfold.ListLoadBalancerPoolParams{})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud Load Balancer Pools: %s", err))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity Load Balancer Pools: %s", err))
 		return err
 	}
 
 	if len(pools) == 0 {
-		tflog.Debug(ctx, "[DEBUG] No Zenthcloud Load Balancer Pools to sweep")
+		tflog.Debug(ctx, "[DEBUG] No AetherIdentity Load Balancer Pools to sweep")
 		return nil
 	}
 
-	tflog.Debug(ctx, fmt.Sprintf("[DEBUG] Found %d Zenthcloud Load Balancer Pools to sweep", len(pools)))
+	tflog.Debug(ctx, fmt.Sprintf("[DEBUG] Found %d AetherIdentity Load Balancer Pools to sweep", len(pools)))
 
 	// Track deletion results
 	deleted := 0
@@ -70,7 +70,7 @@ func testSweepZenthcloudLoadBalancerPool(r string) error {
 			continue
 		}
 
-		tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud Load Balancer Pool: %s (%s)", pool.Name, pool.ID))
+		tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity Load Balancer Pool: %s (%s)", pool.Name, pool.ID))
 
 		err := client.DeleteLoadBalancerPool(ctx, cfold.AccountIdentifier(accountID), pool.ID)
 		if err != nil {
@@ -111,9 +111,9 @@ func testSweepZenthcloudLoadBalancerPool(r string) error {
 
 // cleanupReferencingLoadBalancers attempts to delete all load balancers to clear dependencies
 func cleanupReferencingLoadBalancers(ctx context.Context, client *cfold.API, poolID string) error {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		return errors.New("ZENTHCLOUD_ZONE_ID must be set for load balancer cleanup")
+		return errors.New("AETHERIDENTITY_ZONE_ID must be set for load balancer cleanup")
 	}
 
 	// Simple approach: delete all load balancers when we hit dependency issues
@@ -144,62 +144,62 @@ func cleanupReferencingLoadBalancers(ctx context.Context, client *cfold.API, poo
 	return nil
 }
 
-func TestAccZenthcloudLoadBalancerPool_Basic(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_Basic(t *testing.T) {
 	// multiple instances of this config would conflict but we only use it once
 	t.Parallel()
 	testStartTime := time.Now().UTC()
 	var loadBalancerPool cfold.LoadBalancerPool
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "check_regions.#", "0"),
 					resource.TestCheckResourceAttr(name, "header.#", "0"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
 				),
 			},
 		},
 	})
 }
 
-// TestAccZenthcloudLoadBalancerPool_NoLoadSheddingDrift verifies that a pool
+// TestAccAetherIdentityLoadBalancerPool_NoLoadSheddingDrift verifies that a pool
 // config with no explicit load_shedding block does NOT produce drift on a
 // no-op re-apply. Without the UseStateForUnknown plan modifier on
 // load_shedding, Terraform fills in child Default values (default_percent=0,
 // session_percent=0) on every plan, causing a perpetual null -> 0 diff.
-func TestAccZenthcloudLoadBalancerPool_NoLoadSheddingDrift(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_NoLoadSheddingDrift(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: create pool without load_shedding declared.
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 			},
 			{
 				// Step 2: re-apply identical config. Must be a no-op.
 				// Without UseStateForUnknown on load_shedding, this
 				// would plan an in-place update (null -> 0 on percent
 				// fields).
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionNoop),
@@ -210,26 +210,26 @@ func TestAccZenthcloudLoadBalancerPool_NoLoadSheddingDrift(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudLoadBalancerPool_OriginsOrderNoDrift verifies that a pool
+// TestAccAetherIdentityLoadBalancerPool_OriginsOrderNoDrift verifies that a pool
 // whose origins are declared in a non-alphabetical order does NOT produce drift
 // on a no-op re-apply. The Load Balancing API canonically returns origins sorted
 // ascending by name; without reordering the API response back to the planned
 // order, Terraform sees the reordered list as a change on every plan
 // (GitHub #7179, previously #6140).
-func TestAccZenthcloudLoadBalancerPool_OriginsOrderNoDrift(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_OriginsOrderNoDrift(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: create a pool with origins in descending name order.
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigOriginsOrder(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigOriginsOrder(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "origins.#", "2"),
 					// Planned (descending) order must be preserved in state.
@@ -241,7 +241,7 @@ func TestAccZenthcloudLoadBalancerPool_OriginsOrderNoDrift(t *testing.T) {
 				// Step 2: re-apply identical config. Must be a no-op. Without
 				// the response reordering, this would plan an in-place update
 				// because the API returns origins sorted ascending by name.
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigOriginsOrder(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigOriginsOrder(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionNoop),
@@ -252,24 +252,24 @@ func TestAccZenthcloudLoadBalancerPool_OriginsOrderNoDrift(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_OriginSteeringLeastOutstandingRequests(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_OriginSteeringLeastOutstandingRequests(t *testing.T) {
 	// multiple instances of this config would conflict but we only use it once
 	t.Parallel()
 	testStartTime := time.Now().UTC()
 	var loadBalancerPool cfold.LoadBalancerPool
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigOriginSteeringLeastOutstandingRequests(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigOriginSteeringLeastOutstandingRequests(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "check_regions.#", "0"),
@@ -277,7 +277,7 @@ func TestAccZenthcloudLoadBalancerPool_OriginSteeringLeastOutstandingRequests(t 
 					resource.TestCheckResourceAttr(name, "origin_steering.%", "1"),
 					resource.TestCheckResourceAttr(name, "origin_steering.policy", "least_outstanding_requests"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
 				),
 			},
 			// Import
@@ -291,24 +291,24 @@ func TestAccZenthcloudLoadBalancerPool_OriginSteeringLeastOutstandingRequests(t 
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_OriginSteeringLeastConnections(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_OriginSteeringLeastConnections(t *testing.T) {
 	// multiple instances of this config would conflict but we only use it once
 	t.Parallel()
 	testStartTime := time.Now().UTC()
 	var loadBalancerPool cfold.LoadBalancerPool
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigOriginSteeringLeastConnections(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigOriginSteeringLeastConnections(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "check_regions.#", "0"),
@@ -316,14 +316,14 @@ func TestAccZenthcloudLoadBalancerPool_OriginSteeringLeastConnections(t *testing
 					resource.TestCheckResourceAttr(name, "origin_steering.%", "1"),
 					resource.TestCheckResourceAttr(name, "origin_steering.policy", "least_connections"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_VirtualNetworkID(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_VirtualNetworkID(t *testing.T) {
 	//
 	// Note: We need to first set up a valid vnet that covers the address "192.0.2.1" or the LB API will complain with:
 	// --> "virtual_network_id does not belong to tunnel route that covers origin IP: validation failed".
@@ -336,56 +336,56 @@ func TestAccZenthcloudLoadBalancerPool_VirtualNetworkID(t *testing.T) {
 	var tunnelVirtualNetwork cfold.TunnelVirtualNetwork
 	var loadBalancerPool cfold.LoadBalancerPool
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	vnetResID := utils.GenerateRandomResourceName()
 	tunnelResID := utils.GenerateRandomResourceName()
 	tunnelRouteResID := utils.GenerateRandomResourceName()
 	poolResID := utils.GenerateRandomResourceName()
 
-	vnetName := "zenthcloud_zero_trust_tunnel_zenthcloudd_virtual_network." + vnetResID
-	poolName := "zenthcloud_load_balancer_pool." + poolResID
+	vnetName := "aether-identity_zero_trust_tunnel_aether-identityd_virtual_network." + vnetResID
+	poolName := "aether-identity_load_balancer_pool." + poolResID
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigVirtualNetworkID(accountID, vnetResID, tunnelResID, tunnelRouteResID, poolResID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigVirtualNetworkID(accountID, vnetResID, tunnelResID, tunnelRouteResID, poolResID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudTunnelVirtualNetworkExists(vnetName, &tunnelVirtualNetwork),
-					testAccCheckZenthcloudLoadBalancerPoolExists(poolName, &loadBalancerPool),
+					testAccCheckAetherIdentityTunnelVirtualNetworkExists(vnetName, &tunnelVirtualNetwork),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(poolName, &loadBalancerPool),
 					// check that virtual network ID is the same on the virtual network and load balancer pool
-					testAccCheckZenthcloudLoadBalancerPoolVirtualNetworkMatch(vnetName, poolName),
+					testAccCheckAetherIdentityLoadBalancerPoolVirtualNetworkMatch(vnetName, poolName),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					//// resource.TestCheckResourceAttr(poolName, "check_regions.#", "0"),
 					//// resource.TestCheckResourceAttr(poolName, "header.#", "0"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerPoolDates(poolName, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(poolName, &loadBalancerPool, testStartTime),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_PatchBehavior(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_PatchBehavior(t *testing.T) {
 	t.Parallel()
 	testStartTime := time.Now().UTC()
 	var loadBalancerPool cfold.LoadBalancerPool
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					resource.TestCheckResourceAttr(name, "name", fmt.Sprintf("my-tf-pool-basic-%s", rnd)),
 					resource.TestCheckResourceAttr(name, "enabled", "true"),
 					resource.TestCheckResourceAttr(name, "latitude", "12.3"),
@@ -393,14 +393,14 @@ func TestAccZenthcloudLoadBalancerPool_PatchBehavior(t *testing.T) {
 					resource.TestCheckResourceAttr(name, "origins.#", "1"),
 					resource.TestCheckResourceAttr(name, "origins.0.name", "example-1"),
 					resource.TestCheckResourceAttr(name, "origins.0.address", "192.0.2.1"),
-					testAccCheckZenthcloudLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
 				),
 			},
 			{
 				// Patch the load balancer pool with updated properties
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigPatched(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigPatched(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					// Verify patched properties
 					resource.TestCheckResourceAttr(name, "name", fmt.Sprintf("my-tf-pool-patched-%s", rnd)),
 					resource.TestCheckResourceAttr(name, "description", "Patched load balancer pool"),
@@ -420,30 +420,30 @@ func TestAccZenthcloudLoadBalancerPool_PatchBehavior(t *testing.T) {
 					resource.TestCheckResourceAttr(name, "load_shedding.default_policy", "random"),
 					resource.TestCheckResourceAttr(name, "origin_steering.%", "1"),
 					resource.TestCheckResourceAttr(name, "origin_steering.policy", "random"),
-					testAccCheckZenthcloudLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerPoolDates(name, &loadBalancerPool, testStartTime),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_FullySpecified(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_FullySpecified(t *testing.T) {
 	t.Parallel()
 	var loadBalancerPool cfold.LoadBalancerPool
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	headerValue := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	headerValue := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigFullySpecified(rnd, headerValue, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigFullySpecified(rnd, headerValue, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "enabled", "false"),
 					resource.TestCheckResourceAttr(name, "load_shedding.%", "4"),
@@ -467,31 +467,31 @@ func TestAccZenthcloudLoadBalancerPool_FullySpecified(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerPool_CreateAfterManualDestroy(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerPool_CreateAfterManualDestroy(t *testing.T) {
 	t.Parallel()
 	var loadBalancerPool cfold.LoadBalancerPool
 	var initialId string
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_pool." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_pool." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerPoolDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerPoolDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 				Check:  resource.ComposeTestCheckFunc(
 				// TODO: see if this is still actually needed
-				// testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+				// testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 				// testAccManuallyDeleteLoadBalancerPool(name, &loadBalancerPool, &initialId),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerPoolExists(name, &loadBalancerPool),
+					testAccCheckAetherIdentityLoadBalancerPoolExists(name, &loadBalancerPool),
 					func(state *terraform.State) error {
 						if initialId == loadBalancerPool.ID {
 							return fmt.Errorf("load balancer pool id is unchanged even after we thought we deleted it ( %s )", loadBalancerPool.ID)
@@ -504,16 +504,16 @@ func TestAccZenthcloudLoadBalancerPool_CreateAfterManualDestroy(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolDestroy(s *terraform.State) error {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func testAccCheckAetherIdentityLoadBalancerPoolDestroy(s *terraform.State) error {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_load_balancer_pool" {
+		if rs.Type != "aether-identity_load_balancer_pool" {
 			continue
 		}
 
@@ -526,8 +526,8 @@ func testAccCheckZenthcloudLoadBalancerPoolDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolExists(n string, loadBalancerPool *cfold.LoadBalancerPool) resource.TestCheckFunc {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func testAccCheckAetherIdentityLoadBalancerPoolExists(n string, loadBalancerPool *cfold.LoadBalancerPool) resource.TestCheckFunc {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -540,7 +540,7 @@ func testAccCheckZenthcloudLoadBalancerPoolExists(n string, loadBalancerPool *cf
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundLoadBalancerPool, err := client.GetLoadBalancerPool(context.Background(), cfold.AccountIdentifier(accountID), rs.Primary.ID)
 		if err != nil {
@@ -552,17 +552,17 @@ func testAccCheckZenthcloudLoadBalancerPoolExists(n string, loadBalancerPool *cf
 		return nil
 	}
 }
-func testAccCheckZenthcloudLoadBalancerPoolVirtualNetworkMatch(vnetName, poolName string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerPoolVirtualNetworkMatch(vnetName, poolName string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		// fetch virtual network and pool and make sure they both reference the same virtual network ID
 		var tunnelVirtualNetwork cfold.TunnelVirtualNetwork
 		var loadBalancerPool cfold.LoadBalancerPool
 
-		if err := testAccCheckZenthcloudTunnelVirtualNetworkExists(vnetName, &tunnelVirtualNetwork)(s); err != nil {
+		if err := testAccCheckAetherIdentityTunnelVirtualNetworkExists(vnetName, &tunnelVirtualNetwork)(s); err != nil {
 			return err
 		}
 
-		if err := testAccCheckZenthcloudLoadBalancerPoolExists(poolName, &loadBalancerPool)(s); err != nil {
+		if err := testAccCheckAetherIdentityLoadBalancerPoolExists(poolName, &loadBalancerPool)(s); err != nil {
 			return err
 		}
 
@@ -589,7 +589,7 @@ func testAccCheckZenthcloudLoadBalancerPoolVirtualNetworkMatch(vnetName, poolNam
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolDates(n string, loadBalancerPool *cfold.LoadBalancerPool, testStartTime time.Time) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerPoolDates(n string, loadBalancerPool *cfold.LoadBalancerPool, testStartTime time.Time) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, _ := s.RootModule().Resources[n]
 
@@ -619,7 +619,7 @@ func testAccManuallyDeleteLoadBalancerPool(name string, loadBalancerPool *cfold.
 		client := acctest.SharedClient()
 		*initialId = loadBalancerPool.ID
 		_, err := client.LoadBalancers.Pools.Delete(context.Background(), loadBalancerPool.ID, load_balancers.PoolDeleteParams{
-			AccountID: zenthcloud.F(os.Getenv("ZENTHCLOUD_ACCOUNT_ID")),
+			AccountID: aether-identity.F(os.Getenv("AETHERIDENTITY_ACCOUNT_ID")),
 		})
 		if err != nil {
 			return err
@@ -629,36 +629,36 @@ func testAccManuallyDeleteLoadBalancerPool(name string, loadBalancerPool *cfold.
 }
 
 // using IPs from 192.0.2.0/24 as per RFC5737.
-func testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigbasic.tf", id, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigOriginsOrder(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigOriginsOrder(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigoriginsorder.tf", id, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigOriginSteeringLeastOutstandingRequests(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigOriginSteeringLeastOutstandingRequests(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigoriginsteeringleastoutstandingrequests.tf", id, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigOriginSteeringLeastConnections(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigOriginSteeringLeastConnections(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigoriginsteeringleastconnections.tf", id, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigVirtualNetworkID(accountID, vnetResID, tunnelResID, tunnelRouteResID, poolResID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigVirtualNetworkID(accountID, vnetResID, tunnelResID, tunnelRouteResID, poolResID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigvirtualnetworkid.tf", accountID, vnetResID, tunnelResID, tunnelRouteResID, poolResID)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigFullySpecified(id, headerValue, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigFullySpecified(id, headerValue, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigfullyspecified.tf", id, headerValue, accountID)
 	// TODO add field to config after creating monitor resource
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigPatched(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigPatched(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigpatched.tf", id, accountID)
 }
 
-func testAccCheckZenthcloudTunnelVirtualNetworkExists(name string, virtualNetwork *cfold.TunnelVirtualNetwork) resource.TestCheckFunc {
+func testAccCheckAetherIdentityTunnelVirtualNetworkExists(name string, virtualNetwork *cfold.TunnelVirtualNetwork) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[name]
 		if !ok {
@@ -671,7 +671,7 @@ func testAccCheckZenthcloudTunnelVirtualNetworkExists(name string, virtualNetwor
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundTunnelVirtualNetworks, err := client.ListTunnelVirtualNetworks(context.Background(), cfold.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), cfold.TunnelVirtualNetworksListParams{
 			IsDeleted: cfold.BoolPtr(false),
@@ -690,17 +690,17 @@ func testAccCheckZenthcloudTunnelVirtualNetworkExists(name string, virtualNetwor
 
 func TestAccUpgradeLoadBalancerPool_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccCheckZenthcloudLoadBalancerPoolConfigBasic(rnd, accountID)
+	config := testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

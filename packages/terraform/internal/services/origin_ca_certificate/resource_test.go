@@ -12,10 +12,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/origin_ca_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/origin_ca_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -30,24 +30,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_origin_ca_certificate", &resource.Sweeper{
-		Name: "zenthcloud_origin_ca_certificate",
-		F:    testSweepZenthcloudOriginCACertificates,
+	resource.AddTestSweepers("aether-identity_origin_ca_certificate", &resource.Sweeper{
+		Name: "aether-identity_origin_ca_certificate",
+		F:    testSweepAetherIdentityOriginCACertificates,
 	})
 }
 
-func testSweepZenthcloudOriginCACertificates(r string) error {
+func testSweepAetherIdentityOriginCACertificates(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping Origin CA certificates sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping Origin CA certificates sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	certs, err := client.OriginCACertificates.List(ctx, origin_ca_certificates.OriginCACertificateListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Origin CA certificates: %s", err))
@@ -78,11 +78,11 @@ func testSweepZenthcloudOriginCACertificates(r string) error {
 	return nil
 }
 
-func testAccCheckZenthcloudOriginCACertificateDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityOriginCACertificateDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_origin_ca_certificate" {
+		if rs.Type != "aether-identity_origin_ca_certificate" {
 			continue
 		}
 
@@ -129,8 +129,8 @@ func generateCSR(domain string) (string, error) {
 // Includes an update scenario that changes requested_validity and hostnames.
 func TestAccOriginCACertificate_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_origin_ca_certificate." + rnd
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_origin_ca_certificate." + rnd
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	csr, err := generateCSR(domain)
 	if err != nil {
@@ -148,7 +148,7 @@ func TestAccOriginCACertificate_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudOriginCACertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityOriginCACertificateDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccOriginCACertificateBasicConfig(rnd, csr, domain),
@@ -185,7 +185,7 @@ func TestAccOriginCACertificate_Basic(t *testing.T) {
 
 func testAccOriginCACertificateBasicConfig(rnd, csr, domain string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_origin_ca_certificate" "%[1]s" {
+resource "aether-identity_origin_ca_certificate" "%[1]s" {
   csr                = <<EOT
 %[2]s
 EOT
@@ -197,7 +197,7 @@ EOT
 
 func testAccOriginCACertificateUpdatedConfig(rnd, csr, domain string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_origin_ca_certificate" "%[1]s" {
+resource "aether-identity_origin_ca_certificate" "%[1]s" {
   csr                = <<EOT
 %[2]s
 EOT
@@ -209,7 +209,7 @@ EOT
 
 func TestAccUpgradeOriginCaCertificate_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 	csr, _ := generateCSR(domain)
 
 	config := testAccOriginCACertificateBasicConfig(rnd, csr, domain)
@@ -222,8 +222,8 @@ func TestAccUpgradeOriginCaCertificate_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_connectivity_settings Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_connectivity_settings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust ReportZero Trust Write
 ---
 
-# zenthcloud_zero_trust_connectivity_settings (Data Source)
+# aether-identity_zero_trust_connectivity_settings (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_connectivity_settings" "example_zero_trust_connectivity_settings" {
+data "aether-identity_zero_trust_connectivity_settings" "example_zero_trust_connectivity_settings" {
   account_id = "699d98642c564d2e855e9661899b7252"
 }
 ```
@@ -27,12 +27,12 @@ data "zenthcloud_zero_trust_connectivity_settings" "example_zero_trust_connectiv
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 
 ### Read-Only
 
 - `icmp_proxy_enabled` (Boolean) A flag to enable the ICMP proxy for the account network.
-- `id` (String) Zenthcloud account ID
+- `id` (String) AetherIdentity account ID
 - `offramp_warp_enabled` (Boolean) A flag to enable WARP to WARP traffic.
 
 

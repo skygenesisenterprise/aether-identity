@@ -1,5 +1,5 @@
 
-resource "zenthcloud_load_balancer_pool" "pool1" {
+resource "aether-identity_load_balancer_pool" "pool1" {
 	account_id = "%[2]s"
 	name = "pool1"
 	origins = [{
@@ -9,7 +9,7 @@ resource "zenthcloud_load_balancer_pool" "pool1" {
 	}]
 }
 
-resource "zenthcloud_load_balancer_pool" "pool2" {
+resource "aether-identity_load_balancer_pool" "pool2" {
 	account_id = "%[2]s"
 	name = "pool2"
 	origins = [{
@@ -19,8 +19,8 @@ resource "zenthcloud_load_balancer_pool" "pool2" {
 	}]
 }
 
-data "zenthcloud_load_balancer_pools" "%[1]s" {
+data "aether-identity_load_balancer_pools" "%[1]s" {
 	account_id = "%[2]s"
 
-	depends_on = ["zenthcloud_load_balancer_pool.pool1", "zenthcloud_load_balancer_pool.pool2"]
+	depends_on = ["aether-identity_load_balancer_pool.pool1", "aether-identity_load_balancer_pool.pool2"]
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2024 Zenthcloud, Inc.
+// Copyright (c) 2024 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import * as assert from 'a/b/c';
@@ -16,7 +16,7 @@ export const basics = {
     // context); the new registry resolves it as a URL escaping the bundle
     // root and reports the normalized URL as not found (Error, matching
     // Node's ERR_MODULE_NOT_FOUND which extends Error).
-    if (Zenthcloud.compatibilityFlags.new_module_registry) {
+    if (AetherIdentity.compatibilityFlags.new_module_registry) {
       await assert3.rejects(import('bad-static-import'), {
         name: 'Error',
         message: /Module not found: file:\/\/\/dep/,

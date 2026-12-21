@@ -5,9 +5,9 @@ package api_shield_discovery_operation
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/api_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/api_gateway"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -46,30 +46,30 @@ func (m *APIShieldDiscoveryOperationsDataSourceModel) toListParams(_ context.Con
 	}
 
 	params = api_gateway.DiscoveryOperationListParams{
-		Host:   zenthcloud.F(mHost),
-		Method: zenthcloud.F(mMethod),
+		Host:   aether-identity.F(mHost),
+		Method: aether-identity.F(mMethod),
 	}
 
 	if !m.ZoneID.IsNull() {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 	if !m.Diff.IsNull() {
-		params.Diff = zenthcloud.F(m.Diff.ValueBool())
+		params.Diff = aether-identity.F(m.Diff.ValueBool())
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(api_gateway.DiscoveryOperationListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(api_gateway.DiscoveryOperationListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Endpoint.IsNull() {
-		params.Endpoint = zenthcloud.F(m.Endpoint.ValueString())
+		params.Endpoint = aether-identity.F(m.Endpoint.ValueString())
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(api_gateway.DiscoveryOperationListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(api_gateway.DiscoveryOperationListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Origin.IsNull() {
-		params.Origin = zenthcloud.F(api_gateway.DiscoveryOperationListParamsOrigin(m.Origin.ValueString()))
+		params.Origin = aether-identity.F(api_gateway.DiscoveryOperationListParamsOrigin(m.Origin.ValueString()))
 	}
 	if !m.State.IsNull() {
-		params.State = zenthcloud.F(api_gateway.DiscoveryOperationListParamsState(m.State.ValueString()))
+		params.State = aether-identity.F(api_gateway.DiscoveryOperationListParamsState(m.State.ValueString()))
 	}
 
 	return

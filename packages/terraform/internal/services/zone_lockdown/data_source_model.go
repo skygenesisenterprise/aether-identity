@@ -5,9 +5,9 @@ package zone_lockdown
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -32,7 +32,7 @@ type ZoneLockdownDataSourceModel struct {
 
 func (m *ZoneLockdownDataSourceModel) toReadParams(_ context.Context) (params firewall.LockdownGetParams, diags diag.Diagnostics) {
 	params = firewall.LockdownGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return
@@ -45,35 +45,35 @@ func (m *ZoneLockdownDataSourceModel) toListParams(_ context.Context) (params fi
 	diags.Append(errs...)
 
 	params = firewall.LockdownListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Filter.CreatedOn.IsNull() {
-		params.CreatedOn = zenthcloud.F(mFilterCreatedOn)
+		params.CreatedOn = aether-identity.F(mFilterCreatedOn)
 	}
 	if !m.Filter.Description.IsNull() {
-		params.Description = zenthcloud.F(m.Filter.Description.ValueString())
+		params.Description = aether-identity.F(m.Filter.Description.ValueString())
 	}
 	if !m.Filter.DescriptionSearch.IsNull() {
-		params.DescriptionSearch = zenthcloud.F(m.Filter.DescriptionSearch.ValueString())
+		params.DescriptionSearch = aether-identity.F(m.Filter.DescriptionSearch.ValueString())
 	}
 	if !m.Filter.IP.IsNull() {
-		params.IP = zenthcloud.F(m.Filter.IP.ValueString())
+		params.IP = aether-identity.F(m.Filter.IP.ValueString())
 	}
 	if !m.Filter.IPRangeSearch.IsNull() {
-		params.IPRangeSearch = zenthcloud.F(m.Filter.IPRangeSearch.ValueString())
+		params.IPRangeSearch = aether-identity.F(m.Filter.IPRangeSearch.ValueString())
 	}
 	if !m.Filter.IPSearch.IsNull() {
-		params.IPSearch = zenthcloud.F(m.Filter.IPSearch.ValueString())
+		params.IPSearch = aether-identity.F(m.Filter.IPSearch.ValueString())
 	}
 	if !m.Filter.ModifiedOn.IsNull() {
-		params.ModifiedOn = zenthcloud.F(mFilterModifiedOn)
+		params.ModifiedOn = aether-identity.F(mFilterModifiedOn)
 	}
 	if !m.Filter.Priority.IsNull() {
-		params.Priority = zenthcloud.F(m.Filter.Priority.ValueFloat64())
+		params.Priority = aether-identity.F(m.Filter.Priority.ValueFloat64())
 	}
 	if !m.Filter.URISearch.IsNull() {
-		params.URISearch = zenthcloud.F(m.Filter.URISearch.ValueString())
+		params.URISearch = aether-identity.F(m.Filter.URISearch.ValueString())
 	}
 
 	return

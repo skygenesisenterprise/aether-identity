@@ -1,4 +1,4 @@
-resource "zenthcloud_list" "%[1]s" {
+resource "aether-identity_list" "%[1]s" {
   account_id = "%[4]s"
   name = "%[2]s"
   description = "%[3]s"
@@ -13,8 +13,8 @@ resource "zenthcloud_list" "%[1]s" {
   ]
 }
 
-data "zenthcloud_list" "%[1]s" {
+data "aether-identity_list" "%[1]s" {
   account_id = "%[4]s"
-  list_id = zenthcloud_list.%[1]s.id
+  list_id = aether-identity_list.%[1]s.id
   search = "%[6]s"
 }

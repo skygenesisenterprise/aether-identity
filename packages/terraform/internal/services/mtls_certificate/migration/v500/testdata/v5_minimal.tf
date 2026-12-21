@@ -1,4 +1,4 @@
-resource "zenthcloud_mtls_certificate" "%s" {
+resource "aether-identity_mtls_certificate" "%s" {
   account_id   = "%s"
   ca           = false
   certificates = <<EOT

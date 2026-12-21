@@ -1,7 +1,7 @@
 {
-  "name": "@zenthcloud/workerd-windows-64",
-  "description": "👷 workerd for Windows 64-bit, Zenthcloud's JavaScript/Wasm Runtime",
-  "repository": "https://github.com/skygenesisenterprise/zenthcloud",
+  "name": "@aether-identity/workerd-windows-64",
+  "description": "👷 workerd for Windows 64-bit, AetherIdentity's JavaScript/Wasm Runtime",
+  "repository": "https://github.com/skygenesisenterprise/aether-identity",
   "license": "Apache-2.0",
   "preferUnplugged": false,
   "engines": {

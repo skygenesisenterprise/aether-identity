@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -543,7 +543,7 @@ fn run_esbuild(
             "--entry-names=index",
             "--log-level=warning",
             "--external:node:*",
-            "--external:zenthcloud:*",
+            "--external:aether-identity:*",
             "--external:workerd:*",
             "--loader:.wasm=copy",
             "--loader:.txt=text",

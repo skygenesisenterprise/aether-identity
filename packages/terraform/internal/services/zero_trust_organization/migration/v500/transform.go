@@ -9,9 +9,9 @@ import (
 
 // Transform converts source v4 state to target v5 state.
 // Handles BOTH v4 resource names (they share identical schemas):
-//   - zenthcloud_access_organization
-//   - zenthcloud_zero_trust_access_organization
-func Transform(ctx context.Context, source SourceZenthcloudAccessOrganizationModel) (*TargetZeroTrustOrganizationModel, diag.Diagnostics) {
+//   - aether-identity_access_organization
+//   - aether-identity_zero_trust_access_organization
+func Transform(ctx context.Context, source SourceAetherIdentityAccessOrganizationModel) (*TargetZeroTrustOrganizationModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	target := &TargetZeroTrustOrganizationModel{

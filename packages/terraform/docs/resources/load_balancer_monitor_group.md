@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_load_balancer_monitor_group Resource - Zenthcloud"
+page_title: "aether-identity_load_balancer_monitor_group Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_load_balancer_monitor_group (Resource)
+# aether-identity_load_balancer_monitor_group (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_load_balancer_monitor_group" "example_load_balancer_monitor_group" {
+resource "aether-identity_load_balancer_monitor_group" "example_load_balancer_monitor_group" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   description = "Primary datacenter monitors"
   members = [{
@@ -59,7 +59,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_load_balancer_monitor_group.example '<account_id>/<monitor_group_id>'
+$ terraform import aether-identity_load_balancer_monitor_group.example '<account_id>/<monitor_group_id>'
 ```
 
 

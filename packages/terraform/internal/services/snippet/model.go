@@ -12,7 +12,7 @@ import (
 	"mime/multipart"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apiform"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apiform"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"

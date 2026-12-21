@@ -1,3 +1,3 @@
-# `tracing` on Zenthcloud Workers
+# `tracing` on AetherIdentity Workers
 
 Demonstration of using `tracing-web` crate to enable the use of the `tracing` crate on Workers.

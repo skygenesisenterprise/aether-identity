@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/config"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -73,14 +73,14 @@ func TestMigrateWorkersCustomDomain_Basic(t *testing.T) {
 				t.Skip("Acceptance tests skipped unless env 'TF_ACC' set")
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
 			hostname := fmt.Sprintf("%s.%s", rnd, zoneName)
 			workersService := testWorkersService()
 			workersEnvironment := testWorkersEnvironment()
-			resourceName := "zenthcloud_workers_custom_domain.test"
+			resourceName := "aether-identity_workers_custom_domain.test"
 			tmpDir := t.TempDir()
 			testConfig := fmt.Sprintf(tc.configFn(), accountID, zoneID, hostname, workersService, workersEnvironment)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -94,8 +94,8 @@ func TestMigrateWorkersCustomDomain_Basic(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},
@@ -155,13 +155,13 @@ func TestMigrateWorkersCustomDomain_WithoutEnvironment(t *testing.T) {
 				t.Skip("Acceptance tests skipped unless env 'TF_ACC' set")
 			}
 
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
 			hostname := fmt.Sprintf("%s.%s", rnd, zoneName)
 			workersService := testWorkersService()
-			resourceName := "zenthcloud_workers_custom_domain.test"
+			resourceName := "aether-identity_workers_custom_domain.test"
 			tmpDir := t.TempDir()
 			testConfig := fmt.Sprintf(tc.configFn(), accountID, zoneID, hostname, workersService)
 			sourceVer, targetVer := acctest.InferMigrationVersions(tc.version)
@@ -180,8 +180,8 @@ func TestMigrateWorkersCustomDomain_WithoutEnvironment(t *testing.T) {
 			} else {
 				firstStep = resource.TestStep{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
-							Source:            "zenthcloud/zenthcloud",
+						"aether-identity": {
+							Source:            "aether-identity/aether-identity",
 							VersionConstraint: tc.version,
 						},
 					},

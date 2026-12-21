@@ -5,9 +5,9 @@ package origin_ca_certificate
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/origin_ca_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/origin_ca_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,14 +26,14 @@ type OriginCACertificatesDataSourceModel struct {
 
 func (m *OriginCACertificatesDataSourceModel) toListParams(_ context.Context) (params origin_ca_certificates.OriginCACertificateListParams, diags diag.Diagnostics) {
 	params = origin_ca_certificates.OriginCACertificateListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Limit.ValueInt64())
 	}
 	if !m.Offset.IsNull() {
-		params.Offset = zenthcloud.F(m.Offset.ValueInt64())
+		params.Offset = aether-identity.F(m.Offset.ValueInt64())
 	}
 
 	return

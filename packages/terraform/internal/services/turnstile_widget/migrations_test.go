@@ -11,25 +11,25 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestMigrateZenthcloud TurnstileWidget_Basic tests the basic turnstile_widget migration scenario
+// TestMigrateAetherIdentity TurnstileWidget_Basic tests the basic turnstile_widget migration scenario
 // with minimal configuration. This test ensures that:
 // 1. The domains field is correctly transformed from Set to List
 // 2. State transformation sets schema_version = 0
 // 3. All required fields are preserved
 // 4. The migration tool successfully transforms both configuration and state files
-func TestMigrateZenthcloudTurnstileWidget_Basic(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestMigrateAetherIdentityTurnstileWidget_Basic(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	resourceName := "aether-identity_turnstile_widget." + rnd
 	tmpDir := t.TempDir()
 
 	// v4 configuration with toset() wrapper
 	v4Config := fmt.Sprintf(`
-resource "zenthcloud_turnstile_widget" "%[1]s" {
+resource "aether-identity_turnstile_widget" "%[1]s" {
   account_id = "%[2]s"
   name       = "tf-test-%[1]s"
   domains    = toset(["example.com"])
@@ -46,8 +46,8 @@ resource "zenthcloud_turnstile_widget" "%[1]s" {
 			{
 				// Step 1: Create resource with v4 provider
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
@@ -82,19 +82,19 @@ resource "zenthcloud_turnstile_widget" "%[1]s" {
 	})
 }
 
-// TestMigrateZenthcloudTurnstileWidget_AllOptionalFields tests turnstile_widget migration
+// TestMigrateAetherIdentityTurnstileWidget_AllOptionalFields tests turnstile_widget migration
 // with all optional fields configured. This verifies that:
 // 1. All optional fields are preserved (region, bot_fight_mode, offlabel)
 // 2. Multiple domains are handled correctly in the Set→List transformation
 // 3. All configuration modes work (managed, invisible, non-interactive)
-func TestMigrateZenthcloudTurnstileWidget_AllOptionalFields(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestMigrateAetherIdentityTurnstileWidget_AllOptionalFields(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	resourceName := "aether-identity_turnstile_widget." + rnd
 	tmpDir := t.TempDir()
 
 	v4Config := fmt.Sprintf(`
-resource "zenthcloud_turnstile_widget" "%[1]s" {
+resource "aether-identity_turnstile_widget" "%[1]s" {
   account_id     = "%[2]s"
   name           = "tf-test-full-%[1]s"
   domains        = toset(["example.com", "test.example.org"])
@@ -114,8 +114,8 @@ resource "zenthcloud_turnstile_widget" "%[1]s" {
 			{
 				// Step 1: Create resource with v4 provider
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
@@ -153,16 +153,16 @@ resource "zenthcloud_turnstile_widget" "%[1]s" {
 	})
 }
 
-// TestMigrateZenthcloudTurnstileWidget_NonInteractiveMode tests migration
+// TestMigrateAetherIdentityTurnstileWidget_NonInteractiveMode tests migration
 // with non-interactive mode, ensuring all three mode types work correctly.
-func TestMigrateZenthcloudTurnstileWidget_NonInteractiveMode(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestMigrateAetherIdentityTurnstileWidget_NonInteractiveMode(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	resourceName := "aether-identity_turnstile_widget." + rnd
 	tmpDir := t.TempDir()
 
 	v4Config := fmt.Sprintf(`
-resource "zenthcloud_turnstile_widget" "%[1]s" {
+resource "aether-identity_turnstile_widget" "%[1]s" {
   account_id = "%[2]s"
   name       = "tf-test-nonint-%[1]s"
   domains    = toset(["noninteractive.example.com"])
@@ -178,8 +178,8 @@ resource "zenthcloud_turnstile_widget" "%[1]s" {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},

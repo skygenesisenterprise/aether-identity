@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pages_domain Data Source - Zenthcloud"
+page_title: "aether-identity_pages_domain Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pages ReadPages Write
 ---
 
-# zenthcloud_pages_domain (Data Source)
+# aether-identity_pages_domain (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_pages_domain" "example_pages_domain" {
+data "aether-identity_pages_domain" "example_pages_domain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   project_name = "this-is-my-project-01"
   domain_name = "example.com"

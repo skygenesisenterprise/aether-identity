@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_service_token Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_service_token Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Service Tokens ReadAccess: Service Tokens Write
 ---
 
-# zenthcloud_zero_trust_access_service_token (Data Source)
+# aether-identity_zero_trust_access_service_token (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_service_token" "example_zero_trust_access_service_token" {
+data "aether-identity_zero_trust_access_service_token" "example_zero_trust_access_service_token" {
   service_token_id = "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
   account_id = "account_id"
   zone_id = "zone_id"

@@ -1,4 +1,4 @@
-resource "zenthcloud_account" "%[1]s" {
+resource "aether-identity_account" "%[1]s" {
   name = "%[2]s"
   type = "%[3]s"
   settings = {

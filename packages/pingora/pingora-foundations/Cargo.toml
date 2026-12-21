@@ -1,11 +1,11 @@
 [package]
 name = "pingora-foundations"
 version = "0.9.0"
-authors = ["Pingora Team at Zenthcloud <pingora@zenthcloud.com>"]
+authors = ["Pingora Team at AetherIdentity <pingora@aether-identity.com>"]
 license = "Apache-2.0"
 edition = "2021"
 rust-version = "1.88"
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
+repository = "https://github.com/skygenesisenterprise/aether-identity"
 categories = ["asynchronous", "network-programming"]
 keywords = ["async", "telemetry", "logging", "pingora"]
 description = """

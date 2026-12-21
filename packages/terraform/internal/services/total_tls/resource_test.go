@@ -5,9 +5,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -18,13 +18,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_total_tls", &resource.Sweeper{
-		Name: "zenthcloud_total_tls",
-		F:    testSweepZenthcloudTotalTLS,
+	resource.AddTestSweepers("aether-identity_total_tls", &resource.Sweeper{
+		Name: "aether-identity_total_tls",
+		F:    testSweepAetherIdentityTotalTLS,
 	})
 }
 
-func testSweepZenthcloudTotalTLS(r string) error {
+func testSweepAetherIdentityTotalTLS(r string) error {
 	ctx := context.Background()
 	// Total TLS is a zone-level TLS/SSL configuration setting.
 	// It's a singleton setting per zone, not something that accumulates.
@@ -41,10 +41,10 @@ func testTotalTLS_Disable(rnd, zoneID string) string {
 	return acctest.LoadTestCase("totaltls_disable.tf", rnd, zoneID)
 }
 
-func TestAccZenthcloudTotalTLS_Enable(t *testing.T) {
+func TestAccAetherIdentityTotalTLS_Enable(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_total_tls." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := "aether-identity_total_tls." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -67,10 +67,10 @@ func TestAccZenthcloudTotalTLS_Enable(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTotalTLS_Disable(t *testing.T) {
+func TestAccAetherIdentityTotalTLS_Disable(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_total_tls." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := "aether-identity_total_tls." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -95,7 +95,7 @@ func TestAccZenthcloudTotalTLS_Disable(t *testing.T) {
 
 func TestAccUpgradeTotalTls_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	config := testTotalTLS_Enable(rnd, zoneID)
 
@@ -104,8 +104,8 @@ func TestAccUpgradeTotalTls_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

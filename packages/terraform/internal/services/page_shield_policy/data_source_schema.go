@@ -5,7 +5,7 @@ package page_shield_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -59,7 +59,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"expression": schema.StringAttribute{
-				Description: "The expression which must match for the policy to be applied, using the Zenthcloud Firewall rule expression syntax",
+				Description: "The expression which must match for the policy to be applied, using the AetherIdentity Firewall rule expression syntax",
 				Computed:    true,
 			},
 			"value": schema.StringAttribute{

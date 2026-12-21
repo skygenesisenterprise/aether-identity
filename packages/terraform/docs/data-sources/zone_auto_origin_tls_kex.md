@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_auto_origin_tls_kex Data Source - Zenthcloud"
+page_title: "aether-identity_zone_auto_origin_tls_kex Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_auto_origin_tls_kex (Data Source)
+# aether-identity_zone_auto_origin_tls_kex (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone_auto_origin_tls_kex" "example_zone_auto_origin_tls_kex" {
+data "aether-identity_zone_auto_origin_tls_kex" "example_zone_auto_origin_tls_kex" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

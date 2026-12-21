@@ -1,4 +1,4 @@
-resource "zenthcloud_ruleset" "%[2]s" {
+resource "aether-identity_ruleset" "%[2]s" {
   zone_id = "%[1]s"
   name    = "Response Firewall Ruleset %[2]s"
   phase   = "http_response_firewall_managed"

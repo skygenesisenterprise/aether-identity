@@ -5,25 +5,25 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudZoneSubscriptionDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityZoneSubscriptionDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone_subscription.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone_subscription.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneSubscriptionDataSourceConfig(rnd, zoneID),
+				Config: testAccAetherIdentityZoneSubscriptionDataSourceConfig(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("id"), knownvalue.NotNull()), // ID is subscription ID, not zone ID
@@ -49,6 +49,6 @@ func TestAccZenthcloudZoneSubscriptionDataSource_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudZoneSubscriptionDataSourceConfig(rnd, zoneID string) string {
+func testAccAetherIdentityZoneSubscriptionDataSourceConfig(rnd, zoneID string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", rnd, zoneID)
 }

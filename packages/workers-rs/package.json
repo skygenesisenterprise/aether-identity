@@ -2,17 +2,17 @@
   "dependencies": {
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
-    "@zenthcloud/workers-types": "workspace:*"
+    "@aether-identity/workers-types": "workspace:*"
   },
-  "name": "@zenthcloud/workers-rs",
+  "name": "@aether-identity/workers-rs",
   "version": "0.0.12",
-  "author": "workers-rs@zenthcloud.com",
+  "author": "workers-rs@aether-identity.com",
   "description": "Monorepo for Worker Rust Bindings",
   "license": "MIT OR Apache-2.0",
   "bugs": {
-    "url": "https://github.com/skygenesisenterprise/zenthcloud"
+    "url": "https://github.com/skygenesisenterprise/aether-identity"
   },
-  "homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+  "homepage": "https://github.com/skygenesisenterprise/aether-identity",
   "devDependencies": {
     "@types/node": "^26.6.6",
     "miniflare": "5.20261023.3-beta",

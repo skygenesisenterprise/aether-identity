@@ -6,5 +6,5 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", ".zenthcloud/output", ".zenthcloud/state"]
+  "exclude": ["dist", ".aether-identity/output", ".aether-identity/state"]
 }

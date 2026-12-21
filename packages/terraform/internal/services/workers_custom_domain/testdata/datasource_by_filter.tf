@@ -1,4 +1,4 @@
-resource "zenthcloud_workers_custom_domain" "%[1]s" {
+resource "aether-identity_workers_custom_domain" "%[1]s" {
 	zone_id = "%[4]s"
 	account_id = "%[2]s"
 	hostname = "%[3]s"
@@ -6,10 +6,10 @@ resource "zenthcloud_workers_custom_domain" "%[1]s" {
 	environment = "production"
 }
 
-data "zenthcloud_workers_custom_domain" "%[1]s" {
+data "aether-identity_workers_custom_domain" "%[1]s" {
 	account_id = "%[2]s"
 	filter = {
-		hostname = zenthcloud_workers_custom_domain.%[1]s.hostname
+		hostname = aether-identity_workers_custom_domain.%[1]s.hostname
 		service = "mute-truth-fdb1"
 	}
 }

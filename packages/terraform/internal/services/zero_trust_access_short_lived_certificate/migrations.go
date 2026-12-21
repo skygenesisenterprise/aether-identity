@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_short_lived_certificate/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_short_lived_certificate/migration/v500"
 )
 
 func init() {
@@ -21,7 +21,7 @@ var _ resource.ResourceWithMoveState = (*ZeroTrustAccessShortLivedCertificateRes
 
 // MoveState registers state movers for resource renames.
 // This enables Terraform 1.8+ `moved` blocks to automatically trigger state migration
-// from zenthcloud_access_ca_certificate to zenthcloud_zero_trust_access_short_lived_certificate.
+// from aether-identity_access_ca_certificate to aether-identity_zero_trust_access_short_lived_certificate.
 func (r *ZeroTrustAccessShortLivedCertificateResource) MoveState(ctx context.Context) []resource.StateMover {
 	sourceSchema := v500.SourceAccessCACertificateSchema()
 

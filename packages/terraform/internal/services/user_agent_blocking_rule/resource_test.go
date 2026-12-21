@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -20,23 +20,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_user_agent_blocking_rule", &resource.Sweeper{
-		Name: "zenthcloud_user_agent_blocking_rule",
-		F:    testSweepZenthcloudUserAgentBlockingRules,
+	resource.AddTestSweepers("aether-identity_user_agent_blocking_rule", &resource.Sweeper{
+		Name: "aether-identity_user_agent_blocking_rule",
+		F:    testSweepAetherIdentityUserAgentBlockingRules,
 	})
 }
 
-func testSweepZenthcloudUserAgentBlockingRules(r string) error {
+func testSweepAetherIdentityUserAgentBlockingRules(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping user agent blocking rules sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping user agent blocking rules sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
@@ -69,17 +69,17 @@ func testSweepZenthcloudUserAgentBlockingRules(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudUserAgentBlockingRule_Basic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the UA
+func TestAccAetherIdentityUserAgentBlockingRule_Basic(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the UA
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_user_agent_blocking_rule.%s", rnd)
+	name := fmt.Sprintf("aether-identity_user_agent_blocking_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -88,7 +88,7 @@ func TestAccZenthcloudUserAgentBlockingRule_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudUserAgentBlockingRule(rnd, zoneID, "js_challenge"),
+				Config: testAccAetherIdentityUserAgentBlockingRule(rnd, zoneID, "js_challenge"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "mode", "js_challenge"),
@@ -105,22 +105,22 @@ func TestAccZenthcloudUserAgentBlockingRule_Basic(t *testing.T) {
 			// 	ImportStateVerify:   true,
 			// },
 		},
-		CheckDestroy: testAccCheckZenthcloudUserAgentBlockingRulesDestroy,
+		CheckDestroy: testAccCheckAetherIdentityUserAgentBlockingRulesDestroy,
 	})
 }
 
-func testAccZenthcloudUserAgentBlockingRule(rnd, zoneID, mode string) string {
+func testAccAetherIdentityUserAgentBlockingRule(rnd, zoneID, mode string) string {
 	return acctest.LoadTestCase("useragentblockingrule.tf", rnd, zoneID, mode)
 }
 
-func testAccCheckZenthcloudUserAgentBlockingRulesDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityUserAgentBlockingRulesDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_user_agent_blocking_rule" {
+		if rs.Type != "aether-identity_user_agent_blocking_rule" {
 			continue
 		}
 
@@ -134,10 +134,10 @@ func testAccCheckZenthcloudUserAgentBlockingRulesDestroy(s *terraform.State) err
 }
 
 func TestAccUpgradeUserAgentBlockingRule_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudUserAgentBlockingRule(rnd, zoneID, "js_challenge")
+	config := testAccAetherIdentityUserAgentBlockingRule(rnd, zoneID, "js_challenge")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -146,8 +146,8 @@ func TestAccUpgradeUserAgentBlockingRule_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

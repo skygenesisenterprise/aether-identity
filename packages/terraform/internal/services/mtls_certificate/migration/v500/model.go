@@ -9,12 +9,12 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudMTLSCertificateModel represents the source zenthcloud_mtls_certificate state structure.
-// This corresponds to schema_version=0 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityMTLSCertificateModel represents the source aether-identity_mtls_certificate state structure.
+// This corresponds to schema_version=0 from the legacy (SDKv2) aether-identity provider.
 // Used by UpgradeFromV4 to parse legacy state.
 //
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_mtls_certificate.go
-type SourceZenthcloudMTLSCertificateModel struct {
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_mtls_certificate.go
+type SourceAetherIdentityMTLSCertificateModel struct {
 	ID           types.String `tfsdk:"id"`
 	AccountID    types.String `tfsdk:"account_id"`
 	CA           types.Bool   `tfsdk:"ca"`
@@ -34,7 +34,7 @@ type SourceZenthcloudMTLSCertificateModel struct {
 // Target Models (Current Provider - v5.x+)
 // ============================================================================
 
-// TargetMTLSCertificateModel represents the target zenthcloud_mtls_certificate state structure (v500).
+// TargetMTLSCertificateModel represents the target aether-identity_mtls_certificate state structure (v500).
 // This matches the structure in the parent package's model.go file (MTLSCertificateModel).
 type TargetMTLSCertificateModel struct {
 	ID           types.String `tfsdk:"id"`

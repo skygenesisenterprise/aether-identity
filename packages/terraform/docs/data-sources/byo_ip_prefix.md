@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_byo_ip_prefix Data Source - Zenthcloud"
+page_title: "aether-identity_byo_ip_prefix Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   IP Prefixes: BGP On Demand ReadIP Prefixes: BGP On Demand WriteIP Prefixes: ReadIP Prefixes: WriteMagic Transit ReadMagic Transit Write
 ---
 
-# zenthcloud_byo_ip_prefix (Data Source)
+# aether-identity_byo_ip_prefix (Data Source)
 
 Accepted Permissions
 
@@ -20,7 +20,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_byo_ip_prefix" "example_byo_ip_prefix" {
+data "aether-identity_byo_ip_prefix" "example_byo_ip_prefix" {
   account_id = "258def64c72dae45f3e4c8516e2111f2"
   prefix_id = "2af39739cc4e3b5910c918468bb89828"
 }
@@ -35,7 +35,7 @@ data "zenthcloud_byo_ip_prefix" "example_byo_ip_prefix" {
 
 ### Optional
 
-- `account_id` (String) Identifier of a Zenthcloud account.
+- `account_id` (String) Identifier of a AetherIdentity account.
 
 ### Read-Only
 
@@ -45,7 +45,7 @@ data "zenthcloud_byo_ip_prefix" "example_byo_ip_prefix" {
 - `asn` (Number) Autonomous System Number (ASN) the prefix will be advertised under.
 - `cidr` (String) IP Prefix in Classless Inter-Domain Routing format.
 - `created_at` (String)
-- `delegate_loa_creation` (Boolean) Whether Zenthcloud is allowed to generate the LOA document on behalf of the prefix owner.
+- `delegate_loa_creation` (Boolean) Whether AetherIdentity is allowed to generate the LOA document on behalf of the prefix owner.
 - `description` (String) Description of the prefix.
 - `id` (String) Identifier of an IP Prefix.
 - `irr_validation_state` (String) State of one kind of validation for an IP prefix.

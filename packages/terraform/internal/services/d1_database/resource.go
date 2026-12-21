@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/d1"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/d1"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // D1DatabaseResource defines the resource implementation.
 type D1DatabaseResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *D1DatabaseResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *D1DatabaseResource) Configure(ctx context.Context, req resource.Configu
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -74,7 +74,7 @@ func (r *D1DatabaseResource) Create(ctx context.Context, req resource.CreateRequ
 	_, err = r.client.D1.Database.New(
 		ctx,
 		d1.DatabaseNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -124,7 +124,7 @@ func (r *D1DatabaseResource) Update(ctx context.Context, req resource.UpdateRequ
 		ctx,
 		data.UUID.ValueString(),
 		d1.DatabaseUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -164,11 +164,11 @@ func (r *D1DatabaseResource) Read(ctx context.Context, req resource.ReadRequest,
 	}
 
 	params := d1.DatabaseGetParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if data.Fields != nil {
-		params.Fields = zenthcloud.F(dataFields)
+		params.Fields = aether-identity.F(dataFields)
 	}
 
 	res := new(http.Response)
@@ -214,7 +214,7 @@ func (r *D1DatabaseResource) Delete(ctx context.Context, req resource.DeleteRequ
 		ctx,
 		data.UUID.ValueString(),
 		d1.DatabaseDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -252,7 +252,7 @@ func (r *D1DatabaseResource) ImportState(ctx context.Context, req resource.Impor
 		ctx,
 		path_database_id,
 		d1.DatabaseGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

@@ -22,7 +22,7 @@ mod glue {
 pub trait WebSocketExt {
     /// Accepts the server side of the WebSocket.
     ///
-    /// [CF Documentation](https://github.com/skygenesisenterprise/zenthcloud)
+    /// [CF Documentation](https://github.com/skygenesisenterprise/aether-identity)
     fn accept(&self) -> Result<(), JsValue>;
 
     fn serialize_attachment(&self, value: JsValue) -> Result<(), JsValue>;

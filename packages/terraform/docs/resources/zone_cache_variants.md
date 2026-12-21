@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone_cache_variants Resource - Zenthcloud"
+page_title: "aether-identity_zone_cache_variants Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_zone_cache_variants (Resource)
+# aether-identity_zone_cache_variants (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone_cache_variants" "example_zone_cache_variants" {
+resource "aether-identity_zone_cache_variants" "example_zone_cache_variants" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   value = {
     avif = ["image/webp", "image/jpeg"]
@@ -72,7 +72,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone_cache_variants.example '<zone_id>'
+$ terraform import aether-identity_zone_cache_variants.example '<zone_id>'
 ```
 
 

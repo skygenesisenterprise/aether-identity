@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -50,9 +50,9 @@ var v5BasicConfig string
 // 2. v5→v5 version bump works correctly (no-op upgrade)
 // 3. Computed fields (id, status) are present after migration
 func TestMigrateCustomHostnameFallbackOriginBasic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_custom_hostname_fallback_origin." + rnd
+	resourceName := "aether-identity_custom_hostname_fallback_origin." + rnd
 	tmpDir := t.TempDir()
 	originHostname := fmt.Sprintf("cftftest-fallback-%s.cf-tf-test.com", rnd)
 
@@ -64,11 +64,11 @@ func TestMigrateCustomHostnameFallbackOriginBasic(t *testing.T) {
 	legacyProviderVersion := acctest.GetLastV4Version()
 	sourceVer, targetVer := acctest.InferMigrationVersions(legacyProviderVersion)
 
-	// Cleanup: Wait for resource to fully delete from Zenthcloud API
+	// Cleanup: Wait for resource to fully delete from AetherIdentity API
 	// This is a singleton resource, and the API needs time to complete deletion
 	// before another test can create a new fallback origin in the same zone.
 	t.Cleanup(func() {
-		t.Logf("Waiting 5 seconds for fallback origin to fully delete from Zenthcloud API...")
+		t.Logf("Waiting 5 seconds for fallback origin to fully delete from AetherIdentity API...")
 		time.Sleep(5 * time.Second)
 	})
 
@@ -82,8 +82,8 @@ func TestMigrateCustomHostnameFallbackOriginBasic(t *testing.T) {
 			{
 				// Test Case 1: Migration from v4 latest
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: legacyProviderVersion,
 					},
 				},
@@ -107,9 +107,9 @@ func TestMigrateCustomHostnameFallbackOriginBasic(t *testing.T) {
 // This test verifies that when TF_MIG_TEST=1, the resource can upgrade from version=1 to version=500
 // without any data loss or transformation issues.
 func TestMigrateCustomHostnameFallbackOriginFromV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_custom_hostname_fallback_origin." + rnd
+	resourceName := "aether-identity_custom_hostname_fallback_origin." + rnd
 	tmpDir := t.TempDir()
 	originHostname := fmt.Sprintf("cftftest-v5-%s.cf-tf-test.com", rnd)
 

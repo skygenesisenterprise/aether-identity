@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone_hold Resource - Zenthcloud"
+page_title: "aether-identity_zone_hold Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_zone_hold (Resource)
+# aether-identity_zone_hold (Resource)
 
 Accepted Permissions
 
@@ -50,7 +50,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone_hold" "example_zone_hold" {
+resource "aether-identity_zone_hold" "example_zone_hold" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -84,7 +84,7 @@ as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostna
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone_hold.example '<zone_id>'
+$ terraform import aether-identity_zone_hold.example '<zone_id>'
 ```
 
 

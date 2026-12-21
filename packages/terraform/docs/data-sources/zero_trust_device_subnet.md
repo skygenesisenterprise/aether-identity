@@ -1,22 +1,22 @@
 ---
-page_title: "zenthcloud_zero_trust_device_subnet Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_subnet Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Networks ReadZenthcloud One Networks Write
+  AetherIdentity One Networks ReadAetherIdentity One Networks Write
 ---
 
-# zenthcloud_zero_trust_device_subnet (Data Source)
+# aether-identity_zero_trust_device_subnet (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud One Networks Read`
-- `Zenthcloud One Networks Write`
+- `AetherIdentity One Networks Read`
+- `AetherIdentity One Networks Write`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
+data "aether-identity_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
   account_id = "699d98642c564d2e855e9661899b7252"
   subnet_id = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
 }
@@ -31,7 +31,7 @@ data "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
 
 ### Optional
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 
 ### Read-Only
 
@@ -44,7 +44,7 @@ data "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
 - `name` (String) A user-friendly name for the subnet.
 - `network` (String) The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
 - `subnet_type` (String) The type of subnet.
-Available values: "zenthcloud_source", "initial_resolved_ip", "warp".
+Available values: "aether-identity_source", "initial_resolved_ip", "warp".
 
 <a id="nestedatt--capacity"></a>
 ### Nested Schema for `capacity`

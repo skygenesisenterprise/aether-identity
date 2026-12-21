@@ -5,19 +5,19 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudArgoTieredCachingDataSource_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityArgoTieredCachingDataSource_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_argo_tiered_caching.%s", rnd)
-	dataSourceName := fmt.Sprintf("data.zenthcloud_argo_tiered_caching.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_argo_tiered_caching.%s", rnd)
+	dataSourceName := fmt.Sprintf("data.aether-identity_argo_tiered_caching.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -27,7 +27,7 @@ func TestAccZenthcloudArgoTieredCachingDataSource_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudArgoTieredCachingDataSourceBasic(zoneID, rnd),
+				Config: testAccCheckAetherIdentityArgoTieredCachingDataSourceBasic(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Check the resource attributes
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -45,6 +45,6 @@ func TestAccZenthcloudArgoTieredCachingDataSource_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudArgoTieredCachingDataSourceBasic(zoneID, name string) string {
+func testAccCheckAetherIdentityArgoTieredCachingDataSourceBasic(zoneID, name string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", zoneID, name)
 }

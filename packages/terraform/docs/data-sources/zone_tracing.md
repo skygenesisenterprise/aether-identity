@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_tracing Data Source - Zenthcloud"
+page_title: "aether-identity_zone_tracing Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_tracing (Data Source)
+# aether-identity_zone_tracing (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone_tracing" "example_zone_tracing" {
+data "aether-identity_zone_tracing" "example_zone_tracing" {
   zone_id = "zone_id"
 }
 ```
@@ -27,10 +27,10 @@ data "zenthcloud_zone_tracing" "example_zone_tracing" {
 ### Read-Only
 
 - `destinations` (List of String) Up to 100 OpenTelemetry destination identifiers that receive traces.
-- `enabled` (Boolean) Whether Zenthcloud Traces is enabled for the zone.
+- `enabled` (Boolean) Whether AetherIdentity Traces is enabled for the zone.
 - `forward_context` (Boolean) Whether trace context is sent externally or across a zone boundary.
 - `id` (String) Specify the zone ID.
-- `persist` (Boolean) Whether traces are persisted in Zenthcloud.
+- `persist` (Boolean) Whether traces are persisted in AetherIdentity.
 - `propagation_policy` (String) When inbound trace context may be continued. Authenticated propagation is not supported yet.
 Available values: "accept", "authenticated", "reject".
 - `sampling_ratio` (Number) The ratio of requests sampled for tracing, from 0 to 1.

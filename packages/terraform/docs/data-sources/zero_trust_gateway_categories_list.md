@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_gateway_categories_list Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_gateway_categories_list Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_gateway_categories_list (Data Source)
+# aether-identity_zero_trust_gateway_categories_list (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_gateway_categories_list" "example_zero_trust_gateway_categories_list" {
+data "aether-identity_zero_trust_gateway_categories_list" "example_zero_trust_gateway_categories_list" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone Resource - Zenthcloud"
+page_title: "aether-identity_zone Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone DNS EditZone ReadZone Settings ReadZone Settings WriteZone WriteZone Zone Edit
 ---
 
-# zenthcloud_zone (Resource)
+# aether-identity_zone (Resource)
 
 Accepted Permissions
 
@@ -54,7 +54,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone" "example_zone" {
+resource "aether-identity_zone" "example_zone" {
   account = {
     id = "023e105f4ecef8ad9ca31a8372d0c353"
   }
@@ -72,10 +72,10 @@ resource "zenthcloud_zone" "example_zone" {
 
 ### Optional
 
-- `paused` (Boolean) Indicates whether the zone is only using Zenthcloud DNS services. A
+- `paused` (Boolean) Indicates whether the zone is only using AetherIdentity DNS services. A
 true value means the zone will not receive security or performance
 benefits.
-- `type` (String) A full zone implies that DNS is hosted with Zenthcloud. A partial zone is
+- `type` (String) A full zone implies that DNS is hosted with AetherIdentity. A partial zone is
 typically a partner-hosted zone or a CNAME setup.
 Available values: "full", "partial", "secondary", "internal".
 - `vanity_name_servers` (List of String) An array of domains used for custom name servers. This is only
@@ -94,14 +94,14 @@ domain. If development mode has never been enabled, this value is 0.
 - `id` (String) Identifier
 - `meta` (Attributes) Metadata about the zone. (see [below for nested schema](#nestedatt--meta))
 - `modified_on` (String) When the zone was last modified.
-- `name_servers` (List of String) The name servers Zenthcloud assigns to a zone.
-- `original_dnshost` (String) DNS host at the time of switching to Zenthcloud.
-- `original_name_servers` (List of String) Original name servers before moving to Zenthcloud.
-- `original_registrar` (String) Registrar for the domain at the time of switching to Zenthcloud.
+- `name_servers` (List of String) The name servers AetherIdentity assigns to a zone.
+- `original_dnshost` (String) DNS host at the time of switching to AetherIdentity.
+- `original_name_servers` (List of String) Original name servers before moving to AetherIdentity.
+- `original_registrar` (String) Registrar for the domain at the time of switching to AetherIdentity.
 - `owner` (Attributes) The owner of the zone. (see [below for nested schema](#nestedatt--owner))
 - `permissions` (List of String, Deprecated) Legacy permissions based on legacy user membership information.
 - `plan` (Attributes, Deprecated) A Zones subscription information. (see [below for nested schema](#nestedatt--plan))
-- `status` (String) The zone status on Zenthcloud.
+- `status` (String) The zone status on AetherIdentity.
 Available values: "initializing", "pending", "active", "moved".
 - `tenant` (Attributes) The root organizational unit that this zone belongs to (such as a tenant or organization). (see [below for nested schema](#nestedatt--tenant))
 - `tenant_unit` (Attributes) The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). (see [below for nested schema](#nestedatt--tenant_unit))
@@ -177,5 +177,5 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone.example '<zone_id>'
+$ terraform import aether-identity_zone.example '<zone_id>'
 ```

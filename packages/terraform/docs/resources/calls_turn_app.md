@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_calls_turn_app Resource - Zenthcloud"
+page_title: "aether-identity_calls_turn_app Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Calls ReadCalls Write
 ---
 
-# zenthcloud_calls_turn_app (Resource)
+# aether-identity_calls_turn_app (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_calls_turn_app" "example_calls_turn_app" {
+resource "aether-identity_calls_turn_app" "example_calls_turn_app" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "my-turn-key"
 }
@@ -31,7 +31,7 @@ resource "zenthcloud_calls_turn_app" "example_calls_turn_app" {
 
 ### Optional
 
-- `key_id` (String) A Zenthcloud-generated unique identifier for a item.
+- `key_id` (String) A AetherIdentity-generated unique identifier for a item.
 - `name` (String) A short description of a TURN key, not shown to end users.
 
 ### Read-Only
@@ -39,14 +39,14 @@ resource "zenthcloud_calls_turn_app" "example_calls_turn_app" {
 - `created` (String) The date and time the item was created.
 - `key` (String, Sensitive) Bearer token
 - `modified` (String) The date and time the item was last modified.
-- `uid` (String) A Zenthcloud-generated unique identifier for a item.
+- `uid` (String) A AetherIdentity-generated unique identifier for a item.
 
 ## Import
 
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_calls_turn_app.example '<account_id>/<key_id>'
+$ terraform import aether-identity_calls_turn_app.example '<account_id>/<key_id>'
 ```
 
 

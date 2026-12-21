@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workflow Data Source - Zenthcloud"
+page_title: "aether-identity_workflow Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workflow (Data Source)
+# aether-identity_workflow (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workflow" "example_workflow" {
+data "aether-identity_workflow" "example_workflow" {
   account_id = "account_id"
   workflow_name = "x"
 }

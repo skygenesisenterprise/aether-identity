@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -17,7 +17,7 @@ export const legacyConstructorsThrow = {
       message:
         'To use the new ReadableStream() constructor, enable the ' +
         'streams_enable_constructors compatibility flag. Refer to the docs ' +
-        'for more information: https://github.com/skygenesisenterprise/zenthcloud' +
+        'for more information: https://github.com/skygenesisenterprise/aether-identity' +
         'platform/compatibility-dates/#compatibility-flags',
     };
     throws(() => new ReadableStream(), expected);

@@ -1,0 +1,4 @@
+/**
+ * @deprecated Use "@aether-identity/react/styles/tailwind".
+ */
+@import "./tailwind.css";

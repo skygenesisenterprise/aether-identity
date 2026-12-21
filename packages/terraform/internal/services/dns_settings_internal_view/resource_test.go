@@ -7,10 +7,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -20,29 +20,29 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_dns_settings_internal_view", &resource.Sweeper{
-		Name: "zenthcloud_dns_settings_internal_view",
-		F:    testSweepZenthcloudDNSSettingsInternalView,
+	resource.AddTestSweepers("aether-identity_dns_settings_internal_view", &resource.Sweeper{
+		Name: "aether-identity_dns_settings_internal_view",
+		F:    testSweepAetherIdentityDNSSettingsInternalView,
 	})
 }
 
-func testSweepZenthcloudDNSSettingsInternalView(r string) error {
+func testSweepAetherIdentityDNSSettingsInternalView(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
 	// Clean up the account level views
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		return errors.New("ZENTHCLOUD_ACCOUNT_ID must be set")
+		return errors.New("AETHERIDENTITY_ACCOUNT_ID must be set")
 	}
 
-	views, err := client.DNS.Settings.Account.Views.List(context.Background(), dns.SettingAccountViewListParams{AccountID: zenthcloud.F(accountID)})
+	views, err := client.DNS.Settings.Account.Views.List(context.Background(), dns.SettingAccountViewListParams{AccountID: aether-identity.F(accountID)})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud DNS internal views: %s", err))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity DNS internal views: %s", err))
 	}
 
 	if len(views.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud views to sweep")
+		tflog.Info(ctx, "No AetherIdentity views to sweep")
 		return nil
 	}
 
@@ -52,8 +52,8 @@ func testSweepZenthcloudDNSSettingsInternalView(r string) error {
 			continue
 		}
 
-		tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud View: %s (%s)", view.Name, view.ID))
-		_, err := client.DNS.Settings.Account.Views.Delete(context.TODO(), view.ID, dns.SettingAccountViewDeleteParams{AccountID: zenthcloud.F(accountID)})
+		tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity View: %s (%s)", view.Name, view.ID))
+		_, err := client.DNS.Settings.Account.Views.Delete(context.TODO(), view.ID, dns.SettingAccountViewDeleteParams{AccountID: aether-identity.F(accountID)})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete DNS internal view %s (%s): %s", view.Name, view.ID, err))
 			continue
@@ -64,13 +64,13 @@ func testSweepZenthcloudDNSSettingsInternalView(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudDNSInternalView_Basic(t *testing.T) {
+func TestAccAetherIdentityDNSInternalView_Basic(t *testing.T) {
 	acctest.TestAccPreCheck_InternalZoneID(t)
 
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_settings_internal_view." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	internalZoneID := os.Getenv("ZENTHCLOUD_INTERNAL_ZONE_ID")
+	name := "aether-identity_dns_settings_internal_view." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	internalZoneID := os.Getenv("AETHERIDENTITY_INTERNAL_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -87,13 +87,13 @@ func TestAccZenthcloudDNSInternalView_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDNSInternalView_Update(t *testing.T) {
+func TestAccAetherIdentityDNSInternalView_Update(t *testing.T) {
 	acctest.TestAccPreCheck_InternalZoneID(t)
 
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_settings_internal_view." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	internalZoneID := os.Getenv("ZENTHCLOUD_INTERNAL_ZONE_ID")
+	name := "aether-identity_dns_settings_internal_view." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	internalZoneID := os.Getenv("AETHERIDENTITY_INTERNAL_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

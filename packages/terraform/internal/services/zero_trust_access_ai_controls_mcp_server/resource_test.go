@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -20,21 +20,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_ai_controls_mcp_server", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_ai_controls_mcp_server",
-		F:    testSweepZenthcloudZeroTrustAccessAIControlsMcpServer,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_ai_controls_mcp_server", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_ai_controls_mcp_server",
+		F:    testSweepAetherIdentityZeroTrustAccessAIControlsMcpServer,
 	})
 }
 
-func testSweepZenthcloudZeroTrustAccessAIControlsMcpServer(r string) error {
+func testSweepAetherIdentityZeroTrustAccessAIControlsMcpServer(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	serversResp, err := client.ZeroTrust.Access.AIControls.Mcp.Servers.List(
 		ctx,
 		zero_trust.AccessAIControlMcpServerListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 	)
 	if err != nil {
@@ -52,7 +52,7 @@ func testSweepZenthcloudZeroTrustAccessAIControlsMcpServer(r string) error {
 			ctx,
 			server.ID,
 			zero_trust.AccessAIControlMcpServerDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err != nil {
@@ -64,16 +64,16 @@ func testSweepZenthcloudZeroTrustAccessAIControlsMcpServer(r string) error {
 }
 
 func TestAccZeroTrustAccessAIControlsMcpServer_basic(t *testing.T) {
-	resourceName := "zenthcloud_zero_trust_access_ai_controls_mcp_server.tf-test"
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	mcpUrl := "https://github.com/skygenesisenterprise/zenthcloud"
+	resourceName := "aether-identity_zero_trust_access_ai_controls_mcp_server.tf-test"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	mcpUrl := "https://github.com/skygenesisenterprise/aether-identity"
 	name1 := "Test Server"
 	name2 := "Updated Test Server"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustAccessAIControlsMcpServerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustAccessAIControlsMcpServerDestroy,
 		Steps: []resource.TestStep{
 			// Create and Read testing
 			{
@@ -114,13 +114,13 @@ func TestAccZeroTrustAccessAIControlsMcpServer_basic(t *testing.T) {
 }
 
 func TestAccZeroTrustAccessAIControlsMcpServer_manualOAuth(t *testing.T) {
-	resourceName := "zenthcloud_zero_trust_access_ai_controls_mcp_server.tf-test-manual"
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_access_ai_controls_mcp_server.tf-test-manual"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustAccessAIControlsMcpServerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustAccessAIControlsMcpServerDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("manual_oauth.tf", accountID, "Manual OAuth Server", "test-secret-v1"),
@@ -161,12 +161,12 @@ func TestAccZeroTrustAccessAIControlsMcpServer_manualOAuth(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudZeroTrustAccessAIControlsMcpServerDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityZeroTrustAccessAIControlsMcpServerDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_access_ai_controls_mcp_server" {
+		if rs.Type != "aether-identity_zero_trust_access_ai_controls_mcp_server" {
 			continue
 		}
 
@@ -174,7 +174,7 @@ func testAccCheckZenthcloudZeroTrustAccessAIControlsMcpServerDestroy(s *terrafor
 			context.Background(),
 			rs.Primary.ID,
 			zero_trust.AccessAIControlMcpServerReadParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 

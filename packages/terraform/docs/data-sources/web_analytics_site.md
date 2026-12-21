@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_web_analytics_site Data Source - Zenthcloud"
+page_title: "aether-identity_web_analytics_site Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings Read
 ---
 
-# zenthcloud_web_analytics_site (Data Source)
+# aether-identity_web_analytics_site (Data Source)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_web_analytics_site" "example_web_analytics_site" {
+data "aether-identity_web_analytics_site" "example_web_analytics_site" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   site_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

@@ -5,9 +5,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -17,13 +17,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_api_shield_schema_validation_settings", &resource.Sweeper{
-		Name: "zenthcloud_api_shield_schema_validation_settings",
-		F:    testSweepZenthcloudAPIShieldSchemaValidationSettings,
+	resource.AddTestSweepers("aether-identity_api_shield_schema_validation_settings", &resource.Sweeper{
+		Name: "aether-identity_api_shield_schema_validation_settings",
+		F:    testSweepAetherIdentityAPIShieldSchemaValidationSettings,
 	})
 }
 
-func testSweepZenthcloudAPIShieldSchemaValidationSettings(r string) error {
+func testSweepAetherIdentityAPIShieldSchemaValidationSettings(r string) error {
 	ctx := context.Background()
 	// This resource configures zone-level default schema validation settings for API Shield.
 	// It's a singleton configuration resource per zone, not something that accumulates.
@@ -32,16 +32,16 @@ func testSweepZenthcloudAPIShieldSchemaValidationSettings(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAPIShieldSchemaValidationSettings_Create(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the API token
+func TestAccAetherIdentityAPIShieldSchemaValidationSettings_Create(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the API token
 	// endpoint does not yet support the API tokens without an explicit scope.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceID := "zenthcloud_api_shield_schema_validation_settings." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceID := "aether-identity_api_shield_schema_validation_settings." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -49,7 +49,7 @@ func TestAccZenthcloudAPIShieldSchemaValidationSettings_Create(t *testing.T) {
 		// CheckDestroy:             testAccCheckAPIShieldSchemaValidationSettingsDelete,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAPIShieldSchemaValidationSettingsDefaultMitigationSet(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldSchemaValidationSettingsDefaultMitigationSet(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "validation_default_mitigation_action", "log"),
@@ -58,7 +58,7 @@ func TestAccZenthcloudAPIShieldSchemaValidationSettings_Create(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccZenthcloudAPIShieldSchemaValidationSettingsAllMitigationsSet(rnd, zoneID),
+				Config: testAccAetherIdentityAPIShieldSchemaValidationSettingsAllMitigationsSet(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceID, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceID, "validation_default_mitigation_action", "block"),
@@ -72,23 +72,23 @@ func TestAccZenthcloudAPIShieldSchemaValidationSettings_Create(t *testing.T) {
 // func testAccCheckAPIShieldSchemaValidationSettingsDelete(s *terraform.State) error {
 // 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 // 	if clientErr != nil {
-// 		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+// 		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 // 	}
 
 // 	for _, rs := range s.RootModule().Resources {
-// 		if rs.Type != "zenthcloud_api_shield_schema_validation_settings" {
+// 		if rs.Type != "aether-identity_api_shield_schema_validation_settings" {
 // 			continue
 // 		}
 
 // 		result, err := client.GetAPIShieldSchemaValidationSettings(
 // 			context.Background(),
-// 			zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
+// 			aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
 // 		)
 // 		if err != nil {
 // 			return fmt.Errorf("encountered error getting schema validation settings: %w", err)
 // 		}
 
-// 		if result.DefaultMitigationAction != zenthcloudAPIShieldSchemaValidationSettingsDefault().DefaultMitigationAction {
+// 		if result.DefaultMitigationAction != aether-identityAPIShieldSchemaValidationSettingsDefault().DefaultMitigationAction {
 // 			return fmt.Errorf("expected validation_default_mitigation_action to be 'none' but got: %s", result.DefaultMitigationAction)
 // 		}
 
@@ -100,10 +100,10 @@ func TestAccZenthcloudAPIShieldSchemaValidationSettings_Create(t *testing.T) {
 // 	return nil
 // }
 
-func testAccZenthcloudAPIShieldSchemaValidationSettingsDefaultMitigationSet(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldSchemaValidationSettingsDefaultMitigationSet(resourceName, zone string) string {
 	return acctest.LoadTestCase("apishieldschemavalidationsettingsdefaultmitigationset.tf", resourceName, zone)
 }
 
-func testAccZenthcloudAPIShieldSchemaValidationSettingsAllMitigationsSet(resourceName, zone string) string {
+func testAccAetherIdentityAPIShieldSchemaValidationSettingsAllMitigationsSet(resourceName, zone string) string {
 	return acctest.LoadTestCase("apishieldschemavalidationsettingsallmitigationsset.tf", resourceName, zone)
 }

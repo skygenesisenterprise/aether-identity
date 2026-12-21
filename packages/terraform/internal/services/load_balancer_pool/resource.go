@@ -8,11 +8,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/load_balancers"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/load_balancers"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -28,7 +28,7 @@ func NewResource() resource.Resource {
 
 // LoadBalancerPoolResource defines the resource implementation.
 type LoadBalancerPoolResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func preserveCreatedOnFromState(data *LoadBalancerPoolModel, state *LoadBalancerPoolModel) {
@@ -52,12 +52,12 @@ func (r *LoadBalancerPoolResource) Configure(ctx context.Context, req resource.C
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -85,7 +85,7 @@ func (r *LoadBalancerPoolResource) Create(ctx context.Context, req resource.Crea
 	_, err = r.client.LoadBalancers.Pools.New(
 		ctx,
 		load_balancers.PoolNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -134,7 +134,7 @@ func (r *LoadBalancerPoolResource) Update(ctx context.Context, req resource.Upda
 		ctx,
 		data.ID.ValueString(),
 		load_balancers.PoolUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -172,7 +172,7 @@ func (r *LoadBalancerPoolResource) Read(ctx context.Context, req resource.ReadRe
 		ctx,
 		data.ID.ValueString(),
 		load_balancers.PoolGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -211,7 +211,7 @@ func (r *LoadBalancerPoolResource) Delete(ctx context.Context, req resource.Dele
 		ctx,
 		data.ID.ValueString(),
 		load_balancers.PoolDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -248,7 +248,7 @@ func (r *LoadBalancerPoolResource) ImportState(ctx context.Context, req resource
 		ctx,
 		path_pool_id,
 		load_balancers.PoolGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

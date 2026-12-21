@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_calls_sfu_apps Data Source - Zenthcloud"
+page_title: "aether-identity_calls_sfu_apps Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Calls ReadCalls Write
 ---
 
-# zenthcloud_calls_sfu_apps (Data Source)
+# aether-identity_calls_sfu_apps (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_calls_sfu_apps" "example_calls_sfu_apps" {
+data "aether-identity_calls_sfu_apps" "example_calls_sfu_apps" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -41,6 +41,6 @@ Read-Only:
 - `created` (String) The date and time the item was created.
 - `modified` (String) The date and time the item was last modified.
 - `name` (String) A short description of a Realtime SFU app, not shown to end users.
-- `uid` (String) A Zenthcloud-generated unique identifier for a item.
+- `uid` (String) A AetherIdentity-generated unique identifier for a item.
 
 

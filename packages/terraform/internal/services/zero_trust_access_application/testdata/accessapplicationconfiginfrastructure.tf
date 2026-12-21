@@ -1,22 +1,22 @@
-resource "zenthcloud_zero_trust_tunnel_zenthcloudd_virtual_network" "%[1]s" {
+resource "aether-identity_zero_trust_tunnel_aether-identityd_virtual_network" "%[1]s" {
   account_id         = "%[2]s"
   name               = "%[1]s"
   comment            = "%[1]s"
   is_default_network = "false"
 }
 
-resource "zenthcloud_zero_trust_access_infrastructure_target" "%[1]s" {
+resource "aether-identity_zero_trust_access_infrastructure_target" "%[1]s" {
   account_id = "%[2]s"
   hostname   = "%[1]s"
   ip = {
     ipv4 = {
       ip_addr            = "127.0.0.1"
-      virtual_network_id = zenthcloud_zero_trust_tunnel_zenthcloudd_virtual_network.%[1]s.id
+      virtual_network_id = aether-identity_zero_trust_tunnel_aether-identityd_virtual_network.%[1]s.id
     }
   }
 }
 
-resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+resource "aether-identity_zero_trust_access_application" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
   type       = "infrastructure"
@@ -36,7 +36,7 @@ resource "zenthcloud_zero_trust_access_application" "%[1]s" {
       decision = "allow"
       include = [
         {
-          email = { email = "example@zenthcloud.com" }
+          email = { email = "example@aether-identity.com" }
         }
       ]
       connection_rules = {

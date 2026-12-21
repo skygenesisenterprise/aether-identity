@@ -8,13 +8,13 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/ssl"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/ssl"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -30,7 +30,7 @@ func NewResource() resource.Resource {
 
 // CertificatePackResource defines the resource implementation.
 type CertificatePackResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *CertificatePackResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -42,12 +42,12 @@ func (r *CertificatePackResource) Configure(ctx context.Context, req resource.Co
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -78,7 +78,7 @@ func (r *CertificatePackResource) Create(ctx context.Context, req resource.Creat
 	_, err = r.client.SSL.CertificatePacks.New(
 		ctx,
 		ssl.CertificatePackNewParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -97,13 +97,13 @@ func (r *CertificatePackResource) Create(ctx context.Context, req resource.Creat
 	data = &env.Result
 
 	// Restore plan values if API didn't return them, or initialize computed fields to empty
-	if data.ZenthcloudBranding.IsUnknown() || data.ZenthcloudBranding.IsNull() {
-		if !planData.ZenthcloudBranding.IsNull() && !planData.ZenthcloudBranding.IsUnknown() {
+	if data.AetherIdentityBranding.IsUnknown() || data.AetherIdentityBranding.IsNull() {
+		if !planData.AetherIdentityBranding.IsNull() && !planData.AetherIdentityBranding.IsUnknown() {
 			// Use plan value if it was explicitly set
-			data.ZenthcloudBranding = planData.ZenthcloudBranding
+			data.AetherIdentityBranding = planData.AetherIdentityBranding
 		} else {
 			// Keep as null if not set in plan and not returned by API
-			data.ZenthcloudBranding = types.BoolNull()
+			data.AetherIdentityBranding = types.BoolNull()
 		}
 	}
 	// Initialize computed list fields to empty lists if API didn't return them
@@ -145,7 +145,7 @@ func (r *CertificatePackResource) Read(ctx context.Context, req resource.ReadReq
 		ctx,
 		data.ID.ValueString(),
 		ssl.CertificatePackGetParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -168,12 +168,12 @@ func (r *CertificatePackResource) Read(ctx context.Context, req resource.ReadReq
 	data = &env.Result
 
 	// Preserve state values for optional+computed fields
-	// If zenthcloud_branding was null in state (user didn't set it), keep it null even if API returns a value
-	if !data.ZenthcloudBranding.IsNull() && stateData.ZenthcloudBranding.IsNull() {
-		data.ZenthcloudBranding = types.BoolNull()
-	} else if data.ZenthcloudBranding.IsNull() && !stateData.ZenthcloudBranding.IsNull() {
+	// If aether-identity_branding was null in state (user didn't set it), keep it null even if API returns a value
+	if !data.AetherIdentityBranding.IsNull() && stateData.AetherIdentityBranding.IsNull() {
+		data.AetherIdentityBranding = types.BoolNull()
+	} else if data.AetherIdentityBranding.IsNull() && !stateData.AetherIdentityBranding.IsNull() {
 		// If API didn't return it but state had it, preserve state
-		data.ZenthcloudBranding = stateData.ZenthcloudBranding
+		data.AetherIdentityBranding = stateData.AetherIdentityBranding
 	}
 	// For computed list fields, preserve state if API didn't return them
 	if data.Certificates.IsNull() && !stateData.Certificates.IsNull() {
@@ -205,7 +205,7 @@ func (r *CertificatePackResource) Delete(ctx context.Context, req resource.Delet
 		ctx,
 		data.ID.ValueString(),
 		ssl.CertificatePackDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -242,7 +242,7 @@ func (r *CertificatePackResource) ImportState(ctx context.Context, req resource.
 		ctx,
 		path_certificate_pack_id,
 		ssl.CertificatePackGetParams{
-			ZoneID: zenthcloud.F(path_zone_id),
+			ZoneID: aether-identity.F(path_zone_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -281,9 +281,9 @@ func (r *CertificatePackResource) ModifyPlan(ctx context.Context, req resource.M
 	// but are populated on subsequent reads. Preserve state values to prevent drift.
 	modified := false
 
-	// Only preserve zenthcloud_branding from state if it was explicitly set in config
-	if plan.ZenthcloudBranding.IsNull() && !state.ZenthcloudBranding.IsNull() && !config.ZenthcloudBranding.IsNull() {
-		plan.ZenthcloudBranding = state.ZenthcloudBranding
+	// Only preserve aether-identity_branding from state if it was explicitly set in config
+	if plan.AetherIdentityBranding.IsNull() && !state.AetherIdentityBranding.IsNull() && !config.AetherIdentityBranding.IsNull() {
+		plan.AetherIdentityBranding = state.AetherIdentityBranding
 		modified = true
 	}
 
@@ -310,7 +310,7 @@ func (r *CertificatePackResource) ModifyPlan(ctx context.Context, req resource.M
 	// Handle hosts list to avoid unnecessary replacements due to API behavior
 	// The API may:
 	// 1. Return hosts in a different order than submitted
-	// 2. Add additional hosts (e.g., zenthcloudssl.com subdomain when zenthcloud_branding=true)
+	// 2. Add additional hosts (e.g., aether-identityssl.com subdomain when aether-identity_branding=true)
 	if !plan.Hosts.IsNull() && !state.Hosts.IsNull() {
 		planSet := make(map[string]bool)
 		stateSet := make(map[string]bool)

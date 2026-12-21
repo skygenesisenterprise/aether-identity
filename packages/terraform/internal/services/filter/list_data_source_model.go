@@ -5,9 +5,9 @@ package filter
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/filters"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/filters"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,23 +29,23 @@ type FiltersDataSourceModel struct {
 
 func (m *FiltersDataSourceModel) toListParams(_ context.Context) (params filters.FilterListParams, diags diag.Diagnostics) {
 	params = filters.FilterListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.Description.IsNull() {
-		params.Description = zenthcloud.F(m.Description.ValueString())
+		params.Description = aether-identity.F(m.Description.ValueString())
 	}
 	if !m.Expression.IsNull() {
-		params.Expression = zenthcloud.F(m.Expression.ValueString())
+		params.Expression = aether-identity.F(m.Expression.ValueString())
 	}
 	if !m.Paused.IsNull() {
-		params.Paused = zenthcloud.F(m.Paused.ValueBool())
+		params.Paused = aether-identity.F(m.Paused.ValueBool())
 	}
 	if !m.Ref.IsNull() {
-		params.Ref = zenthcloud.F(m.Ref.ValueString())
+		params.Ref = aether-identity.F(m.Ref.ValueString())
 	}
 
 	return

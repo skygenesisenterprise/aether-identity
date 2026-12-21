@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/migrations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/migrations"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,9 +26,9 @@ func normalizeBoolFalseToNull(b types.Bool) types.Bool {
 }
 
 // resolveAccountID derives the v5 account_id from the v4 state. The v5
-// zenthcloud_zero_trust_access_policy is account-scoped only; v4 supported
+// aether-identity_zero_trust_access_policy is account-scoped only; v4 supported
 // zone-scoped policies (zone_id + application_id, no account_id). When the v4
-// state is zone-scoped we fall back to the ZENTHCLOUD_ACCOUNT_ID environment
+// state is zone-scoped we fall back to the AETHERIDENTITY_ACCOUNT_ID environment
 // variable (the standard provider env var) and emit a Warning. If neither the
 // state nor the env var supplies an account_id, an actionable Error diagnostic
 // is returned naming the resource and pointing at APIX-851.
@@ -44,13 +44,13 @@ func resolveAccountID(v4 SourceAccessPolicyModel) (types.String, diag.Diagnostic
 	}
 
 	// v4 was zone-scoped (or under-populated). Try env var fallback.
-	if envID := strings.TrimSpace(os.Getenv("ZENTHCLOUD_ACCOUNT_ID")); envID != "" {
+	if envID := strings.TrimSpace(os.Getenv("AETHERIDENTITY_ACCOUNT_ID")); envID != "" {
 		diags.AddWarning(
-			"Derived account_id from ZENTHCLOUD_ACCOUNT_ID during migration",
+			"Derived account_id from AETHERIDENTITY_ACCOUNT_ID during migration",
 			fmt.Sprintf(
-				"The v4 zenthcloud_access_policy state was zone-scoped (zone_id=%q, application_id=%q) "+
-					"and contained no account_id, but the v5 zenthcloud_zero_trust_access_policy is "+
-					"account-scoped only. Used ZENTHCLOUD_ACCOUNT_ID=%q from the environment.\n\n"+
+				"The v4 aether-identity_access_policy state was zone-scoped (zone_id=%q, application_id=%q) "+
+					"and contained no account_id, but the v5 aether-identity_zero_trust_access_policy is "+
+					"account-scoped only. Used AETHERIDENTITY_ACCOUNT_ID=%q from the environment.\n\n"+
 					"Verify the value is correct for this resource; if not, run `terraform state rm` "+
 					"and re-import after the migration completes. Tracking: APIX-851.",
 				v4.ZoneID.ValueString(),
@@ -65,10 +65,10 @@ func resolveAccountID(v4 SourceAccessPolicyModel) (types.String, diag.Diagnostic
 	diags.AddError(
 		"Cannot migrate zone-scoped Access policy without account_id",
 		fmt.Sprintf(
-			"The v4 zenthcloud_access_policy was zone-scoped (zone_id=%q, application_id=%q) and "+
-				"contained no account_id in state. The v5 zenthcloud_zero_trust_access_policy is "+
+			"The v4 aether-identity_access_policy was zone-scoped (zone_id=%q, application_id=%q) and "+
+				"contained no account_id in state. The v5 aether-identity_zero_trust_access_policy is "+
 				"account-scoped only and requires a non-empty account_id to read, update, or delete.\n\n"+
-				"To resolve, set the ZENTHCLOUD_ACCOUNT_ID environment variable to the parent account "+
+				"To resolve, set the AETHERIDENTITY_ACCOUNT_ID environment variable to the parent account "+
 				"of this zone and re-run the migration, then verify the resource was imported under "+
 				"the correct account.\n\n"+
 				"Tracking: APIX-851.",
@@ -79,7 +79,7 @@ func resolveAccountID(v4 SourceAccessPolicyModel) (types.String, diag.Diagnostic
 	return types.StringNull(), diags
 }
 
-// Transform converts a v4 zenthcloud_access_policy state to v5 zenthcloud_zero_trust_access_policy state.
+// Transform converts a v4 aether-identity_access_policy state to v5 aether-identity_zero_trust_access_policy state.
 func Transform(ctx context.Context, v4 SourceAccessPolicyModel) (*TargetAccessPolicyModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 

@@ -5,9 +5,9 @@ package flagship_flag
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/flagship"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/flagship"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -27,11 +27,11 @@ type FlagshipFlagsDataSourceModel struct {
 
 func (m *FlagshipFlagsDataSourceModel) toListParams(_ context.Context) (params flagship.AppFlagListParams, diags diag.Diagnostics) {
 	params = flagship.AppFlagListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Limit.ValueInt64())
 	}
 
 	return

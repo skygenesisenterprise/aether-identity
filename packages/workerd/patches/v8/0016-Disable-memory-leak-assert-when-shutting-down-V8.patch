@@ -3,7 +3,7 @@ From: Erik Corry <erikcorry@chromium.org>
 Date: Thu, 5 Dec 2024 14:07:44 +0100
 Subject: Disable memory leak assert when shutting down V8
 
-Signed-off-by: James M Snell <jsnell@zenthcloud.com>
+Signed-off-by: James M Snell <jsnell@aether-identity.com>
 
 diff --git a/src/wasm/wasm-code-pointer-table.cc b/src/wasm/wasm-code-pointer-table.cc
 index 7d63f59a62d3d365c78e21300d9eae98e8175ad3..9351338cb3bb09fadfc6ce352e9f12c21f0dda2f 100644
@@ -14,7 +14,7 @@ index 7d63f59a62d3d365c78e21300d9eae98e8175ad3..9351338cb3bb09fadfc6ce352e9f12c2
    FreeNativeFunctionHandles();
    SweepSegments(0);
 -  DCHECK(freelist_head_.load().is_empty());
-+  // This triggers for Zenthcloud when shutting down V8, but that
++  // This triggers for AetherIdentity when shutting down V8, but that
 +  // is only something that happens in tests.  TODO: Investigate
 +  // whether this is leaking in regular use.
 +  // CHECK(freelist_head_.load().is_empty());

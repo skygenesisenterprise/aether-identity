@@ -6,26 +6,26 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudZoneDNSSEC(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneDNSSEC(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_zone_dnssec.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_zone_dnssec.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDNSSECConfig(zoneID, rnd),
+				Config: testAccAetherIdentityZoneDNSSECConfig(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.NotNull()),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("status"), knownvalue.StringRegexp(regexp.MustCompile("active|disabled|pending"))),
@@ -46,16 +46,16 @@ func TestAccZenthcloudZoneDNSSEC(t *testing.T) {
 }
 
 
-func testAccZenthcloudZoneDNSSECConfig(zoneID string, name string) string {
+func testAccAetherIdentityZoneDNSSECConfig(zoneID string, name string) string {
 	return fmt.Sprintf(`
-data "zenthcloud_zone_dnssec" "%s" {
-	zone_id = zenthcloud_zone_dnssec.%s.zone_id
+data "aether-identity_zone_dnssec" "%s" {
+	zone_id = aether-identity_zone_dnssec.%s.zone_id
 }
 
 %s
-`, name, name, testAccZenthcloudZoneDNSSECResourceConfig(zoneID, name))
+`, name, name, testAccAetherIdentityZoneDNSSECResourceConfig(zoneID, name))
 }
 
-func testAccZenthcloudZoneDNSSECResourceConfig(zoneID string, name string) string {
+func testAccAetherIdentityZoneDNSSECResourceConfig(zoneID string, name string) string {
 	return acctest.LoadTestCase("zonednssecresourceconfig.tf", name, zoneID)
 }

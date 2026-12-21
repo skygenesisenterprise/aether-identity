@@ -21,7 +21,7 @@ import type { SnippetInput } from '../snippets/index.ts';
 import { defineFernExtension } from '../extensions.ts';
 
 // Unit: builds against the product-agnostic in-memory fixture (no registry,
-// no zenthcloud data). Product-specific behaviour is covered in zenthcloud-api-site.
+// no aether-identity data). Product-specific behaviour is covered in aether-identity-api-site.
 const model = buildDocsModel({ source: widgetsSpec, products: [widgetsProduct], snippets: fixtureSnippets });
 
 function ops(): DocOperation[] {

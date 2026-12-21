@@ -5,7 +5,7 @@ package account
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -24,7 +24,7 @@ var _ resource.ResourceWithUpgradeState = (*AccountResource)(nil)
 // 2. v5 state (version=1) → v5 (version=500): No-op upgrade
 func (r *AccountResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
-	sourceSchema := v500.SourceZenthcloudAccountSchema()
+	sourceSchema := v500.SourceAetherIdentityAccountSchema()
 
 	return map[int64]resource.StateUpgrader{
 		// Handle state from v4 SDKv2 provider (schema_version=0)

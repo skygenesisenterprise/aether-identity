@@ -4,7 +4,7 @@ package stream_download
 
 import (
 	"context"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 )
@@ -25,7 +25,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"identifier": schema.StringAttribute{
-				Description: "A Zenthcloud-generated unique identifier for a media item.",
+				Description: "A AetherIdentity-generated unique identifier for a media item.",
 				Required:    true,
 			},
 		},

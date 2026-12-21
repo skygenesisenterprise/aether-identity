@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_share Resource - Zenthcloud"
+page_title: "aether-identity_share Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_share (Resource)
+# aether-identity_share (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_share" "example_share" {
+resource "aether-identity_share" "example_share" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "My Shared WAF Managed Rule"
   recipients = [{
@@ -83,7 +83,7 @@ Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", 
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_share.example '<account_id>/<share_id>'
+$ terraform import aether-identity_share.example '<account_id>/<share_id>'
 ```
 
 

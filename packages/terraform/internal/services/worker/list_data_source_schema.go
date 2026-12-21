@@ -5,8 +5,8 @@ package worker
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -127,7 +127,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 											Computed:    true,
 										},
 										"invocation_logs": schema.BoolAttribute{
-											Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.",
+											Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.",
 											Computed:    true,
 										},
 										"persist": schema.BoolAttribute{
@@ -280,7 +280,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								"workers": schema.ListNestedAttribute{
-									Description: "Other Workers that reference the Worker using [service bindings](https://github.com/skygenesisenterprise/zenthcloud).",
+									Description: "Other Workers that reference the Worker using [service bindings](https://github.com/skygenesisenterprise/aether-identity).",
 									Computed:    true,
 									CustomType:  customfield.NewNestedObjectListType[WorkersReferencesWorkersDataSourceModel](ctx),
 									NestedObject: schema.NestedAttributeObject{
@@ -308,11 +308,11 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:    true,
 								},
 								"preview_url_suffix": schema.StringAttribute{
-									Description: "Prepend a version or preview prefix to this host suffix to form the *.workers.dev [preview URL](https://github.com/skygenesisenterprise/zenthcloud) the Worker would serve on once previews are enabled, e.g. `https://<prefix>-my-worker.my-subdomain.workers.dev`. Present whenever the account owns a workers.dev subdomain, regardless of whether `previews_enabled` is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain.",
+									Description: "Prepend a version or preview prefix to this host suffix to form the *.workers.dev [preview URL](https://github.com/skygenesisenterprise/aether-identity) the Worker would serve on once previews are enabled, e.g. `https://<prefix>-my-worker.my-subdomain.workers.dev`. Present whenever the account owns a workers.dev subdomain, regardless of whether `previews_enabled` is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain.",
 									Computed:    true,
 								},
 								"previews_enabled": schema.BoolAttribute{
-									Description: "Whether [preview URLs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.",
+									Description: "Whether [preview URLs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.",
 									Computed:    true,
 								},
 								"url": schema.StringAttribute{
@@ -446,7 +446,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 													Computed:    true,
 												},
 												"invocation_logs": schema.BoolAttribute{
-													Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.",
+													Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.",
 													Computed:    true,
 												},
 												"persist": schema.BoolAttribute{
@@ -499,7 +499,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 									CustomType:  customfield.NewNestedObjectType[WorkersPreviewsBaseConfigPlacementDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{
 										"mode": schema.StringAttribute{
-											Description: "Enables [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).\nAvailable values: \"smart\", \"targeted\".",
+											Description: "Enables [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).\nAvailable values: \"smart\", \"targeted\".",
 											Computed:    true,
 											Validators: []validator.String{
 												stringvalidator.OneOfCaseInsensitive("smart", "targeted"),

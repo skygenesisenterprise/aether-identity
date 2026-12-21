@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_resource_library_application Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_resource_library_application Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_resource_library_application (Data Source)
+# aether-identity_zero_trust_resource_library_application (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_resource_library_application" "example_zero_trust_resource_library_application" {
+data "aether-identity_zero_trust_resource_library_application" "example_zero_trust_resource_library_application" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   id = 498
 }
@@ -46,7 +46,7 @@ data "zenthcloud_zero_trust_resource_library_application" "example_zero_trust_re
 - `name` (String) Application name.
 - `port_protocols` (Set of String) Ports matched by the application, in `protocol/port` or inclusive `protocol/start-end` format (for example, `tcp/443` or `udp/10000-20000`). TCP and UDP ports must be between 0 and 65535.
 - `support_domains` (Set of String) Support domains matched by the application.
-- `supported` (Set of String) Zenthcloud products that support this application.
+- `supported` (Set of String) AetherIdentity products that support this application.
 - `updated_at` (String) Returns the application update time.
 - `version` (String) Returns the application version.
 
@@ -75,11 +75,11 @@ Unknown or empty property names return `400`.
 - `id`: application ID (for example, `id:498`).
 - `human_id`: human-readable ID (for example, `human_id:HR`).
 - `hostname`: hostname or support domain (for example, `hostname:portal.example.com`).
-- `source`: application source name (for example, `source:zenthcloud`).
+- `source`: application source name (for example, `source:aether-identity`).
 - `ip_subnet`: CIDR containment; returns applications where a stored subnet contains the search value (for example, `ip_subnet:10.0.1.5/32` matches `10.0.0.0/16`).
 - `category_id`: category ID (for example, `category_id:12`).
 - `category_name`: category name (for example, `category_name:HR`).
-- `supported`: supported Zenthcloud product. Values: `GATEWAY`, `ACCESS`, `CASB`.
+- `supported`: supported AetherIdentity product. Values: `GATEWAY`, `ACCESS`, `CASB`.
 - `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.
 - `limit` (Number) Number of results to return. Defaults to 25; values are clamped to 1–250.
 - `lookup` (String) Find complete, case-insensitive application name mentions in a phrase or

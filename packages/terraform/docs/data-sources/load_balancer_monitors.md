@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_load_balancer_monitors Data Source - Zenthcloud"
+page_title: "aether-identity_load_balancer_monitors Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Load Balancing: Monitors and Pools ReadLoad Balancing: Monitors and Pools Write
 ---
 
-# zenthcloud_load_balancer_monitors (Data Source)
+# aether-identity_load_balancer_monitors (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_load_balancer_monitors" "example_load_balancer_monitors" {
+data "aether-identity_load_balancer_monitors" "example_load_balancer_monitors" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

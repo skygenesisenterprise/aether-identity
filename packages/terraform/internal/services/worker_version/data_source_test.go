@@ -5,8 +5,8 @@ import (
 	"path"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/compare"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -14,12 +14,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudWorkerVersionDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkerVersionDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	workerName := "zenthcloud_worker." + rnd
-	resourceName := "zenthcloud_worker_version." + rnd
-	dataSourceName := "data.zenthcloud_worker_version." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	workerName := "aether-identity_worker." + rnd
+	resourceName := "aether-identity_worker_version." + rnd
+	dataSourceName := "data.aether-identity_worker_version." + rnd
 
 	tmpDir := t.TempDir()
 	contentFile := path.Join(tmpDir, "index.js")

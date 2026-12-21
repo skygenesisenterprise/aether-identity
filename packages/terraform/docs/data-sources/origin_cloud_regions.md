@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_origin_cloud_regions Data Source - Zenthcloud"
+page_title: "aether-identity_origin_cloud_regions Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_origin_cloud_regions (Data Source)
+# aether-identity_origin_cloud_regions (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_origin_cloud_regions" "example_origin_cloud_regions" {
+data "aether-identity_origin_cloud_regions" "example_origin_cloud_regions" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

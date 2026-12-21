@@ -1,12 +1,12 @@
 
-	resource "zenthcloud_api_shield_operation" "terraform_test_acc_operation" {
+	resource "aether-identity_api_shield_operation" "terraform_test_acc_operation" {
 		zone_id = "%[2]s"
 		host = "foo.com"
 		method = "GET"
         endpoint = "/api"
 	}
-	resource "zenthcloud_api_shield_operation_schema_validation_settings" "%[1]s" {
+	resource "aether-identity_api_shield_operation_schema_validation_settings" "%[1]s" {
 		zone_id = "%[2]s"
-		operation_id = zenthcloud_api_shield_operation.terraform_test_acc_operation.id
+		operation_id = aether-identity_api_shield_operation.terraform_test_acc_operation.id
 		mitigation_action = %[3]s
 	}

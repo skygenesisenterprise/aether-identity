@@ -8,10 +8,10 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workflows"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workflows"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,13 +25,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workflow", &resource.Sweeper{
-		Name: "zenthcloud_workflow",
-		F:    testSweepZenthcloudWorkflow,
+	resource.AddTestSweepers("aether-identity_workflow", &resource.Sweeper{
+		Name: "aether-identity_workflow",
+		F:    testSweepAetherIdentityWorkflow,
 	})
 }
 
-func testSweepZenthcloudWorkflow(r string) error {
+func testSweepAetherIdentityWorkflow(r string) error {
 	ctx := context.Background()
 	// Workflow is an account-scoped workflow resource.
 	// These are managed workflows that should be cleaned up.
@@ -40,12 +40,12 @@ func testSweepZenthcloudWorkflow(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorkflow(t *testing.T) {
+func TestAccAetherIdentityWorkflow(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_workflow." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_workflow." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	workflowName := fmt.Sprintf("test-workflow-%s", rnd)
 	scriptName := fmt.Sprintf("test-script-%s", rnd)
 	scriptNameUpdated := fmt.Sprintf("test-script-updated-%s", rnd)
@@ -66,7 +66,7 @@ func TestAccZenthcloudWorkflow(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkflowDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkflowDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("workflow.tf", rnd, accountID, workflowName, scriptName, className, contentFile),
@@ -77,7 +77,7 @@ func TestAccZenthcloudWorkflow(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("class_name"), knownvalue.StringExact(className)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(workflowName)),
 				},
-				Check: testAccCheckZenthcloudWorkflowExists(name, accountID, workflowName),
+				Check: testAccCheckAetherIdentityWorkflowExists(name, accountID, workflowName),
 			},
 			{
 				Config: acctest.LoadTestCase("workflow.tf", rnd, accountID, workflowName, scriptNameUpdated, classNameUpdated, contentFile),
@@ -88,7 +88,7 @@ func TestAccZenthcloudWorkflow(t *testing.T) {
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("class_name"), knownvalue.StringExact(classNameUpdated)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(workflowName)),
 				},
-				Check: testAccCheckZenthcloudWorkflowExists(name, accountID, workflowName),
+				Check: testAccCheckAetherIdentityWorkflowExists(name, accountID, workflowName),
 			},
 			{
 				ResourceName:        name,
@@ -105,12 +105,12 @@ func TestAccZenthcloudWorkflow(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkflow_RequiredFields(t *testing.T) {
+func TestAccAetherIdentityWorkflow_RequiredFields(t *testing.T) {
 	t.Skip(`Skipped: 403 Forbidden {"success":false,"errors":[{"code":1002,"message":"Forbidden. Account creation is not allowed"}],"messages":[],"result":null}`)
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -127,11 +127,11 @@ func TestAccZenthcloudWorkflow_RequiredFields(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWorkflowDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWorkflowDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_workflow" {
+		if rs.Type != "aether-identity_workflow" {
 			continue
 		}
 
@@ -142,7 +142,7 @@ func testAccCheckZenthcloudWorkflowDestroy(s *terraform.State) error {
 			context.Background(),
 			workflowName,
 			workflows.WorkflowGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 
@@ -154,7 +154,7 @@ func testAccCheckZenthcloudWorkflowDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudWorkflowExists(resourceName, accountID, workflowName string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityWorkflowExists(resourceName, accountID, workflowName string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {
@@ -170,7 +170,7 @@ func testAccCheckZenthcloudWorkflowExists(resourceName, accountID, workflowName 
 			context.Background(),
 			workflowName,
 			workflows.WorkflowGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 

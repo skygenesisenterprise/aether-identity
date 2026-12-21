@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_dns_zone_transfers_peer Data Source - Zenthcloud"
+page_title: "aether-identity_dns_zone_transfers_peer Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings Write
 ---
 
-# zenthcloud_dns_zone_transfers_peer (Data Source)
+# aether-identity_dns_zone_transfers_peer (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_dns_zone_transfers_peer" "example_dns_zone_transfers_peer" {
+data "aether-identity_dns_zone_transfers_peer" "example_dns_zone_transfers_peer" {
   account_id = "01a7362d577a6c3019a474fd6f485823"
   peer_id = "23ff594956f20c2a721606e94745a8aa"
 }
@@ -36,7 +36,7 @@ data "zenthcloud_dns_zone_transfers_peer" "example_dns_zone_transfers_peer" {
 ### Read-Only
 
 - `id` (String) The ID of this resource.
-- `ip` (String) IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Zenthcloud will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Zenthcloud will send AXFR/IXFR requests to.
+- `ip` (String) IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver AetherIdentity will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver AetherIdentity will send AXFR/IXFR requests to.
 - `ixfr_enable` (Boolean) Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones.
 - `name` (String) The name of the peer.
 - `port` (Number) DNS port of primary or secondary nameserver, depending on what zone this peer is linked to.

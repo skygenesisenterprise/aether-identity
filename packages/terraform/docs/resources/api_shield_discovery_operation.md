@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_api_shield_discovery_operation Resource - Zenthcloud"
+page_title: "aether-identity_api_shield_discovery_operation Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayDomain API Gateway
 ---
 
-# zenthcloud_api_shield_discovery_operation (Resource)
+# aether-identity_api_shield_discovery_operation (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_api_shield_discovery_operation" "example_api_shield_discovery_operation" {
+resource "aether-identity_api_shield_discovery_operation" "example_api_shield_discovery_operation" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   discovery_id = "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
   state = "review"

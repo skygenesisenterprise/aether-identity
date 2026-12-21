@@ -3,13 +3,13 @@ name = "boringtun"
 description = "an implementation of the WireGuard® protocol designed for portability and speed"
 version = "0.7.1"
 authors = [
-    "Noah Kennedy <nkennedy@zenthcloud.com>",
-    "Andy Grover <agrover@zenthcloud.com>",
-    "Jeff Hiner <jhiner@zenthcloud.com>",
+    "Noah Kennedy <nkennedy@aether-identity.com>",
+    "Andy Grover <agrover@aether-identity.com>",
+    "Jeff Hiner <jhiner@aether-identity.com>",
 ]
 license = "BSD-3-Clause"
 readme = "../README.md"
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
+repository = "https://github.com/skygenesisenterprise/aether-identity"
 documentation = "https://docs.rs/boringtun/0.7.1/boringtun/"
 edition = "2018"
 

@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_dex_rule Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_dex_rule Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud DEX ReadZenthcloud DEX WriteZero Trust ReadZero Trust Report
+  AetherIdentity DEX ReadAetherIdentity DEX WriteZero Trust ReadZero Trust Report
 ---
 
-# zenthcloud_zero_trust_dex_rule (Resource)
+# aether-identity_zero_trust_dex_rule (Resource)
 
 Accepted Permissions
 
-- `Zenthcloud DEX Read`
-- `Zenthcloud DEX Write`
+- `AetherIdentity DEX Read`
+- `AetherIdentity DEX Write`
 - `Zero Trust Read`
 - `Zero Trust Report`
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_dex_rule" "example_zero_trust_dex_rule" {
+resource "aether-identity_zero_trust_dex_rule" "example_zero_trust_dex_rule" {
   account_id = "01a7362d577a6c3019a474fd6f485823"
   match = "match"
   name = "name"
@@ -72,7 +72,7 @@ Available values: "GET".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_dex_rule.example '<account_id>/<rule_id>'
+$ terraform import aether-identity_zero_trust_dex_rule.example '<account_id>/<rule_id>'
 ```
 
 

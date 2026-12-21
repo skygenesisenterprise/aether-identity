@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_authenticated_origin_pulls_certificate Data Source - Zenthcloud"
+page_title: "aether-identity_authenticated_origin_pulls_certificate Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_authenticated_origin_pulls_certificate (Data Source)
+# aether-identity_authenticated_origin_pulls_certificate (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_authenticated_origin_pulls_certificate" "example_authenticated_origin_pulls_certificate" {
+data "aether-identity_authenticated_origin_pulls_certificate" "example_authenticated_origin_pulls_certificate" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   certificate_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

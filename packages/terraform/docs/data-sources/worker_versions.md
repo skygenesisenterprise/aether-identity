@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_worker_versions Data Source - Zenthcloud"
+page_title: "aether-identity_worker_versions Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_worker_versions (Data Source)
+# aether-identity_worker_versions (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_worker_versions" "example_worker_versions" {
+data "aether-identity_worker_versions" "example_worker_versions" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   worker_id = "worker_id"
 }
@@ -47,14 +47,14 @@ Read-Only:
 - `annotations` (Attributes) Metadata about the version. (see [below for nested schema](#nestedatt--result--annotations))
 - `assets` (Attributes) Configuration for assets within a Worker.
 
-[`_headers`](https://github.com/skygenesisenterprise/zenthcloud) and
-[`_redirects`](https://github.com/skygenesisenterprise/zenthcloud) files should be
+[`_headers`](https://github.com/skygenesisenterprise/aether-identity) and
+[`_redirects`](https://github.com/skygenesisenterprise/aether-identity) files should be
 included as modules named `_headers` and `_redirects` with content type `text/plain`. (see [below for nested schema](#nestedatt--result--assets))
 - `author_email` (String) Email of the user who created the version.
 - `author_id` (String) Identifier of the user who created the version.
-- `bindings` (Attributes List) List of bindings attached to a Worker. You can find more about bindings on our docs: https://github.com/skygenesisenterprise/zenthcloud (see [below for nested schema](#nestedatt--result--bindings))
+- `bindings` (Attributes List) List of bindings attached to a Worker. You can find more about bindings on our docs: https://github.com/skygenesisenterprise/aether-identity (see [below for nested schema](#nestedatt--result--bindings))
 - `cache_options` (Attributes) Global CacheW configuration for the Worker. When caching is on,
-the platform provisions a `zenthcloud.app` zone for the Worker.
+the platform provisions a `aether-identity.app` zone for the Worker.
 A `type: worker` entry in the `exports` map can override this
 value for a single entrypoint. (see [below for nested schema](#nestedatt--result--cache_options))
 - `compatibility_date` (String) Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
@@ -75,16 +75,16 @@ are mutually exclusive on upload. (see [below for nested schema](#nestedatt--res
 - `migrations` (Attributes) Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. (see [below for nested schema](#nestedatt--result--migrations))
 - `modules` (Attributes Set) Code, sourcemaps, and other content used at runtime.
 
-This includes [`_headers`](https://github.com/skygenesisenterprise/zenthcloud) and
-[`_redirects`](https://github.com/skygenesisenterprise/zenthcloud) files used to configure
-[Static Assets](https://github.com/skygenesisenterprise/zenthcloud). `_headers` and `_redirects` files should be
+This includes [`_headers`](https://github.com/skygenesisenterprise/aether-identity) and
+[`_redirects`](https://github.com/skygenesisenterprise/aether-identity) files used to configure
+[Static Assets](https://github.com/skygenesisenterprise/aether-identity). `_headers` and `_redirects` files should be
 included as modules named `_headers` and `_redirects` with content type `text/plain`. (see [below for nested schema](#nestedatt--result--modules))
 - `number` (Number) The integer version number, starting from one.
 - `package_dependencies` (Attributes List) The list of npm packages that were installed and used when this Worker
 version was built. (see [below for nested schema](#nestedatt--result--package_dependencies))
-- `placement` (Attributes) Configuration for [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud). Specify mode='smart' for Smart Placement, or one of region/hostname/host. (see [below for nested schema](#nestedatt--result--placement))
+- `placement` (Attributes) Configuration for [Smart Placement](https://github.com/skygenesisenterprise/aether-identity). Specify mode='smart' for Smart Placement, or one of region/hostname/host. (see [below for nested schema](#nestedatt--result--placement))
 - `source` (String) The client used to create the version.
-- `startup_time_ms` (Number) Time in milliseconds spent on [Worker startup](https://github.com/skygenesisenterprise/zenthcloud).
+- `startup_time_ms` (Number) Time in milliseconds spent on [Worker startup](https://github.com/skygenesisenterprise/aether-identity).
 - `urls` (List of String) All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version.
 - `usage_model` (String, Deprecated) Usage model for the version.
 Available values: "standard", "bundled", "unbound".
@@ -147,7 +147,7 @@ Available values: "runtime-email-alpha".
 - `index_name` (String) Name of the Vectorize index to bind to.
 - `instance_name` (String) The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance.
 - `json` (String) JSON data to use.
-- `jurisdiction` (String) The [jurisdiction](https://github.com/skygenesisenterprise/zenthcloud) of the R2 bucket.
+- `jurisdiction` (String) The [jurisdiction](https://github.com/skygenesisenterprise/aether-identity) of the R2 bucket.
 Available values: "eu", "fedramp", "fedramp-high", "us".
 - `key_base64` (String, Sensitive) Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki".
 - `key_jwk` (String, Sensitive) Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk".
@@ -169,7 +169,7 @@ Available values: "eu", "fedramp", "fedramp-high", "us".
 - `store_id` (String) ID of the store containing the secret.
 - `stream` (String) ID of a K2 stream owned by the account deploying the Worker.
 - `text` (String, Sensitive) The text value to use.
-- `tunnel_id` (String) UUID of the Zenthcloud Tunnel to bind to. Mutually exclusive with network_id.
+- `tunnel_id` (String) UUID of the AetherIdentity Tunnel to bind to. Mutually exclusive with network_id.
 - `type` (String) The kind of resource that the binding provides.
 Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
 - `usages` (Set of String) Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
@@ -393,7 +393,7 @@ Read-Only:
 
 - `host` (String) TCP host and port for targeted placement.
 - `hostname` (String) HTTP hostname for targeted placement.
-- `mode` (String) Enables [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).
+- `mode` (String) Enables [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).
 Available values: "smart", "targeted".
 - `region` (String) Cloud region for targeted placement in format 'provider:region'.
 - `target` (Attributes List) Array of placement targets (currently limited to single target). (see [below for nested schema](#nestedatt--result--placement--target))

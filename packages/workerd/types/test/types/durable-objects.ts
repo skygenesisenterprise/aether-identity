@@ -1,9 +1,9 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
-import { onHibernate, retryable } from 'zenthcloud:durable-objects';
-import { DurableObject } from 'zenthcloud:workers';
+import { onHibernate, retryable } from 'aether-identity:durable-objects';
+import { DurableObject } from 'aether-identity:workers';
 import { expectTypeOf } from 'expect-type';
 
 class RetryableDurableObject extends DurableObject {

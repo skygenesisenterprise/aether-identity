@@ -8,10 +8,10 @@ import (
 	"regexp"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -23,29 +23,29 @@ func TestMain(m *testing.M) {
 }
 
 var (
-	domain = os.Getenv("ZENTHCLOUD_DOMAIN")
+	domain = os.Getenv("AETHERIDENTITY_DOMAIN")
 )
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_page_rule", &resource.Sweeper{
-		Name: "zenthcloud_page_rule",
-		F:    testSweepZenthcloudPageRules,
+	resource.AddTestSweepers("aether-identity_page_rule", &resource.Sweeper{
+		Name: "aether-identity_page_rule",
+		F:    testSweepAetherIdentityPageRules,
 	})
 }
 
-func testSweepZenthcloudPageRules(r string) error {
+func testSweepAetherIdentityPageRules(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	altZoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	altZoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
 
 	if zoneID == "" || altZoneID == "" {
-		tflog.Info(ctx, "Skipping page rules sweep: ZENTHCLOUD_ZONE_ID and ZENTHCLOUD_ALT_ZONE_ID must be set")
+		tflog.Info(ctx, "Skipping page rules sweep: AETHERIDENTITY_ZONE_ID and AETHERIDENTITY_ALT_ZONE_ID must be set")
 		return nil
 	}
 
@@ -54,7 +54,7 @@ func testSweepZenthcloudPageRules(r string) error {
 		// If the zone doesn't exist or is invalid, just log and continue (don't fail the sweep)
 		tflog.Warn(ctx, fmt.Sprintf("Failed to fetch page rules for zone %s: %s (skipping)", zoneID, err))
 		// Continue to try the alt zone
-		pageRules = []zenthcloud.PageRule{}
+		pageRules = []aether-identity.PageRule{}
 	}
 	if len(pageRules) == 0 {
 		tflog.Info(ctx, fmt.Sprintf("No page rules to sweep in zone %s", zoneID))
@@ -92,25 +92,25 @@ func testSweepZenthcloudPageRules(r string) error {
 
 	return nil
 }
-func TestAccZenthcloudPageRule_Basic(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_Basic(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				// Config: testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd),
+				// Config: testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd),
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-					// testAccCheckZenthcloudPageRuleAttributesBasic(&pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+					// testAccCheckAetherIdentityPageRuleAttributesBasic(&pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 				),
@@ -118,8 +118,8 @@ func TestAccZenthcloudPageRule_Basic(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-					// testAccCheckZenthcloudPageRuleAttributesBasic(&pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+					// testAccCheckAetherIdentityPageRuleAttributesBasic(&pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 				),
@@ -141,31 +141,31 @@ func TestAccZenthcloudPageRule_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_FullySpecified(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_FullySpecified(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigFullySpecified(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigFullySpecified(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigFullySpecified(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigFullySpecified(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 				),
@@ -187,24 +187,24 @@ func TestAccZenthcloudPageRule_FullySpecified(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_AlwaysUseHTTPS(t *testing.T) {
+func TestAccAetherIdentityPageRule_AlwaysUseHTTPS(t *testing.T) {
 	t.Skip("unable to set always_use_https")
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `always_use_https = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.always_use_https", "true"),
 				),
@@ -212,7 +212,7 @@ func TestAccZenthcloudPageRule_AlwaysUseHTTPS(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `always_use_https = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.always_use_https", "true"),
 				),
@@ -234,23 +234,23 @@ func TestAccZenthcloudPageRule_AlwaysUseHTTPS(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_DisableApps(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_apps", "true"),
 				),
@@ -258,7 +258,7 @@ func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_apps", "true"),
 				),
@@ -276,7 +276,7 @@ func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
 				ImportState:       true,
 				ImportStateVerify: true,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_apps", "true"),
 				),
@@ -284,7 +284,7 @@ func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_apps", "false"),
 				),
@@ -292,7 +292,7 @@ func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_apps = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_apps", "false"),
 				),
@@ -302,23 +302,23 @@ func TestAccZenthcloudPageRule_DisableApps(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_DisablePerformance(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_DisablePerformance(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_performance = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_performance", "true"),
 				),
@@ -326,7 +326,7 @@ func TestAccZenthcloudPageRule_DisablePerformance(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_performance = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_performance", "true"),
 				),
@@ -335,7 +335,7 @@ func TestAccZenthcloudPageRule_DisablePerformance(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_performance = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_performance", "false"),
 				),
@@ -343,7 +343,7 @@ func TestAccZenthcloudPageRule_DisablePerformance(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_performance = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_performance", "false"),
 				),
@@ -353,23 +353,23 @@ func TestAccZenthcloudPageRule_DisablePerformance(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_DisableSecurity(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_DisableSecurity(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_security = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_security", "true"),
 				),
@@ -377,7 +377,7 @@ func TestAccZenthcloudPageRule_DisableSecurity(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_security = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_security", "true"),
 				),
@@ -386,7 +386,7 @@ func TestAccZenthcloudPageRule_DisableSecurity(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_security = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_security", "false"),
 				),
@@ -394,7 +394,7 @@ func TestAccZenthcloudPageRule_DisableSecurity(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_security = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_security", "false"),
 				),
@@ -404,23 +404,23 @@ func TestAccZenthcloudPageRule_DisableSecurity(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_DisableZaraz(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_DisableZaraz(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_zaraz = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_zaraz", "true"),
 				),
@@ -428,7 +428,7 @@ func TestAccZenthcloudPageRule_DisableZaraz(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_zaraz = true`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_zaraz", "true"),
 				),
@@ -437,7 +437,7 @@ func TestAccZenthcloudPageRule_DisableZaraz(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_zaraz = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_zaraz", "false"),
 				),
@@ -445,7 +445,7 @@ func TestAccZenthcloudPageRule_DisableZaraz(t *testing.T) {
 			{
 				Config: buildPageRuleConfig(rnd, zoneID, `disable_zaraz = false`, target),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "actions.disable_zaraz", "false"),
 				),
@@ -455,32 +455,32 @@ func TestAccZenthcloudPageRule_DisableZaraz(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_ForwardingOnly(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_ForwardingOnly(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigForwardingOnly(zoneID, target, rnd, rnd+"."+domain),
+				Config: testAccCheckAetherIdentityPageRuleConfigForwardingOnly(zoneID, target, rnd, rnd+"."+domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.forwarding_url.url", fmt.Sprintf("http://%s/forward", rnd+"."+domain)),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigForwardingOnly(zoneID, target, rnd, rnd+"."+domain),
+				Config: testAccCheckAetherIdentityPageRuleConfigForwardingOnly(zoneID, target, rnd, rnd+"."+domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.forwarding_url.url", fmt.Sprintf("http://%s/forward", rnd+"."+domain)),
@@ -503,23 +503,23 @@ func TestAccZenthcloudPageRule_ForwardingOnly(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_ForwardingAndOthers(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_ForwardingAndOthers(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigForwardingAndOthers(zoneID, target, rnd, rnd+"."+domain),
+				Config: testAccCheckAetherIdentityPageRuleConfigForwardingAndOthers(zoneID, target, rnd, rnd+"."+domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", target),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
@@ -530,29 +530,29 @@ func TestAccZenthcloudPageRule_ForwardingAndOthers(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_Updated(t *testing.T) {
-	var before, after zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_Updated(t *testing.T) {
+	var before, after aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 				),
 				PlanOnly: true,
 			},
@@ -569,20 +569,20 @@ func TestAccZenthcloudPageRule_Updated(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigNewValue(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigNewValue(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					// testAccCheckZenthcloudPageRuleAttributesUpdated(&after),
-					testAccCheckZenthcloudPageRuleIDUnchanged(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					// testAccCheckAetherIdentityPageRuleAttributesUpdated(&after),
+					testAccCheckAetherIdentityPageRuleIDUnchanged(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s/updated", target)),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigNewValue(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigNewValue(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					// testAccCheckZenthcloudPageRuleAttributesUpdated(&after),
-					testAccCheckZenthcloudPageRuleIDUnchanged(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					// testAccCheckAetherIdentityPageRuleAttributesUpdated(&after),
+					testAccCheckAetherIdentityPageRuleIDUnchanged(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s/updated", target)),
 				),
 				PlanOnly: true,
@@ -603,42 +603,42 @@ func TestAccZenthcloudPageRule_Updated(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CreateAfterManualDestroy(t *testing.T) {
+func TestAccAetherIdentityPageRule_CreateAfterManualDestroy(t *testing.T) {
 	t.Skip("test is attempting to cleanup the page rules after running the manual delete causing failures before the next step")
-	var before, after zenthcloud.PageRule
+	var before, after aether-identity.PageRule
 	var initialID string
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					testAccManuallyDeletePageRule(resourceName, &initialID),
 				),
 				ExpectNonEmptyPlan: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					testAccManuallyDeletePageRule(resourceName, &initialID),
 				),
 				PlanOnly: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigNewValue(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigNewValue(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					testAccCheckZenthcloudPageRuleRecreated(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleRecreated(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s/updated", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "on"),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "on"),
@@ -646,10 +646,10 @@ func TestAccZenthcloudPageRule_CreateAfterManualDestroy(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigNewValue(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigNewValue(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					testAccCheckZenthcloudPageRuleRecreated(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleRecreated(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s/updated", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "on"),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "on"),
@@ -661,15 +661,15 @@ func TestAccZenthcloudPageRule_CreateAfterManualDestroy(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_UpdatingZoneForcesNewResource(t *testing.T) {
+func TestAccAetherIdentityPageRule_UpdatingZoneForcesNewResource(t *testing.T) {
 	t.Skip("Skipping: automatic_https_rewrites page rule action no longer accepted by the API")
-	var before, after zenthcloud.PageRule
-	oldZoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	newZoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
+	var before, after aether-identity.PageRule
+	oldZoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	newZoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
-	oldTarget := fmt.Sprintf("%s.%s", rnd, os.Getenv("ZENTHCLOUD_DOMAIN"))
-	newTarget := fmt.Sprintf("%s.%s", rnd, os.Getenv("ZENTHCLOUD_ALT_DOMAIN"))
+	resourceName := "aether-identity_page_rule." + rnd
+	oldTarget := fmt.Sprintf("%s.%s", rnd, os.Getenv("AETHERIDENTITY_DOMAIN"))
+	newTarget := fmt.Sprintf("%s.%s", rnd, os.Getenv("AETHERIDENTITY_ALT_DOMAIN"))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -680,16 +680,16 @@ func TestAccZenthcloudPageRule_UpdatingZoneForcesNewResource(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(oldZoneID, oldTarget, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(oldZoneID, oldTarget, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, oldZoneID),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(oldZoneID, oldTarget, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(oldZoneID, oldTarget, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, oldZoneID),
 				),
 				PlanOnly: true,
@@ -707,18 +707,18 @@ func TestAccZenthcloudPageRule_UpdatingZoneForcesNewResource(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(newZoneID, newTarget, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(newZoneID, newTarget, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					testAccCheckZenthcloudPageRuleRecreated(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleRecreated(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, newZoneID),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigBasic(newZoneID, newTarget, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigBasic(newZoneID, newTarget, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
-					testAccCheckZenthcloudPageRuleRecreated(&before, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleRecreated(&before, &after),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, newZoneID),
 				),
 				PlanOnly: true,
@@ -739,32 +739,32 @@ func TestAccZenthcloudPageRule_UpdatingZoneForcesNewResource(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_BrowserCheckOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_BrowserCheckOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "browser_check", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "browser_check", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "browser_check", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "browser_check", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "on"),
@@ -784,18 +784,18 @@ func TestAccZenthcloudPageRule_BrowserCheckOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "browser_check", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "browser_check", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "browser_check", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "browser_check", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.browser_check", "off"),
@@ -818,34 +818,34 @@ func TestAccZenthcloudPageRule_BrowserCheckOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_AutomaticHTTPSRewritesOnOff(t *testing.T) {
+func TestAccAetherIdentityPageRule_AutomaticHTTPSRewritesOnOff(t *testing.T) {
 	t.Skip("API Error: Invalid setting automatic_https_rewrites")
 
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.automatic_https_rewrites", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.automatic_https_rewrites", "on"),
@@ -865,18 +865,18 @@ func TestAccZenthcloudPageRule_AutomaticHTTPSRewritesOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.automatic_https_rewrites", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "automatic_https_rewrites", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.automatic_https_rewrites", "off"),
@@ -899,32 +899,32 @@ func TestAccZenthcloudPageRule_AutomaticHTTPSRewritesOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheByDeviceTypeOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheByDeviceTypeOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_by_device_type", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_by_device_type", "on"),
@@ -944,18 +944,18 @@ func TestAccZenthcloudPageRule_CacheByDeviceTypeOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_by_device_type", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_by_device_type", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_by_device_type", "off"),
@@ -978,32 +978,32 @@ func TestAccZenthcloudPageRule_CacheByDeviceTypeOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheDeceptionArmorOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheDeceptionArmorOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_deception_armor", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_deception_armor", "on"),
@@ -1023,18 +1023,18 @@ func TestAccZenthcloudPageRule_CacheDeceptionArmorOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_deception_armor", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_deception_armor", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_deception_armor", "off"),
@@ -1057,32 +1057,32 @@ func TestAccZenthcloudPageRule_CacheDeceptionArmorOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_EmailObfuscationOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_EmailObfuscationOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.email_obfuscation", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.email_obfuscation", "on"),
@@ -1102,18 +1102,18 @@ func TestAccZenthcloudPageRule_EmailObfuscationOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.email_obfuscation", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "email_obfuscation", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.email_obfuscation", "off"),
@@ -1136,32 +1136,32 @@ func TestAccZenthcloudPageRule_EmailObfuscationOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_ExplicitCacheControlOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_ExplicitCacheControlOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.explicit_cache_control", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.explicit_cache_control", "on"),
@@ -1181,18 +1181,18 @@ func TestAccZenthcloudPageRule_ExplicitCacheControlOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.explicit_cache_control", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "explicit_cache_control", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.explicit_cache_control", "off"),
@@ -1215,32 +1215,32 @@ func TestAccZenthcloudPageRule_ExplicitCacheControlOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_IPGeolocationOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_IPGeolocationOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ip_geolocation", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ip_geolocation", "on"),
@@ -1260,18 +1260,18 @@ func TestAccZenthcloudPageRule_IPGeolocationOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ip_geolocation", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ip_geolocation", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ip_geolocation", "off"),
@@ -1294,32 +1294,32 @@ func TestAccZenthcloudPageRule_IPGeolocationOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_MirageOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_MirageOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "mirage", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "mirage", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.mirage", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "mirage", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "mirage", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.mirage", "on"),
@@ -1339,18 +1339,18 @@ func TestAccZenthcloudPageRule_MirageOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "mirage", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "mirage", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.mirage", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "mirage", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "mirage", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.mirage", "off"),
@@ -1373,33 +1373,33 @@ func TestAccZenthcloudPageRule_MirageOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_OpportunisticEncryptionOnOff(t *testing.T) {
+func TestAccAetherIdentityPageRule_OpportunisticEncryptionOnOff(t *testing.T) {
 	t.Skip("unable to set opportunistic encryption")
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.opportunistic_encryption", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.opportunistic_encryption", "on"),
@@ -1419,18 +1419,18 @@ func TestAccZenthcloudPageRule_OpportunisticEncryptionOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.opportunistic_encryption", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "opportunistic_encryption", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.opportunistic_encryption", "off"),
@@ -1453,32 +1453,32 @@ func TestAccZenthcloudPageRule_OpportunisticEncryptionOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_OriginErrorPagePassThruOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_OriginErrorPagePassThruOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.origin_error_page_pass_thru", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.origin_error_page_pass_thru", "on"),
@@ -1498,18 +1498,18 @@ func TestAccZenthcloudPageRule_OriginErrorPagePassThruOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.origin_error_page_pass_thru", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "origin_error_page_pass_thru", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.origin_error_page_pass_thru", "off"),
@@ -1532,32 +1532,32 @@ func TestAccZenthcloudPageRule_OriginErrorPagePassThruOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_RespectStrongEtagOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_RespectStrongEtagOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.respect_strong_etag", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.respect_strong_etag", "on"),
@@ -1577,18 +1577,18 @@ func TestAccZenthcloudPageRule_RespectStrongEtagOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.respect_strong_etag", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "respect_strong_etag", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.respect_strong_etag", "off"),
@@ -1611,32 +1611,32 @@ func TestAccZenthcloudPageRule_RespectStrongEtagOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_ResponseBufferingOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_ResponseBufferingOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "response_buffering", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "response_buffering", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.response_buffering", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "response_buffering", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "response_buffering", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.response_buffering", "on"),
@@ -1656,18 +1656,18 @@ func TestAccZenthcloudPageRule_ResponseBufferingOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "response_buffering", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "response_buffering", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.response_buffering", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "response_buffering", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "response_buffering", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.response_buffering", "off"),
@@ -1690,32 +1690,32 @@ func TestAccZenthcloudPageRule_ResponseBufferingOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_RocketLoaderOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_RocketLoaderOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "on"),
@@ -1735,18 +1735,18 @@ func TestAccZenthcloudPageRule_RocketLoaderOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "rocket_loader", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.rocket_loader", "off"),
@@ -1769,32 +1769,32 @@ func TestAccZenthcloudPageRule_RocketLoaderOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_SortQueryStringForCacheOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_SortQueryStringForCacheOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.sort_query_string_for_cache", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.sort_query_string_for_cache", "on"),
@@ -1814,18 +1814,18 @@ func TestAccZenthcloudPageRule_SortQueryStringForCacheOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.sort_query_string_for_cache", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "sort_query_string_for_cache", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.sort_query_string_for_cache", "off"),
@@ -1848,32 +1848,32 @@ func TestAccZenthcloudPageRule_SortQueryStringForCacheOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_TrueClientIPHeaderOnOff(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_TrueClientIPHeaderOnOff(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.true_client_ip_header", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.true_client_ip_header", "on"),
@@ -1893,18 +1893,18 @@ func TestAccZenthcloudPageRule_TrueClientIPHeaderOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.true_client_ip_header", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "true_client_ip_header", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.true_client_ip_header", "off"),
@@ -1927,38 +1927,38 @@ func TestAccZenthcloudPageRule_TrueClientIPHeaderOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_WAFOnOff(t *testing.T) {
+func TestAccAetherIdentityPageRule_WAFOnOff(t *testing.T) {
 	// The WAF page rule setting is deprecated for zones that have been migrated to
 	// Managed Rulesets. The API returns:
 	//   ".settings[0]: WAF is deprecated for this zone, Managed Rulesets should be used instead"
 	// Skip this test since the CI test zone no longer supports the legacy WAF page rule action.
 	t.Skip("Skipping: WAF page rule setting is deprecated for this zone; Managed Rulesets should be used instead")
 
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "waf", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "waf", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.waf", "on"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "waf", "on"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "waf", "on"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.waf", "on"),
@@ -1978,18 +1978,18 @@ func TestAccZenthcloudPageRule_WAFOnOff(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "waf", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "waf", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.waf", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "waf", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "waf", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.waf", "off"),
@@ -2012,32 +2012,32 @@ func TestAccZenthcloudPageRule_WAFOnOff(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_BypassCacheOnCookie_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_BypassCacheOnCookie_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.bypass_cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
@@ -2060,32 +2060,32 @@ func TestAccZenthcloudPageRule_BypassCacheOnCookie_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheLevel_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "bypass"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "bypass"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "bypass"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "bypass"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "bypass"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "bypass"),
@@ -2105,18 +2105,18 @@ func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "basic"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "basic"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "basic"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "basic"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "basic"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "basic"),
@@ -2136,18 +2136,18 @@ func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "simplified"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "simplified"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "simplified"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "simplified"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "simplified"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "simplified"),
@@ -2167,18 +2167,18 @@ func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "aggressive"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "aggressive"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "aggressive"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "aggressive"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "aggressive"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "aggressive"),
@@ -2198,18 +2198,18 @@ func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "cache_everything"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "cache_everything"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "cache_everything"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_level", "cache_everything"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_level", "cache_everything"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_level", "cache_everything"),
@@ -2232,32 +2232,32 @@ func TestAccZenthcloudPageRule_CacheLevel_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheOnCookie_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheOnCookie_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_on_cookie", "bypass=.*|PHPSESSID=.*"),
@@ -2280,32 +2280,32 @@ func TestAccZenthcloudPageRule_CacheOnCookie_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_HostHeaderOverride_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_HostHeaderOverride_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "host_header_override", "example.com"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "host_header_override", "example.com"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.host_header_override", "example.com"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "host_header_override", "example.com"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "host_header_override", "example.com"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.host_header_override", "example.com"),
@@ -2328,32 +2328,32 @@ func TestAccZenthcloudPageRule_HostHeaderOverride_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_Polish_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_Polish_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "off"),
@@ -2373,18 +2373,18 @@ func TestAccZenthcloudPageRule_Polish_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "lossless"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "lossless"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "lossless"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "lossless"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "lossless"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "lossless"),
@@ -2404,18 +2404,18 @@ func TestAccZenthcloudPageRule_Polish_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "lossy"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "lossy"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "lossy"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "polish", "lossy"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "polish", "lossy"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.polish", "lossy"),
@@ -2438,32 +2438,32 @@ func TestAccZenthcloudPageRule_Polish_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_ResolveOverride_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_ResolveOverride_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "resolve_override", "terraform.cfapi.net"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "resolve_override", "terraform.cfapi.net"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.resolve_override", "terraform.cfapi.net"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "resolve_override", "terraform.cfapi.net"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "resolve_override", "terraform.cfapi.net"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.resolve_override", "terraform.cfapi.net"),
@@ -2486,32 +2486,32 @@ func TestAccZenthcloudPageRule_ResolveOverride_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_SSL_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "off"),
@@ -2531,18 +2531,18 @@ func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "flexible"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "flexible"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "flexible"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "flexible"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "flexible"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "flexible"),
@@ -2562,18 +2562,18 @@ func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "full"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "full"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "full"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "full"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "full"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "full"),
@@ -2593,18 +2593,18 @@ func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "strict"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "strict"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "strict"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "strict"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "strict"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "strict"),
@@ -2624,18 +2624,18 @@ func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "origin_pull"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "origin_pull"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "origin_pull"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "ssl", "origin_pull"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "ssl", "origin_pull"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.ssl", "origin_pull"),
@@ -2658,32 +2658,32 @@ func TestAccZenthcloudPageRule_SSL_String(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_SecurityLevel_String(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "off"),
@@ -2703,18 +2703,18 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "essentially_off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "essentially_off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "essentially_off"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "essentially_off"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "essentially_off"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "essentially_off"),
@@ -2734,18 +2734,18 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "low"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "low"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "low"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "low"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "low"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "low"),
@@ -2765,18 +2765,18 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "medium"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "medium"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "medium"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "medium"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "medium"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "medium"),
@@ -2796,18 +2796,18 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "high"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "high"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "high"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "high"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "high"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "high"),
@@ -2827,18 +2827,18 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "under_attack"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "under_attack"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "under_attack"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigString(rnd, zoneID, target, "security_level", "under_attack"),
+				Config: testAccCheckAetherIdentityPageRuleConfigString(rnd, zoneID, target, "security_level", "under_attack"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "target", fmt.Sprintf("%s", target)),
 					resource.TestCheckResourceAttr(resourceName, "actions.security_level", "under_attack"),
@@ -2862,7 +2862,7 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 }
 
 // func TestTranformForwardingURL(t *testing.T) {
-// 	key, val, err := transformFromZenthcloudPageRuleAction(&zenthcloud.PageRuleAction{
+// 	key, val, err := transformFromAetherIdentityPageRuleAction(&aether-identity.PageRuleAction{
 // 		ID: "forwarding_url",
 // 		Value: map[string]interface{}{
 // 			"url":         "http://test.com/forward",
@@ -2891,7 +2891,7 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 // This test ensures there is no crash while encountering a nil query_string section, which may happen when updating
 // existing Page Rule that didn't have this value set previously.
 // func TestCacheKeyFieldsNilValue(t *testing.T) {
-// 	pageRuleAction, err := transformToZenthcloudPageRuleAction(
+// 	pageRuleAction, err := transformToAetherIdentityPageRuleAction(
 // 		context.Background(),
 // 		"cache_key_fields",
 // 		[]interface{}{
@@ -2934,31 +2934,31 @@ func TestAccZenthcloudPageRule_SecurityLevel_String(t *testing.T) {
 // 	}
 
 // 	if !reflect.DeepEqual(pageRuleAction.Value.(map[string]interface{})["query_string"], map[string]interface{}{"include": "*"}) {
-// 		t.Fatalf("Unexpected transformToZenthcloudPageRuleAction result, expected %#v, got %#v", map[string]interface{}{"include": "*"}, pageRuleAction.Value.(map[string]interface{})["query_string"])
+// 		t.Fatalf("Unexpected transformToAetherIdentityPageRuleAction result, expected %#v, got %#v", map[string]interface{}{"include": "*"}, pageRuleAction.Value.(map[string]interface{})["query_string"])
 // 	}
 // }
 
-func TestAccZenthcloudPageRule_CreatesBrowserCacheTTLIntegerValues(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CreatesBrowserCacheTTLIntegerValues(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	testAccRunResourceTestSteps(t, []resource.TestStep{
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 1", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "1"),
 			),
 		},
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 1", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "1"),
 			),
 			PlanOnly: true,
@@ -2978,28 +2978,28 @@ func TestAccZenthcloudPageRule_CreatesBrowserCacheTTLIntegerValues(t *testing.T)
 	})
 }
 
-func TestAccZenthcloudPageRule_CreatesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CreatesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	testAccRunResourceTestSteps(t, []resource.TestStep{
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 0", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "0"),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
 			),
 		},
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 0", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "0"),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
 			),
 			PlanOnly: true,
 		},
@@ -3018,11 +3018,11 @@ func TestAccZenthcloudPageRule_CreatesBrowserCacheTTLThatRespectsExistingHeaders
 	})
 }
 
-func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLToSameValue(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_UpdatesBrowserCacheTTLToSameValue(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	testAccRunResourceTestSteps(t, []resource.TestStep{
@@ -3037,8 +3037,8 @@ func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLToSameValue(t *testing.T) {
 			Config: buildPageRuleConfig(rnd, zoneID, `browser_cache_ttl = 1
 			browser_check = "on"`, target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "1"),
 			),
 		},
@@ -3046,8 +3046,8 @@ func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLToSameValue(t *testing.T) {
 			Config: buildPageRuleConfig(rnd, zoneID, `browser_cache_ttl = 1
 			browser_check = "on"`, target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(1)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "1"),
 			),
 			PlanOnly: true,
@@ -3067,11 +3067,11 @@ func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLToSameValue(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_UpdatesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	testAccRunResourceTestSteps(t, []resource.TestStep{
@@ -3085,16 +3085,16 @@ func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLThatRespectsExistingHeaders
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 0", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "0"),
 			),
 		},
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, "browser_cache_ttl = 0", target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
-				testAccCheckZenthcloudPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleHasAction(&pageRule, "browser_cache_ttl", float64(0)),
 				resource.TestCheckResourceAttr(resourceName, "actions.browser_cache_ttl", "0"),
 			),
 			PlanOnly: true,
@@ -3114,11 +3114,11 @@ func TestAccZenthcloudPageRule_UpdatesBrowserCacheTTLThatRespectsExistingHeaders
 	})
 }
 
-func TestAccZenthcloudPageRule_DeletesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_DeletesBrowserCacheTTLThatRespectsExistingHeaders(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	testAccRunResourceTestSteps(t, []resource.TestStep{
@@ -3132,14 +3132,14 @@ func TestAccZenthcloudPageRule_DeletesBrowserCacheTTLThatRespectsExistingHeaders
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, `browser_check = "on"`, target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				resource.TestCheckNoResourceAttr(resourceName, "actions.browser_cache_ttl"),
 			),
 		},
 		{
 			Config: buildPageRuleConfig(rnd, zoneID, `browser_check = "on"`, target),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+				testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				resource.TestCheckNoResourceAttr(resourceName, "actions.browser_cache_ttl"),
 			),
 			PlanOnly: true,
@@ -3159,30 +3159,30 @@ func TestAccZenthcloudPageRule_DeletesBrowserCacheTTLThatRespectsExistingHeaders
 	})
 }
 
-func TestAccZenthcloudPageRule_EdgeCacheTTLNotClobbered(t *testing.T) {
-	var before, after zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_EdgeCacheTTLNotClobbered(t *testing.T) {
+	var before, after aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					resource.TestCheckResourceAttr(resourceName, "actions.edge_cache_ttl", "31536000"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &before),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &before),
 					resource.TestCheckResourceAttr(resourceName, "actions.edge_cache_ttl", "31536000"),
 				),
 				PlanOnly: true,
@@ -3200,16 +3200,16 @@ func TestAccZenthcloudPageRule_EdgeCacheTTLNotClobbered(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
 					resource.TestCheckResourceAttr(resourceName, "actions.edge_cache_ttl", "31536000"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &after),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &after),
 					resource.TestCheckResourceAttr(resourceName, "actions.edge_cache_ttl", "31536000"),
 				),
 				PlanOnly: true,
@@ -3230,21 +3230,21 @@ func TestAccZenthcloudPageRule_EdgeCacheTTLNotClobbered(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsBasic(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsBasic(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFields(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFields(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					//func(state *terraform.State) error {
 					//	rs, ok := state.RootModule().Resources[resourceName]
@@ -3259,7 +3259,7 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsBasic(t *testing.T) {
 					//	return nil
 					//
 					//},
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3270,9 +3270,9 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsBasic(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFields(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFields(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3300,23 +3300,23 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsBasic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsIgnoreQueryStringOrdering(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsIgnoreQueryStringOrdering(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
-	resourceName := fmt.Sprintf("zenthcloud_page_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_page_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3326,9 +3326,9 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIgnoreQueryStringOrdering(t *testin
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3349,7 +3349,7 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIgnoreQueryStringOrdering(t *testin
 				},
 				ImportState: true,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3362,23 +3362,23 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIgnoreQueryStringOrdering(t *testin
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeAllQueryString(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsExcludeAllQueryString(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
-	resourceName := fmt.Sprintf("zenthcloud_page_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_page_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3389,9 +3389,9 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeAllQueryString(t *testing.T)
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3418,44 +3418,44 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeAllQueryString(t *testing.T)
 	})
 }
 
-// Counterpart to TestAccZenthcloudPageRule_CacheKeyFieldsMixedWildcardInclude,
+// Counterpart to TestAccAetherIdentityPageRule_CacheKeyFieldsMixedWildcardInclude,
 // covering the exclude side of the same guard.
-func TestAccZenthcloudPageRule_CacheKeyFieldsMixedWildcardExclude(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsMixedWildcardExclude(t *testing.T) {
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsMixedWildcardExclude(zoneID, rnd, pageRuleTarget),
+				Config:      testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsMixedWildcardExclude(zoneID, rnd, pageRuleTarget),
 				ExpectError: regexp.MustCompile(`invalid exclude value`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeMultipleValuesQueryString(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsExcludeMultipleValuesQueryString(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
-	resourceName := fmt.Sprintf("zenthcloud_page_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_page_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3465,9 +3465,9 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeMultipleValuesQueryString(t 
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3493,32 +3493,32 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsExcludeMultipleValuesQueryString(t 
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsNoQueryStringValuesDefined(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsNoQueryStringValuesDefined(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.exclude.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "true"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.exclude.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "true"),
@@ -3536,7 +3536,7 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsNoQueryStringValuesDefined(t *testi
 				},
 				ImportState: true,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.exclude.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "true"),
@@ -3546,32 +3546,32 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsNoQueryStringValuesDefined(t *testi
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsIncludeAllQueryStringValues(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsIncludeAllQueryStringValues(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.exclude.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "true"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.exclude.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "true"),
@@ -3599,42 +3599,42 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIncludeAllQueryStringValues(t *test
 // rewrite dropped the guard, so this test was disabled. It is restored here
 // against the mixed list, which is the case that is genuinely invalid now that
 // ["*"] on its own is translated to the API's wildcard.
-func TestAccZenthcloudPageRule_CacheKeyFieldsMixedWildcardInclude(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsMixedWildcardInclude(t *testing.T) {
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsMixedWildcardInclude(zoneID, target, rnd),
+				Config:      testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsMixedWildcardInclude(zoneID, target, rnd),
 				ExpectError: regexp.MustCompile(`invalid include value`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheKeyFieldsIncludeMultipleValuesQueryString(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheKeyFieldsIncludeMultipleValuesQueryString(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
-	resourceName := fmt.Sprintf("zenthcloud_page_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_page_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3644,9 +3644,9 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIncludeMultipleValuesQueryString(t 
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.check_presence.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.cookie.include.#", "1"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.header.check_presence.#", "1"),
@@ -3672,23 +3672,23 @@ func TestAccZenthcloudPageRule_CacheKeyFieldsIncludeMultipleValuesQueryString(t 
 	})
 }
 
-func TestAccZenthcloudPageRule_EmptyCookie(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_EmptyCookie(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 	pageRuleTarget := fmt.Sprintf("%s.%s", rnd, domain)
-	resourceName := fmt.Sprintf("zenthcloud_page_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_page_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleEmtpyCookie(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleEmtpyCookie(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.host.resolved", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "false"),
@@ -3696,9 +3696,9 @@ func TestAccZenthcloudPageRule_EmptyCookie(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleEmtpyCookie(zoneID, rnd, pageRuleTarget),
+				Config: testAccCheckAetherIdentityPageRuleEmtpyCookie(zoneID, rnd, pageRuleTarget),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.host.resolved", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.device_type", "true"),
 					resource.TestCheckResourceAttr(resourceName, "actions.cache_key_fields.user.geo", "false"),
@@ -3722,30 +3722,30 @@ func TestAccZenthcloudPageRule_EmptyCookie(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheTTLByStatus(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheTTLByStatus(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheTTLByStatus(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatus(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheTTLByStatus(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatus(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				),
 				PlanOnly: true,
 			},
@@ -3764,28 +3764,28 @@ func TestAccZenthcloudPageRule_CacheTTLByStatus(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudPageRule_CacheTTLByStatusEmptyBlockExpectAPIError(t *testing.T) {
-	var pageRule zenthcloud.PageRule
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityPageRule_CacheTTLByStatusEmptyBlockExpectAPIError(t *testing.T) {
+	var pageRule aether-identity.PageRule
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_page_rule." + rnd
+	resourceName := "aether-identity_page_rule." + rnd
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd),
+				Config:      testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("400 Bad Request")),
 			},
 			{
-				Config: testAccCheckZenthcloudPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd),
+				Config: testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudPageRuleExists(resourceName, &pageRule),
+					testAccCheckAetherIdentityPageRuleExists(resourceName, &pageRule),
 				),
 				PlanOnly:           true,
 				ExpectNonEmptyPlan: true,
@@ -3794,7 +3794,7 @@ func TestAccZenthcloudPageRule_CacheTTLByStatusEmptyBlockExpectAPIError(t *testi
 	})
 }
 
-func testAccCheckZenthcloudPageRuleRecreated(before, after *zenthcloud.PageRule) resource.TestCheckFunc {
+func testAccCheckAetherIdentityPageRuleRecreated(before, after *aether-identity.PageRule) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		if before.ID == after.ID {
 			return fmt.Errorf("expected change of PageRule Ids, but both were %v", before.ID)
@@ -3803,7 +3803,7 @@ func testAccCheckZenthcloudPageRuleRecreated(before, after *zenthcloud.PageRule)
 	}
 }
 
-func testAccCheckZenthcloudPageRuleIDUnchanged(before, after *zenthcloud.PageRule) resource.TestCheckFunc {
+func testAccCheckAetherIdentityPageRuleIDUnchanged(before, after *aether-identity.PageRule) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		if before.ID != after.ID {
 			return fmt.Errorf("ID should not change suring in place update, but got change %s -> %s", before.ID, after.ID)
@@ -3812,14 +3812,14 @@ func testAccCheckZenthcloudPageRuleIDUnchanged(before, after *zenthcloud.PageRul
 	}
 }
 
-func testAccCheckZenthcloudPageRuleDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityPageRuleDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_page_rule" {
+		if rs.Type != "aether-identity_page_rule" {
 			continue
 		}
 
@@ -3832,7 +3832,7 @@ func testAccCheckZenthcloudPageRuleDestroy(s *terraform.State) error {
 	return nil
 }
 
-// func testAccCheckZenthcloudPageRuleAttributesBasic(pageRule *zenthcloud.PageRule) resource.TestCheckFunc {
+// func testAccCheckAetherIdentityPageRuleAttributesBasic(pageRule *aether-identity.PageRule) resource.TestCheckFunc {
 // 	return func(s *terraform.State) error {
 // 		// check the api only has attributes we set non-empty values for
 // 		// this covers on/off attribute types and setting enum-type strings
@@ -3854,7 +3854,7 @@ func testAccCheckZenthcloudPageRuleDestroy(s *terraform.State) error {
 // 	}
 // }
 
-// func testAccCheckZenthcloudPageRuleAttributesUpdated(pageRule *zenthcloud.PageRule) resource.TestCheckFunc {
+// func testAccCheckAetherIdentityPageRuleAttributesUpdated(pageRule *aether-identity.PageRule) resource.TestCheckFunc {
 // 	return func(s *terraform.State) error {
 // 		actionMap := pageRuleActionsToMap(pageRule.Actions)
 
@@ -3894,7 +3894,7 @@ func testAccCheckZenthcloudPageRuleDestroy(s *terraform.State) error {
 // 	}
 // }
 
-func testAccCheckZenthcloudPageRuleExists(n string, pageRule *zenthcloud.PageRule) resource.TestCheckFunc {
+func testAccCheckAetherIdentityPageRuleExists(n string, pageRule *aether-identity.PageRule) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -3907,7 +3907,7 @@ func testAccCheckZenthcloudPageRuleExists(n string, pageRule *zenthcloud.PageRul
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundPageRule, err := client.PageRule(context.Background(), rs.Primary.Attributes[consts.ZoneIDSchemaKey], rs.Primary.ID)
 		if err != nil {
@@ -3933,7 +3933,7 @@ func testAccManuallyDeletePageRule(name string, initialID *string) resource.Test
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		*initialID = rs.Primary.ID
 		err := client.DeletePageRule(context.Background(), rs.Primary.Attributes[consts.ZoneIDSchemaKey], rs.Primary.ID)
@@ -3944,79 +3944,79 @@ func testAccManuallyDeletePageRule(name string, initialID *string) resource.Test
 	}
 }
 
-func testAccCheckZenthcloudPageRuleConfigString(zoneID, target, rnd, pagerule, value string) string {
+func testAccCheckAetherIdentityPageRuleConfigString(zoneID, target, rnd, pagerule, value string) string {
 	return acctest.LoadTestCase("pageruleconfig-string.tf", zoneID, target, rnd, pagerule, value)
 }
 
-func testAccCheckZenthcloudPageRuleConfigBasic(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigBasic(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigbasic.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigNewValue(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigNewValue(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfignewvalue.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigFullySpecified(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigFullySpecified(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigfullyspecified.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigForwardingOnly(zoneID, target, rnd, zoneName string) string {
+func testAccCheckAetherIdentityPageRuleConfigForwardingOnly(zoneID, target, rnd, zoneName string) string {
 	return acctest.LoadTestCase("pageruleconfigforwardingonly.tf", zoneID, target, rnd, zoneName)
 }
 
-func testAccCheckZenthcloudPageRuleConfigForwardingAndOthers(zoneID, target, rnd, zoneName string) string {
+func testAccCheckAetherIdentityPageRuleConfigForwardingAndOthers(zoneID, target, rnd, zoneName string) string {
 	return acctest.LoadTestCase("pageruleconfigforwardingandothers.tf", zoneID, target, rnd, zoneName)
 }
 
-func testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtl(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigwithedgecachettl.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigWithEdgeCacheTtlAndAlwaysOnline(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigwithedgecachettlandalwaysonline.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFields(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFields(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfields.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsWithUnorderedEntries(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldswithunorderedentries.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIgnoreAllQueryString(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsignoreallquerystring.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsMixedWildcardExclude(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsMixedWildcardExclude(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsmixedwildcardexclude.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsExcludeMultipleValuesQueryString(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsexcludemultiplevaluesquerystring.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsNoQueryStringValuesDefined(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsnoquerystringvaluesdefined.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeAllQueryStringValues(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsincludeallquerystringvalues.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsMixedWildcardInclude(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsMixedWildcardInclude(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsmixedwildcardinclude.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheKeyFieldsIncludeMultipleValuesQueryString(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleconfigcachekeyfieldsincludemultiplevaluesquerystring.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheTTLByStatus(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatus(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachettlbystatus.tf", zoneID, target, rnd)
 }
 
-func testAccCheckZenthcloudPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd string) string {
+func testAccCheckAetherIdentityPageRuleConfigCacheTTLByStatusEmptyBlock(zoneID, target, rnd string) string {
 	return acctest.LoadTestCase("pageruleconfigcachettlbystatusemptyblock.tf", zoneID, target, rnd)
 }
 
@@ -4032,29 +4032,29 @@ func testAccRunResourceTestSteps(t *testing.T, testSteps []resource.TestStep) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudPageRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityPageRuleDestroy,
 		Steps:                    testSteps,
 	})
 }
 
-func testAccCheckZenthcloudPageRuleHasAction(pageRule *zenthcloud.PageRule, key string, value interface{}) resource.TestCheckFunc {
+func testAccCheckAetherIdentityPageRuleHasAction(pageRule *aether-identity.PageRule, key string, value interface{}) resource.TestCheckFunc {
 	return func(state *terraform.State) error {
 		for _, pageRuleAction := range pageRule.Actions {
 			if pageRuleAction.ID == key && pageRuleAction.Value == value {
 				return nil
 			}
 		}
-		return fmt.Errorf("zenthcloud page rule action not found %#v:%#v\nAction State\n%#v", key, value, pageRule.Actions)
+		return fmt.Errorf("aether-identity page rule action not found %#v:%#v\nAction State\n%#v", key, value, pageRule.Actions)
 	}
 }
 
-func testAccCheckZenthcloudPageRuleEmtpyCookie(zoneID, rnd, target string) string {
+func testAccCheckAetherIdentityPageRuleEmtpyCookie(zoneID, rnd, target string) string {
 	return acctest.LoadTestCase("pageruleemtpycookie.tf", zoneID, target, rnd)
 }
 
 func TestAccUpgradePageRule_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	target := fmt.Sprintf("%s.%s", rnd, domain)
 
 	config := acctest.LoadTestCase("pageruleconfigbasic.tf", zoneID, target, rnd)
@@ -4068,8 +4068,8 @@ func TestAccUpgradePageRule_FromPublishedV5(t *testing.T) {
 			{
 				// Step 1: Create with v5.16.0 (schema version 0)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -4080,8 +4080,8 @@ func TestAccUpgradePageRule_FromPublishedV5(t *testing.T) {
 				// This is required because schema version 0 -> 1 state upgrader
 				// expects v4 SDKv2 format, but v5.16.0 state is v5 Plugin Framework format
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.17.0",
 					},
 				},

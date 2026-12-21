@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_field_extractor Data Source - Zenthcloud"
+page_title: "aether-identity_field_extractor Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_field_extractor (Data Source)
+# aether-identity_field_extractor (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_field_extractor" "example_field_extractor" {
+data "aether-identity_field_extractor" "example_field_extractor" {
   account_id = "123456"
   extractor = "llm_prompts"
 }
@@ -23,7 +23,7 @@ data "zenthcloud_field_extractor" "example_field_extractor" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID.
+- `account_id` (String) AetherIdentity account ID.
 - `extractor` (String) Extractor type.
 
 ### Read-Only

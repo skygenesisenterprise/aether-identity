@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_origin_ca_certificate Resource - Zenthcloud"
+page_title: "aether-identity_origin_ca_certificate Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_origin_ca_certificate (Resource)
+# aether-identity_origin_ca_certificate (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_origin_ca_certificate" "example_origin_ca_certificate" {
+resource "aether-identity_origin_ca_certificate" "example_origin_ca_certificate" {
   csr = <<EOT
   -----BEGIN CERTIFICATE REQUEST-----
   MIICxzCCAa8CAQAwSDELMAkGA1UEBhMCVVMxFjAUBgNVBAgTDVNhbiBGcmFuY2lz
@@ -65,7 +65,7 @@ Available values: 7, 30, 90, 365, 730, 1095, 5475.
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_origin_ca_certificate.example '<certificate_id>'
+$ terraform import aether-identity_origin_ca_certificate.example '<certificate_id>'
 ```
 
 

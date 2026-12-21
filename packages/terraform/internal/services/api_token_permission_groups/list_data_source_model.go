@@ -5,9 +5,9 @@ package api_token_permission_groups
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/user"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/user"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -27,10 +27,10 @@ func (m *APITokenPermissionGroupsListDataSourceModel) toListParams(_ context.Con
 	params = user.TokenPermissionGroupListParams{}
 
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.Scope.IsNull() {
-		params.Scope = zenthcloud.F(m.Scope.ValueString())
+		params.Scope = aether-identity.F(m.Scope.ValueString())
 	}
 
 	return

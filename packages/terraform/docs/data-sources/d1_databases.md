@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_d1_databases Data Source - Zenthcloud"
+page_title: "aether-identity_d1_databases Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   D1 ReadD1 Write
 ---
 
-# zenthcloud_d1_databases (Data Source)
+# aether-identity_d1_databases (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_d1_databases" "example_d1_databases" {
+data "aether-identity_d1_databases" "example_d1_databases" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "name"
 }

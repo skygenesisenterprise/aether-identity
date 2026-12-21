@@ -5,28 +5,28 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudZoneDataSource_ByZoneID(t *testing.T) {
+func TestAccAetherIdentityZoneDataSource_ByZoneID(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDataSourceConfig_ByZoneID(rnd, zoneID),
+				Config: testAccAetherIdentityZoneDataSourceConfig_ByZoneID(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Core attributes
 					// Note: zone_id is a path parameter and not saved in state
@@ -64,20 +64,20 @@ func TestAccZenthcloudZoneDataSource_ByZoneID(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneDataSource_ByName(t *testing.T) {
+func TestAccAetherIdentityZoneDataSource_ByName(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone.%s", rnd)
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDataSourceConfig_ByName(rnd, zoneName),
+				Config: testAccAetherIdentityZoneDataSourceConfig_ByName(rnd, zoneName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Core attributes
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
@@ -96,19 +96,19 @@ func TestAccZenthcloudZoneDataSource_ByName(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneDataSource_ByNameWithFilter(t *testing.T) {
+func TestAccAetherIdentityZoneDataSource_ByNameWithFilter(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone.%s", rnd)
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDataSourceConfig_WithFilter(rnd, zoneName, accountID),
+				Config: testAccAetherIdentityZoneDataSourceConfig_WithFilter(rnd, zoneName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Core attributes
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("name"), knownvalue.StringExact(zoneName)),
@@ -122,18 +122,18 @@ func TestAccZenthcloudZoneDataSource_ByNameWithFilter(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneDataSource_FilterByStatus(t *testing.T) {
+func TestAccAetherIdentityZoneDataSource_FilterByStatus(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone.%s", rnd)
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDataSourceConfig_FilterByStatus(rnd, zoneName, "active"),
+				Config: testAccAetherIdentityZoneDataSourceConfig_FilterByStatus(rnd, zoneName, "active"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Verify the zone returned has the requested status
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("name"), knownvalue.StringExact(zoneName)),
@@ -144,18 +144,18 @@ func TestAccZenthcloudZoneDataSource_FilterByStatus(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneDataSource_FullZoneAttributes(t *testing.T) {
+func TestAccAetherIdentityZoneDataSource_FullZoneAttributes(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	dataSourceName := fmt.Sprintf("data.zenthcloud_zone.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	dataSourceName := fmt.Sprintf("data.aether-identity_zone.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneDataSourceConfig_ByZoneID(rnd, zoneID),
+				Config: testAccAetherIdentityZoneDataSourceConfig_ByZoneID(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// All possible attributes
 					// Note: zone_id is a path parameter and not saved in state
@@ -184,18 +184,18 @@ func TestAccZenthcloudZoneDataSource_FullZoneAttributes(t *testing.T) {
 }
 
 // Helper functions to generate test configurations
-func testAccZenthcloudZoneDataSourceConfig_ByZoneID(rnd, zoneID string) string {
+func testAccAetherIdentityZoneDataSourceConfig_ByZoneID(rnd, zoneID string) string {
 	return acctest.LoadTestCase("datasource_zone_by_id.tf", rnd, zoneID)
 }
 
-func testAccZenthcloudZoneDataSourceConfig_ByName(rnd, zoneName string) string {
+func testAccAetherIdentityZoneDataSourceConfig_ByName(rnd, zoneName string) string {
 	return acctest.LoadTestCase("datasource_zone_by_name.tf", rnd, zoneName)
 }
 
-func testAccZenthcloudZoneDataSourceConfig_WithFilter(rnd, zoneName, accountID string) string {
+func testAccAetherIdentityZoneDataSourceConfig_WithFilter(rnd, zoneName, accountID string) string {
 	return acctest.LoadTestCase("datasource_zone_with_filter.tf", rnd, zoneName, accountID)
 }
 
-func testAccZenthcloudZoneDataSourceConfig_FilterByStatus(rnd, zoneName, status string) string {
+func testAccAetherIdentityZoneDataSourceConfig_FilterByStatus(rnd, zoneName, status string) string {
 	return acctest.LoadTestCase("datasource_zone_filter_status.tf", rnd, zoneName, status)
 }

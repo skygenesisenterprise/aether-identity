@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_device_managed_networks_list Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_managed_networks_list Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_device_managed_networks_list (Data Source)
+# aether-identity_zero_trust_device_managed_networks_list (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_device_managed_networks_list" "example_zero_trust_device_managed_networks_list" {
+data "aether-identity_zero_trust_device_managed_networks_list" "example_zero_trust_device_managed_networks_list" {
   account_id = "699d98642c564d2e855e9661899b7252"
 }
 ```

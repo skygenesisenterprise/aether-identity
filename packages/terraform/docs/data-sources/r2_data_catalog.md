@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_r2_data_catalog Data Source - Zenthcloud"
+page_title: "aether-identity_r2_data_catalog Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers R2 Data Catalog ReadWorkers R2 Data Catalog Write
 ---
 
-# zenthcloud_r2_data_catalog (Data Source)
+# aether-identity_r2_data_catalog (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_r2_data_catalog" "example_r2_data_catalog" {
+data "aether-identity_r2_data_catalog" "example_r2_data_catalog" {
   account_id = "0123456789abcdef0123456789abcdef"
   bucket_name = "my-data-bucket"
 }

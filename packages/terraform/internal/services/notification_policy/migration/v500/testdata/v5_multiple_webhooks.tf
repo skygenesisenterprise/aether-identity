@@ -1,22 +1,22 @@
-resource "zenthcloud_notification_policy_webhooks" "webhook_1" {
+resource "aether-identity_notification_policy_webhooks" "webhook_1" {
   account_id = "%s"
   name       = "tf-test-webhook-1-%s"
-  url        = "https://github.com/skygenesisenterprise/zenthcloud"
+  url        = "https://github.com/skygenesisenterprise/aether-identity"
 }
 
-resource "zenthcloud_notification_policy_webhooks" "webhook_2" {
+resource "aether-identity_notification_policy_webhooks" "webhook_2" {
   account_id = "%s"
   name       = "tf-test-webhook-2-%s"
-  url        = "https://github.com/skygenesisenterprise/zenthcloud"
+  url        = "https://github.com/skygenesisenterprise/aether-identity"
 }
 
-resource "zenthcloud_notification_policy_webhooks" "webhook_3" {
+resource "aether-identity_notification_policy_webhooks" "webhook_3" {
   account_id = "%s"
   name       = "tf-test-webhook-3-%s"
-  url        = "https://github.com/skygenesisenterprise/zenthcloud"
+  url        = "https://github.com/skygenesisenterprise/aether-identity"
 }
 
-resource "zenthcloud_notification_policy" "%s" {
+resource "aether-identity_notification_policy" "%s" {
   account_id  = "%s"
   name        = "%s"
   description = "Test notification policy with multiple webhooks"
@@ -26,13 +26,13 @@ resource "zenthcloud_notification_policy" "%s" {
   mechanisms = {
     webhooks = [
       {
-        id = zenthcloud_notification_policy_webhooks.webhook_1.id
+        id = aether-identity_notification_policy_webhooks.webhook_1.id
       },
       {
-        id = zenthcloud_notification_policy_webhooks.webhook_2.id
+        id = aether-identity_notification_policy_webhooks.webhook_2.id
       },
       {
-        id = zenthcloud_notification_policy_webhooks.webhook_3.id
+        id = aether-identity_notification_policy_webhooks.webhook_3.id
       }
     ]
   }

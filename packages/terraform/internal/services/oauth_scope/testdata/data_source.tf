@@ -1,2 +1,2 @@
-data "zenthcloud_oauth_scopes" "%[1]s" {
+data "aether-identity_oauth_scopes" "%[1]s" {
 }

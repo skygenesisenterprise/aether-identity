@@ -11,16 +11,16 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestAccZenthcloudZeroTrustDLPSensitivityGroup_Basic verifies basic CRUD
+// TestAccAetherIdentityZeroTrustDLPSensitivityGroup_Basic verifies basic CRUD
 // for a sensitivity group: apply, read, import, destroy.
-func TestAccZenthcloudZeroTrustDLPSensitivityGroup_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSensitivityGroup_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_sensitivity_group.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_sensitivity_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -60,12 +60,12 @@ func TestAccZenthcloudZeroTrustDLPSensitivityGroup_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudZeroTrustDLPSensitivityGroup_Update verifies that updating
+// TestAccAetherIdentityZeroTrustDLPSensitivityGroup_Update verifies that updating
 // name and description produces an in-place update (no recreation).
-func TestAccZenthcloudZeroTrustDLPSensitivityGroup_Update(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPSensitivityGroup_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_zero_trust_dlp_sensitivity_group.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_dlp_sensitivity_group.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

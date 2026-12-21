@@ -1,5 +1,5 @@
 # Zones with ordering and direction
-data "zenthcloud_zones" "%[1]s" {
+data "aether-identity_zones" "%[1]s" {
   account = {
     id = "%[2]s"
   }

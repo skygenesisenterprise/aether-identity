@@ -4,31 +4,31 @@ import (
 	"context"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/migrations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/migrations"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
-// MoveState handles state moves from zenthcloud_worker_script (v4 singular)
-// to zenthcloud_workers_script (v5 plural).
+// MoveState handles state moves from aether-identity_worker_script (v4 singular)
+// to aether-identity_workers_script (v5 plural).
 //
 // This is triggered when users use the `moved` block (Terraform 1.8+):
 //
 //	moved {
-//	    from = zenthcloud_worker_script.example
-//	    to   = zenthcloud_workers_script.example
+//	    from = aether-identity_worker_script.example
+//	    to   = aether-identity_workers_script.example
 //	}
 func MoveState(ctx context.Context, req resource.MoveStateRequest, resp *resource.MoveStateResponse) {
-	// Only handle moves from zenthcloud_worker_script (singular)
-	if req.SourceTypeName != "zenthcloud_worker_script" {
+	// Only handle moves from aether-identity_worker_script (singular)
+	if req.SourceTypeName != "aether-identity_worker_script" {
 		return
 	}
 
-	if !isZenthcloudProvider(req.SourceProviderAddress) {
+	if !isAetherIdentityProvider(req.SourceProviderAddress) {
 		return
 	}
 
-	tflog.Info(ctx, "Starting state move from zenthcloud_worker_script to zenthcloud_workers_script",
+	tflog.Info(ctx, "Starting state move from aether-identity_worker_script to aether-identity_workers_script",
 		map[string]interface{}{
 			"source_type":           req.SourceTypeName,
 			"source_schema_version": req.SourceSchemaVersion,
@@ -55,10 +55,10 @@ func MoveState(ctx context.Context, req resource.MoveStateRequest, resp *resourc
 	// Set target state
 	resp.Diagnostics.Append(resp.TargetState.Set(ctx, targetState)...)
 
-	tflog.Info(ctx, "State move from zenthcloud_worker_script to zenthcloud_workers_script completed successfully")
+	tflog.Info(ctx, "State move from aether-identity_worker_script to aether-identity_workers_script completed successfully")
 }
 
-func isZenthcloudProvider(addr string) bool {
-	return strings.Contains(addr, "zenthcloud/zenthcloud") ||
-		strings.Contains(addr, "registry.terraform.io/zenthcloud")
+func isAetherIdentityProvider(addr string) bool {
+	return strings.Contains(addr, "aether-identity/aether-identity") ||
+		strings.Contains(addr, "registry.terraform.io/aether-identity")
 }

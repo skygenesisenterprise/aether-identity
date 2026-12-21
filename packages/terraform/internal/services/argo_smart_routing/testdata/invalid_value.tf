@@ -1,4 +1,4 @@
-resource "zenthcloud_argo_smart_routing" "%[2]s" {
+resource "aether-identity_argo_smart_routing" "%[2]s" {
   zone_id = "%[1]s"
   value   = "invalid"
 }

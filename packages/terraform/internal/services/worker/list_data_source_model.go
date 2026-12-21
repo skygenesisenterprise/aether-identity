@@ -5,9 +5,9 @@ package worker
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -27,14 +27,14 @@ type WorkersDataSourceModel struct {
 
 func (m *WorkersDataSourceModel) toListParams(_ context.Context) (params workers.BetaWorkerListParams, diags diag.Diagnostics) {
 	params = workers.BetaWorkerListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(workers.BetaWorkerListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(workers.BetaWorkerListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(workers.BetaWorkerListParamsOrderBy(m.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(workers.BetaWorkerListParamsOrderBy(m.OrderBy.ValueString()))
 	}
 
 	return

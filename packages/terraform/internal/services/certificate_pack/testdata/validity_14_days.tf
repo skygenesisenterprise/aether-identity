@@ -1,4 +1,4 @@
-resource "zenthcloud_certificate_pack" "%[3]s" {
+resource "aether-identity_certificate_pack" "%[3]s" {
   zone_id = "%[1]s"
   type = "advanced"
   hosts = [
@@ -8,5 +8,5 @@ resource "zenthcloud_certificate_pack" "%[3]s" {
   validation_method = "txt"
   validity_days = 14
   certificate_authority = "google"
-  zenthcloud_branding = false
+  aether-identity_branding = false
 }

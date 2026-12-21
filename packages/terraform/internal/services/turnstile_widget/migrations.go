@@ -5,7 +5,7 @@ package turnstile_widget
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/turnstile_widget/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/turnstile_widget/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 

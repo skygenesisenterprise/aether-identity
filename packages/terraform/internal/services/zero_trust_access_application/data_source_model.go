@@ -5,9 +5,9 @@ package zero_trust_access_application
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -67,9 +67,9 @@ func (m *ZeroTrustAccessApplicationDataSourceModel) toReadParams(_ context.Conte
 	params = zero_trust.AccessApplicationGetParams{}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return
@@ -79,25 +79,25 @@ func (m *ZeroTrustAccessApplicationDataSourceModel) toListParams(_ context.Conte
 	params = zero_trust.AccessApplicationListParams{}
 
 	if !m.Filter.AUD.IsNull() {
-		params.AUD = zenthcloud.F(m.Filter.AUD.ValueString())
+		params.AUD = aether-identity.F(m.Filter.AUD.ValueString())
 	}
 	if !m.Filter.Domain.IsNull() {
-		params.Domain = zenthcloud.F(m.Filter.Domain.ValueString())
+		params.Domain = aether-identity.F(m.Filter.Domain.ValueString())
 	}
 	if !m.Filter.Exact.IsNull() {
-		params.Exact = zenthcloud.F(m.Filter.Exact.ValueBool())
+		params.Exact = aether-identity.F(m.Filter.Exact.ValueBool())
 	}
 	if !m.Filter.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Filter.Name.ValueString())
+		params.Name = aether-identity.F(m.Filter.Name.ValueString())
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	if !m.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(m.AccountID.ValueString())
+		params.AccountID = aether-identity.F(m.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 
 	return

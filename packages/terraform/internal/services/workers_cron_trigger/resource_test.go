@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -18,13 +18,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workers_cron_trigger", &resource.Sweeper{
-		Name: "zenthcloud_workers_cron_trigger",
-		F:    testSweepZenthcloudWorkersCronTrigger,
+	resource.AddTestSweepers("aether-identity_workers_cron_trigger", &resource.Sweeper{
+		Name: "aether-identity_workers_cron_trigger",
+		F:    testSweepAetherIdentityWorkersCronTrigger,
 	})
 }
 
-func testSweepZenthcloudWorkersCronTrigger(r string) error {
+func testSweepAetherIdentityWorkersCronTrigger(r string) error {
 	ctx := context.Background()
 	// Workers Cron Trigger is a worker script-level configuration.
 	// When worker scripts are swept, cron triggers are cleaned up automatically.
@@ -33,10 +33,10 @@ func testSweepZenthcloudWorkersCronTrigger(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorkerCronTrigger_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkerCronTrigger_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_workers_cron_trigger.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_workers_cron_trigger.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -45,7 +45,7 @@ func TestAccZenthcloudWorkerCronTrigger_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerCronTriggerConfigBasic(rnd, accountID),
+				Config: testAccAetherIdentityWorkerCronTriggerConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "script_name", "mute-truth-fdb1"),
 					resource.TestCheckResourceAttr(name, "schedules.#", "2"),
@@ -55,15 +55,15 @@ func TestAccZenthcloudWorkerCronTrigger_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudWorkerCronTriggerConfigBasic(rnd, accountID string) string {
+func testAccAetherIdentityWorkerCronTriggerConfigBasic(rnd, accountID string) string {
 	return acctest.LoadTestCase("workercrontriggerconfigbasic.tf", rnd, accountID)
 }
 
 func TestAccUpgradeWorkersCronTrigger_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudWorkerCronTriggerConfigBasic(rnd, accountID)
+	config := testAccAetherIdentityWorkerCronTriggerConfigBasic(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -72,8 +72,8 @@ func TestAccUpgradeWorkersCronTrigger_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

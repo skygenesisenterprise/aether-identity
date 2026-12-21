@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_token_validation_config Resource - Zenthcloud"
+page_title: "aether-identity_token_validation_config Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_token_validation_config (Resource)
+# aether-identity_token_validation_config (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_token_validation_config" "example_token_validation_config" {
+resource "aether-identity_token_validation_config" "example_token_validation_config" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   credentials = {
     keys = [{
@@ -87,7 +87,7 @@ Available values: "P-256", "P-384".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_token_validation_config.example '<zone_id>/<config_id>'
+$ terraform import aether-identity_token_validation_config.example '<zone_id>/<config_id>'
 ```
 
 

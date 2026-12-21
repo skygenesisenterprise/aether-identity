@@ -14,12 +14,12 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.nhat.io/httpmock"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/discovery"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/git"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/reporter"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/discovery"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/git"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/reporter"
 )
 
 func bbCommentText(severity, check, summary string) string {
@@ -30,7 +30,7 @@ func bbCommentText(severity, check, summary string) string {
 	case "Information":
 		icon = ":information_source:"
 	}
-	return reporter.AddPintMarker(icon + " **" + severity + "** reported by [pint](https://github.com/skygenesisenterprise/zenthcloud) **" + check + "** check.\n\n------\n\n" + summary + "\n\n------\n\n:information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/zenthcloud" + check + ".html).\n")
+	return reporter.AddPintMarker(icon + " **" + severity + "** reported by [pint](https://github.com/skygenesisenterprise/aether-identity) **" + check + "** check.\n\n------\n\n" + summary + "\n\n------\n\n:information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/aether-identity" + check + ".html).\n")
 }
 
 const (

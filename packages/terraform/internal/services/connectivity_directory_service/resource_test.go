@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/connectivity"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/connectivity"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -20,18 +20,18 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_connectivity_directory_service", &resource.Sweeper{
-		Name: "zenthcloud_connectivity_directory_service",
+	resource.AddTestSweepers("aether-identity_connectivity_directory_service", &resource.Sweeper{
+		Name: "aether-identity_connectivity_directory_service",
 		F: func(region string) error {
 			client := acctest.SharedClient()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 			ctx := context.Background()
 
 			page, err := client.Connectivity.Directory.Services.List(
 				ctx,
 				connectivity.DirectoryServiceListParams{
-					AccountID: zenthcloud.F(accountID),
+					AccountID: aether-identity.F(accountID),
 				},
 			)
 			if err != nil {
@@ -48,7 +48,7 @@ func init() {
 						ctx,
 						service.ServiceID,
 						connectivity.DirectoryServiceDeleteParams{
-							AccountID: zenthcloud.F(accountID),
+							AccountID: aether-identity.F(accountID),
 						},
 					)
 					if err != nil {
@@ -69,10 +69,10 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudConnectivityDirectoryService_Basic(t *testing.T) {
+func TestAccAetherIdentityConnectivityDirectoryService_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_connectivity_directory_service." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_connectivity_directory_service." + rnd
 
 	// Test configuration values
 	serviceName := fmt.Sprintf("test-directory-service-%s", rnd)
@@ -95,7 +95,7 @@ func TestAccZenthcloudConnectivityDirectoryService_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudConnectivityDirectoryService_Basic(
+				Config: testAccAetherIdentityConnectivityDirectoryService_Basic(
 					rnd,
 					accountID,
 					serviceName,
@@ -129,7 +129,7 @@ func TestAccZenthcloudConnectivityDirectoryService_Basic(t *testing.T) {
 			},
 			// Update test step
 			{
-				Config: testAccZenthcloudConnectivityDirectoryService_Update(
+				Config: testAccAetherIdentityConnectivityDirectoryService_Update(
 					rnd,
 					accountID,
 					updatedServiceName,
@@ -172,7 +172,7 @@ func TestAccZenthcloudConnectivityDirectoryService_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudConnectivityDirectoryService_Basic(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
+func testAccAetherIdentityConnectivityDirectoryService_Basic(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
 	return acctest.LoadTestCase("basic.tf",
 		rnd,
 		accountID,
@@ -185,7 +185,7 @@ func testAccZenthcloudConnectivityDirectoryService_Basic(rnd, accountID, service
 	)
 }
 
-func testAccZenthcloudConnectivityDirectoryService_Update(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
+func testAccAetherIdentityConnectivityDirectoryService_Update(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
 	return acctest.LoadTestCase("update.tf",
 		rnd,
 		accountID,

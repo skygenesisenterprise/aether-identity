@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -19,27 +19,27 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_address_map", &resource.Sweeper{
-		Name: "zenthcloud_address_map",
-		F:    testSweepZenthcloudAddressMaps,
+	resource.AddTestSweepers("aether-identity_address_map", &resource.Sweeper{
+		Name: "aether-identity_address_map",
+		F:    testSweepAetherIdentityAddressMaps,
 	})
 }
 
-func testSweepZenthcloudAddressMaps(r string) error {
+func testSweepAetherIdentityAddressMaps(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping address maps sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping address maps sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
-	addressMaps, err := client.ListAddressMaps(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListAddressMapsParams{})
+	addressMaps, err := client.ListAddressMaps(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListAddressMapsParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch address maps: %s", err))
 		return fmt.Errorf("failed to fetch address maps: %w", err)
@@ -57,7 +57,7 @@ func testSweepZenthcloudAddressMaps(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting address map: %s (account: %s)", addressMap.ID, accountID))
-		err := client.DeleteAddressMap(ctx, zenthcloud.AccountIdentifier(accountID), addressMap.ID)
+		err := client.DeleteAddressMap(ctx, aether-identity.AccountIdentifier(accountID), addressMap.ID)
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete address map %s: %s", addressMap.ID, err))
 			continue
@@ -68,15 +68,15 @@ func testSweepZenthcloudAddressMaps(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAddressMap(t *testing.T) {
+func TestAccAetherIdentityAddressMap(t *testing.T) {
 	acctest.TestAccSkipForDefaultAccount(t, "Pending permission fixes for IP delegation.")
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_address_map.%s", rnd)
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	altZoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_address_map.%s", rnd)
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	altZoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck_AccountID(t)
@@ -84,7 +84,7 @@ func TestAccZenthcloudAddressMap(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: generateZenthcloudAddressMapConfig(rnd, accountID, nil, nil, false, nil, nil),
+				Config: generateAetherIdentityAddressMapConfig(rnd, accountID, nil, nil, false, nil, nil),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "description", ""),
@@ -95,16 +95,16 @@ func TestAccZenthcloudAddressMap(t *testing.T) {
 				),
 			},
 			{
-				Config: generateZenthcloudAddressMapConfig(
+				Config: generateAetherIdentityAddressMapConfig(
 					rnd,
 					accountID,
-					zenthcloud.StringPtr(rnd),
-					zenthcloud.StringPtr("*."+domain),
+					aether-identity.StringPtr(rnd),
+					aether-identity.StringPtr("*."+domain),
 					true,
 					[]string{"199.212.90.4", "199.212.90.5"},
-					[]zenthcloud.AddressMapMembershipContainer{
-						{Identifier: zoneID, Kind: zenthcloud.AddressMapMembershipZone},
-						{Identifier: altZoneID, Kind: zenthcloud.AddressMapMembershipZone},
+					[]aether-identity.AddressMapMembershipContainer{
+						{Identifier: zoneID, Kind: aether-identity.AddressMapMembershipZone},
+						{Identifier: altZoneID, Kind: aether-identity.AddressMapMembershipZone},
 					}),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
@@ -122,7 +122,7 @@ func TestAccZenthcloudAddressMap(t *testing.T) {
 				),
 			},
 			{
-				Config: generateZenthcloudAddressMapConfig(rnd, accountID, zenthcloud.StringPtr(""), zenthcloud.StringPtr("*."+domain), false, nil, nil),
+				Config: generateAetherIdentityAddressMapConfig(rnd, accountID, aether-identity.StringPtr(""), aether-identity.StringPtr("*."+domain), false, nil, nil),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "description", ""),
@@ -136,7 +136,7 @@ func TestAccZenthcloudAddressMap(t *testing.T) {
 	})
 }
 
-func generateZenthcloudAddressMapConfig(rnd, accountId string, desc, sni *string, enabled bool, ips []string, memberships []zenthcloud.AddressMapMembershipContainer) string {
+func generateAetherIdentityAddressMapConfig(rnd, accountId string, desc, sni *string, enabled bool, ips []string, memberships []aether-identity.AddressMapMembershipContainer) string {
 	descFragment := "# Description"
 	if desc != nil {
 		descFragment = fmt.Sprintf("description = %q", *desc)
@@ -158,14 +158,14 @@ func generateZenthcloudAddressMapConfig(rnd, accountId string, desc, sni *string
 		}
 	}
 
-	return acctest.LoadTestCase("generatezenthcloudaddressmapconfig.tf", rnd, accountId, enabled, descFragment, sniFragment, ipsFragment, membershipsFragment)
+	return acctest.LoadTestCase("generateaether-identityaddressmapconfig.tf", rnd, accountId, enabled, descFragment, sniFragment, ipsFragment, membershipsFragment)
 }
 
 func TestAccUpgradeAddressMap_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := generateZenthcloudAddressMapConfig(rnd, accountID, nil, nil, false, nil, nil)
+	config := generateAetherIdentityAddressMapConfig(rnd, accountID, nil, nil, false, nil, nil)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -174,8 +174,8 @@ func TestAccUpgradeAddressMap_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

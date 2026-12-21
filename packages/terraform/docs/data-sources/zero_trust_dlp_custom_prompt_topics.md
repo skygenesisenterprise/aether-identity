@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_dlp_custom_prompt_topics Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_dlp_custom_prompt_topics Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dlp_custom_prompt_topics (Data Source)
+# aether-identity_zero_trust_dlp_custom_prompt_topics (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_dlp_custom_prompt_topics" "example_zero_trust_dlp_custom_prompt_topics" {
+data "aether-identity_zero_trust_dlp_custom_prompt_topics" "example_zero_trust_dlp_custom_prompt_topics" {
   account_id = "account_id"
 }
 ```

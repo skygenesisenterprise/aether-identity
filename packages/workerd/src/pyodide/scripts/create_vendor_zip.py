@@ -148,7 +148,7 @@ def vendor_package(package_names: list[str], python: PyVer) -> tuple[Path, bool]
         print(f"Successfully created: {zip_path}")
         print(
             "Upload this zip file to the ew-snapshot-tests R2 bucket: "
-            + "https://github.com/skygenesisenterprise/zenthcloud"
+            + "https://github.com/skygenesisenterprise/aether-identity"
         )
         return zip_path, native
     finally:

@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_access_service_token" "%s" {
+resource "aether-identity_zero_trust_access_service_token" "%s" {
   zone_id = "%s"
   name    = "test-%s"
 }

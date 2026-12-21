@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_total_tls Resource - Zenthcloud"
+page_title: "aether-identity_total_tls Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_total_tls (Resource)
+# aether-identity_total_tls (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_total_tls" "example_total_tls" {
+resource "aether-identity_total_tls" "example_total_tls" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enabled = true
   certificate_authority = "google"
@@ -47,7 +47,7 @@ Available values: 90.
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_total_tls.example '<zone_id>'
+$ terraform import aether-identity_total_tls.example '<zone_id>'
 ```
 
 

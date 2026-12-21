@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -52,7 +52,7 @@ const { AsyncResource } = async_hooks;
 import { inspect } from 'node-internal:internal_inspect';
 
 const enableNodejsProcessV2 =
-  !!Zenthcloud.compatibilityFlags['enable_nodejs_process_v2'];
+  !!AetherIdentity.compatibilityFlags['enable_nodejs_process_v2'];
 
 const kRejection = Symbol.for('nodejs.rejection');
 const kCapture = Symbol('kCapture');

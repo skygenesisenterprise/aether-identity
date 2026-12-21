@@ -7,12 +7,12 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/leaked_credential_checks"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/leaked_credential_checks"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -27,19 +27,19 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_leaked_credential_check_rule", &resource.Sweeper{
-		Name: "zenthcloud_leaked_credential_check_rule",
-		F:    testSweepZenthcloudLeakedCredentialCheckRule,
+	resource.AddTestSweepers("aether-identity_leaked_credential_check_rule", &resource.Sweeper{
+		Name: "aether-identity_leaked_credential_check_rule",
+		F:    testSweepAetherIdentityLeakedCredentialCheckRule,
 	})
 }
 
-func testSweepZenthcloudLeakedCredentialCheckRule(r string) error {
+func testSweepAetherIdentityLeakedCredentialCheckRule(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping leaked credential check rule sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping leaked credential check rule sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
@@ -49,7 +49,7 @@ func testSweepZenthcloudLeakedCredentialCheckRule(r string) error {
 	page, err := client.LeakedCredentialChecks.Detections.List(
 		ctx,
 		leaked_credential_checks.DetectionListParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		},
 	)
 	if err != nil {
@@ -72,7 +72,7 @@ func testSweepZenthcloudLeakedCredentialCheckRule(r string) error {
 			ctx,
 			rule.ID,
 			leaked_credential_checks.DetectionDeleteParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 		if err != nil {
@@ -87,11 +87,11 @@ func testSweepZenthcloudLeakedCredentialCheckRule(r string) error {
 	return nil
 }
 
-func testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityLeakedCredentialCheckRuleDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_leaked_credential_check_rule" {
+		if rs.Type != "aether-identity_leaked_credential_check_rule" {
 			continue
 		}
 
@@ -100,7 +100,7 @@ func testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy(s *terraform.State) 
 			context.Background(),
 			rs.Primary.ID,
 			leaked_credential_checks.DetectionGetParams{
-				ZoneID: zenthcloud.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
+				ZoneID: aether-identity.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
 			},
 			option.WithResponseBodyInto(&res),
 		)
@@ -118,11 +118,11 @@ func testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy(s *terraform.State) 
 	return nil
 }
 
-func TestAccZenthcloudLeakedCredentialsCheckRule_Basic(t *testing.T) {
+func TestAccAetherIdentityLeakedCredentialsCheckRule_Basic(t *testing.T) {
 	t.Skip("skipping: leaked credential check product is not enabled on the test zone")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_leaked_credential_check_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_leaked_credential_check_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -130,11 +130,11 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_Credentials(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLeakedCredentialCheckRuleDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create + Read
 			{
-				Config: testAccZenthcloudLeakedCredentialsCheckEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityLeakedCredentialsCheckEnabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("username"), knownvalue.StringExact(fmt.Sprintf("lookup_json_string(http.request.body.raw, \"username_%s\")", rnd))),
@@ -143,7 +143,7 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_Basic(t *testing.T) {
 			},
 			// Step 2: Update + Read
 			{
-				Config: testAccZenthcloudLeakedCredentialsCheckModified(zoneID, rnd),
+				Config: testAccAetherIdentityLeakedCredentialsCheckModified(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("username"), knownvalue.StringExact(fmt.Sprintf("lookup_json_string(http.request.body.raw, \"username_modified_%s\")", rnd))),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("password"), knownvalue.StringExact(fmt.Sprintf("lookup_json_string(http.request.body.raw, \"pass_modified_%s\")", rnd))),
@@ -153,11 +153,11 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLeakedCredentialsCheckRule_StateConsistency(t *testing.T) {
+func TestAccAetherIdentityLeakedCredentialsCheckRule_StateConsistency(t *testing.T) {
 	t.Skip("skipping: leaked credential check product is not enabled on the test zone")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_leaked_credential_check_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_leaked_credential_check_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -165,10 +165,10 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_StateConsistency(t *testing.T) 
 			acctest.TestAccPreCheck_Credentials(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLeakedCredentialCheckRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudLeakedCredentialsCheckEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityLeakedCredentialsCheckEnabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("username"), knownvalue.StringExact(fmt.Sprintf("lookup_json_string(http.request.body.raw, \"username_%s\")", rnd))),
@@ -176,7 +176,7 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_StateConsistency(t *testing.T) 
 				},
 			},
 			{
-				Config: testAccZenthcloudLeakedCredentialsCheckEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityLeakedCredentialsCheckEnabled(zoneID, rnd),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -191,10 +191,10 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_StateConsistency(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudLeakedCredentialsCheckRule_Import(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityLeakedCredentialsCheckRule_Import(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_leaked_credential_check_rule.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_leaked_credential_check_rule.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -202,11 +202,11 @@ func TestAccZenthcloudLeakedCredentialsCheckRule_Import(t *testing.T) {
 			acctest.TestAccPreCheck_Credentials(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLeakedCredentialCheckRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLeakedCredentialCheckRuleDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create the resource
 			{
-				Config: testAccZenthcloudLeakedCredentialsCheckEnabled(zoneID, rnd),
+				Config: testAccAetherIdentityLeakedCredentialsCheckEnabled(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("username"), knownvalue.StringExact(fmt.Sprintf("lookup_json_string(http.request.body.raw, \"username_%s\")", rnd))),
@@ -240,10 +240,10 @@ func generateLeakedCredentialCheckRuleImportStateId(resourceName string) resourc
 }
 
 // Helper functions to load test case configurations
-func testAccZenthcloudLeakedCredentialsCheckEnabled(zoneID, name string) string {
+func testAccAetherIdentityLeakedCredentialsCheckEnabled(zoneID, name string) string {
 	return acctest.LoadTestCase("enabled.tf", zoneID, name)
 }
 
-func testAccZenthcloudLeakedCredentialsCheckModified(zoneID, name string) string {
+func testAccAetherIdentityLeakedCredentialsCheckModified(zoneID, name string) string {
 	return acctest.LoadTestCase("modified.tf", zoneID, name)
 }

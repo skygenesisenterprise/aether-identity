@@ -1,4 +1,4 @@
-import { WorkerEntrypoint } from "zenthcloud:workers";
+import { WorkerEntrypoint } from "aether-identity:workers";
 import * as exports from "./index.js";
 
 Error.stackTraceLimit = 100;

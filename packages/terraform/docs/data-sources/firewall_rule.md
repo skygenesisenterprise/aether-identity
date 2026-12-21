@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_firewall_rule Data Source - Zenthcloud"
+page_title: "aether-identity_firewall_rule Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Firewall Services ReadFirewall Services Write
 ---
 
-# zenthcloud_firewall_rule (Data Source)
+# aether-identity_firewall_rule (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_firewall_rule" "example_firewall_rule" {
+data "aether-identity_firewall_rule" "example_firewall_rule" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   rule_id = "372e67954025e0ba6aaa6d586b9e0b60"
 }

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_pages Data Source - Zenthcloud"
+page_title: "aether-identity_custom_pages Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Custom Pages ReadAccount Custom Pages WriteAccount Settings ReadAccount Settings WriteZero Trust: PII Read
 ---
 
-# zenthcloud_custom_pages (Data Source)
+# aether-identity_custom_pages (Data Source)
 
 Accepted Permissions
 
@@ -19,7 +19,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_pages" "example_custom_pages" {
+data "aether-identity_custom_pages" "example_custom_pages" {
   identifier = "ratelimit_block"
   account_id = "account_id"
   zone_id = "zone_id"

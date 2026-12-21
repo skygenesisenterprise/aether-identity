@@ -4,18 +4,18 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 )
 
-// SourceZenthcloudMTLSCertificateSchema returns the legacy zenthcloud_mtls_certificate schema (schema_version=0).
+// SourceAetherIdentityMTLSCertificateSchema returns the legacy aether-identity_mtls_certificate schema (schema_version=0).
 // This is used by UpgradeFromV4 to parse state from the legacy SDKv2 provider.
 //
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_mtls_certificate.go
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_mtls_certificate.go
 //
 // Note: This minimal schema is used only for reading v4 state during migration.
 // Validators, PlanModifiers, and Descriptions are intentionally omitted.
-func SourceZenthcloudMTLSCertificateSchema() schema.Schema {
+func SourceAetherIdentityMTLSCertificateSchema() schema.Schema {
 	return schema.Schema{
 		// CRITICAL: Must match actual v4 schema version.
 		// SDKv2 resources default to schema_version=0 when SchemaVersion is not set.
-		// zenthcloud_mtls_certificate in v4 has no SchemaVersion set → version 0.
+		// aether-identity_mtls_certificate in v4 has no SchemaVersion set → version 0.
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

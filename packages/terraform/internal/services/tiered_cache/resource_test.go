@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/cache"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/cache"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,13 +25,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_tiered_cache", &resource.Sweeper{
-		Name: "zenthcloud_tiered_cache",
-		F:    testSweepZenthcloudTieredCache,
+	resource.AddTestSweepers("aether-identity_tiered_cache", &resource.Sweeper{
+		Name: "aether-identity_tiered_cache",
+		F:    testSweepAetherIdentityTieredCache,
 	})
 }
 
-func testSweepZenthcloudTieredCache(r string) error {
+func testSweepAetherIdentityTieredCache(r string) error {
 	ctx := context.Background()
 	// Tiered Cache is a zone-level configuration setting.
 	// It's a singleton setting per zone, not something that accumulates.
@@ -56,17 +56,17 @@ func testTieredCacheConfigOn(rnd, zoneID string) string {
 	return acctest.LoadTestCase("tieredcacheconfig_on.tf", rnd, zoneID)
 }
 
-func testAccCheckZenthcloudTieredCacheDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityTieredCacheDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_tiered_cache" {
+		if rs.Type != "aether-identity_tiered_cache" {
 			continue
 		}
 
 		zoneID := rs.Primary.Attributes[consts.ZoneIDSchemaKey]
 		resp, err := client.Cache.SmartTieredCache.Get(context.Background(), cache.SmartTieredCacheGetParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			continue
@@ -81,15 +81,15 @@ func testAccCheckZenthcloudTieredCacheDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccZenthcloudTieredCache_Basic(t *testing.T) {
+func TestAccAetherIdentityTieredCache_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_tiered_cache." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_tiered_cache." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTieredCacheDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTieredCacheDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testTieredCacheConfigOff(rnd, zoneID),
@@ -112,15 +112,15 @@ func TestAccZenthcloudTieredCache_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTieredCache_Update(t *testing.T) {
+func TestAccAetherIdentityTieredCache_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_tiered_cache." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_tiered_cache." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTieredCacheDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTieredCacheDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testTieredCacheConfigOn(rnd, zoneID),
@@ -179,15 +179,15 @@ func TestAccZenthcloudTieredCache_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTieredCache_Complete(t *testing.T) {
+func TestAccAetherIdentityTieredCache_Complete(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_tiered_cache." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_tiered_cache." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTieredCacheDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTieredCacheDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testTieredCacheConfigOff(rnd, zoneID),
@@ -228,15 +228,15 @@ func TestAccZenthcloudTieredCache_Complete(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTieredCache_Smart(t *testing.T) {
+func TestAccAetherIdentityTieredCache_Smart(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_tiered_cache." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_tiered_cache." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTieredCacheDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTieredCacheDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testTieredCacheConfig(rnd, zoneID),
@@ -279,7 +279,7 @@ func TestAccZenthcloudTieredCache_Smart(t *testing.T) {
 
 func TestAccUpgradeTieredCache_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	config := testTieredCacheConfigOn(rnd, zoneID)
 
@@ -288,8 +288,8 @@ func TestAccUpgradeTieredCache_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

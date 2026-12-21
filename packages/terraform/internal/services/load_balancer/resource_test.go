@@ -7,16 +7,16 @@ import (
 	"testing"
 	"time"
 
-	cfold "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/load_balancers"
+	cfold "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/load_balancers"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -24,42 +24,42 @@ func TestMain(m *testing.M) {
 }
 
 var (
-	accountID = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 )
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_load_balancer", &resource.Sweeper{
-		Name: "zenthcloud_load_balancer",
-		F:    testSweepZenthcloudLoadBalancer,
+	resource.AddTestSweepers("aether-identity_load_balancer", &resource.Sweeper{
+		Name: "aether-identity_load_balancer",
+		F:    testSweepAetherIdentityLoadBalancer,
 	})
 }
 
-func testSweepZenthcloudLoadBalancer(r string) error {
+func testSweepAetherIdentityLoadBalancer(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping load balancers sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping load balancers sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	lbs, err := client.ListLoadBalancers(ctx, cfold.ZoneIdentifier(zoneID), cfold.ListLoadBalancerParams{})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud Load Balancers: %s", err))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity Load Balancers: %s", err))
 		return err
 	}
 
 	if len(lbs) == 0 {
-		tflog.Debug(ctx, "[DEBUG] No Zenthcloud Load Balancers to sweep")
+		tflog.Debug(ctx, "[DEBUG] No AetherIdentity Load Balancers to sweep")
 		return nil
 	}
 
-	tflog.Debug(ctx, fmt.Sprintf("[DEBUG] Found %d Zenthcloud Load Balancers to sweep", len(lbs)))
+	tflog.Debug(ctx, fmt.Sprintf("[DEBUG] Found %d AetherIdentity Load Balancers to sweep", len(lbs)))
 
 	// Track deletion results
 	deleted := 0
@@ -71,7 +71,7 @@ func testSweepZenthcloudLoadBalancer(r string) error {
 			continue
 		}
 
-		tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud Load Balancer: %s (%s)", lb.Name, lb.ID))
+		tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity Load Balancer: %s (%s)", lb.Name, lb.ID))
 
 		err := client.DeleteLoadBalancer(ctx, cfold.ZoneIdentifier(zoneID), lb.ID)
 		if err != nil {
@@ -88,31 +88,31 @@ func testSweepZenthcloudLoadBalancer(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudLoadBalancer_Basic(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_Basic(t *testing.T) {
 	testStartTime := time.Now().UTC()
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigBasic(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigBasic(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "pop_pools.#", "0"),
 					resource.TestCheckResourceAttr(name, "country_pools.#", "0"),
 					resource.TestCheckResourceAttr(name, "region_pools.#", "0"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerDates(name, &loadBalancer, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerDates(name, &loadBalancer, testStartTime),
 					resource.TestCheckResourceAttr(name, "proxied", "false"), // default value
 					resource.TestCheckResourceAttr(name, "ttl", "30"),
 					resource.TestCheckResourceAttr(name, "steering_policy", "off"),
@@ -122,23 +122,23 @@ func TestAccZenthcloudLoadBalancer_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_SessionAffinity(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_SessionAffinity(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigSessionAffinity(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigSessionAffinity(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that our session_affinity has been set
 					resource.TestCheckResourceAttr(name, "session_affinity", "cookie"),
 					resource.TestCheckResourceAttr(name, "session_affinity_ttl", "1800"),
@@ -157,23 +157,23 @@ func TestAccZenthcloudLoadBalancer_SessionAffinity(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_SessionAffinityIPCookie(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_SessionAffinityIPCookie(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigSessionAffinityIPCookie(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigSessionAffinityIPCookie(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that our session_affinity has been set
 					resource.TestCheckResourceAttr(name, "session_affinity", "ip_cookie"),
 					// session_affinity_ttl should be present and set to its default
@@ -194,23 +194,23 @@ func TestAccZenthcloudLoadBalancer_SessionAffinityIPCookie(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_SessionAffinityHeader(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_SessionAffinityHeader(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigSessionAffinityHeader(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigSessionAffinityHeader(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that our session_affinity has been set
 					resource.TestCheckResourceAttr(name, "session_affinity", "header"),
 					resource.TestCheckResourceAttr(name, "session_affinity_ttl", "1800"),
@@ -233,23 +233,23 @@ func TestAccZenthcloudLoadBalancer_SessionAffinityHeader(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_AdaptiveRouting(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_AdaptiveRouting(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigAdaptiveRouting(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRouting(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that adaptive_routing has been set
 					resource.TestCheckResourceAttr(name, "adaptive_routing.%", "1"),
 					resource.TestCheckResourceAttr(name, "adaptive_routing.failover_across_pools", "true"),
@@ -264,23 +264,23 @@ func TestAccZenthcloudLoadBalancer_AdaptiveRouting(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_LocationStrategy(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_LocationStrategy(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigLocationStrategy(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigLocationStrategy(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that location_strategy has been set
 					resource.TestCheckResourceAttr(name, "location_strategy.%", "2"),
 					resource.TestCheckResourceAttr(name, "location_strategy.prefer_ecs", "proximity"),
@@ -296,23 +296,23 @@ func TestAccZenthcloudLoadBalancer_LocationStrategy(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_RandomSteering(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_RandomSteering(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigRandomSteering(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigRandomSteering(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that random_steering has been set
 					resource.TestCheckResourceAttr(name, "random_steering.%", "2"),                   // random_steering appears once
 					resource.TestCheckResourceAttr(name, "random_steering.pool_weights.%", "1"),      // one pool configured
@@ -326,10 +326,10 @@ func TestAccZenthcloudLoadBalancer_RandomSteering(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigRandomSteeringUpdate(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigRandomSteeringUpdate(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// explicitly verify that random_steering has been set
 					resource.TestCheckResourceAttr(name, "random_steering.%", "2"),                   // random_steering appears once
 					resource.TestCheckResourceAttr(name, "random_steering.pool_weights.%", "1"),      // one pool configured
@@ -346,23 +346,23 @@ func TestAccZenthcloudLoadBalancer_RandomSteering(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_GeoBalancedUpdate(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_GeoBalancedUpdate(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigGeoBalancedPoPCountry(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigGeoBalancedPoPCountry(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using pop/country geo-balancing"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -374,10 +374,10 @@ func TestAccZenthcloudLoadBalancer_GeoBalancedUpdate(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigGeoBalancedPoPCountryToRegionUpdate(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigGeoBalancedPoPCountryToRegionUpdate(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our updates to geo steering with only a region defined worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using pop/country geo-balancing updated to region geo-balancing"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -392,23 +392,23 @@ func TestAccZenthcloudLoadBalancer_GeoBalancedUpdate(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_GeoBalanced(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_GeoBalanced(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigGeoBalanced(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigGeoBalanced(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using geo-balancing"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -423,23 +423,23 @@ func TestAccZenthcloudLoadBalancer_GeoBalanced(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_ProximityBalanced(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_ProximityBalanced(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigProximityBalanced(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigProximityBalanced(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using proximity-balancing"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -451,23 +451,23 @@ func TestAccZenthcloudLoadBalancer_ProximityBalanced(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_LeastOutstandingRequestsBalanced(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_LeastOutstandingRequestsBalanced(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigLeastOutstandingRequestsBalanced(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigLeastOutstandingRequestsBalanced(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using least outstanding requests steering"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -482,23 +482,23 @@ func TestAccZenthcloudLoadBalancer_LeastOutstandingRequestsBalanced(t *testing.T
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_LeastConnectionsBalanced(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_LeastConnectionsBalanced(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigLeastConnectionsBalanced(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigLeastConnectionsBalanced(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "tf-acctest load balancer using least connections steering"),
 					resource.TestCheckResourceAttr(name, "proxied", "true"),
@@ -513,233 +513,233 @@ func TestAccZenthcloudLoadBalancer_LeastConnectionsBalanced(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_AdaptiveRoutingFailoverFalse(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_AdaptiveRoutingFailoverFalse(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigAdaptiveRoutingFailoverFalse(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRoutingFailoverFalse(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_AdaptiveRoutingFailoverTrue(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_AdaptiveRoutingFailoverTrue(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigAdaptiveRoutingFailoverTrue(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRoutingFailoverTrue(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_CountryPools(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_CountryPools(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigCountryPools(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigCountryPools(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_CustomLocationStrategy(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_CustomLocationStrategy(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigCustomLocationStrategy(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigCustomLocationStrategy(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_CustomPort(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_CustomPort(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigCustomPort(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigCustomPort(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_CustomSessionAffinityAttributes(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_CustomSessionAffinityAttributes(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigCustomSessionAffinityAttributes(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigCustomSessionAffinityAttributes(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_CustomTTL(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_CustomTTL(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigCustomTTL(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigCustomTTL(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_LocationStrategyAlwaysResolverIP(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_LocationStrategyAlwaysResolverIP(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigLocationStrategyAlwaysResolverIP(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigLocationStrategyAlwaysResolverIP(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_LocationStrategyNeverPop(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_LocationStrategyNeverPop(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigLocationStrategyNeverPop(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigLocationStrategyNeverPop(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_StandardZone(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_StandardZone(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{{
-			Config: testAccCheckZenthcloudLoadBalancerConfigStandardZone(zoneID, zone, rnd),
+			Config: testAccCheckAetherIdentityLoadBalancerConfigStandardZone(zoneID, zone, rnd),
 			Check: resource.ComposeTestCheckFunc(
-				testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-				testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+				testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+				testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 			),
 		}},
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_Rules(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_Rules(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigRules(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigRules(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "description", "rules lb"),
 					resource.TestCheckResourceAttr(name, "rules.0.name", "test rule 1"),
@@ -765,34 +765,34 @@ func TestAccZenthcloudLoadBalancer_Rules(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancer_Update(t *testing.T) {
+func TestAccAetherIdentityLoadBalancer_Update(t *testing.T) {
 	var loadBalancer cfold.LoadBalancer
 	var initialId string
-	zone := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zone := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer." + rnd
+	name := "aether-identity_load_balancer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerConfigBasic(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigBasic(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 				),
 			},
 			{
 				PreConfig: func() {
 					initialId = loadBalancer.ID
 				},
-				Config: testAccCheckZenthcloudLoadBalancerConfigGeoBalanced(zoneID, zone, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerConfigGeoBalanced(zoneID, zone, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerExists(name, &loadBalancer),
-					testAccCheckZenthcloudLoadBalancerIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityLoadBalancerExists(name, &loadBalancer),
+					testAccCheckAetherIdentityLoadBalancerIDIsValid(name, zoneID),
 					func(state *terraform.State) error {
 						if initialId != loadBalancer.ID {
 							// want in place update
@@ -806,16 +806,16 @@ func TestAccZenthcloudLoadBalancer_Update(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudLoadBalancerDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityLoadBalancerDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_load_balancer" {
+		if rs.Type != "aether-identity_load_balancer" {
 			continue
 		}
 
 		_, err := client.LoadBalancers.Get(context.Background(), rs.Primary.ID, load_balancers.LoadBalancerGetParams{
-			ZoneID: zenthcloud.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
+			ZoneID: aether-identity.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
 		})
 		if err == nil {
 			return fmt.Errorf("load balancer still exists: %s", rs.Primary.ID)
@@ -825,7 +825,7 @@ func testAccCheckZenthcloudLoadBalancerDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudLoadBalancerExists(n string, loadBalancer *cfold.LoadBalancer) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerExists(n string, loadBalancer *cfold.LoadBalancer) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -838,7 +838,7 @@ func testAccCheckZenthcloudLoadBalancerExists(n string, loadBalancer *cfold.Load
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundLoadBalancer, err := client.GetLoadBalancer(context.Background(), cfold.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 		if err != nil {
@@ -851,7 +851,7 @@ func testAccCheckZenthcloudLoadBalancerExists(n string, loadBalancer *cfold.Load
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerIDIsValid(n, expectedZoneID string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerIDIsValid(n, expectedZoneID string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -874,7 +874,7 @@ func testAccCheckZenthcloudLoadBalancerIDIsValid(n, expectedZoneID string) resou
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerDates(n string, loadBalancer *cfold.LoadBalancer, testStartTime time.Time) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerDates(n string, loadBalancer *cfold.LoadBalancer, testStartTime time.Time) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, _ := s.RootModule().Resources[n]
 
@@ -906,7 +906,7 @@ func testAccManuallyDeleteLoadBalancer(name string, loadBalancerID string, initi
 			context.Background(),
 			loadBalancerID,
 			load_balancers.LoadBalancerDeleteParams{
-				ZoneID: zenthcloud.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
+				ZoneID: aether-identity.F(rs.Primary.Attributes[consts.ZoneIDSchemaKey]),
 			},
 		)
 		if err != nil {
@@ -916,110 +916,110 @@ func testAccManuallyDeleteLoadBalancer(name string, loadBalancerID string, initi
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigBasic(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigbasic.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigBasic(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigbasic.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigSessionAffinity(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinity.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigSessionAffinity(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinity.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigSessionAffinityIPCookie(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinityipcookie.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigSessionAffinityIPCookie(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinityipcookie.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigSessionAffinityHeader(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinityheader.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigSessionAffinityHeader(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigsessionaffinityheader.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigAdaptiveRouting(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiverouting.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRouting(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiverouting.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigLocationStrategy(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategy.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigLocationStrategy(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategy.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigRandomSteering(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrandomsteering.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigRandomSteering(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrandomsteering.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigRandomSteeringUpdate(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrandomsteeringupdate.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigRandomSteeringUpdate(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrandomsteeringupdate.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigGeoBalanced(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalanced.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigGeoBalanced(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalanced.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigGeoBalancedPoPCountry(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalancedpopcountry.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigGeoBalancedPoPCountry(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalancedpopcountry.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigGeoBalancedPoPCountryToRegionUpdate(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalancedpopcountrytoregionupdate.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigGeoBalancedPoPCountryToRegionUpdate(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiggeobalancedpopcountrytoregionupdate.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigProximityBalanced(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigproximitybalanced.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigProximityBalanced(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigproximitybalanced.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigLeastOutstandingRequestsBalanced(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigleastoutstandingrequestsbalanced.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigLeastOutstandingRequestsBalanced(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigleastoutstandingrequestsbalanced.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigLeastConnectionsBalanced(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigleastconnectionsbalanced.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigLeastConnectionsBalanced(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigleastconnectionsbalanced.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigDuplicatePool(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigduplicatepool.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigDuplicatePool(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigduplicatepool.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigAdaptiveRoutingFailoverFalse(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiveroutingfailoverfalse.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRoutingFailoverFalse(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiveroutingfailoverfalse.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigAdaptiveRoutingFailoverTrue(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiveroutingfailovertrue.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigAdaptiveRoutingFailoverTrue(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigadaptiveroutingfailovertrue.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigCountryPools(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcountrypools.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigCountryPools(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcountrypools.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigCustomLocationStrategy(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomlocationstrategy.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigCustomLocationStrategy(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomlocationstrategy.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigCustomPort(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomport.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigCustomPort(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomport.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigCustomSessionAffinityAttributes(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomsessionaffinityattributes.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigCustomSessionAffinityAttributes(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomsessionaffinityattributes.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigCustomTTL(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomttl.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigCustomTTL(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigcustomttl.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigLocationStrategyAlwaysResolverIP(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategyalwaysresolverip.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigLocationStrategyAlwaysResolverIP(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategyalwaysresolverip.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigLocationStrategyNeverPop(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategyneverpop.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigLocationStrategyNeverPop(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfiglocationstrategyneverpop.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigStandardZone(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigstandardzone.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigStandardZone(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigstandardzone.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerConfigRules(zoneID, zone, id string) string {
-	return testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrules.tf", zoneID, zone, id)
+func testAccCheckAetherIdentityLoadBalancerConfigRules(zoneID, zone, id string) string {
+	return testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID) + acctest.LoadTestCase("loadbalancerconfigrules.tf", zoneID, zone, id)
 }
 
-func testAccCheckZenthcloudLoadBalancerPoolConfigBasic(id, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerPoolConfigBasic(id, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolconfigbasic.tf", id, accountID)
 }

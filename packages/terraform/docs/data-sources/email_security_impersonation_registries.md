@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_security_impersonation_registries Data Source - Zenthcloud"
+page_title: "aether-identity_email_security_impersonation_registries Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloud Email Security: ReadCloud Email Security: Write
 ---
 
-# zenthcloud_email_security_impersonation_registries (Data Source)
+# aether-identity_email_security_impersonation_registries (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_security_impersonation_registries" "example_email_security_impersonation_registries" {
+data "aether-identity_email_security_impersonation_registries" "example_email_security_impersonation_registries" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   direction = "asc"
   order = "name"

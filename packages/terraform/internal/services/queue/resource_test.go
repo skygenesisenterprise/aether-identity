@@ -6,15 +6,15 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -22,27 +22,27 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_queue", &resource.Sweeper{
-		Name: "zenthcloud_queue",
-		F:    testSweepZenthcloudQueues,
+	resource.AddTestSweepers("aether-identity_queue", &resource.Sweeper{
+		Name: "aether-identity_queue",
+		F:    testSweepAetherIdentityQueues,
 	})
 }
 
-func testSweepZenthcloudQueues(r string) error {
+func testSweepAetherIdentityQueues(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping queues sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping queues sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
-	queues, _, err := client.ListQueues(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListQueuesParams{})
+	queues, _, err := client.ListQueues(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListQueuesParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch queues: %s", err))
 		return fmt.Errorf("failed to fetch queues: %w", err)
@@ -60,7 +60,7 @@ func testSweepZenthcloudQueues(r string) error {
 		}
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting queue: %s (account: %s)", queue.Name, accountID))
-		err := client.DeleteQueue(ctx, zenthcloud.AccountIdentifier(accountID), queue.Name)
+		err := client.DeleteQueue(ctx, aether-identity.AccountIdentifier(accountID), queue.Name)
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete queue %s: %s", queue.Name, err))
 			continue
@@ -71,20 +71,20 @@ func testSweepZenthcloudQueues(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudQueue_Settings_UpdateDeliveryPaused(t *testing.T) {
+func TestAccAetherIdentityQueue_Settings_UpdateDeliveryPaused(t *testing.T) {
 	t.Skip(`FIXME: API changes causing state issues with delivery_paused attribute`)
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_queue." + rnd
+	resourceName := "aether-identity_queue." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudQueueDestroy,
+		CheckDestroy:             testAccAetherIdentityQueueDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueWithPaused(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithPaused(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -92,7 +92,7 @@ func TestAccZenthcloudQueue_Settings_UpdateDeliveryPaused(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudQueueWithPausedUpdate(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithPausedUpdate(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -103,19 +103,19 @@ func TestAccZenthcloudQueue_Settings_UpdateDeliveryPaused(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueue_Settings_UpdateRetention(t *testing.T) {
+func TestAccAetherIdentityQueue_Settings_UpdateRetention(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_queue." + rnd
+	resourceName := "aether-identity_queue." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudQueueDestroy,
+		CheckDestroy:             testAccAetherIdentityQueueDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueWithRetention(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithRetention(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -123,7 +123,7 @@ func TestAccZenthcloudQueue_Settings_UpdateRetention(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudQueueWithRetentionUpdate(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithRetentionUpdate(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -134,19 +134,19 @@ func TestAccZenthcloudQueue_Settings_UpdateRetention(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueue_Settings_UpdateDeliveryDelay(t *testing.T) {
+func TestAccAetherIdentityQueue_Settings_UpdateDeliveryDelay(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_queue." + rnd
+	resourceName := "aether-identity_queue." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudQueueDestroy,
+		CheckDestroy:             testAccAetherIdentityQueueDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueWithDeliveryDelay(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithDeliveryDelay(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -154,7 +154,7 @@ func TestAccZenthcloudQueue_Settings_UpdateDeliveryDelay(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudQueueWithDeliveryDelayUpdate(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueueWithDeliveryDelayUpdate(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -167,27 +167,27 @@ func TestAccZenthcloudQueue_Settings_UpdateDeliveryDelay(t *testing.T) {
 
 func init() {
 	// TODO: fixme
-	//resource.AddTestSweepers("zenthcloud_queue", &resource.Sweeper{
-	//	Name: "zenthcloud_queue",
-	//	F:    testSweepZenthcloudQueue,
+	//resource.AddTestSweepers("aether-identity_queue", &resource.Sweeper{
+	//	Name: "aether-identity_queue",
+	//	F:    testSweepAetherIdentityQueue,
 	//})
 }
 
-func testSweepZenthcloudQueue(r string) error {
+func testSweepAetherIdentityQueue(r string) error {
 	ctx := context.Background()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping queues sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping queues sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	resp, _, err := client.ListQueues(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListQueuesParams{})
+	resp, _, err := client.ListQueues(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListQueuesParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch queues: %s", err))
 		return err
@@ -203,7 +203,7 @@ func testSweepZenthcloudQueue(r string) error {
 			continue
 		}
 		tflog.Info(ctx, fmt.Sprintf("Deleting queue: %s (account: %s)", q.Name, accountID))
-		err := client.DeleteQueue(ctx, zenthcloud.AccountIdentifier(accountID), q.Name)
+		err := client.DeleteQueue(ctx, aether-identity.AccountIdentifier(accountID), q.Name)
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete queue %s: %s", q.Name, err))
 			continue
@@ -214,27 +214,27 @@ func testSweepZenthcloudQueue(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudQueue_Basic(t *testing.T) {
+func TestAccAetherIdentityQueue_Basic(t *testing.T) {
 	t.Parallel()
-	var queue zenthcloud.Queue
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	var queue aether-identity.Queue
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_queue." + rnd
+	resourceName := "aether-identity_queue." + rnd
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccZenthcloudQueueDestroy,
+		CheckDestroy:             testAccAetherIdentityQueueDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueue(rnd, accountID, rnd),
+				Config: testAccCheckAetherIdentityQueue(rnd, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudQueueExists(rnd, &queue),
+					testAccCheckAetherIdentityQueueExists(rnd, &queue),
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudQueue(rnd, accountID, rnd+"-updated"),
+				Config: testAccCheckAetherIdentityQueue(rnd, accountID, rnd+"-updated"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "queue_name", rnd+"-updated"),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -250,19 +250,19 @@ func TestAccZenthcloudQueue_Basic(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudQueueDestroy(s *terraform.State) error {
+func testAccAetherIdentityQueueDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_queue" {
+		if rs.Type != "aether-identity_queue" {
 			continue
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
-		resp, _, err := client.ListQueues(context.Background(), zenthcloud.AccountIdentifier(accountID), zenthcloud.ListQueuesParams{})
+		resp, _, err := client.ListQueues(context.Background(), aether-identity.AccountIdentifier(accountID), aether-identity.ListQueuesParams{})
 		if err != nil {
 			return err
 		}
@@ -277,48 +277,48 @@ func testAccZenthcloudQueueDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudQueue(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueue(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithDeliveryDelay(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithDeliveryDelay(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_delivery_delay.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithDeliveryDelayUpdate(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithDeliveryDelayUpdate(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_delivery_delay_update.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithPaused(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithPaused(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_paused.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithPausedUpdate(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithPausedUpdate(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_paused_update.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithRetention(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithRetention(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_retention.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueWithRetentionUpdate(rnd, accountID, name string) string {
+func testAccCheckAetherIdentityQueueWithRetentionUpdate(rnd, accountID, name string) string {
 	return acctest.LoadTestCase("queue_with_retention_update.tf", rnd, accountID, name)
 }
 
-func testAccCheckZenthcloudQueueExists(name string, queue *zenthcloud.Queue) resource.TestCheckFunc {
+func testAccCheckAetherIdentityQueueExists(name string, queue *aether-identity.Queue) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 
-		rs, ok := s.RootModule().Resources["zenthcloud_queue."+name]
+		rs, ok := s.RootModule().Resources["aether-identity_queue."+name]
 		if !ok {
 			return fmt.Errorf("not found: %s", name)
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
-		resp, _, err := client.ListQueues(context.Background(), zenthcloud.AccountIdentifier(accountID), zenthcloud.ListQueuesParams{})
+		resp, _, err := client.ListQueues(context.Background(), aether-identity.AccountIdentifier(accountID), aether-identity.ListQueuesParams{})
 		if err != nil {
 			return err
 		}
@@ -336,18 +336,18 @@ func testAccCheckZenthcloudQueueExists(name string, queue *zenthcloud.Queue) res
 
 func TestAccUpgradeQueue_FromPublishedV5(t *testing.T) {
 	t.Skip("Failed to marshal state to json: schema version 0 in state does not match version 1 from the provider")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccCheckZenthcloudQueueWithPaused(rnd, accountID, rnd)
+	config := testAccCheckAetherIdentityQueueWithPaused(rnd, accountID, rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t); acctest.TestAccPreCheck_AccountID(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

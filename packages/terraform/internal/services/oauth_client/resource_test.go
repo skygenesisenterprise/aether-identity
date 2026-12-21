@@ -6,17 +6,17 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-func TestAccZenthcloudOAuthClient_Basic(t *testing.T) {
+func TestAccAetherIdentityOAuthClient_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_oauth_client.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_oauth_client.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -26,7 +26,7 @@ func TestAccZenthcloudOAuthClient_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudOAuthClientConfig(rnd, accountID, rnd, "https://example.com/callback"),
+				Config: testAccAetherIdentityOAuthClientConfig(rnd, accountID, rnd, "https://example.com/callback"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "client_name", rnd),
@@ -40,7 +40,7 @@ func TestAccZenthcloudOAuthClient_Basic(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccZenthcloudOAuthClientConfig(rnd, accountID, rnd+"-updated", "https://example.com/updated-callback"),
+				Config: testAccAetherIdentityOAuthClientConfig(rnd, accountID, rnd+"-updated", "https://example.com/updated-callback"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "client_name", rnd+"-updated"),
@@ -52,12 +52,12 @@ func TestAccZenthcloudOAuthClient_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudOAuthClient_Datasource(t *testing.T) {
+func TestAccAetherIdentityOAuthClient_Datasource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_oauth_client.%s", rnd)
-	dataSourceName := fmt.Sprintf("data.zenthcloud_oauth_client.%s", rnd)
-	listDataSourceName := fmt.Sprintf("data.zenthcloud_oauth_clients.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_oauth_client.%s", rnd)
+	dataSourceName := fmt.Sprintf("data.aether-identity_oauth_client.%s", rnd)
+	listDataSourceName := fmt.Sprintf("data.aether-identity_oauth_clients.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -67,7 +67,7 @@ func TestAccZenthcloudOAuthClient_Datasource(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudOAuthClientDataSourceConfig(rnd, accountID),
+				Config: testAccAetherIdentityOAuthClientDataSourceConfig(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrPair(dataSourceName, "client_id", resourceName, "client_id"),
 					resource.TestCheckResourceAttr(dataSourceName, consts.AccountIDSchemaKey, accountID),
@@ -123,10 +123,10 @@ func testAccCheckListAttrContains(resourceName, attrName, want string) resource.
 	}
 }
 
-func testAccZenthcloudOAuthClientConfig(resourceID, accountID, clientName, redirectURI string) string {
+func testAccAetherIdentityOAuthClientConfig(resourceID, accountID, clientName, redirectURI string) string {
 	return acctest.LoadTestCase("basic.tf", resourceID, accountID, clientName, redirectURI)
 }
 
-func testAccZenthcloudOAuthClientDataSourceConfig(resourceID, accountID string) string {
+func testAccAetherIdentityOAuthClientDataSourceConfig(resourceID, accountID string) string {
 	return acctest.LoadTestCase("data_source.tf", resourceID, accountID)
 }

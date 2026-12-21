@@ -1,4 +1,4 @@
-resource "zenthcloud_dns_record" "%[1]s" {
+resource "aether-identity_dns_record" "%[1]s" {
   zone_id  = "%[2]s"
   name     = "%[3]s"
   type     = "MX"

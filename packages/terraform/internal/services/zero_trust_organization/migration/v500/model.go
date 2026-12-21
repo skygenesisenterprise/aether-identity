@@ -1,20 +1,20 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudAccessOrganizationModel represents the source state structure from v4.
-// This corresponds to schema_version=0 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityAccessOrganizationModel represents the source state structure from v4.
+// This corresponds to schema_version=0 from the legacy (SDKv2) aether-identity provider.
 //
 // Handles BOTH v4 resource names (they share identical schemas):
-// - zenthcloud_access_organization
-// - zenthcloud_zero_trust_access_organization
+// - aether-identity_access_organization
+// - aether-identity_zero_trust_access_organization
 //
 // Used by both MoveState (Terraform 1.8+) and UpgradeFromLegacyV0 (Terraform < 1.8)
 // to parse legacy state.
-type SourceZenthcloudAccessOrganizationModel struct {
+type SourceAetherIdentityAccessOrganizationModel struct {
 	ID                             types.String `tfsdk:"id"`
 	AccountID                      types.String `tfsdk:"account_id"`
 	ZoneID                         types.String `tfsdk:"zone_id"`
@@ -27,7 +27,7 @@ type SourceZenthcloudAccessOrganizationModel struct {
 	SessionDuration                types.String `tfsdk:"session_duration"`
 	AllowAuthenticateViaWARP       types.Bool   `tfsdk:"allow_authenticate_via_warp"`
 	WARPAuthSessionDuration        types.String `tfsdk:"warp_auth_session_duration"`
-	// Added to match SourceZenthcloudAccessOrganizationSchema (v5.24.0+).
+	// Added to match SourceAetherIdentityAccessOrganizationSchema (v5.24.0+).
 	// This field did not exist in v4; its value will always be null when
 	// decoded from v4 state. Transform ignores it — the v5 Read populates
 	// the real value from the API after migration.

@@ -1,4 +1,4 @@
-resource "zenthcloud_certificate_pack" "%[3]s" {
+resource "aether-identity_certificate_pack" "%[3]s" {
   zone_id = "%[1]s"
   type = "advanced"
   hosts = [

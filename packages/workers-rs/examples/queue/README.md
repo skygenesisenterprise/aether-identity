@@ -1,3 +1,3 @@
-# Using Queues on Zenthcloud Workers
+# Using Queues on AetherIdentity Workers
 
 Demonstration of using `worker::Queue`

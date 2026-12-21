@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_route Data Source - Zenthcloud"
+page_title: "aether-identity_workers_route Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Routes ReadWorkers Routes Write
 ---
 
-# zenthcloud_workers_route (Data Source)
+# aether-identity_workers_route (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers_route" "example_workers_route" {
+data "aether-identity_workers_route" "example_workers_route" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   route_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
@@ -36,7 +36,7 @@ data "zenthcloud_workers_route" "example_workers_route" {
 ### Read-Only
 
 - `id` (String) Identifier.
-- `pattern` (String) Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/zenthcloud).
+- `pattern` (String) Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/aether-identity).
 - `script` (String) Name of the script to run if the route matches.
 
 

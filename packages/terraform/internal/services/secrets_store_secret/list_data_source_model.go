@@ -5,9 +5,9 @@ package secrets_store_secret
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/secrets_store"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/secrets_store"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -37,18 +37,18 @@ func (m *SecretsStoreSecretsDataSourceModel) toListParams(_ context.Context) (pa
 	}
 
 	params = secrets_store.StoreSecretListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Scopes:    zenthcloud.F(mScopes),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Scopes:    aether-identity.F(mScopes),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(secrets_store.StoreSecretListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(secrets_store.StoreSecretListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(secrets_store.StoreSecretListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(secrets_store.StoreSecretListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

@@ -5,9 +5,9 @@ package zero_trust_casb_integration
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -35,35 +35,35 @@ type ZeroTrustCasbIntegrationsDataSourceModel struct {
 
 func (m *ZeroTrustCasbIntegrationsDataSourceModel) toListParams(_ context.Context) (params zero_trust.CasbIntegrationListParams, diags diag.Diagnostics) {
 	params = zero_trust.CasbIntegrationListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Application.IsNull() {
-		params.Application = zenthcloud.F(m.Application.ValueString())
+		params.Application = aether-identity.F(m.Application.ValueString())
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.CasbIntegrationListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.CasbIntegrationListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.DLPEnabled.IsNull() {
-		params.DLPEnabled = zenthcloud.F(m.DLPEnabled.ValueBool())
+		params.DLPEnabled = aether-identity.F(m.DLPEnabled.ValueBool())
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(zero_trust.CasbIntegrationListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(zero_trust.CasbIntegrationListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Page.IsNull() {
-		params.Page = zenthcloud.F(m.Page.ValueInt64())
+		params.Page = aether-identity.F(m.Page.ValueInt64())
 	}
 	if !m.PageSize.IsNull() {
-		params.PageSize = zenthcloud.F(m.PageSize.ValueInt64())
+		params.PageSize = aether-identity.F(m.PageSize.ValueInt64())
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(zero_trust.CasbIntegrationListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(zero_trust.CasbIntegrationListParamsStatus(m.Status.ValueString()))
 	}
 	if !m.UseCases.IsNull() {
-		params.UseCases = zenthcloud.F(m.UseCases.ValueString())
+		params.UseCases = aether-identity.F(m.UseCases.ValueString())
 	}
 
 	return

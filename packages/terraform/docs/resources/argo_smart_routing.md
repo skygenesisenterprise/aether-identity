@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_argo_smart_routing Resource - Zenthcloud"
+page_title: "aether-identity_argo_smart_routing Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_argo_smart_routing (Resource)
+# aether-identity_argo_smart_routing (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_argo_smart_routing" "example_argo_smart_routing" {
+resource "aether-identity_argo_smart_routing" "example_argo_smart_routing" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   value = "on"
 }
@@ -42,7 +42,7 @@ Available values: "on", "off".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_argo_smart_routing.example '<zone_id>'
+$ terraform import aether-identity_argo_smart_routing.example '<zone_id>'
 ```
 
 

@@ -6,15 +6,15 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudDCVDelegationDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityDCVDelegationDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_dcv_delegation.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := fmt.Sprintf("data.aether-identity_dcv_delegation.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_access_infrastructure_target Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_infrastructure_target Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_access_infrastructure_target (Resource)
+# aether-identity_zero_trust_access_infrastructure_target (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_infrastructure_target" "example_zero_trust_access_infrastructure_target" {
+resource "aether-identity_zero_trust_access_infrastructure_target" "example_zero_trust_access_infrastructure_target" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   hostname = "infra-access-target"
   ip = {
@@ -84,7 +84,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_infrastructure_target.example '<account_id>/<target_id>'
+$ terraform import aether-identity_zero_trust_access_infrastructure_target.example '<account_id>/<target_id>'
 ```
 
 

@@ -1,4 +1,4 @@
-resource "zenthcloud_api_shield" "%s" {
+resource "aether-identity_api_shield" "%s" {
   zone_id = "%s"
 
   auth_id_characteristics {

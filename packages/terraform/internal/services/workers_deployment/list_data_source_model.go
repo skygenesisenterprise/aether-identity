@@ -5,9 +5,9 @@ package workers_deployment
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -33,14 +33,14 @@ func (m *WorkersDeploymentsDataSourceModel) toListParams(_ context.Context) (par
 	diags.Append(errs...)
 
 	params = workers.ScriptDeploymentListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Since.IsNull() {
-		params.Since = zenthcloud.F(mSince)
+		params.Since = aether-identity.F(mSince)
 	}
 	if !m.Until.IsNull() {
-		params.Until = zenthcloud.F(mUntil)
+		params.Until = aether-identity.F(mUntil)
 	}
 
 	return

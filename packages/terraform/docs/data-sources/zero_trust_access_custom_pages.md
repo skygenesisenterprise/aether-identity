@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_custom_pages Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_custom_pages Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Custom Pages ReadAccess: Custom Pages Write
 ---
 
-# zenthcloud_zero_trust_access_custom_pages (Data Source)
+# aether-identity_zero_trust_access_custom_pages (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_custom_pages" "example_zero_trust_access_custom_pages" {
+data "aether-identity_zero_trust_access_custom_pages" "example_zero_trust_access_custom_pages" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

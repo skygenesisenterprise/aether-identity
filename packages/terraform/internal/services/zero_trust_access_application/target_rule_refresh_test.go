@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -75,7 +75,7 @@ func TestTargetCriteriaRefreshAndImport(t *testing.T) {
 				})
 			}))
 			defer server.Close()
-			r := &ZeroTrustAccessApplicationResource{client: zenthcloud.NewClient(option.WithBaseURL(server.URL), option.WithAPIToken("test-token"))}
+			r := &ZeroTrustAccessApplicationResource{client: aether-identity.NewClient(option.WithBaseURL(server.URL), option.WithAPIToken("test-token"))}
 			state := targetCriteriaState(t, ctx, tt.before)
 			expected := targetCriteriaState(t, ctx, tt.after)
 			// Both the first refresh and subsequent refreshes must represent

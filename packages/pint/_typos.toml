@@ -1,7 +1,7 @@
 [default.extend-words]
 # Project-specific terms
 automaxprocs = "automaxprocs"
-zenthcloud = "zenthcloud"
+aether-identity = "aether-identity"
 deduplicated = "deduplicated"
 endraw = "endraw"
 gitlab = "gitlab"

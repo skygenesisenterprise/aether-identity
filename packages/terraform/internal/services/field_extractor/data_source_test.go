@@ -4,15 +4,15 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 )
 
-func TestAccZenthcloudFieldExtractorDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityFieldExtractorDataSource_Basic(t *testing.T) {
 	t.Skip("Skipping: test account does not have permission for this API (403)")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := "data.zenthcloud_field_extractor.test"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := "data.aether-identity_field_extractor.test"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {

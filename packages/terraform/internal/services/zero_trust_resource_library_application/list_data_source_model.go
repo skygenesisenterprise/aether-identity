@@ -5,9 +5,9 @@ package zero_trust_resource_library_application
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -32,29 +32,29 @@ type ZeroTrustResourceLibraryApplicationsDataSourceModel struct {
 
 func (m *ZeroTrustResourceLibraryApplicationsDataSourceModel) toListParams(_ context.Context) (params zero_trust.ResourceLibraryApplicationListParams, diags diag.Diagnostics) {
 	params = zero_trust.ResourceLibraryApplicationListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Fields.IsNull() {
-		params.Fields = zenthcloud.F(m.Fields.ValueString())
+		params.Fields = aether-identity.F(m.Fields.ValueString())
 	}
 	if !m.Filter.IsNull() {
-		params.Filter = zenthcloud.F(m.Filter.ValueString())
+		params.Filter = aether-identity.F(m.Filter.ValueString())
 	}
 	if !m.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Limit.ValueInt64())
 	}
 	if !m.Lookup.IsNull() {
-		params.Lookup = zenthcloud.F(m.Lookup.ValueString())
+		params.Lookup = aether-identity.F(m.Lookup.ValueString())
 	}
 	if !m.Offset.IsNull() {
-		params.Offset = zenthcloud.F(m.Offset.ValueInt64())
+		params.Offset = aether-identity.F(m.Offset.ValueInt64())
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(m.OrderBy.ValueString())
+		params.OrderBy = aether-identity.F(m.OrderBy.ValueString())
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 
 	return

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_identity_providers Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_identity_providers Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write
 ---
 
-# zenthcloud_zero_trust_access_identity_providers (Data Source)
+# aether-identity_zero_trust_access_identity_providers (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_identity_providers" "example_zero_trust_access_identity_providers" {
+data "aether-identity_zero_trust_access_identity_providers" "example_zero_trust_access_identity_providers" {
   account_id = "account_id"
   zone_id = "zone_id"
   scim_enabled = "scim_enabled"
@@ -42,7 +42,7 @@ data "zenthcloud_zero_trust_access_identity_providers" "example_zero_trust_acces
 
 Read-Only:
 
-- `config` (Attributes) The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/zenthcloud). (see [below for nested schema](#nestedatt--result--config))
+- `config` (Attributes) The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity). (see [below for nested schema](#nestedatt--result--config))
 - `id` (String) UUID.
 - `name` (String) The name of the identity provider, shown to users on the login page.
 - `read_only` (Boolean) Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
@@ -52,8 +52,8 @@ Only present for SAML identity providers with a certificate set assigned. (see [
 Only present for SAML identity providers with encryption configured.
 Create a certificate set via POST to `/identity_providers/{id}/saml_certificate`.
 - `scim_config` (Attributes) The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. (see [below for nested schema](#nestedatt--result--scim_config))
-- `type` (String) The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).
-Available values: "onetimepin", "azureAD", "saml", "centrify", "facebook", "github", "google-apps", "google", "linkedin", "oidc", "okta", "onelogin", "pingone", "yandex", "zenthcloud", "passkeys".
+- `type` (String) The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://github.com/skygenesisenterprise/aether-identity).
+Available values: "onetimepin", "azureAD", "saml", "centrify", "facebook", "github", "google-apps", "google", "linkedin", "oidc", "okta", "onelogin", "pingone", "yandex", "aether-identity", "passkeys".
 
 <a id="nestedatt--result--config"></a>
 ### Nested Schema for `result.config`
@@ -70,7 +70,7 @@ Read-Only:
 - `claims` (List of String) Custom claims
 - `client_id` (String) Your OAuth Client ID
 - `client_secret` (String, Sensitive) Your OAuth Client Secret
-- `conditional_access_enabled` (Boolean) Should Zenthcloud try to load authentication contexts from your account
+- `conditional_access_enabled` (Boolean) Should AetherIdentity try to load authentication contexts from your account
 - `directory_id` (String) Your Azure directory uuid
 - `email_attribute_name` (String) The attribute name for email in the SAML response.
 - `email_claim_name` (String) The claim name for email in the id_token response.
@@ -99,11 +99,11 @@ Set this if your IdP enforces a URL length limit.
 - `prompt` (String) Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether.
 Available values: "login", "select_account", "none", "consent".
 - `redirect_url` (String)
-- `restrict_to_account_members` (Boolean) When enabled, only users who are members of your Zenthcloud account can authenticate through this identity provider. When disabled, any user with a Zenthcloud account can authenticate, subject to your Access policies.
+- `restrict_to_account_members` (Boolean) When enabled, only users who are members of your AetherIdentity account can authenticate through this identity provider. When disabled, any user with a AetherIdentity account can authenticate, subject to your Access policies.
 - `scopes` (List of String) OAuth scopes
 - `sign_request` (Boolean) Sign the SAML authentication request with Access credentials. To verify the signature, use the public key from the Access certs endpoints.
 - `sso_target_url` (String) URL to send the SAML authentication requests to
-- `support_groups` (Boolean) Should Zenthcloud try to load groups from your account
+- `support_groups` (Boolean) Should AetherIdentity try to load groups from your account
 - `token_url` (String) The token_endpoint URL of your IdP
 - `use_login_hint` (Boolean) Whether to use a previously authenticated Access email as a Google login hint when exactly one email matches the Workspace domain.
 
@@ -149,7 +149,7 @@ Read-Only:
 - `enabled` (Boolean) A flag to enable or disable SCIM for the identity provider.
 - `identity_update_behavior` (String) Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate.
 Available values: "automatic", "reauth", "no_action".
-- `scim_base_url` (String) The base URL of Zenthcloud's SCIM V2.0 API endpoint.
+- `scim_base_url` (String) The base URL of AetherIdentity's SCIM V2.0 API endpoint.
 - `seat_deprovision` (Boolean) A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider.  This cannot be enabled unless user_deprovision is also enabled.
 - `secret` (String, Sensitive) A read-only token generated when the SCIM integration is enabled for the first time.  It is redacted on subsequent requests.  If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret.
 - `user_deprovision` (Boolean) A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider.

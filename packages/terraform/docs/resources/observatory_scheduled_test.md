@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_observatory_scheduled_test Resource - Zenthcloud"
+page_title: "aether-identity_observatory_scheduled_test Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_observatory_scheduled_test (Resource)
+# aether-identity_observatory_scheduled_test (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_observatory_scheduled_test" "example_observatory_scheduled_test" {
+resource "aether-identity_observatory_scheduled_test" "example_observatory_scheduled_test" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   url = "example.com"
 }
@@ -147,7 +147,7 @@ Available values: "asia-east1", "asia-northeast1", "asia-northeast2", "asia-sout
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_observatory_scheduled_test.example '<zone_id>/<url>'
+$ terraform import aether-identity_observatory_scheduled_test.example '<zone_id>/<url>'
 ```
 
 

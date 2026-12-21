@@ -1,4 +1,4 @@
-resource "zenthcloud_snippet" "%[1]s" {
+resource "aether-identity_snippet" "%[1]s" {
   zone_id      = "%[2]s"
   snippet_name = "%[1]s"
   files = [

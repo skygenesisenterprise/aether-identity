@@ -1,5 +1,5 @@
 
-	resource "zenthcloud_zero_trust_tunnel_warp_connector" "%[2]s" {
+	resource "aether-identity_zero_trust_tunnel_warp_connector" "%[2]s" {
 		account_id = "%[1]s"
 		name       = "%[3]s"
 		ha         = true

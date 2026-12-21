@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -17,13 +17,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_predefined_profile", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_predefined_profile",
-		F:    testSweepZenthcloudZeroTrustDLPPredefinedProfile,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_predefined_profile", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_predefined_profile",
+		F:    testSweepAetherIdentityZeroTrustDLPPredefinedProfile,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDLPPredefinedProfile(r string) error {
+func testSweepAetherIdentityZeroTrustDLPPredefinedProfile(r string) error {
 	ctx := context.Background()
 	// DLP Predefined Profile is an account-level predefined profile configuration.
 	// It's a singleton setting per account, not something that accumulates.
@@ -32,15 +32,15 @@ func testSweepZenthcloudZeroTrustDLPPredefinedProfile(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDlpPredefinedProfile_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpPredefinedProfile_Basic(t *testing.T) {
 	t.Skip("skipping: account-level OCR is not enabled on the test account")
 	// Generate a random resource name to avoid conflicts during testing
 	rnd := utils.GenerateRandomResourceName()
 	// Define the full resource name for checks
-	resourceName := "zenthcloud_zero_trust_dlp_predefined_profile." + rnd
+	resourceName := "aether-identity_zero_trust_dlp_predefined_profile." + rnd
 
-	// Retrieve Zenthcloud Account ID from environment variables
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	// Retrieve AetherIdentity Account ID from environment variables
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		// PreCheck ensures necessary environment variables are set
@@ -74,15 +74,15 @@ func TestAccZenthcloudZeroTrustDlpPredefinedProfile_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpPredefinedProfileEnabledEntries_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpPredefinedProfileEnabledEntries_Basic(t *testing.T) {
 	t.Skip("skipping: account-level OCR is not enabled on the test account")
 	// Generate a random resource name to avoid conflicts during testing
 	rnd := utils.GenerateRandomResourceName()
 	// Define the full resource name for checks
-	resourceName := "zenthcloud_zero_trust_dlp_predefined_profile." + rnd
+	resourceName := "aether-identity_zero_trust_dlp_predefined_profile." + rnd
 
-	// Retrieve Zenthcloud Account ID from environment variables
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	// Retrieve AetherIdentity Account ID from environment variables
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		// PreCheck ensures necessary environment variables are set
@@ -123,7 +123,7 @@ func testAccZeroTrustDlpPredefinedProfileConfigEnabledEntries(rnd, accountID, en
 func TestAccUpgradeZeroTrustDlpPredefinedProfile_FromPublishedV5(t *testing.T) {
 	t.Skip("skipping: account-level OCR is not enabled on the test account")
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	config := testAccZeroTrustDlpPredefinedProfileConfigEnabledEntries(rnd, accountID, "true")
 
@@ -132,8 +132,8 @@ func TestAccUpgradeZeroTrustDlpPredefinedProfile_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

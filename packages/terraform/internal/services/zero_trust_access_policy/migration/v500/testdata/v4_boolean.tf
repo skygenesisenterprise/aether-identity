@@ -1,4 +1,4 @@
-resource "zenthcloud_access_policy" "%[1]s" {
+resource "aether-identity_access_policy" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
   decision   = "allow"

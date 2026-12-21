@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_image Data Source - Zenthcloud"
+page_title: "aether-identity_image Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Images ReadImages Write
 ---
 
-# zenthcloud_image (Data Source)
+# aether-identity_image (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_image" "example_image" {
+data "aether-identity_image" "example_image" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   image_id = "image_id"
 }

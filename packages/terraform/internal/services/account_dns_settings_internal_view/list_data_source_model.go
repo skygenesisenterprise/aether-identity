@@ -5,9 +5,9 @@ package account_dns_settings_internal_view
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,39 +31,39 @@ type AccountDNSSettingsInternalViewsDataSourceModel struct {
 
 func (m *AccountDNSSettingsInternalViewsDataSourceModel) toListParams(_ context.Context) (params dns.SettingAccountViewListParams, diags diag.Diagnostics) {
 	params = dns.SettingAccountViewListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(dns.SettingAccountViewListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(dns.SettingAccountViewListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Match.IsNull() {
-		params.Match = zenthcloud.F(dns.SettingAccountViewListParamsMatch(m.Match.ValueString()))
+		params.Match = aether-identity.F(dns.SettingAccountViewListParamsMatch(m.Match.ValueString()))
 	}
 	if m.Name != nil {
 		paramsName := dns.SettingAccountViewListParamsName{}
 		if !m.Name.Contains.IsNull() {
-			paramsName.Contains = zenthcloud.F(m.Name.Contains.ValueString())
+			paramsName.Contains = aether-identity.F(m.Name.Contains.ValueString())
 		}
 		if !m.Name.Endswith.IsNull() {
-			paramsName.Endswith = zenthcloud.F(m.Name.Endswith.ValueString())
+			paramsName.Endswith = aether-identity.F(m.Name.Endswith.ValueString())
 		}
 		if !m.Name.Exact.IsNull() {
-			paramsName.Exact = zenthcloud.F(m.Name.Exact.ValueString())
+			paramsName.Exact = aether-identity.F(m.Name.Exact.ValueString())
 		}
 		if !m.Name.Startswith.IsNull() {
-			paramsName.Startswith = zenthcloud.F(m.Name.Startswith.ValueString())
+			paramsName.Startswith = aether-identity.F(m.Name.Startswith.ValueString())
 		}
-		params.Name = zenthcloud.F(paramsName)
+		params.Name = aether-identity.F(paramsName)
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(dns.SettingAccountViewListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(dns.SettingAccountViewListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.ZoneID.IsNull() {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 	if !m.ZoneName.IsNull() {
-		params.ZoneName = zenthcloud.F(m.ZoneName.ValueString())
+		params.ZoneName = aether-identity.F(m.ZoneName.ValueString())
 	}
 
 	return

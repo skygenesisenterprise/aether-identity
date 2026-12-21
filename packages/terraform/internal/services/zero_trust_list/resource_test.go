@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	cfv6 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	cfv6 "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -28,16 +28,16 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_list", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_list",
-		F:    testSweepZenthcloudZeroTrustList,
+	resource.AddTestSweepers("aether-identity_zero_trust_list", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_list",
+		F:    testSweepAetherIdentityZeroTrustList,
 	})
 }
 
-func testSweepZenthcloudZeroTrustList(r string) error {
+func testSweepAetherIdentityZeroTrustList(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	
 	if accountID == "" {
 		return nil
@@ -52,7 +52,7 @@ func testSweepZenthcloudZeroTrustList(r string) error {
 		return err
 	}
 	if len(page.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud zero trust lists to sweep")
+		tflog.Info(ctx, "No AetherIdentity zero trust lists to sweep")
 		return nil
 	}
 
@@ -74,27 +74,27 @@ func testSweepZenthcloudZeroTrustList(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudTeamsList_Basic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_Basic(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigBasic(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigBasic(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -123,27 +123,27 @@ func TestAccZenthcloudTeamsList_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_LottaListItems(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_LottaListItems(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigBigItemCount(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigBigItemCount(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -163,27 +163,27 @@ func TestAccZenthcloudTeamsList_LottaListItems(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_Reordered(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_Reordered(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigBasic(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigBasic(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("items"), knownvalue.ListExact([]knownvalue.Check{
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
@@ -198,7 +198,7 @@ func TestAccZenthcloudTeamsList_Reordered(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudTeamsListConfigReorderedItems(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigReorderedItems(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionNoop),
@@ -228,27 +228,27 @@ func TestAccZenthcloudTeamsList_Reordered(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_Update(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_Update(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigReorderedItems(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigReorderedItems(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
@@ -260,7 +260,7 @@ func TestAccZenthcloudTeamsList_Update(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccZenthcloudTeamsListConfigReorderedItemsUpdate(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigReorderedItemsUpdate(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
@@ -284,27 +284,27 @@ func TestAccZenthcloudTeamsList_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_DomainType(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_DomainType(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigDomain(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigDomain(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -324,27 +324,27 @@ func TestAccZenthcloudTeamsList_DomainType(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_URLType(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_URLType(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigURL(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigURL(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -365,27 +365,27 @@ func TestAccZenthcloudTeamsList_URLType(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_EmailType(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_EmailType(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigEmail(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigEmail(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -405,27 +405,27 @@ func TestAccZenthcloudTeamsList_EmailType(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_IPType(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_IPType(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigIP(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigIP(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -445,27 +445,27 @@ func TestAccZenthcloudTeamsList_IPType(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_EmptyList(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_EmptyList(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsListConfigEmpty(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigEmpty(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -485,28 +485,28 @@ func TestAccZenthcloudTeamsList_EmptyList(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_ItemLifecycle(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsList_ItemLifecycle(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			// Start with DOMAIN list
 			{
-				Config: testAccZenthcloudTeamsListConfigDomain(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigDomain(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -517,7 +517,7 @@ func TestAccZenthcloudTeamsList_ItemLifecycle(t *testing.T) {
 			},
 			// Update items and descriptions
 			{
-				Config: testAccZenthcloudTeamsListConfigUpdatedItems(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigUpdatedItems(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -542,27 +542,27 @@ func TestAccZenthcloudTeamsList_ItemLifecycle(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsList_DescriptionUpdates(t *testing.T) {
-	// Test for issue #4119: zenthcloud_teams_list not updating items_with_description
+func TestAccAetherIdentityTeamsList_DescriptionUpdates(t *testing.T) {
+	// Test for issue #4119: aether-identity_teams_list not updating items_with_description
 	// Validates that item descriptions can be added, updated, and removed correctly
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_list.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_list.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsListDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsListDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create list with mixed items (some with descriptions, some without)
 			{
-				Config: testAccZenthcloudTeamsListConfigDescUpdate1(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigDescUpdate1(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -586,7 +586,7 @@ func TestAccZenthcloudTeamsList_DescriptionUpdates(t *testing.T) {
 			},
 			// Step 2: Update descriptions - add, modify, remove, and add new item
 			{
-				Config: testAccZenthcloudTeamsListConfigDescUpdate2(rnd, accountID),
+				Config: testAccAetherIdentityTeamsListConfigDescUpdate2(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -628,11 +628,11 @@ func TestAccZenthcloudTeamsList_DescriptionUpdates(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudTeamsListConfigBasic(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigBasic(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigbasic.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigBigItemCount(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigBigItemCount(rnd, accountID string) string {
 	items := []string{}
 	for i := 0; i < 1000; i++ {
 		items = append(items, `{value = "example-`+strconv.Itoa(i)+`"}`)
@@ -641,26 +641,26 @@ func testAccZenthcloudTeamsListConfigBigItemCount(rnd, accountID string) string 
 	return acctest.LoadTestCase("teamslistconfigbigitemcount.tf", rnd, accountID, strings.Join(items, ","))
 }
 
-func testAccZenthcloudTeamsListConfigReorderedItems(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigReorderedItems(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigreordereditems.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigReorderedItemsUpdate(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigReorderedItemsUpdate(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigreordereditems-update.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTeamsListDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityTeamsListDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		return fmt.Errorf("failed to create Zenthcloud client: %s", clientErr)
+		return fmt.Errorf("failed to create AetherIdentity client: %s", clientErr)
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_list" {
+		if rs.Type != "aether-identity_zero_trust_list" {
 			continue
 		}
 
-		identifier := zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey])
+		identifier := aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey])
 		_, err := client.GetTeamsList(context.Background(), identifier, rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("Teams List still exists")
@@ -670,44 +670,44 @@ func testAccCheckZenthcloudTeamsListDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudTeamsListConfigDomain(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigDomain(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigdomain.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigURL(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigURL(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigurl.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigEmail(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigEmail(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigemail.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigIP(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigIP(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigip.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigEmpty(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigEmpty(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigempty.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigUpdatedItems(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigUpdatedItems(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigupdateditems.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigDescUpdate1(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigDescUpdate1(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigdescupdate1.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsListConfigDescUpdate2(rnd, accountID string) string {
+func testAccAetherIdentityTeamsListConfigDescUpdate2(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamslistconfigdescupdate2.tf", rnd, accountID)
 }
 
 func TestAccUpgradeZeroTrustList_FromPublishedV5(t *testing.T) {
 	t.Skip("Failed to marshal state to json: schema version 0 in state does not match version 1 from the provider")
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudTeamsListConfigBasic(rnd, accountID)
+	config := testAccAetherIdentityTeamsListConfigBasic(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -716,8 +716,8 @@ func TestAccUpgradeZeroTrustList_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

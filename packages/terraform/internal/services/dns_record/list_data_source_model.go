@@ -5,10 +5,10 @@ package dns_record
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/shared"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/shared"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -43,113 +43,113 @@ func (m *DNSRecordsDataSourceModel) toListParams(_ context.Context) (params dns.
 	params = dns.RecordListParams{}
 
 	if !m.ZoneID.IsNull() {
-		params.ZoneID = zenthcloud.F(m.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(m.ZoneID.ValueString())
 	}
 	if m.Comment != nil {
 		paramsComment := dns.RecordListParamsComment{}
 		if !m.Comment.Absent.IsNull() {
-			paramsComment.Absent = zenthcloud.F(m.Comment.Absent.ValueString())
+			paramsComment.Absent = aether-identity.F(m.Comment.Absent.ValueString())
 		}
 		if !m.Comment.Contains.IsNull() {
-			paramsComment.Contains = zenthcloud.F(m.Comment.Contains.ValueString())
+			paramsComment.Contains = aether-identity.F(m.Comment.Contains.ValueString())
 		}
 		if !m.Comment.Endswith.IsNull() {
-			paramsComment.Endswith = zenthcloud.F(m.Comment.Endswith.ValueString())
+			paramsComment.Endswith = aether-identity.F(m.Comment.Endswith.ValueString())
 		}
 		if !m.Comment.Exact.IsNull() {
-			paramsComment.Exact = zenthcloud.F(m.Comment.Exact.ValueString())
+			paramsComment.Exact = aether-identity.F(m.Comment.Exact.ValueString())
 		}
 		if !m.Comment.Present.IsNull() {
-			paramsComment.Present = zenthcloud.F(m.Comment.Present.ValueString())
+			paramsComment.Present = aether-identity.F(m.Comment.Present.ValueString())
 		}
 		if !m.Comment.Startswith.IsNull() {
-			paramsComment.Startswith = zenthcloud.F(m.Comment.Startswith.ValueString())
+			paramsComment.Startswith = aether-identity.F(m.Comment.Startswith.ValueString())
 		}
-		params.Comment = zenthcloud.F(paramsComment)
+		params.Comment = aether-identity.F(paramsComment)
 	}
 	if m.Content != nil {
 		paramsContent := dns.RecordListParamsContent{}
 		if !m.Content.Contains.IsNull() {
-			paramsContent.Contains = zenthcloud.F(m.Content.Contains.ValueString())
+			paramsContent.Contains = aether-identity.F(m.Content.Contains.ValueString())
 		}
 		if !m.Content.Endswith.IsNull() {
-			paramsContent.Endswith = zenthcloud.F(m.Content.Endswith.ValueString())
+			paramsContent.Endswith = aether-identity.F(m.Content.Endswith.ValueString())
 		}
 		if !m.Content.Exact.IsNull() {
-			paramsContent.Exact = zenthcloud.F(m.Content.Exact.ValueString())
+			paramsContent.Exact = aether-identity.F(m.Content.Exact.ValueString())
 		}
 		if !m.Content.Startswith.IsNull() {
-			paramsContent.Startswith = zenthcloud.F(m.Content.Startswith.ValueString())
+			paramsContent.Startswith = aether-identity.F(m.Content.Startswith.ValueString())
 		}
-		params.Content = zenthcloud.F(paramsContent)
+		params.Content = aether-identity.F(paramsContent)
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(shared.SortDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(shared.SortDirection(m.Direction.ValueString()))
 	}
 	if !m.IncludeShadowMetadata.IsNull() {
-		params.IncludeShadowMetadata = zenthcloud.F(m.IncludeShadowMetadata.ValueBool())
+		params.IncludeShadowMetadata = aether-identity.F(m.IncludeShadowMetadata.ValueBool())
 	}
 	if !m.Match.IsNull() {
-		params.Match = zenthcloud.F(dns.RecordListParamsMatch(m.Match.ValueString()))
+		params.Match = aether-identity.F(dns.RecordListParamsMatch(m.Match.ValueString()))
 	}
 	if m.Name != nil {
 		paramsName := dns.RecordListParamsName{}
 		if !m.Name.Contains.IsNull() {
-			paramsName.Contains = zenthcloud.F(m.Name.Contains.ValueString())
+			paramsName.Contains = aether-identity.F(m.Name.Contains.ValueString())
 		}
 		if !m.Name.Endswith.IsNull() {
-			paramsName.Endswith = zenthcloud.F(m.Name.Endswith.ValueString())
+			paramsName.Endswith = aether-identity.F(m.Name.Endswith.ValueString())
 		}
 		if !m.Name.Exact.IsNull() {
-			paramsName.Exact = zenthcloud.F(m.Name.Exact.ValueString())
+			paramsName.Exact = aether-identity.F(m.Name.Exact.ValueString())
 		}
 		if !m.Name.Startswith.IsNull() {
-			paramsName.Startswith = zenthcloud.F(m.Name.Startswith.ValueString())
+			paramsName.Startswith = aether-identity.F(m.Name.Startswith.ValueString())
 		}
-		params.Name = zenthcloud.F(paramsName)
+		params.Name = aether-identity.F(paramsName)
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(dns.RecordListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(dns.RecordListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Proxied.IsNull() {
-		params.Proxied = zenthcloud.F(m.Proxied.ValueBool())
+		params.Proxied = aether-identity.F(m.Proxied.ValueBool())
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 	if !m.ShadowedByName.IsNull() {
-		params.ShadowedByName = zenthcloud.F(m.ShadowedByName.ValueString())
+		params.ShadowedByName = aether-identity.F(m.ShadowedByName.ValueString())
 	}
 	if !m.ShadowingName.IsNull() {
-		params.ShadowingName = zenthcloud.F(m.ShadowingName.ValueString())
+		params.ShadowingName = aether-identity.F(m.ShadowingName.ValueString())
 	}
 	if m.Tag != nil {
 		paramsTag := dns.RecordListParamsTag{}
 		if !m.Tag.Absent.IsNull() {
-			paramsTag.Absent = zenthcloud.F(m.Tag.Absent.ValueString())
+			paramsTag.Absent = aether-identity.F(m.Tag.Absent.ValueString())
 		}
 		if !m.Tag.Contains.IsNull() {
-			paramsTag.Contains = zenthcloud.F(m.Tag.Contains.ValueString())
+			paramsTag.Contains = aether-identity.F(m.Tag.Contains.ValueString())
 		}
 		if !m.Tag.Endswith.IsNull() {
-			paramsTag.Endswith = zenthcloud.F(m.Tag.Endswith.ValueString())
+			paramsTag.Endswith = aether-identity.F(m.Tag.Endswith.ValueString())
 		}
 		if !m.Tag.Exact.IsNull() {
-			paramsTag.Exact = zenthcloud.F(m.Tag.Exact.ValueString())
+			paramsTag.Exact = aether-identity.F(m.Tag.Exact.ValueString())
 		}
 		if !m.Tag.Present.IsNull() {
-			paramsTag.Present = zenthcloud.F(m.Tag.Present.ValueString())
+			paramsTag.Present = aether-identity.F(m.Tag.Present.ValueString())
 		}
 		if !m.Tag.Startswith.IsNull() {
-			paramsTag.Startswith = zenthcloud.F(m.Tag.Startswith.ValueString())
+			paramsTag.Startswith = aether-identity.F(m.Tag.Startswith.ValueString())
 		}
-		params.Tag = zenthcloud.F(paramsTag)
+		params.Tag = aether-identity.F(paramsTag)
 	}
 	if !m.TagMatch.IsNull() {
-		params.TagMatch = zenthcloud.F(dns.RecordListParamsTagMatch(m.TagMatch.ValueString()))
+		params.TagMatch = aether-identity.F(dns.RecordListParamsTagMatch(m.TagMatch.ValueString()))
 	}
 	if !m.Type.IsNull() {
-		params.Type = zenthcloud.F(dns.RecordListParamsType(m.Type.ValueString()))
+		params.Type = aether-identity.F(dns.RecordListParamsType(m.Type.ValueString()))
 	}
 
 	return

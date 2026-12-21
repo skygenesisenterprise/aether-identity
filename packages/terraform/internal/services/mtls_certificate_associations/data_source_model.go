@@ -5,8 +5,8 @@ package mtls_certificate_associations
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/mtls_certificates"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/mtls_certificates"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -24,7 +24,7 @@ type MTLSCertificateAssociationsDataSourceModel struct {
 
 func (m *MTLSCertificateAssociationsDataSourceModel) toReadParams(_ context.Context) (params mtls_certificates.AssociationGetParams, diags diag.Diagnostics) {
 	params = mtls_certificates.AssociationGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return

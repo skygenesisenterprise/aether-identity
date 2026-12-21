@@ -8,11 +8,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/field_extractors"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/field_extractors"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -22,10 +22,10 @@ import (
 
 const fieldExtractorType = "llm_prompts"
 
-func TestAccZenthcloudFieldExtractor_Basic(t *testing.T) {
+func TestAccAetherIdentityFieldExtractor_Basic(t *testing.T) {
 	t.Skip("Skipping: test account does not have permission for this API (403)")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_field_extractor.test"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_field_extractor.test"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -105,10 +105,10 @@ func TestAccZenthcloudFieldExtractor_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudFieldExtractor_ExternalDeletion(t *testing.T) {
+func TestAccAetherIdentityFieldExtractor_ExternalDeletion(t *testing.T) {
 	t.Skip("Skipping: test account does not have permission for this API (403)")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_field_extractor.test"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_field_extractor.test"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -151,7 +151,7 @@ func testAccDeleteFieldExtractor(t *testing.T, accountID string) {
 	_, err := client.FieldExtractors.Delete(
 		context.Background(),
 		fieldExtractorType,
-		field_extractors.FieldExtractorDeleteParams{AccountID: zenthcloud.F(accountID)},
+		field_extractors.FieldExtractorDeleteParams{AccountID: aether-identity.F(accountID)},
 	)
 	if err != nil {
 		t.Fatalf("failed to delete field extractor outside Terraform: %v", err)
@@ -162,7 +162,7 @@ func testAccCheckFieldExtractorDestroy(s *terraform.State) error {
 	client := testAccClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_field_extractor" {
+		if rs.Type != "aether-identity_field_extractor" {
 			continue
 		}
 
@@ -170,14 +170,14 @@ func testAccCheckFieldExtractorDestroy(s *terraform.State) error {
 			context.Background(),
 			rs.Primary.ID,
 			field_extractors.FieldExtractorGetParams{
-				AccountID: zenthcloud.F(rs.Primary.Attributes["account_id"]),
+				AccountID: aether-identity.F(rs.Primary.Attributes["account_id"]),
 			},
 		)
 		if err == nil {
 			return fmt.Errorf("field extractor %s still exists", rs.Primary.ID)
 		}
 
-		var apiErr *zenthcloud.Error
+		var apiErr *aether-identity.Error
 		if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusNotFound {
 			return fmt.Errorf("error checking if field extractor %s was destroyed: %w", rs.Primary.ID, err)
 		}
@@ -186,7 +186,7 @@ func testAccCheckFieldExtractorDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccClient() *zenthcloud.Client {
+func testAccClient() *aether-identity.Client {
 	var opts []option.RequestOption
 	if apiToken := os.Getenv(consts.APITokenEnvVarKey); apiToken != "" {
 		opts = append(opts, option.WithAPIToken(apiToken))
@@ -199,5 +199,5 @@ func testAccClient() *zenthcloud.Client {
 		)
 	}
 
-	return zenthcloud.NewClient(opts...)
+	return aether-identity.NewClient(opts...)
 }

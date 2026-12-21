@@ -1,4 +1,4 @@
-// Copyright (c) 2019 Zenthcloud, Inc. All rights reserved.
+// Copyright (c) 2019 AetherIdentity, Inc. All rights reserved.
 // SPDX-License-Identifier: BSD-3-Clause
 
 use crate::device::Error;

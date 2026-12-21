@@ -5,7 +5,7 @@ package turnstile_widget
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -103,7 +103,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"name": schema.StringAttribute{
-				Description: "Human readable widget name. Not unique. Zenthcloud suggests that you\nset this to a meaningful string to make it easier to identify your\nwidget, and where it is used.",
+				Description: "Human readable widget name. Not unique. AetherIdentity suggests that you\nset this to a meaningful string to make it easier to identify your\nwidget, and where it is used.",
 				Required:    true,
 			},
 			"domains": schema.ListAttribute{
@@ -111,12 +111,12 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				ElementType: types.StringType,
 			},
 			"bot_fight_mode": schema.BoolAttribute{
-				Description: "If bot_fight_mode is set to `true`, Zenthcloud issues computationally\nexpensive challenges in response to malicious bots (ENT only).",
+				Description: "If bot_fight_mode is set to `true`, AetherIdentity issues computationally\nexpensive challenges in response to malicious bots (ENT only).",
 				Computed:    true,
 				Optional:    true,
 			},
 			"clearance_level": schema.StringAttribute{
-				Description: "If Turnstile is embedded on a Zenthcloud site and the widget should grant challenge clearance,\nthis setting can determine the clearance level to be set\nAvailable values: \"no_clearance\", \"jschallenge\", \"managed\", \"interactive\".",
+				Description: "If Turnstile is embedded on a AetherIdentity site and the widget should grant challenge clearance,\nthis setting can determine the clearance level to be set\nAvailable values: \"no_clearance\", \"jschallenge\", \"managed\", \"interactive\".",
 				Computed:    true,
 				Optional:    true,
 				Validators: []validator.String{
@@ -134,7 +134,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"offlabel": schema.BoolAttribute{
-				Description: "Do not show any Zenthcloud branding on the widget (ENT only).",
+				Description: "Do not show any AetherIdentity branding on the widget (ENT only).",
 				Computed:    true,
 				Optional:    true,
 				Default:     booldefault.StaticBool(false),

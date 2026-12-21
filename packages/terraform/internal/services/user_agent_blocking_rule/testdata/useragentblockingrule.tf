@@ -1,5 +1,5 @@
 
-resource "zenthcloud_user_agent_blocking_rule" "%[1]s" {
+resource "aether-identity_user_agent_blocking_rule" "%[1]s" {
   zone_id     = "%[2]s"
   mode        = "%[3]s"
   paused      = false

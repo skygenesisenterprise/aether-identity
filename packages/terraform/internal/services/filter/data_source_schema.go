@@ -5,7 +5,7 @@ package filter
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/datasourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -22,7 +22,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				"Firewall Services Write",
 			},
 		}.String(),
-		DeprecationMessage: "The Filters API is deprecated in favour of using the Ruleset Engine. See https://github.com/skygenesisenterprise/zenthcloud for full details.",
+		DeprecationMessage: "The Filters API is deprecated in favour of using the Ruleset Engine. See https://github.com/skygenesisenterprise/aether-identity for full details.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The unique identifier of the filter.",
@@ -41,7 +41,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"expression": schema.StringAttribute{
-				Description: "The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "The filter expression. For more information, refer to [Expressions](https://github.com/skygenesisenterprise/aether-identity).",
 				Computed:    true,
 			},
 			"paused": schema.BoolAttribute{

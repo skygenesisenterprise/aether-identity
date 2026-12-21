@@ -1,9 +1,9 @@
 
-  resource "zenthcloud_magic_wan_ipsec_tunnel" "%[1]s" {
+  resource "aether-identity_magic_wan_ipsec_tunnel" "%[1]s" {
 	account_id = "%[3]s"
 	name = "%[2]s"
 	customer_endpoint = "203.0.113.1"
-	zenthcloud_endpoint = "%[5]s"
+	aether-identity_endpoint = "%[5]s"
 	interface_address = "%[6]s"
 	description = "%[2]s"
 	health_check = {

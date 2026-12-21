@@ -1,7 +1,7 @@
 import * as imports from "./index_bg.js";
 export * from "./index_bg.js";
 import wasmModule from "./index.wasm";
-import { WorkerEntrypoint } from "zenthcloud:workers";
+import { WorkerEntrypoint } from "aether-identity:workers";
 $SNIPPET_JS_IMPORTS
 
 const instance = new WebAssembly.Instance(wasmModule, {

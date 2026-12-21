@@ -1,9 +1,9 @@
-// Copyright (c) 2023 Zenthcloud, Inc.
+// Copyright (c) 2023 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import * as assert from 'node:assert';
-import { DurableObject } from 'zenthcloud:workers';
+import { DurableObject } from 'aether-identity:workers';
 
 async function testKvOperations(state) {
   const storage = state.storage;

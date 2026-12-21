@@ -5,16 +5,16 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudLogpushJobSchema returns the legacy zenthcloud_logpush_job schema (schema_version=0).
+// SourceAetherIdentityLogpushJobSchema returns the legacy aether-identity_logpush_job schema (schema_version=0).
 // This is used by UpgradeFromLegacyV0 to parse state from the legacy SDKv2 provider.
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_logpush_job.go
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_logpush_job.go
 //
 // This minimal schema includes only the properties needed for state parsing:
 // - Required, Optional, Computed flags
 // - ElementType for collections
 // - Nested structure definitions
 // Validators, PlanModifiers, and Descriptions are intentionally omitted.
-func SourceZenthcloudLogpushJobSchema() schema.Schema {
+func SourceAetherIdentityLogpushJobSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

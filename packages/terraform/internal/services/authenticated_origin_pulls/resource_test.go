@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/origin_tls_client_auth"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/origin_tls_client_auth"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,13 +25,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_authenticated_origin_pulls", &resource.Sweeper{
-		Name: "zenthcloud_authenticated_origin_pulls",
-		F:    testSweepZenthcloudAuthenticatedOriginPulls,
+	resource.AddTestSweepers("aether-identity_authenticated_origin_pulls", &resource.Sweeper{
+		Name: "aether-identity_authenticated_origin_pulls",
+		F:    testSweepAetherIdentityAuthenticatedOriginPulls,
 	})
 }
 
-func testSweepZenthcloudAuthenticatedOriginPulls(r string) error {
+func testSweepAetherIdentityAuthenticatedOriginPulls(r string) error {
 	ctx := context.Background()
 	// Authenticated Origin Pulls hostname associations are voided by setting enabled: null.
 	// The test framework handles cleanup via CheckDestroy. Sweeping is informational only.
@@ -39,11 +39,11 @@ func testSweepZenthcloudAuthenticatedOriginPulls(r string) error {
 	return nil
 }
 
-func testAccCheckZenthcloudAuthenticatedOriginPullsDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAuthenticatedOriginPullsDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_authenticated_origin_pulls" {
+		if rs.Type != "aether-identity_authenticated_origin_pulls" {
 			continue
 		}
 
@@ -58,7 +58,7 @@ func testAccCheckZenthcloudAuthenticatedOriginPullsDestroy(s *terraform.State) e
 			context.Background(),
 			hostname,
 			origin_tls_client_auth.HostnameGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 		if err != nil {
@@ -92,7 +92,7 @@ func testAccAuthenticatedOriginPullsImportStateIdFunc(resourceName string) resou
 
 func testAccAuthenticatedOriginPullsConfig(rnd, zoneID, cert, key, hostname string, enabled bool) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "%[1]s" {
+resource "aether-identity_authenticated_origin_pulls_hostname_certificate" "%[1]s" {
   zone_id     = "%[2]s"
   certificate = <<EOT
 %[3]s
@@ -102,10 +102,10 @@ EOT
 EOT
 }
 
-resource "zenthcloud_authenticated_origin_pulls" "%[1]s" {
+resource "aether-identity_authenticated_origin_pulls" "%[1]s" {
   zone_id = "%[2]s"
   config = [{
-    cert_id  = zenthcloud_authenticated_origin_pulls_hostname_certificate.%[1]s.id
+    cert_id  = aether-identity_authenticated_origin_pulls_hostname_certificate.%[1]s.id
     enabled  = %[6]t
     hostname = "%[5]s"
   }]
@@ -127,9 +127,9 @@ resource "zenthcloud_authenticated_origin_pulls" "%[1]s" {
 // 4. Delete: Voiding the association (enabled=null) happens automatically during destroy
 func TestAccAuthenticatedOriginPulls_FullLifecycle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_authenticated_origin_pulls." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	resourceName := "aether-identity_authenticated_origin_pulls." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	// Generate ephemeral certificate for testing
 	expiry := time.Now().Add(time.Hour * 24 * 365)
@@ -145,7 +145,7 @@ func TestAccAuthenticatedOriginPulls_FullLifecycle(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAuthenticatedOriginPullsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAuthenticatedOriginPullsDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create with enabled = true
 			{

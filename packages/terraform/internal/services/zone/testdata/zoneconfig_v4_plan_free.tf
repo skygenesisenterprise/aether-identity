@@ -1,4 +1,4 @@
-resource "zenthcloud_zone" "%[1]s" {
+resource "aether-identity_zone" "%[1]s" {
   zone       = "%[2]s"
   account_id = "%[3]s"
   plan       = "free"

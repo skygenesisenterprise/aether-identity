@@ -5,9 +5,9 @@ package zero_trust_device_custom_profile
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -25,11 +25,11 @@ type ZeroTrustDeviceCustomProfilesDataSourceModel struct {
 
 func (m *ZeroTrustDeviceCustomProfilesDataSourceModel) toListParams(_ context.Context) (params zero_trust.DevicePolicyCustomListParams, diags diag.Diagnostics) {
 	params = zero_trust.DevicePolicyCustomListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ProfileType.IsNull() {
-		params.ProfileType = zenthcloud.F(zero_trust.DevicePolicyCustomListParamsProfileType(m.ProfileType.ValueString()))
+		params.ProfileType = aether-identity.F(zero_trust.DevicePolicyCustomListParamsProfileType(m.ProfileType.ValueString()))
 	}
 
 	return

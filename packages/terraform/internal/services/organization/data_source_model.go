@@ -5,9 +5,9 @@ package organization
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/organizations"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/organizations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -37,47 +37,47 @@ func (m *OrganizationDataSourceModel) toListParams(_ context.Context) (params or
 	}
 
 	params = organizations.OrganizationListParams{
-		ID: zenthcloud.F(mFilterID),
+		ID: aether-identity.F(mFilterID),
 	}
 
 	if m.Filter.Containing != nil {
 		paramsContaining := organizations.OrganizationListParamsContaining{}
 		if !m.Filter.Containing.Account.IsNull() {
-			paramsContaining.Account = zenthcloud.F(m.Filter.Containing.Account.ValueString())
+			paramsContaining.Account = aether-identity.F(m.Filter.Containing.Account.ValueString())
 		}
 		if !m.Filter.Containing.Organization.IsNull() {
-			paramsContaining.Organization = zenthcloud.F(m.Filter.Containing.Organization.ValueString())
+			paramsContaining.Organization = aether-identity.F(m.Filter.Containing.Organization.ValueString())
 		}
 		if !m.Filter.Containing.User.IsNull() {
-			paramsContaining.User = zenthcloud.F(m.Filter.Containing.User.ValueString())
+			paramsContaining.User = aether-identity.F(m.Filter.Containing.User.ValueString())
 		}
-		params.Containing = zenthcloud.F(paramsContaining)
+		params.Containing = aether-identity.F(paramsContaining)
 	}
 	if m.Filter.Name != nil {
 		paramsName := organizations.OrganizationListParamsName{}
 		if !m.Filter.Name.Contains.IsNull() {
-			paramsName.Contains = zenthcloud.F(m.Filter.Name.Contains.ValueString())
+			paramsName.Contains = aether-identity.F(m.Filter.Name.Contains.ValueString())
 		}
 		if !m.Filter.Name.EndsWith.IsNull() {
-			paramsName.EndsWith = zenthcloud.F(m.Filter.Name.EndsWith.ValueString())
+			paramsName.EndsWith = aether-identity.F(m.Filter.Name.EndsWith.ValueString())
 		}
 		if !m.Filter.Name.StartsWith.IsNull() {
-			paramsName.StartsWith = zenthcloud.F(m.Filter.Name.StartsWith.ValueString())
+			paramsName.StartsWith = aether-identity.F(m.Filter.Name.StartsWith.ValueString())
 		}
-		params.Name = zenthcloud.F(paramsName)
+		params.Name = aether-identity.F(paramsName)
 	}
 	if !m.Filter.PageSize.IsNull() {
-		params.PageSize = zenthcloud.F(m.Filter.PageSize.ValueInt64())
+		params.PageSize = aether-identity.F(m.Filter.PageSize.ValueInt64())
 	}
 	if !m.Filter.PageToken.IsNull() {
-		params.PageToken = zenthcloud.F(m.Filter.PageToken.ValueString())
+		params.PageToken = aether-identity.F(m.Filter.PageToken.ValueString())
 	}
 	if m.Filter.Parent != nil {
 		paramsParent := organizations.OrganizationListParamsParent{}
 		if !m.Filter.Parent.ID.IsNull() {
-			paramsParent.ID = zenthcloud.F(organizations.OrganizationListParamsParentID(m.Filter.Parent.ID.ValueString()))
+			paramsParent.ID = aether-identity.F(organizations.OrganizationListParamsParentID(m.Filter.Parent.ID.ValueString()))
 		}
-		params.Parent = zenthcloud.F(paramsParent)
+		params.Parent = aether-identity.F(paramsParent)
 	}
 
 	return

@@ -5,7 +5,7 @@ package observatory_scheduled_test
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/observatory_scheduled_test/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/observatory_scheduled_test/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -20,7 +20,7 @@ var _ resource.ResourceWithUpgradeState = (*ObservatoryScheduledTestResource)(ni
 // The separation of schema versions (v4=0, v5=1/500) eliminates the need for
 // dual-format detection that was required in earlier implementations.
 func (r *ObservatoryScheduledTestResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
-	sourceSchema := v500.SourceZenthcloudObservatoryScheduledTestSchema()
+	sourceSchema := v500.SourceAetherIdentityObservatoryScheduledTestSchema()
 	targetSchema := ResourceSchema(ctx)
 
 	return map[int64]resource.StateUpgrader{

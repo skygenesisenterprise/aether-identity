@@ -5,9 +5,9 @@ package account_token
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/accounts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/accounts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -38,7 +38,7 @@ type AccountTokenDataSourceModel struct {
 
 func (m *AccountTokenDataSourceModel) toReadParams(_ context.Context) (params accounts.TokenGetParams, diags diag.Diagnostics) {
 	params = accounts.TokenGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -46,14 +46,14 @@ func (m *AccountTokenDataSourceModel) toReadParams(_ context.Context) (params ac
 
 func (m *AccountTokenDataSourceModel) toListParams(_ context.Context) (params accounts.TokenListParams, diags diag.Diagnostics) {
 	params = accounts.TokenListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(accounts.TokenListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(accounts.TokenListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.IncludeExpired.IsNull() {
-		params.IncludeExpired = zenthcloud.F(m.Filter.IncludeExpired.ValueBool())
+		params.IncludeExpired = aether-identity.F(m.Filter.IncludeExpired.ValueBool())
 	}
 
 	return

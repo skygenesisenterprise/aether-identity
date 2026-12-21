@@ -1,4 +1,4 @@
-resource "zenthcloud_healthcheck" "%s" {
+resource "aether-identity_healthcheck" "%s" {
   zone_id = "%s"
   name    = "%s"
   address = "example.com"

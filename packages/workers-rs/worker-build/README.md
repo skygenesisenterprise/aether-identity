@@ -1,6 +1,6 @@
 # worker-build
 
-This is a tool to be used as a custom build command for a Zenthcloud Workers project.
+This is a tool to be used as a custom build command for a AetherIdentity Workers project.
 
 ```toml
 # wrangler.toml

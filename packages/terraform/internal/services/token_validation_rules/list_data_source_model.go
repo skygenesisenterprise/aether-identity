@@ -5,9 +5,9 @@ package token_validation_rules
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/token_validation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/token_validation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -39,27 +39,27 @@ func (m *TokenValidationRulesListDataSourceModel) toListParams(_ context.Context
 	}
 
 	params = token_validation.RuleListParams{
-		ZoneID:             zenthcloud.F(m.ZoneID.ValueString()),
-		TokenConfiguration: zenthcloud.F(mTokenConfiguration),
+		ZoneID:             aether-identity.F(m.ZoneID.ValueString()),
+		TokenConfiguration: aether-identity.F(mTokenConfiguration),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.Action.IsNull() {
-		params.Action = zenthcloud.F(token_validation.RuleListParamsAction(m.Action.ValueString()))
+		params.Action = aether-identity.F(token_validation.RuleListParamsAction(m.Action.ValueString()))
 	}
 	if !m.Enabled.IsNull() {
-		params.Enabled = zenthcloud.F(m.Enabled.ValueBool())
+		params.Enabled = aether-identity.F(m.Enabled.ValueBool())
 	}
 	if !m.Host.IsNull() {
-		params.Host = zenthcloud.F(m.Host.ValueString())
+		params.Host = aether-identity.F(m.Host.ValueString())
 	}
 	if !m.Hostname.IsNull() {
-		params.Hostname = zenthcloud.F(m.Hostname.ValueString())
+		params.Hostname = aether-identity.F(m.Hostname.ValueString())
 	}
 	if !m.RuleID.IsNull() {
-		params.RuleID = zenthcloud.F(m.RuleID.ValueString())
+		params.RuleID = aether-identity.F(m.RuleID.ValueString())
 	}
 
 	return

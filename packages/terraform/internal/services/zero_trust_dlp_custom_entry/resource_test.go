@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -23,21 +23,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_custom_entry", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_custom_entry",
-		F:    testSweepZenthcloudZeroTrustDLPCustomEntry,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_custom_entry", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_custom_entry",
+		F:    testSweepAetherIdentityZeroTrustDLPCustomEntry,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDLPCustomEntry(r string) error {
+func testSweepAetherIdentityZeroTrustDLPCustomEntry(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	entriesResp, err := client.ZeroTrust.DLP.Entries.Custom.List(
 		ctx,
 		zero_trust.DLPEntryCustomListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 	)
 	if err != nil {
@@ -55,7 +55,7 @@ func testSweepZenthcloudZeroTrustDLPCustomEntry(r string) error {
 			ctx,
 			entry.ID,
 			zero_trust.DLPEntryCustomDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err != nil {
@@ -66,10 +66,10 @@ func testSweepZenthcloudZeroTrustDLPCustomEntry(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomEntry_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomEntry_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_zero_trust_dlp_custom_entry." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_dlp_custom_entry." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -111,10 +111,10 @@ func TestAccZenthcloudZeroTrustDlpCustomEntry_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomEntry_WithValidation(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomEntry_WithValidation(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_zero_trust_dlp_custom_entry." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_dlp_custom_entry." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -139,11 +139,11 @@ func TestAccZenthcloudZeroTrustDlpCustomEntry_WithValidation(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomEntry_UpdatePattern(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomEntry_UpdatePattern(t *testing.T) {
 	// Test updating the pattern regex between different formats
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_zero_trust_dlp_custom_entry." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_dlp_custom_entry." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -177,10 +177,10 @@ func TestAccZenthcloudZeroTrustDlpCustomEntry_UpdatePattern(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDlpCustomEntry_CompleteWorkflow(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDlpCustomEntry_CompleteWorkflow(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_zero_trust_dlp_custom_entry." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_dlp_custom_entry." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -224,15 +224,15 @@ func TestAccZenthcloudZeroTrustDlpCustomEntry_CompleteWorkflow(t *testing.T) {
 
 func testAccZeroTrustDlpCustomEntryConfig_Basic(rnd, accountID, enabled, name, regex string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_dlp_custom_profile" "custom_profile" {
+resource "aether-identity_zero_trust_dlp_custom_profile" "custom_profile" {
   name       = "%[1]s"
   account_id = "%[2]s"
 }
 
-resource "zenthcloud_zero_trust_dlp_custom_entry" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_custom_entry" "%[1]s" {
   name       = "%[4]s"
   account_id = "%[2]s"
-  profile_id = zenthcloud_zero_trust_dlp_custom_profile.custom_profile.id
+  profile_id = aether-identity_zero_trust_dlp_custom_profile.custom_profile.id
   enabled    = %[3]s
 
   pattern = {
@@ -244,15 +244,15 @@ resource "zenthcloud_zero_trust_dlp_custom_entry" "%[1]s" {
 
 func testAccZeroTrustDlpCustomEntryConfig_WithValidation(rnd, accountID, name, validation string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_dlp_custom_profile" "custom_profile" {
+resource "aether-identity_zero_trust_dlp_custom_profile" "custom_profile" {
   name       = "%[1]s"
   account_id = "%[2]s"
 }
 
-resource "zenthcloud_zero_trust_dlp_custom_entry" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_custom_entry" "%[1]s" {
   name       = "%[3]s"
   account_id = "%[2]s"
-  profile_id = zenthcloud_zero_trust_dlp_custom_profile.custom_profile.id
+  profile_id = aether-identity_zero_trust_dlp_custom_profile.custom_profile.id
   enabled    = true
 
   pattern = {
@@ -271,15 +271,15 @@ func testAccZeroTrustDlpCustomEntryConfig_Complete(rnd, accountID, enabled, name
 	}
 
 	return fmt.Sprintf(`
-resource "zenthcloud_zero_trust_dlp_custom_profile" "custom_profile" {
+resource "aether-identity_zero_trust_dlp_custom_profile" "custom_profile" {
   name       = "%[1]s"
   account_id = "%[2]s"
 }
 
-resource "zenthcloud_zero_trust_dlp_custom_entry" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_custom_entry" "%[1]s" {
   name       = "%[4]s"
   account_id = "%[2]s"
-  profile_id = zenthcloud_zero_trust_dlp_custom_profile.custom_profile.id
+  profile_id = aether-identity_zero_trust_dlp_custom_profile.custom_profile.id
   enabled    = %[3]s
 
   pattern = {

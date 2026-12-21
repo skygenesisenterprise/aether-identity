@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_queue_consumers Data Source - Zenthcloud"
+page_title: "aether-identity_queue_consumers Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
 ---
 
-# zenthcloud_queue_consumers (Data Source)
+# aether-identity_queue_consumers (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_queue_consumers" "example_queue_consumers" {
+data "aether-identity_queue_consumers" "example_queue_consumers" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   queue_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

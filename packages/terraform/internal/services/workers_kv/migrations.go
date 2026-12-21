@@ -5,7 +5,7 @@ package workers_kv
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_kv/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_kv/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 

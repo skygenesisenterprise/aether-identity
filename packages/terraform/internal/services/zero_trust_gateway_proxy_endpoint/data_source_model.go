@@ -5,9 +5,9 @@ package zero_trust_gateway_proxy_endpoint
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -32,7 +32,7 @@ type ZeroTrustGatewayProxyEndpointDataSourceModel struct {
 
 func (m *ZeroTrustGatewayProxyEndpointDataSourceModel) toReadParams(_ context.Context) (params zero_trust.GatewayProxyEndpointGetParams, diags diag.Diagnostics) {
 	params = zero_trust.GatewayProxyEndpointGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -47,18 +47,18 @@ func (m *ZeroTrustGatewayProxyEndpointDataSourceModel) toListParams(_ context.Co
 	}
 
 	params = zero_trust.GatewayProxyEndpointListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Filter:    zenthcloud.F(mFilterFilter),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Filter:    aether-identity.F(mFilterFilter),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.GatewayProxyEndpointListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.GatewayProxyEndpointListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(zero_trust.GatewayProxyEndpointListParamsOrderBy(m.Filter.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(zero_trust.GatewayProxyEndpointListParamsOrderBy(m.Filter.OrderBy.ValueString()))
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	return

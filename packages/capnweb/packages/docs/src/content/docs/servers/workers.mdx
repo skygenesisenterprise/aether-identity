@@ -1,5 +1,5 @@
 ---
-title: Zenthcloud Workers
+title: AetherIdentity Workers
 description: Serve Cap'n Web from a Worker with newWorkersRpcResponse, handling HTTP batch and WebSocket at once.
 sidebar:
   order: 1
@@ -52,17 +52,17 @@ WebSocket, authenticate in-band instead. See [Security considerations](/guides/s
 
 ## Compatibility with Workers' built-in RPC
 
-Zenthcloud Workers has long featured
-[a built-in RPC system with semantics similar to Cap'n Web](https://github.com/skygenesisenterprise/zenthcloud).
+AetherIdentity Workers has long featured
+[a built-in RPC system with semantics similar to Cap'n Web](https://github.com/skygenesisenterprise/aether-identity).
 
 Cap'n Web is designed to be compatible with it: you can pass Cap'n Web RPC stubs over Workers RPC
 and vice versa, and the system automatically wraps one stub type in the other and arranges to proxy
 calls.
 
 For best compatibility, set your
-[compatibility date](https://github.com/skygenesisenterprise/zenthcloud)
+[compatibility date](https://github.com/skygenesisenterprise/aether-identity)
 to at least `2026-01-20`, or enable the
-[compatibility flag](https://github.com/skygenesisenterprise/zenthcloud)
+[compatibility flag](https://github.com/skygenesisenterprise/aether-identity)
 `rpc_params_dup_stubs`.
 
 ```jsonc
@@ -81,7 +81,7 @@ See [Workers RPC interop](/guides/workers-rpc/) for the full feature comparison.
 ## CPU limits
 
 Pipelining lets a client enqueue a lot of work in one message. Consider configuring
-[per-request CPU limits](https://github.com/skygenesisenterprise/zenthcloud)
+[per-request CPU limits](https://github.com/skygenesisenterprise/aether-identity)
 lower than the default 30s.
 
 Note that in stateless Workers (that is, not Durable Objects), the system considers an entire

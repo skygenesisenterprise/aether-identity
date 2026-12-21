@@ -42,10 +42,10 @@ oci_load(
     name = "load",
     image = ":image",
     repo_tags = [
-        "zenthcloud/workerd/container-client-test:latest",
+        "aether-identity/workerd/container-client-test:latest",
         # Re-tag the image so we can use it in image override tests without
         # building a separate image.
-        "zenthcloud/workerd/container-client-test:override",
+        "aether-identity/workerd/container-client-test:override",
     ],
     tags = [
         "requires-container-engine",
@@ -56,7 +56,7 @@ oci_load(
 oci_load(
     name = "load-proxy-everything",
     image = "@proxy_everything",
-    repo_tags = ["zenthcloud/proxy-everything:main"],
+    repo_tags = ["aether-identity/proxy-everything:main"],
     tags = [
         "requires-container-engine",
     ],

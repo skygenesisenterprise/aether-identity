@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/snippets"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/snippets"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,26 +25,26 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_snippet_rules", &resource.Sweeper{
-		Name: "zenthcloud_snippet_rules",
-		F:    testSweepZenthcloudSnippetRules,
+	resource.AddTestSweepers("aether-identity_snippet_rules", &resource.Sweeper{
+		Name: "aether-identity_snippet_rules",
+		F:    testSweepAetherIdentitySnippetRules,
 	})
 }
 
-func testSweepZenthcloudSnippetRules(r string) error {
+func testSweepAetherIdentitySnippetRules(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping snippet rules sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping snippet rules sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	tflog.Info(ctx, fmt.Sprintf("Deleting all snippet rules (zone: %s)", zoneID))
 	_, err := client.Snippets.Rules.Update(ctx, snippets.RuleUpdateParams{
-		ZoneID: zenthcloud.F(zoneID),
-		Rules:  zenthcloud.F([]snippets.RuleUpdateParamsRule{}),
+		ZoneID: aether-identity.F(zoneID),
+		Rules:  aether-identity.F([]snippets.RuleUpdateParamsRule{}),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to delete snippet rules: %s", err))
@@ -55,18 +55,18 @@ func testSweepZenthcloudSnippetRules(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudSnippetRules_Basic(t *testing.T) {
+func TestAccAetherIdentitySnippetRules_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_snippet_rules." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_snippet_rules." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudSnippetRulesDestroy,
+		CheckDestroy:             testAccCheckAetherIdentitySnippetRulesDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudSnippetRulesConfig(rnd, zoneID),
+				Config: testAccAetherIdentitySnippetRulesConfig(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("snippet_name"), knownvalue.StringExact("rules_set_snippet")),
@@ -76,7 +76,7 @@ func TestAccZenthcloudSnippetRules_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudSnippetRulesConfigUpdate(rnd, zoneID),
+				Config: testAccAetherIdentitySnippetRulesConfigUpdate(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("snippet_name"), knownvalue.StringExact("rules_set_snippet")),
@@ -90,18 +90,18 @@ func TestAccZenthcloudSnippetRules_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudSnippetRulesDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentitySnippetRulesDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_snippet_rules" {
+		if rs.Type != "aether-identity_snippet_rules" {
 			continue
 		}
 
 		zoneID := rs.Primary.Attributes[consts.ZoneIDSchemaKey]
 
 		rules, err := client.Snippets.Rules.List(context.Background(), snippets.RuleListParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			return fmt.Errorf("error getting snippet rules: %w", err)
@@ -118,19 +118,19 @@ func testAccCheckZenthcloudSnippetRulesDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudSnippetRulesConfig(rnd, zoneID string) string {
+func testAccAetherIdentitySnippetRulesConfig(rnd, zoneID string) string {
 	return acctest.LoadTestCase("basic.tf", rnd, zoneID)
 }
 
-func testAccZenthcloudSnippetRulesConfigUpdate(rnd, zoneID string) string {
+func testAccAetherIdentitySnippetRulesConfigUpdate(rnd, zoneID string) string {
 	return acctest.LoadTestCase("basic_update.tf", rnd, zoneID)
 }
 
 func TestAccUpgradeSnippetRules_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
-	config := testAccZenthcloudSnippetRulesConfig(rnd, zoneID)
+	config := testAccAetherIdentitySnippetRulesConfig(rnd, zoneID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -140,8 +140,8 @@ func TestAccUpgradeSnippetRules_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

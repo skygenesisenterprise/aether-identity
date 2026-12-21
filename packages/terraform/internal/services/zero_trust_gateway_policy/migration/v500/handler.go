@@ -85,7 +85,7 @@ func upgradeFromV4Internal(ctx context.Context, req resource.UpgradeStateRequest
 	tflog.Info(ctx, "Upgrading zero_trust_gateway_policy state from v4 SDKv2 provider (schema_version=0)")
 
 	// Parse v4 state using v4 source model
-	var v4State SourceZenthcloudTeamsRuleModel
+	var v4State SourceAetherIdentityTeamsRuleModel
 	diags := unmarshalV4State(ctx, req.RawState, &v4State)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -105,10 +105,10 @@ func upgradeFromV4Internal(ctx context.Context, req resource.UpgradeStateRequest
 }
 
 // unmarshalV4State parses raw state using v4 schema.
-func unmarshalV4State(ctx context.Context, rawState *tfprotov6.RawState, target *SourceZenthcloudTeamsRuleModel) diag.Diagnostics {
+func unmarshalV4State(ctx context.Context, rawState *tfprotov6.RawState, target *SourceAetherIdentityTeamsRuleModel) diag.Diagnostics {
 	var diags diag.Diagnostics
 
-	sourceSchema := SourceZenthcloudTeamsRuleSchema()
+	sourceSchema := SourceAetherIdentityTeamsRuleSchema()
 	sourceType := sourceSchema.Type().TerraformType(ctx)
 
 	rawValue, err := rawState.Unmarshal(sourceType)

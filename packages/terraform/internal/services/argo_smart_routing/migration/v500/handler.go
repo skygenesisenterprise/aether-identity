@@ -7,21 +7,21 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
-// UpgradeArgoToSmartRouting handles state upgrades from v4 SDKv2 zenthcloud_argo (schema_version=0) to v5 zenthcloud_argo_smart_routing (version=500).
+// UpgradeArgoToSmartRouting handles state upgrades from v4 SDKv2 aether-identity_argo (schema_version=0) to v5 aether-identity_argo_smart_routing (version=500).
 //
-// This performs a full transformation from v4 zenthcloud_argo → v5 zenthcloud_argo_smart_routing.
+// This performs a full transformation from v4 aether-identity_argo → v5 aether-identity_argo_smart_routing.
 // The v4 state has schema_version=0 (SDKv2 default), and we transform it to v5 format.
 func UpgradeArgoToSmartRouting(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
-	tflog.Info(ctx, "Upgrading argo_smart_routing state from v4 zenthcloud_argo (schema_version=0)")
+	tflog.Info(ctx, "Upgrading argo_smart_routing state from v4 aether-identity_argo (schema_version=0)")
 
 	// Parse v4 state using v4 model
-	var v4State SourceZenthcloudArgoModel
+	var v4State SourceAetherIdentityArgoModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &v4State)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	// Transform v4 zenthcloud_argo → v5 zenthcloud_argo_smart_routing
+	// Transform v4 aether-identity_argo → v5 aether-identity_argo_smart_routing
 	v5State, diags := TransformArgoToSmartRouting(ctx, v4State)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -30,7 +30,7 @@ func UpgradeArgoToSmartRouting(ctx context.Context, req resource.UpgradeStateReq
 
 	// Write transformed state
 	resp.Diagnostics.Append(resp.State.Set(ctx, v5State)...)
-	tflog.Info(ctx, "State upgrade from v4 zenthcloud_argo to v5 zenthcloud_argo_smart_routing completed successfully")
+	tflog.Info(ctx, "State upgrade from v4 aether-identity_argo to v5 aether-identity_argo_smart_routing completed successfully")
 }
 
 // UpgradeFromV5SmartRouting handles state upgrades from v5 Plugin Framework provider (version=1) to v5 (version=500).

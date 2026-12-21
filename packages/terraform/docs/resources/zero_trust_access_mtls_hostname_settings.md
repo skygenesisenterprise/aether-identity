@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_mtls_hostname_settings Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_mtls_hostname_settings Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates Write
 ---
 
-# zenthcloud_zero_trust_access_mtls_hostname_settings (Resource)
+# aether-identity_zero_trust_access_mtls_hostname_settings (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_mtls_hostname_settings" "example_zero_trust_access_mtls_hostname_settings" {
+resource "aether-identity_zero_trust_access_mtls_hostname_settings" "example_zero_trust_access_mtls_hostname_settings" {
   settings = [{
     china_network = false
     client_certificate_forwarding = true
@@ -58,7 +58,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_mtls_hostname_settings.example '<{accounts|zones}/{account_id|zone_id}>'
+$ terraform import aether-identity_zero_trust_access_mtls_hostname_settings.example '<{accounts|zones}/{account_id|zone_id}>'
 ```
 
 

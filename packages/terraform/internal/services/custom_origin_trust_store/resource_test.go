@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/acm"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/acm"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -29,24 +29,24 @@ import (
 )
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_custom_origin_trust_store", &resource.Sweeper{
-		Name: "zenthcloud_custom_origin_trust_store",
-		F:    testSweepZenthcloudCustomOriginTrustStores,
+	resource.AddTestSweepers("aether-identity_custom_origin_trust_store", &resource.Sweeper{
+		Name: "aether-identity_custom_origin_trust_store",
+		F:    testSweepAetherIdentityCustomOriginTrustStores,
 	})
 }
 
-func testSweepZenthcloudCustomOriginTrustStores(r string) error {
+func testSweepAetherIdentityCustomOriginTrustStores(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	if zoneID == "" {
-		tflog.Info(ctx, "ZENTHCLOUD_ZONE_ID not set, skipping custom origin trust store sweep")
+		tflog.Info(ctx, "AETHERIDENTITY_ZONE_ID not set, skipping custom origin trust store sweep")
 		return nil
 	}
 
 	certs, err := client.ACM.CustomTrustStore.List(ctx, acm.CustomTrustStoreListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list custom origin trust store certificates: %s", err))
@@ -56,7 +56,7 @@ func testSweepZenthcloudCustomOriginTrustStores(r string) error {
 	for _, cert := range certs.Result {
 		tflog.Info(ctx, fmt.Sprintf("Deleting custom origin trust store certificate: %s", cert.ID))
 		_, err := client.ACM.CustomTrustStore.Delete(ctx, cert.ID, acm.CustomTrustStoreDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete custom origin trust store certificate %s: %s", cert.ID, err))
@@ -70,10 +70,10 @@ func TestMain(m *testing.M) {
 	resource.TestMain(m)
 }
 
-func TestAccZenthcloudCustomOriginTrustStore_FullLifecycle(t *testing.T) {
+func TestAccAetherIdentityCustomOriginTrustStore_FullLifecycle(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_custom_origin_trust_store.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := fmt.Sprintf("aether-identity_custom_origin_trust_store.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	cert, err := generateSelfSignedCert(rnd)
 	if err != nil {
@@ -85,11 +85,11 @@ func TestAccZenthcloudCustomOriginTrustStore_FullLifecycle(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudCustomOriginTrustStoreDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityCustomOriginTrustStoreDestroy,
 		Steps: []resource.TestStep{
 			// Create and Read
 			{
-				Config: testAccZenthcloudCustomOriginTrustStoreConfig(rnd, zoneID, cert),
+				Config: testAccAetherIdentityCustomOriginTrustStoreConfig(rnd, zoneID, cert),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("id"), knownvalue.NotNull()),
@@ -103,7 +103,7 @@ func TestAccZenthcloudCustomOriginTrustStore_FullLifecycle(t *testing.T) {
 			},
 			// Re-apply same config to verify no drift
 			{
-				Config: testAccZenthcloudCustomOriginTrustStoreConfig(rnd, zoneID, cert),
+				Config: testAccAetherIdentityCustomOriginTrustStoreConfig(rnd, zoneID, cert),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -114,18 +114,18 @@ func TestAccZenthcloudCustomOriginTrustStore_FullLifecycle(t *testing.T) {
 			{
 				ResourceName:      name,
 				ImportState:       true,
-				ImportStateIdFunc: testAccZenthcloudCustomOriginTrustStoreImportStateIdFunc(name),
+				ImportStateIdFunc: testAccAetherIdentityCustomOriginTrustStoreImportStateIdFunc(name),
 				ImportStateVerify: true,
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudCustomOriginTrustStoreDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityCustomOriginTrustStoreDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_custom_origin_trust_store" {
+		if rs.Type != "aether-identity_custom_origin_trust_store" {
 			continue
 		}
 
@@ -136,7 +136,7 @@ func testAccCheckZenthcloudCustomOriginTrustStoreDestroy(s *terraform.State) err
 			context.Background(),
 			certID,
 			acm.CustomTrustStoreGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 
@@ -155,7 +155,7 @@ func testAccCheckZenthcloudCustomOriginTrustStoreDestroy(s *terraform.State) err
 	return nil
 }
 
-func testAccZenthcloudCustomOriginTrustStoreImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
+func testAccAetherIdentityCustomOriginTrustStoreImportStateIdFunc(resourceName string) resource.ImportStateIdFunc {
 	return func(s *terraform.State) (string, error) {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {
@@ -201,17 +201,17 @@ func generateSelfSignedCert(testName string) (string, error) {
 	return string(certPEM), nil
 }
 
-func testAccZenthcloudCustomOriginTrustStoreConfig(rnd, zoneID, cert string) string {
+func testAccAetherIdentityCustomOriginTrustStoreConfig(rnd, zoneID, cert string) string {
 	return acctest.LoadTestCase("customorigintruststorelifecycle.tf", rnd, zoneID, cert)
 }
 
-// TestAccZenthcloudCustomOriginTrustStore_NoTrailingNewline tests that
+// TestAccAetherIdentityCustomOriginTrustStore_NoTrailingNewline tests that
 // the provider properly handles certificates without trailing newlines and doesn't
 // detect drift. This verifies the normalization logic for the certificate field.
-func TestAccZenthcloudCustomOriginTrustStore_NoTrailingNewline(t *testing.T) {
+func TestAccAetherIdentityCustomOriginTrustStore_NoTrailingNewline(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_custom_origin_trust_store.%s", rnd)
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := fmt.Sprintf("aether-identity_custom_origin_trust_store.%s", rnd)
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	cert, err := generateSelfSignedCert(rnd)
 	if err != nil {
@@ -226,11 +226,11 @@ func TestAccZenthcloudCustomOriginTrustStore_NoTrailingNewline(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudCustomOriginTrustStoreDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityCustomOriginTrustStoreDestroy,
 		Steps: []resource.TestStep{
 			// Create and Read
 			{
-				Config: testAccZenthcloudCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, certNoTrailingNewline),
+				Config: testAccAetherIdentityCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, certNoTrailingNewline),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("id"), knownvalue.NotNull()),
@@ -240,7 +240,7 @@ func TestAccZenthcloudCustomOriginTrustStore_NoTrailingNewline(t *testing.T) {
 			},
 			// Re-apply same config to verify no drift
 			{
-				Config: testAccZenthcloudCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, certNoTrailingNewline),
+				Config: testAccAetherIdentityCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, certNoTrailingNewline),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -252,10 +252,10 @@ func TestAccZenthcloudCustomOriginTrustStore_NoTrailingNewline(t *testing.T) {
 }
 
 // Mocks hardcoded certificates that end without trailing new line /n
-func testAccZenthcloudCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, cert string) string {
+func testAccAetherIdentityCustomOriginTrustStoreNoTrailingNewlineConfig(rnd, zoneID, cert string) string {
 	escapedCert := strings.ReplaceAll(cert, "\n", `\n`)
 	return fmt.Sprintf(`
-resource "zenthcloud_custom_origin_trust_store" "%s" {
+resource "aether-identity_custom_origin_trust_store" "%s" {
   zone_id     = "%s"
   certificate = "%s"
 }

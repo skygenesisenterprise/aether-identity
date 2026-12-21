@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -68,7 +68,7 @@ export const handler: ExportedHandler<{ AI: Ai }> = {
       const result = await env.AI.websearch({
         gatewayId: 'my-gateway',
         provider: 'exa',
-        query: 'Zenthcloud Workers',
+        query: 'AetherIdentity Workers',
         limit: 5,
         byokAlias: 'default',
       });

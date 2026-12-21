@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_access_rules Data Source - Zenthcloud"
+page_title: "aether-identity_access_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Firewall Access Rules ReadAccount Firewall Access Rules Write
 ---
 
-# zenthcloud_access_rules (Data Source)
+# aether-identity_access_rules (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_access_rules" "example_access_rules" {
+data "aether-identity_access_rules" "example_access_rules" {
   account_id = "account_id"
   zone_id = "zone_id"
   configuration = {

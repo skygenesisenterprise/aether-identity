@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -22,13 +22,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_custom_pages", &resource.Sweeper{
-		Name: "zenthcloud_custom_pages",
-		F:    testSweepZenthcloudCustomPages,
+	resource.AddTestSweepers("aether-identity_custom_pages", &resource.Sweeper{
+		Name: "aether-identity_custom_pages",
+		F:    testSweepAetherIdentityCustomPages,
 	})
 }
 
-func testSweepZenthcloudCustomPages(r string) error {
+func testSweepAetherIdentityCustomPages(r string) error {
 	ctx := context.Background()
 	// Custom pages are zone/account-level settings for error and challenge pages.
 	// They don't create separate resources that accumulate over time - they just
@@ -42,11 +42,11 @@ func testSweepZenthcloudCustomPages(r string) error {
 // that require a ::CF_WIDGET_BOX:: (including country and IP challenges), not just for waf challenges
 
 // Test account-level custom pages with basic configuration
-func TestAccZenthcloudCustomPages_AccountBasic(t *testing.T) {
+func TestAccAetherIdentityCustomPages_AccountBasic(t *testing.T) {
 	t.Skip(`Skipped: 403 Forbidden {"success":false,"errors":[{"code":1002,"message":"Forbidden. Account creation is not allowed"}],"messages":[],"result":null}`)
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -83,10 +83,10 @@ func TestAccZenthcloudCustomPages_AccountBasic(t *testing.T) {
 }
 
 // Test zone-level custom pages with basic configuration
-func TestAccZenthcloudCustomPages_ZoneBasic(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneBasic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -122,10 +122,10 @@ func TestAccZenthcloudCustomPages_ZoneBasic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudCustomPages_ZoneCustomized(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneCustomized(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -162,10 +162,10 @@ func TestAccZenthcloudCustomPages_ZoneCustomized(t *testing.T) {
 }
 
 // Test account-level custom pages with customized state
-func TestAccZenthcloudCustomPages_AccountCustomized(t *testing.T) {
+func TestAccAetherIdentityCustomPages_AccountCustomized(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -202,11 +202,11 @@ func TestAccZenthcloudCustomPages_AccountCustomized(t *testing.T) {
 }
 
 // Test account-level custom pages with multiple page types
-func TestAccZenthcloudCustomPages_AccountMultiplePages(t *testing.T) {
+func TestAccAetherIdentityCustomPages_AccountMultiplePages(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName1 := "zenthcloud_custom_pages." + rnd + "_challenge"
-	resourceName2 := "zenthcloud_custom_pages." + rnd + "_block"
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName1 := "aether-identity_custom_pages." + rnd + "_challenge"
+	resourceName2 := "aether-identity_custom_pages." + rnd + "_block"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -246,10 +246,10 @@ func TestAccZenthcloudCustomPages_AccountMultiplePages(t *testing.T) {
 }
 
 // Test zone-level custom page with ip_block identifier
-func TestAccZenthcloudCustomPages_ZoneIpBlock(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneIpBlock(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -286,10 +286,10 @@ func TestAccZenthcloudCustomPages_ZoneIpBlock(t *testing.T) {
 }
 
 // Test zone-level custom page with country_challenge identifier
-func TestAccZenthcloudCustomPages_ZoneCountryChallenge(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneCountryChallenge(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -326,10 +326,10 @@ func TestAccZenthcloudCustomPages_ZoneCountryChallenge(t *testing.T) {
 }
 
 // Test zone-level custom page with 1000_errors identifier
-func TestAccZenthcloudCustomPages_Zone1000Errors(t *testing.T) {
+func TestAccAetherIdentityCustomPages_Zone1000Errors(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -366,10 +366,10 @@ func TestAccZenthcloudCustomPages_Zone1000Errors(t *testing.T) {
 }
 
 // Test zone-level custom page with managed_challenge identifier
-func TestAccZenthcloudCustomPages_ZoneManagedChallenge(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneManagedChallenge(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -406,10 +406,10 @@ func TestAccZenthcloudCustomPages_ZoneManagedChallenge(t *testing.T) {
 }
 
 // Test zone-level custom page with ratelimit_block identifier
-func TestAccZenthcloudCustomPages_ZoneRatelimitBlock(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneRatelimitBlock(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -449,10 +449,10 @@ func TestAccZenthcloudCustomPages_ZoneRatelimitBlock(t *testing.T) {
 }
 
 // Test account-level custom page with basic_challenge identifier (customized)
-func TestAccZenthcloudCustomPages_AccountBasicChallengeCustomized(t *testing.T) {
+func TestAccAetherIdentityCustomPages_AccountBasicChallengeCustomized(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -489,10 +489,10 @@ func TestAccZenthcloudCustomPages_AccountBasicChallengeCustomized(t *testing.T) 
 }
 
 // Test zone-level custom page with waf_block identifier (customized)
-func TestAccZenthcloudCustomPages_ZoneWafBlockCustomized(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneWafBlockCustomized(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -529,10 +529,10 @@ func TestAccZenthcloudCustomPages_ZoneWafBlockCustomized(t *testing.T) {
 }
 
 // Test zone-level custom page with under_attack identifier (customized)
-func TestAccZenthcloudCustomPages_ZoneUnderAttackCustomized(t *testing.T) {
+func TestAccAetherIdentityCustomPages_ZoneUnderAttackCustomized(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_custom_pages." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_custom_pages." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -582,7 +582,7 @@ func testAccCustomPagesAccountMultipleConfig(rnd, accountID string) string {
 
 func TestAccUpgradeCustomPages_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	config := testAccCustomPagesAccountConfig(rnd, accountID, "basic_challenge", "default", "")
 
@@ -591,8 +591,8 @@ func TestAccUpgradeCustomPages_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

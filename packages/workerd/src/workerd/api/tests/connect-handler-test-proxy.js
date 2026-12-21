@@ -1,8 +1,8 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
-import { connect } from 'zenthcloud:sockets';
-import { WorkerEntrypoint } from 'zenthcloud:workers';
+import { connect } from 'aether-identity:sockets';
+import { WorkerEntrypoint } from 'aether-identity:workers';
 import { ok, strictEqual } from 'assert';
 
 export class ConnectProxy extends WorkerEntrypoint {

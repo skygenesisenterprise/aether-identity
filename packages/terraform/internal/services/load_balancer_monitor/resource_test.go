@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -23,32 +23,32 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_load_balancer_monitor", &resource.Sweeper{
-		Name: "zenthcloud_load_balancer_monitor",
-		F:    testSweepZenthcloudLoadBalancerMonitors,
+	resource.AddTestSweepers("aether-identity_load_balancer_monitor", &resource.Sweeper{
+		Name: "aether-identity_load_balancer_monitor",
+		F:    testSweepAetherIdentityLoadBalancerMonitors,
 	})
 }
 
-func testSweepZenthcloudLoadBalancerMonitors(r string) error {
+func testSweepAetherIdentityLoadBalancerMonitors(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping load balancer monitors sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping load balancer monitors sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
-	monitors, err := client.ListLoadBalancerMonitors(ctx, zenthcloud.AccountIdentifier(accountID), zenthcloud.ListLoadBalancerMonitorParams{})
+	monitors, err := client.ListLoadBalancerMonitors(ctx, aether-identity.AccountIdentifier(accountID), aether-identity.ListLoadBalancerMonitorParams{})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud Load Balancer Monitors: %s", err))
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity Load Balancer Monitors: %s", err))
 	}
 
 	if len(monitors) == 0 {
-		tflog.Debug(ctx, "[DEBUG] No Zenthcloud Load Balancer Monitors to sweep")
+		tflog.Debug(ctx, "[DEBUG] No AetherIdentity Load Balancer Monitors to sweep")
 		return nil
 	}
 
@@ -58,8 +58,8 @@ func testSweepZenthcloudLoadBalancerMonitors(r string) error {
 			continue
 		}
 
-		tflog.Info(ctx, fmt.Sprintf("Deleting Zenthcloud Load Balancer Monitor: %s (%s)", monitor.Description, monitor.ID))
-		err := client.DeleteLoadBalancerMonitor(ctx, zenthcloud.AccountIdentifier(accountID), monitor.ID)
+		tflog.Info(ctx, fmt.Sprintf("Deleting AetherIdentity Load Balancer Monitor: %s (%s)", monitor.Description, monitor.ID))
+		err := client.DeleteLoadBalancerMonitor(ctx, aether-identity.AccountIdentifier(accountID), monitor.ID)
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete Load Balancer Monitor %s (%s): %s", monitor.Description, monitor.ID, err))
 			continue
@@ -70,50 +70,50 @@ func testSweepZenthcloudLoadBalancerMonitors(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_Basic(t *testing.T) {
+func TestAccAetherIdentityLoadBalancerMonitor_Basic(t *testing.T) {
 	testStartTime := time.Now().UTC()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
-	name := "zenthcloud_load_balancer_monitor." + rnd
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
+	name := "aether-identity_load_balancer_monitor." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "header.%", "0"),
 					// also expect api to generate some values
-					testAccCheckZenthcloudLoadBalancerMonitorDates(name, &loadBalancerMonitor, testStartTime),
+					testAccCheckAetherIdentityLoadBalancerMonitorDates(name, &loadBalancerMonitor, testStartTime),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_FullySpecified(t *testing.T) {
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+func TestAccAetherIdentityLoadBalancerMonitor_FullySpecified(t *testing.T) {
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_monitor." + rnd
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_monitor." + rnd
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "path", "/custom"),
@@ -130,21 +130,21 @@ func TestAccZenthcloudLoadBalancerMonitor_FullySpecified(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_EmptyExpectedBody(t *testing.T) {
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+func TestAccAetherIdentityLoadBalancerMonitor_EmptyExpectedBody(t *testing.T) {
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_load_balancer_monitor.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_load_balancer_monitor.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigEmptyExpectedBody(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigEmptyExpectedBody(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// checking empty string value passes all validations and created
 					resource.TestCheckResourceAttr(name, "expected_body", ""),
@@ -154,20 +154,20 @@ func TestAccZenthcloudLoadBalancerMonitor_EmptyExpectedBody(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_TcpFullySpecified(t *testing.T) {
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := "zenthcloud_load_balancer_monitor.test"
+func TestAccAetherIdentityLoadBalancerMonitor_TcpFullySpecified(t *testing.T) {
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := "aether-identity_load_balancer_monitor.test"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigTcpFullySpecified(accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigTcpFullySpecified(accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "retries", "5"),
@@ -178,39 +178,39 @@ func TestAccZenthcloudLoadBalancerMonitor_TcpFullySpecified(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_PremiumTypes(t *testing.T) {
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+func TestAccAetherIdentityLoadBalancerMonitor_PremiumTypes(t *testing.T) {
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	name := fmt.Sprintf("zenthcloud_load_balancer_monitor.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_load_balancer_monitor.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigUDPICMP(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigUDPICMP(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// check we can create one of the correct type
 					resource.TestCheckResourceAttr(name, "type", "udp_icmp"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigICMPPing(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigICMPPing(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// check we can create one of the correct type
 					resource.TestCheckResourceAttr(name, "type", "icmp_ping"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigSMTP(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigSMTP(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "type", "smtp"),
@@ -220,37 +220,37 @@ func TestAccZenthcloudLoadBalancerMonitor_PremiumTypes(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_NoRequired(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityLoadBalancerMonitor_NoRequired(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudLoadBalancerMonitorConfigMissingRequired(accountID),
+				Config:      testAccCheckAetherIdentityLoadBalancerMonitorConfigMissingRequired(accountID),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("failed to make http request")),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_Update(t *testing.T) {
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+func TestAccAetherIdentityLoadBalancerMonitor_Update(t *testing.T) {
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 	var initialId string
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_monitor." + rnd
+	name := "aether-identity_load_balancer_monitor." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 				),
 			},
@@ -258,9 +258,9 @@ func TestAccZenthcloudLoadBalancerMonitor_Update(t *testing.T) {
 				PreConfig: func() {
 					initialId = loadBalancerMonitor.ID
 				},
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					func(state *terraform.State) error {
 						if initialId != loadBalancerMonitor.ID {
@@ -274,21 +274,21 @@ func TestAccZenthcloudLoadBalancerMonitor_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_ConsecutiveUpDownDrift(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityLoadBalancerMonitor_ConsecutiveUpDownDrift(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_monitor." + rnd
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+	name := "aether-identity_load_balancer_monitor." + rnd
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "consecutive_up", "0"),
 					resource.TestCheckResourceAttr(name, "consecutive_down", "0"),
@@ -296,28 +296,28 @@ func TestAccZenthcloudLoadBalancerMonitor_ConsecutiveUpDownDrift(t *testing.T) {
 				),
 			},
 			{
-				Config:             testAccCheckZenthcloudLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID),
+				Config:             testAccCheckAetherIdentityLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID),
 				ExpectNonEmptyPlan: false,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_NonZeroConsecutiveValuesDrift(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityLoadBalancerMonitor_NonZeroConsecutiveValuesDrift(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_load_balancer_monitor." + rnd
-	var loadBalancerMonitor zenthcloud.LoadBalancerMonitor
+	name := "aether-identity_load_balancer_monitor." + rnd
+	var loadBalancerMonitor aether-identity.LoadBalancerMonitor
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, "Initial description"),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, "Initial description"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "consecutive_up", "2"),
 					resource.TestCheckResourceAttr(name, "consecutive_down", "2"),
@@ -326,9 +326,9 @@ func TestAccZenthcloudLoadBalancerMonitor_NonZeroConsecutiveValuesDrift(t *testi
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, "Updated description"),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, "Updated description"),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudLoadBalancerMonitorExists(name, &loadBalancerMonitor),
+					testAccCheckAetherIdentityLoadBalancerMonitorExists(name, &loadBalancerMonitor),
 					resource.TestCheckResourceAttr(name, "description", "Updated description"),
 					resource.TestCheckResourceAttr(name, "consecutive_up", "2"),
 					resource.TestCheckResourceAttr(name, "consecutive_down", "2"),
@@ -339,19 +339,19 @@ func TestAccZenthcloudLoadBalancerMonitor_NonZeroConsecutiveValuesDrift(t *testi
 	})
 }
 
-func TestAccZenthcloudLoadBalancerMonitor_ChangingHeadersCauseReplacement(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityLoadBalancerMonitor_ChangingHeadersCauseReplacement(t *testing.T) {
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_load_balancer_monitor.%s", rnd)
+	name := fmt.Sprintf("aether-identity_load_balancer_monitor.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudLoadBalancerMonitorDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityLoadBalancerMonitorDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigWithHeaders(rnd, domain, accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigWithHeaders(rnd, domain, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "header.Header.0", "Host"),
@@ -359,7 +359,7 @@ func TestAccZenthcloudLoadBalancerMonitor_ChangingHeadersCauseReplacement(t *tes
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudLoadBalancerMonitorConfigWithHeaders(rnd, fmt.Sprintf("%s.%s", rnd, domain), accountID),
+				Config: testAccCheckAetherIdentityLoadBalancerMonitorConfigWithHeaders(rnd, fmt.Sprintf("%s.%s", rnd, domain), accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "header.Header.0", "Host"),
@@ -370,18 +370,18 @@ func TestAccZenthcloudLoadBalancerMonitor_ChangingHeadersCauseReplacement(t *tes
 	})
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityLoadBalancerMonitorDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_load_balancer_monitor" {
+		if rs.Type != "aether-identity_load_balancer_monitor" {
 			continue
 		}
 
-		_, err := client.GetLoadBalancerMonitor(context.Background(), zenthcloud.AccountIdentifier(os.Getenv("ZENTHCLOUD_ACCOUNT_ID")), rs.Primary.ID)
+		_, err := client.GetLoadBalancerMonitor(context.Background(), aether-identity.AccountIdentifier(os.Getenv("AETHERIDENTITY_ACCOUNT_ID")), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("Load balancer monitor still exists")
 		}
@@ -390,7 +390,7 @@ func testAccCheckZenthcloudLoadBalancerMonitorDestroy(s *terraform.State) error 
 	return nil
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorExists(n string, load *zenthcloud.LoadBalancerMonitor) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerMonitorExists(n string, load *aether-identity.LoadBalancerMonitor) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -403,9 +403,9 @@ func testAccCheckZenthcloudLoadBalancerMonitorExists(n string, load *zenthcloud.
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
-		foundLoadBalancerMonitor, err := client.GetLoadBalancerMonitor(context.Background(), zenthcloud.AccountIdentifier(os.Getenv("ZENTHCLOUD_ACCOUNT_ID")), rs.Primary.ID)
+		foundLoadBalancerMonitor, err := client.GetLoadBalancerMonitor(context.Background(), aether-identity.AccountIdentifier(os.Getenv("AETHERIDENTITY_ACCOUNT_ID")), rs.Primary.ID)
 		if err != nil {
 			return err
 		}
@@ -416,7 +416,7 @@ func testAccCheckZenthcloudLoadBalancerMonitorExists(n string, load *zenthcloud.
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorDates(n string, loadBalancerMonitor *zenthcloud.LoadBalancerMonitor, testStartTime time.Time) resource.TestCheckFunc {
+func testAccCheckAetherIdentityLoadBalancerMonitorDates(n string, loadBalancerMonitor *aether-identity.LoadBalancerMonitor, testStartTime time.Time) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, _ := s.RootModule().Resources[n]
 
@@ -441,63 +441,63 @@ func testAccCheckZenthcloudLoadBalancerMonitorDates(n string, loadBalancerMonito
 	}
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigBasic(rnd, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigBasic(rnd, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigbasic.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigFullySpecified(zoneName, accountID, rnd string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigfullyspecified.tf", zoneName, accountID, rnd)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigWithHeaders(rnd, hostname, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigWithHeaders(rnd, hostname, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigwithheaders.tf", rnd, hostname, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigEmptyExpectedBody(resourceName, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigEmptyExpectedBody(resourceName, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigemptyexpectedbody.tf", resourceName, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigTcpFullySpecified(accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigTcpFullySpecified(accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigtcpfullyspecified.tf", accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigUDPICMP(resourceName, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigUDPICMP(resourceName, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigudpicmp.tf", resourceName, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigICMPPing(resourceName, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigICMPPing(resourceName, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigicmpping.tf", resourceName, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigSMTP(resourceName, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigSMTP(resourceName, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigsmtp.tf", resourceName, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigWithConsecutiveValues(rnd, accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigwithconsecutivevalues.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, description string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigWithNonZeroConsecutiveValues(rnd, accountID, description string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigwithnonzeroconsecutivevalues.tf", rnd, accountID, description)
 }
 
-func testAccCheckZenthcloudLoadBalancerMonitorConfigMissingRequired(accountID string) string {
+func testAccCheckAetherIdentityLoadBalancerMonitorConfigMissingRequired(accountID string) string {
 	return acctest.LoadTestCase("loadbalancermonitorconfigmissingrequired.tf", accountID)
 }
 
 func TestAccUpgradeLoadBalancerMonitor_FromPublishedV5(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccCheckZenthcloudLoadBalancerMonitorConfigBasic(rnd, accountID)
+	config := testAccCheckAetherIdentityLoadBalancerMonitorConfigBasic(rnd, accountID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

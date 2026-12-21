@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_access_policy" "%[1]s_deny" {
+resource "aether-identity_zero_trust_access_policy" "%[1]s_deny" {
   name           = "%[1]s-deny"
   account_id     = "%[3]s"
   decision       = "deny"
@@ -9,7 +9,7 @@ resource "zenthcloud_zero_trust_access_policy" "%[1]s_deny" {
   }]
 }
 
-resource "zenthcloud_zero_trust_access_policy" "%[1]s_bypass" {
+resource "aether-identity_zero_trust_access_policy" "%[1]s_bypass" {
   name           = "%[1]s-bypass"
   account_id     = "%[3]s"
   decision       = "bypass"

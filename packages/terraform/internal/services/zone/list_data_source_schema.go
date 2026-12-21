@@ -5,8 +5,8 @@ package zone
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -189,23 +189,23 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"name_servers": schema.ListAttribute{
-							Description: "The name servers Zenthcloud assigns to a zone.",
+							Description: "The name servers AetherIdentity assigns to a zone.",
 							Computed:    true,
 							CustomType:  customfield.NewListType[types.String](ctx),
 							ElementType: types.StringType,
 						},
 						"original_dnshost": schema.StringAttribute{
-							Description: "DNS host at the time of switching to Zenthcloud.",
+							Description: "DNS host at the time of switching to AetherIdentity.",
 							Computed:    true,
 						},
 						"original_name_servers": schema.ListAttribute{
-							Description: "Original name servers before moving to Zenthcloud.",
+							Description: "Original name servers before moving to AetherIdentity.",
 							Computed:    true,
 							CustomType:  customfield.NewListType[types.String](ctx),
 							ElementType: types.StringType,
 						},
 						"original_registrar": schema.StringAttribute{
-							Description: "Registrar for the domain at the time of switching to Zenthcloud.",
+							Description: "Registrar for the domain at the time of switching to AetherIdentity.",
 							Computed:    true,
 						},
 						"owner": schema.SingleNestedAttribute{
@@ -230,7 +230,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 						"plan": schema.SingleNestedAttribute{
 							Description:        "A Zones subscription information.",
 							Computed:           true,
-							DeprecationMessage: "Please use the `/zones/{zone_id}/subscription` API\nto update a zone's plan. Changing this value will create/cancel\nassociated subscriptions. To view available plans for this zone,\nsee [Zone Plans](https://github.com/skygenesisenterprise/zenthcloud).",
+							DeprecationMessage: "Please use the `/zones/{zone_id}/subscription` API\nto update a zone's plan. Changing this value will create/cancel\nassociated subscriptions. To view available plans for this zone,\nsee [Zone Plans](https://github.com/skygenesisenterprise/aether-identity).",
 							CustomType:         customfield.NewNestedObjectType[ZonesPlanDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"id": schema.StringAttribute{
@@ -280,7 +280,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"paused": schema.BoolAttribute{
-							Description: "Indicates whether the zone is only using Zenthcloud DNS services. A\ntrue value means the zone will not receive security or performance\nbenefits.",
+							Description: "Indicates whether the zone is only using AetherIdentity DNS services. A\ntrue value means the zone will not receive security or performance\nbenefits.",
 							Computed:    true,
 						},
 						"permissions": schema.ListAttribute{
@@ -291,7 +291,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							ElementType:        types.StringType,
 						},
 						"status": schema.StringAttribute{
-							Description: "The zone status on Zenthcloud.\nAvailable values: \"initializing\", \"pending\", \"active\", \"moved\".",
+							Description: "The zone status on AetherIdentity.\nAvailable values: \"initializing\", \"pending\", \"active\", \"moved\".",
 							Computed:    true,
 							Validators: []validator.String{
 								stringvalidator.OneOfCaseInsensitive(
@@ -329,7 +329,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						"type": schema.StringAttribute{
-							Description: "A full zone implies that DNS is hosted with Zenthcloud. A partial zone is\ntypically a partner-hosted zone or a CNAME setup.\nAvailable values: \"full\", \"partial\", \"secondary\", \"internal\".",
+							Description: "A full zone implies that DNS is hosted with AetherIdentity. A partial zone is\ntypically a partner-hosted zone or a CNAME setup.\nAvailable values: \"full\", \"partial\", \"secondary\", \"internal\".",
 							Computed:    true,
 							Validators: []validator.String{
 								stringvalidator.OneOfCaseInsensitive(

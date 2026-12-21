@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_access_tags Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_tags Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_access_tags (Data Source)
+# aether-identity_zero_trust_access_tags (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_tags" "example_zero_trust_access_tags" {
+data "aether-identity_zero_trust_access_tags" "example_zero_trust_access_tags" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

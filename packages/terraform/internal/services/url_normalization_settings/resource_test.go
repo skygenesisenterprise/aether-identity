@@ -7,13 +7,13 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/url_normalization"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/url_normalization"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_url_normalization_settings", &resource.Sweeper{
-		Name: "zenthcloud_url_normalization_settings",
-		F:    testSweepZenthcloudURLNormalizationSettings,
+	resource.AddTestSweepers("aether-identity_url_normalization_settings", &resource.Sweeper{
+		Name: "aether-identity_url_normalization_settings",
+		F:    testSweepAetherIdentityURLNormalizationSettings,
 	})
 }
 
-func testSweepZenthcloudURLNormalizationSettings(r string) error {
+func testSweepAetherIdentityURLNormalizationSettings(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping URL normalization settings sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping URL normalization settings sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	settings, err := client.URLNormalization.Get(ctx, url_normalization.URLNormalizationGetParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch URL normalization settings: %s", err))
@@ -57,7 +57,7 @@ func testSweepZenthcloudURLNormalizationSettings(r string) error {
 
 	tflog.Info(ctx, fmt.Sprintf("Deleting URL normalization settings (zone: %s)", zoneID))
 	err = client.URLNormalization.Delete(ctx, url_normalization.URLNormalizationDeleteParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 
 	if err != nil {
@@ -69,23 +69,23 @@ func testSweepZenthcloudURLNormalizationSettings(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudURLNormalizationSettings_CreateThenUpdate(t *testing.T) {
+func TestAccAetherIdentityURLNormalizationSettings_CreateThenUpdate(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_url_normalization_settings.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_url_normalization_settings.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "incoming", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "incoming", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("incoming")),
 				},
 			},
@@ -96,11 +96,11 @@ func TestAccZenthcloudURLNormalizationSettings_CreateThenUpdate(t *testing.T) {
 				ImportStateId:     zoneID,
 			},
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "both", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "both", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("both")),
 				},
 			},
@@ -114,12 +114,12 @@ func TestAccZenthcloudURLNormalizationSettings_CreateThenUpdate(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
+func TestAccAetherIdentityURLNormalizationSettings_AllCombinations(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_url_normalization_settings.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_url_normalization_settings.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -127,11 +127,11 @@ func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
 
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "incoming", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "incoming", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("incoming")),
 				},
 			},
@@ -142,11 +142,11 @@ func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
 				ImportStateId:     zoneID,
 			},
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "both", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "both", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("both")),
 				},
 			},
@@ -157,7 +157,7 @@ func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
 				ImportStateId:     zoneID,
 			},
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "rfc3986", "incoming", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "rfc3986", "incoming", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
@@ -172,7 +172,7 @@ func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
 				ImportStateId:     zoneID,
 			},
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "rfc3986", "both", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "rfc3986", "both", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("rfc3986")),
@@ -183,9 +183,9 @@ func TestAccZenthcloudURLNormalizationSettings_AllCombinations(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudURLNormalizationSettings_InvalidValues(t *testing.T) {
+func TestAccAetherIdentityURLNormalizationSettings_InvalidValues(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
 
@@ -194,34 +194,34 @@ func TestAccZenthcloudURLNormalizationSettings_InvalidValues(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "invalid_type", "incoming", rnd),
-				ExpectError: regexp.MustCompile(`value must be one of: \["zenthcloud" "rfc3986"\]`),
+				Config:      testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "invalid_type", "incoming", rnd),
+				ExpectError: regexp.MustCompile(`value must be one of: \["aether-identity" "rfc3986"\]`),
 			},
 			{
-				Config:      testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "invalid_scope", rnd),
+				Config:      testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "invalid_scope", rnd),
 				ExpectError: regexp.MustCompile(`value must be one of: \["incoming"|"none"|"both"\]`),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudURLNormalizationSettings_CreateThenDelete(t *testing.T) {
+func TestAccAetherIdentityURLNormalizationSettings_CreateThenDelete(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_url_normalization_settings.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_url_normalization_settings.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "incoming", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "incoming", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("incoming")),
 				},
 			},
@@ -232,29 +232,29 @@ func TestAccZenthcloudURLNormalizationSettings_CreateThenDelete(t *testing.T) {
 				ImportStateId:     zoneID,
 			},
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfigEmpty(zoneID, rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfigEmpty(zoneID, rnd),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudURLNormalizationSettings_NoneScope(t *testing.T) {
+func TestAccAetherIdentityURLNormalizationSettings_NoneScope(t *testing.T) {
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_url_normalization_settings.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_url_normalization_settings.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "none", rnd),
+				Config: testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "none", rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
-					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("zenthcloud")),
+					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("aether-identity")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("scope"), knownvalue.StringExact("none")),
 				},
 			},
@@ -268,27 +268,27 @@ func TestAccZenthcloudURLNormalizationSettings_NoneScope(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudURLNormalizationSettingsConfigEmpty(zoneID, name string) string {
+func testAccCheckAetherIdentityURLNormalizationSettingsConfigEmpty(zoneID, name string) string {
 	return acctest.LoadTestCase("urlnormalizationsettingsconfig_empty.tf", zoneID, name)
 }
 
-func testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, _type, scope, name string) string {
+func testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, _type, scope, name string) string {
 	return acctest.LoadTestCase("urlnormalizationsettingsconfig.tf", zoneID, _type, scope, name)
 }
 
 func TestAccUpgradeUrlNormalizationSettings_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccCheckZenthcloudURLNormalizationSettingsConfig(zoneID, "zenthcloud", "incoming", rnd)
+	config := testAccCheckAetherIdentityURLNormalizationSettingsConfig(zoneID, "aether-identity", "incoming", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -33,5 +33,5 @@ const mainWorker :Workerd.Worker = (
     ),
   ],
   # Learn more about compatibility dates at:
-  # https://github.com/skygenesisenterprise/zenthcloud
+  # https://github.com/skygenesisenterprise/aether-identity
 );

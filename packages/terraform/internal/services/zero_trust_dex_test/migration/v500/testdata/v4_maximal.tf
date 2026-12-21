@@ -1,4 +1,4 @@
-resource "zenthcloud_device_dex_test" "%s" {
+resource "aether-identity_device_dex_test" "%s" {
   account_id  = "%s"
   name        = "%s"
   description = "Comprehensive test with all fields"
@@ -7,7 +7,7 @@ resource "zenthcloud_device_dex_test" "%s" {
 
   data {
     kind   = "http"
-    host   = "https://github.com/skygenesisenterprise/zenthcloud"
+    host   = "https://github.com/skygenesisenterprise/aether-identity"
     method = "GET"
   }
 }

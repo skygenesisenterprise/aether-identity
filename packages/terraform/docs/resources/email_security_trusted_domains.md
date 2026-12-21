@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_security_trusted_domains Resource - Zenthcloud"
+page_title: "aether-identity_email_security_trusted_domains Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloud Email Security: ReadCloud Email Security: Write
 ---
 
-# zenthcloud_email_security_trusted_domains (Resource)
+# aether-identity_email_security_trusted_domains (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_email_security_trusted_domains" "example_email_security_trusted_domains" {
+resource "aether-identity_email_security_trusted_domains" "example_email_security_trusted_domains" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   is_recent = true
   is_regex = false
@@ -53,7 +53,7 @@ resource "zenthcloud_email_security_trusted_domains" "example_email_security_tru
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_email_security_trusted_domains.example '<account_id>/<trusted_domain_id>'
+$ terraform import aether-identity_email_security_trusted_domains.example '<account_id>/<trusted_domain_id>'
 ```
 
 

@@ -6,24 +6,24 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 const EnvTfAcc = "TF_ACC"
 
 // dlpTestSetup performs common test setup including TF_ACC check and client/profile creation
 type dlpTestSetup struct {
-	client    *zenthcloud.Client
+	client    *aether-identity.Client
 	accountID string
 	profileID string
 	cleanupFn func()
@@ -39,19 +39,19 @@ func setupDLPTest(t *testing.T, profileName string) *dlpTestSetup {
 		return nil
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Fatal("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Fatal("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 
-	// Create Zenthcloud client
-	client := zenthcloud.NewClient()
+	// Create AetherIdentity client
+	client := aether-identity.NewClient()
 
 	// Create test DLP profile
 	profileResp, err := client.ZeroTrust.DLP.Profiles.Custom.New(context.Background(), zero_trust.DLPProfileCustomNewParams{
-		AccountID:         zenthcloud.F(accountID),
-		Name:              zenthcloud.F(profileName),
-		AllowedMatchCount: zenthcloud.F(int64(5)),
+		AccountID:         aether-identity.F(accountID),
+		Name:              aether-identity.F(profileName),
+		AllowedMatchCount: aether-identity.F(int64(5)),
 	})
 	if err != nil {
 		t.Fatalf("Failed to create test DLP profile: %v", err)
@@ -63,7 +63,7 @@ func setupDLPTest(t *testing.T, profileName string) *dlpTestSetup {
 		profileID: profileResp.ID,
 		cleanupFn: func() {
 			client.ZeroTrust.DLP.Profiles.Custom.Delete(context.Background(), profileResp.ID, zero_trust.DLPProfileCustomDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 		},
 	}
@@ -75,9 +75,9 @@ func setupDLPTest(t *testing.T, profileName string) *dlpTestSetup {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_dlp_entry", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_dlp_entry",
-		F:    testSweepZenthcloudZeroTrustDLPEntry,
+	resource.AddTestSweepers("aether-identity_zero_trust_dlp_entry", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_dlp_entry",
+		F:    testSweepAetherIdentityZeroTrustDLPEntry,
 	})
 }
 
@@ -85,12 +85,12 @@ func TestMain(m *testing.M) {
 	resource.TestMain(m)
 }
 
-func testSweepZenthcloudZeroTrustDLPEntry(r string) error {
-	client := zenthcloud.NewClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func testSweepAetherIdentityZeroTrustDLPEntry(r string) error {
+	client := aether-identity.NewClient()
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	entries, err := client.ZeroTrust.DLP.Entries.List(context.Background(), zero_trust.DLPEntryListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		return err
@@ -99,7 +99,7 @@ func testSweepZenthcloudZeroTrustDLPEntry(r string) error {
 	for _, entry := range entries.Result {
 		if entry.Type == "custom" && utils.ShouldSweepResource(entry.Name) {
 			_, err := client.ZeroTrust.DLP.Entries.Delete(context.Background(), entry.ID, zero_trust.DLPEntryDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				continue
@@ -110,9 +110,9 @@ func testSweepZenthcloudZeroTrustDLPEntry(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDLPEntry_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPEntry_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_entry.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_entry.%s", rnd)
 
 	setup := setupDLPTest(t, fmt.Sprintf("test-basic-profile-%s", rnd))
 	if setup == nil {
@@ -125,10 +125,10 @@ func TestAccZenthcloudZeroTrustDLPEntry_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDLPEntryDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDLPEntryDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigBasic(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigBasic(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(setup.accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("test-dlp-entry-%s", rnd))),
@@ -149,7 +149,7 @@ func TestAccZenthcloudZeroTrustDLPEntry_Basic(t *testing.T) {
 				ImportStateVerifyIgnore: []string{"type", "case_sensitive", "secret", "confidence", "variant", "word_list", "created_at", "updated_at", "profiles"},
 			},
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigUpdated(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigUpdated(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(setup.accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("test-dlp-entry-%s-updated", rnd))),
@@ -163,9 +163,9 @@ func TestAccZenthcloudZeroTrustDLPEntry_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDLPEntry_Minimal(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPEntry_Minimal(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_entry.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_entry.%s", rnd)
 
 	setup := setupDLPTest(t, fmt.Sprintf("test-profile-%s", rnd))
 	if setup == nil {
@@ -178,10 +178,10 @@ func TestAccZenthcloudZeroTrustDLPEntry_Minimal(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDLPEntryDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDLPEntryDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigMinimal(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigMinimal(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(setup.accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("minimal-test-%s", rnd))),
@@ -201,9 +201,9 @@ func TestAccZenthcloudZeroTrustDLPEntry_Minimal(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDLPEntry_PatternValidations(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPEntry_PatternValidations(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_entry.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_entry.%s", rnd)
 
 	setup := setupDLPTest(t, fmt.Sprintf("test-validation-profile-%s", rnd))
 	if setup == nil {
@@ -216,11 +216,11 @@ func TestAccZenthcloudZeroTrustDLPEntry_PatternValidations(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDLPEntryDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDLPEntryDestroy,
 		Steps: []resource.TestStep{
 			// Test credit_card validation
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigPatternValidations(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigPatternValidations(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(setup.accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("test-dlp-entry-validation-%s", rnd))),
@@ -239,7 +239,7 @@ func TestAccZenthcloudZeroTrustDLPEntry_PatternValidations(t *testing.T) {
 			},
 			// Test pattern without validation
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigNoValidation(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigNoValidation(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("test-dlp-entry-no-validation-%s", rnd))),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("enabled"), knownvalue.Bool(false)),
@@ -259,9 +259,9 @@ func TestAccZenthcloudZeroTrustDLPEntry_PatternValidations(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDLPEntry_Comprehensive(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPEntry_Comprehensive(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_entry.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_entry.%s", rnd)
 
 	setup := setupDLPTest(t, fmt.Sprintf("test-comprehensive-profile-%s", rnd))
 	if setup == nil {
@@ -274,10 +274,10 @@ func TestAccZenthcloudZeroTrustDLPEntry_Comprehensive(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDLPEntryDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDLPEntryDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigComprehensive(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigComprehensive(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(setup.accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("comprehensive-dlp-entry-%s", rnd))),
@@ -306,9 +306,9 @@ func TestAccZenthcloudZeroTrustDLPEntry_Comprehensive(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDLPEntry_ToggleEnabled(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDLPEntry_ToggleEnabled(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_dlp_entry.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_dlp_entry.%s", rnd)
 
 	setup := setupDLPTest(t, fmt.Sprintf("test-toggle-profile-%s", rnd))
 	if setup == nil {
@@ -321,11 +321,11 @@ func TestAccZenthcloudZeroTrustDLPEntry_ToggleEnabled(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDLPEntryDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDLPEntryDestroy,
 		Steps: []resource.TestStep{
 			// Start with enabled=false
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigToggleEnabled(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigToggleEnabled(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("enabled"), knownvalue.Bool(false)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("toggle-enabled-%s", rnd))),
@@ -333,7 +333,7 @@ func TestAccZenthcloudZeroTrustDLPEntry_ToggleEnabled(t *testing.T) {
 			},
 			// Toggle to enabled=true
 			{
-				Config: testAccZenthcloudZeroTrustDLPEntryConfigMinimal(rnd, setup.accountID, setup.profileID),
+				Config: testAccAetherIdentityZeroTrustDLPEntryConfigMinimal(rnd, setup.accountID, setup.profileID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("enabled"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("minimal-test-%s", rnd))),
@@ -350,17 +350,17 @@ func TestAccZenthcloudZeroTrustDLPEntry_ToggleEnabled(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudZeroTrustDLPEntryDestroy(s *terraform.State) error {
-	client := zenthcloud.NewClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func testAccCheckAetherIdentityZeroTrustDLPEntryDestroy(s *terraform.State) error {
+	client := aether-identity.NewClient()
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_dlp_entry" {
+		if rs.Type != "aether-identity_zero_trust_dlp_entry" {
 			continue
 		}
 
 		_, err := client.ZeroTrust.DLP.Entries.Get(context.Background(), rs.Primary.ID, zero_trust.DLPEntryGetParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err == nil {
 			return fmt.Errorf("DLP Entry still exists")
@@ -370,30 +370,30 @@ func testAccCheckZenthcloudZeroTrustDLPEntryDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigBasic(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigBasic(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_basic.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigUpdated(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigUpdated(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_updated.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigMinimal(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigMinimal(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_minimal.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigPatternValidations(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigPatternValidations(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_pattern_validations.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigNoValidation(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigNoValidation(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_no_validation.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigComprehensive(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigComprehensive(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_comprehensive.tf", rnd, accountID, profileID)
 }
 
-func testAccZenthcloudZeroTrustDLPEntryConfigToggleEnabled(rnd, accountID, profileID string) string {
+func testAccAetherIdentityZeroTrustDLPEntryConfigToggleEnabled(rnd, accountID, profileID string) string {
 	return acctest.LoadTestCase("dlpentry_toggle_enabled.tf", rnd, accountID, profileID)
 }

@@ -1,3 +1,3 @@
-# `fetcher` on Zenthcloud Workers
+# `fetcher` on AetherIdentity Workers
 
-Demonstration of fetching external API on Zenthcloud Workers using `worker::Fetch`.
+Demonstration of fetching external API on AetherIdentity Workers using `worker::Fetch`.

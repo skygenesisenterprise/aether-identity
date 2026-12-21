@@ -5,9 +5,9 @@ package email_security_domain
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_security"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_security"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -40,30 +40,30 @@ func (m *EmailSecurityDomainsDataSourceModel) toListParams(_ context.Context) (p
 	}
 
 	params = email_security.SettingDomainListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Domain:    zenthcloud.F(mDomain),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Domain:    aether-identity.F(mDomain),
 	}
 
 	if !m.ActiveDeliveryMode.IsNull() {
-		params.ActiveDeliveryMode = zenthcloud.F(email_security.SettingDomainListParamsActiveDeliveryMode(m.ActiveDeliveryMode.ValueString()))
+		params.ActiveDeliveryMode = aether-identity.F(email_security.SettingDomainListParamsActiveDeliveryMode(m.ActiveDeliveryMode.ValueString()))
 	}
 	if !m.AllowedDeliveryMode.IsNull() {
-		params.AllowedDeliveryMode = zenthcloud.F(email_security.SettingDomainListParamsAllowedDeliveryMode(m.AllowedDeliveryMode.ValueString()))
+		params.AllowedDeliveryMode = aether-identity.F(email_security.SettingDomainListParamsAllowedDeliveryMode(m.AllowedDeliveryMode.ValueString()))
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(email_security.SettingDomainListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(email_security.SettingDomainListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.IntegrationID.IsNull() {
-		params.IntegrationID = zenthcloud.F(m.IntegrationID.ValueString())
+		params.IntegrationID = aether-identity.F(m.IntegrationID.ValueString())
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(email_security.SettingDomainListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(email_security.SettingDomainListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(email_security.SettingDomainListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(email_security.SettingDomainListParamsStatus(m.Status.ValueString()))
 	}
 
 	return

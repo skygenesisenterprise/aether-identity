@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_mtls_certificate/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_mtls_certificate/migration/v500"
 )
 
 var _ resource.ResourceWithUpgradeState = (*ZeroTrustAccessMTLSCertificateResource)(nil)
@@ -12,7 +12,7 @@ var _ resource.ResourceWithMoveState = (*ZeroTrustAccessMTLSCertificateResource)
 
 // MoveState registers state movers for resource renames.
 // This enables Terraform 1.8+ `moved` blocks to automatically trigger state migration
-// from zenthcloud_access_mutual_tls_certificate to zenthcloud_zero_trust_access_mtls_certificate.
+// from aether-identity_access_mutual_tls_certificate to aether-identity_zero_trust_access_mtls_certificate.
 func (r *ZeroTrustAccessMTLSCertificateResource) MoveState(ctx context.Context) []resource.StateMover {
 	sourceSchema := v500.SourceAccessMutualTLSCertificateSchema()
 

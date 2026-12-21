@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -21,13 +21,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_waiting_room_rules", &resource.Sweeper{
-		Name: "zenthcloud_waiting_room_rules",
-		F:    testSweepZenthcloudWaitingRoomRules,
+	resource.AddTestSweepers("aether-identity_waiting_room_rules", &resource.Sweeper{
+		Name: "aether-identity_waiting_room_rules",
+		F:    testSweepAetherIdentityWaitingRoomRules,
 	})
 }
 
-func testSweepZenthcloudWaitingRoomRules(r string) error {
+func testSweepAetherIdentityWaitingRoomRules(r string) error {
 	ctx := context.Background()
 	// Waiting Room Rules is a waiting room-level configuration.
 	// Rules are tied to waiting rooms, not something that accumulates.
@@ -36,23 +36,23 @@ func testSweepZenthcloudWaitingRoomRules(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWaitingRoomRules_Basic(t *testing.T) {
+func TestAccAetherIdentityWaitingRoomRules_Basic(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
 	waitingRoomName := fmt.Sprintf("waiting_room_%s", rnd)
-	name := fmt.Sprintf("zenthcloud_waiting_room_rules.%s", rnd)
+	name := fmt.Sprintf("aether-identity_waiting_room_rules.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWaitingRoomRulesDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWaitingRoomRulesDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWaitingRoomRules(rnd, zoneID, domain, waitingRoomName),
+				Config: testAccAetherIdentityWaitingRoomRules(rnd, zoneID, domain, waitingRoomName),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttrSet(name, "waiting_room_id"),
@@ -72,18 +72,18 @@ func TestAccZenthcloudWaitingRoomRules_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWaitingRoomRulesDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWaitingRoomRulesDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_waiting_room_rules" {
+		if rs.Type != "aether-identity_waiting_room_rules" {
 			continue
 		}
 
-		waitingRoomRules, err := client.ListWaitingRoomRules(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), zenthcloud.ListWaitingRoomRuleParams{
+		waitingRoomRules, err := client.ListWaitingRoomRules(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), aether-identity.ListWaitingRoomRuleParams{
 			WaitingRoomID: rs.Primary.Attributes["waiting_room_id"],
 		})
 		if err == nil {
@@ -98,17 +98,17 @@ func testAccCheckZenthcloudWaitingRoomRulesDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudWaitingRoomRules(resourceName, zoneID, domain, waitingRoomName string) string {
+func testAccAetherIdentityWaitingRoomRules(resourceName, zoneID, domain, waitingRoomName string) string {
 	return acctest.LoadTestCase("waitingroomrules.tf", resourceName, zoneID, domain, waitingRoomName)
 }
 
 func TestAccUpgradeWaitingRoomRules_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
 	waitingRoomName := fmt.Sprintf("waiting_room_%s", rnd)
 
-	config := testAccZenthcloudWaitingRoomRules(rnd, zoneID, domain, waitingRoomName)
+	config := testAccAetherIdentityWaitingRoomRules(rnd, zoneID, domain, waitingRoomName)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -117,8 +117,8 @@ func TestAccUpgradeWaitingRoomRules_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

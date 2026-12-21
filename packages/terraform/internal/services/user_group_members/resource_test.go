@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/accounts"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/accounts"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -28,21 +28,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_user_group_members", &resource.Sweeper{
-		Name: "zenthcloud_user_group_members",
-		F:    testSweepZenthcloudUserGroupMembers,
+	resource.AddTestSweepers("aether-identity_user_group_members", &resource.Sweeper{
+		Name: "aether-identity_user_group_members",
+		F:    testSweepAetherIdentityUserGroupMembers,
 	})
 }
 
-// testSweepZenthcloudUserGroupMembers cleans up test user groups; deleting the parent
+// testSweepAetherIdentityUserGroupMembers cleans up test user groups; deleting the parent
 // group cascades to its members.
-func testSweepZenthcloudUserGroupMembers(r string) error {
+func testSweepAetherIdentityUserGroupMembers(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping user_group_members sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping user_group_members sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -50,7 +50,7 @@ func testSweepZenthcloudUserGroupMembers(r string) error {
 	groups, err := client.IAM.UserGroups.List(
 		ctx,
 		iam.UserGroupListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 	)
 	if err != nil {
@@ -71,7 +71,7 @@ func testSweepZenthcloudUserGroupMembers(r string) error {
 			ctx,
 			group.ID,
 			iam.UserGroupDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err != nil {
@@ -84,11 +84,11 @@ func testSweepZenthcloudUserGroupMembers(r string) error {
 
 // tryAddMember attempts to add a member to a user group to verify DSR is enabled.
 // Returns nil if successful, an error if the member cannot be added.
-func tryAddMember(ctx context.Context, client *zenthcloud.Client, accountID, userGroupID, memberID string) error {
+func tryAddMember(ctx context.Context, client *aether-identity.Client, accountID, userGroupID, memberID string) error {
 	body := fmt.Sprintf(`[{"id":"%s"}]`, memberID)
 	_, err := client.IAM.UserGroups.Members.New(ctx, userGroupID,
 		iam.UserGroupMemberNewParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 		option.WithRequestBody("application/json", []byte(body)),
 	)
@@ -106,8 +106,8 @@ func findDSREnabledMembers(t *testing.T, accountID string, count int) []string {
 	// Create a temporary user group for testing DSR status
 	tempGroupName := fmt.Sprintf("tf-dsr-check-%s", utils.GenerateRandomResourceName())
 	tempGroup, err := client.IAM.UserGroups.New(ctx, iam.UserGroupNewParams{
-		AccountID: zenthcloud.F(accountID),
-		Name:      zenthcloud.F(tempGroupName),
+		AccountID: aether-identity.F(accountID),
+		Name:      aether-identity.F(tempGroupName),
 	})
 	if err != nil {
 		t.Skipf("Failed to create temp user group for DSR check: %s", err)
@@ -116,7 +116,7 @@ func findDSREnabledMembers(t *testing.T, accountID string, count int) []string {
 	// Clean up temp group at the end
 	defer func() {
 		_, cleanupErr := client.IAM.UserGroups.Delete(ctx, tempGroup.ID, iam.UserGroupDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if cleanupErr != nil {
 			tflog.Warn(ctx, fmt.Sprintf("Failed to cleanup temp user group %s: %s", tempGroup.ID, cleanupErr))
@@ -125,10 +125,10 @@ func findDSREnabledMembers(t *testing.T, accountID string, count int) []string {
 
 	dsrMembers := []string{}
 
-	// Try ZENTHCLOUD_MEMBER_ID first if set
-	if envMemberID := os.Getenv("ZENTHCLOUD_MEMBER_ID"); envMemberID != "" {
+	// Try AETHERIDENTITY_MEMBER_ID first if set
+	if envMemberID := os.Getenv("AETHERIDENTITY_MEMBER_ID"); envMemberID != "" {
 		if err := tryAddMember(ctx, client, accountID, tempGroup.ID, envMemberID); err == nil {
-			tflog.Info(ctx, fmt.Sprintf("Using ZENTHCLOUD_MEMBER_ID from env: %s", envMemberID))
+			tflog.Info(ctx, fmt.Sprintf("Using AETHERIDENTITY_MEMBER_ID from env: %s", envMemberID))
 			dsrMembers = append(dsrMembers, envMemberID)
 			if len(dsrMembers) >= count {
 				return dsrMembers
@@ -138,8 +138,8 @@ func findDSREnabledMembers(t *testing.T, accountID string, count int) []string {
 
 	// List account members
 	members, err := client.Accounts.Members.List(ctx, accounts.MemberListParams{
-		AccountID: zenthcloud.F(accountID),
-		Status:    zenthcloud.F(accounts.MemberListParamsStatusAccepted),
+		AccountID: aether-identity.F(accountID),
+		Status:    aether-identity.F(accounts.MemberListParamsStatusAccepted),
 	})
 	if err != nil {
 		t.Skipf("Failed to list account members: %s", err)
@@ -198,26 +198,26 @@ func findDSREnabledMember(t *testing.T, accountID string) string {
 // Note: To represent a user group with no members, omit this resource entirely. Setting
 // members = [] causes refresh drift; future versions may enforce min 1 member.
 
-// TestAccZenthcloudUserGroupMembers_Basic tests create + idempotency with one member.
-func TestAccZenthcloudUserGroupMembers_Basic(t *testing.T) {
+// TestAccAetherIdentityUserGroupMembers_Basic tests create + idempotency with one member.
+func TestAccAetherIdentityUserGroupMembers_Basic(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	memberID := findDSREnabledMember(t, accountID)
-	resourceName := "zenthcloud_user_group_members." + rnd
+	resourceName := "aether-identity_user_group_members." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudUserGroupMembersDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityUserGroupMembersDestroy,
 		Steps: []resource.TestStep{
 			// Create with member
 			{
-				Config: testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, memberID),
+				Config: testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, memberID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("user_group_id"), knownvalue.NotNull()),
@@ -227,7 +227,7 @@ func TestAccZenthcloudUserGroupMembers_Basic(t *testing.T) {
 			},
 			// Idempotency: re-apply is a no-op
 			{
-				Config: testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, memberID),
+				Config: testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, memberID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -245,28 +245,28 @@ func TestAccZenthcloudUserGroupMembers_Basic(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudUserGroupMembers_MultipleMembers tests creating a user group with multiple members.
-func TestAccZenthcloudUserGroupMembers_MultipleMembers(t *testing.T) {
+// TestAccAetherIdentityUserGroupMembers_MultipleMembers tests creating a user group with multiple members.
+func TestAccAetherIdentityUserGroupMembers_MultipleMembers(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	members := findDSREnabledMembers(t, accountID, 2)
 	if len(members) < 2 {
 		t.Skipf("Need at least 2 DSR-enabled members, found %d", len(members))
 	}
-	resourceName := "zenthcloud_user_group_members." + rnd
+	resourceName := "aether-identity_user_group_members." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudUserGroupMembersDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityUserGroupMembersDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudUserGroupMembersMultipleConfig(rnd, accountID, members[0], members[1]),
+				Config: testAccAetherIdentityUserGroupMembersMultipleConfig(rnd, accountID, members[0], members[1]),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("members"), knownvalue.ListSizeExact(2)),
@@ -283,43 +283,43 @@ func TestAccZenthcloudUserGroupMembers_MultipleMembers(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudUserGroupMembers_UpdateAddMember tests adding a member via update.
-func TestAccZenthcloudUserGroupMembers_UpdateAddMember(t *testing.T) {
+// TestAccAetherIdentityUserGroupMembers_UpdateAddMember tests adding a member via update.
+func TestAccAetherIdentityUserGroupMembers_UpdateAddMember(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	members := findDSREnabledMembers(t, accountID, 2)
 	if len(members) < 2 {
 		t.Skipf("Need at least 2 DSR-enabled members, found %d", len(members))
 	}
-	resourceName := "zenthcloud_user_group_members." + rnd
+	resourceName := "aether-identity_user_group_members." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudUserGroupMembersDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityUserGroupMembersDestroy,
 		Steps: []resource.TestStep{
 			// Start with 1 member
 			{
-				Config: testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, members[0]),
+				Config: testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, members[0]),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("members"), knownvalue.ListSizeExact(1)),
 				},
 			},
 			// Add a second member
 			{
-				Config: testAccZenthcloudUserGroupMembersMultipleConfig(rnd, accountID, members[0], members[1]),
+				Config: testAccAetherIdentityUserGroupMembersMultipleConfig(rnd, accountID, members[0], members[1]),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("members"), knownvalue.ListSizeExact(2)),
 				},
 			},
 			// Back to 1 member
 			{
-				Config: testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, members[0]),
+				Config: testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, members[0]),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("members"), knownvalue.ListSizeExact(1)),
 				},
@@ -335,39 +335,39 @@ func TestAccZenthcloudUserGroupMembers_UpdateAddMember(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudUserGroupMembers_DestroyRemovesAllMembers verifies destroying just
+// TestAccAetherIdentityUserGroupMembers_DestroyRemovesAllMembers verifies destroying just
 // the members resource clears all members (via PUT []) while keeping the parent group.
-func TestAccZenthcloudUserGroupMembers_DestroyRemovesAllMembers(t *testing.T) {
+func TestAccAetherIdentityUserGroupMembers_DestroyRemovesAllMembers(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		t.Skip("ZENTHCLOUD_ACCOUNT_ID must be set for acceptance tests")
+		t.Skip("AETHERIDENTITY_ACCOUNT_ID must be set for acceptance tests")
 	}
 	memberID := findDSREnabledMember(t, accountID)
-	resourceName := "zenthcloud_user_group_members." + rnd
-	groupResourceName := "zenthcloud_user_group." + rnd
+	resourceName := "aether-identity_user_group_members." + rnd
+	groupResourceName := "aether-identity_user_group." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudUserGroupMembersDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityUserGroupMembersDestroy,
 		Steps: []resource.TestStep{
 			// Create group with members
 			{
-				Config: testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, memberID),
+				Config: testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, memberID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("members"), knownvalue.ListSizeExact(1)),
 				},
 			},
 			// Remove only the members resource; group must remain with zero members.
 			{
-				Config: testAccZenthcloudUserGroupOnlyConfig(rnd, accountID),
+				Config: testAccAetherIdentityUserGroupOnlyConfig(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(groupResourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 				},
-				Check: testAccCheckZenthcloudUserGroupHasNoMembers(accountID, groupResourceName),
+				Check: testAccCheckAetherIdentityUserGroupHasNoMembers(accountID, groupResourceName),
 			},
 		},
 	})
@@ -378,31 +378,31 @@ func TestAccZenthcloudUserGroupMembers_DestroyRemovesAllMembers(t *testing.T) {
 // omit the resource or `terraform destroy -target` it. Switching the schema to
 // SetNestedAttribute may fix this and the permission_groups ordering drift.
 
-func testAccZenthcloudUserGroupMembersBasicConfig(rnd, accountID, memberID string) string {
+func testAccAetherIdentityUserGroupMembersBasicConfig(rnd, accountID, memberID string) string {
 	return acctest.LoadTestCase("usergroupmembersbasic.tf", rnd, accountID, memberID)
 }
 
-func testAccZenthcloudUserGroupMembersMultipleConfig(rnd, accountID, memberID1, memberID2 string) string {
+func testAccAetherIdentityUserGroupMembersMultipleConfig(rnd, accountID, memberID1, memberID2 string) string {
 	return acctest.LoadTestCase("usergroupmembersmultiple.tf", rnd, accountID, memberID1, memberID2)
 }
 
-func testAccZenthcloudUserGroupOnlyConfig(rnd, accountID string) string {
+func testAccAetherIdentityUserGroupOnlyConfig(rnd, accountID string) string {
 	return acctest.LoadTestCase("usergrouponly.tf", rnd, accountID)
 }
 
-// testAccCheckZenthcloudUserGroupMembersDestroy verifies the parent user group is gone
+// testAccCheckAetherIdentityUserGroupMembersDestroy verifies the parent user group is gone
 // from the API after destroy; removing the group cascades to its members.
-func testAccCheckZenthcloudUserGroupMembersDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityUserGroupMembersDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 	ctx := context.Background()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_user_group" {
+		if rs.Type != "aether-identity_user_group" {
 			continue
 		}
 
 		_, err := client.IAM.UserGroups.Get(ctx, rs.Primary.ID, iam.UserGroupGetParams{
-			AccountID: zenthcloud.F(rs.Primary.Attributes[consts.AccountIDSchemaKey]),
+			AccountID: aether-identity.F(rs.Primary.Attributes[consts.AccountIDSchemaKey]),
 		})
 		if err == nil {
 			return fmt.Errorf("user group %s still exists after destroy", rs.Primary.ID)
@@ -412,9 +412,9 @@ func testAccCheckZenthcloudUserGroupMembersDestroy(s *terraform.State) error {
 	return nil
 }
 
-// testAccCheckZenthcloudUserGroupHasNoMembers asserts via the API that the given user
+// testAccCheckAetherIdentityUserGroupHasNoMembers asserts via the API that the given user
 // group has zero members.
-func testAccCheckZenthcloudUserGroupHasNoMembers(accountID, groupResourceName string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityUserGroupHasNoMembers(accountID, groupResourceName string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[groupResourceName]
 		if !ok {
@@ -425,7 +425,7 @@ func testAccCheckZenthcloudUserGroupHasNoMembers(accountID, groupResourceName st
 		ctx := context.Background()
 
 		members, err := client.IAM.UserGroups.Members.List(ctx, userGroupID, iam.UserGroupMemberListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			return fmt.Errorf("failed to list members for user group %s: %w", userGroupID, err)

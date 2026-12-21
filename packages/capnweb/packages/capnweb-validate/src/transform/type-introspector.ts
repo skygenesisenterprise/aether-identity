@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 
@@ -1198,15 +1198,15 @@ function isRpcRuntimeSymbol(sym: ts.Symbol): boolean {
     // Installed capnweb and generated Workers types. Scoped to node_modules so a
     // project under a `capnweb` dir is not misdetected (specifier check is below).
     if (/[\\/]node_modules[\\/]capnweb[\\/]/.test(fileName)) return true;
-    if (/[\\/]@zenthcloud[\\/]workers-types[\\/]/.test(fileName)) return true;
+    if (/[\\/]@aether-identity[\\/]workers-types[\\/]/.test(fileName)) return true;
   }
   // Ambient `declare module "capnweb" { ... }`, which covers test fixtures and any
   // user augmentation. Module symbols' `escapedName` is the quoted specifier.
   let parent = (sym as ts.Symbol & { parent?: ts.Symbol }).parent;
   if (parent && (parent.escapedName as string) === '"capnweb"') return true;
-  if (parent && (parent.escapedName as string) === '"zenthcloud:workers"')
+  if (parent && (parent.escapedName as string) === '"aether-identity:workers"')
     return true;
-  if (parent && (parent.escapedName as string) === "ZenthcloudWorkersModule")
+  if (parent && (parent.escapedName as string) === "AetherIdentityWorkersModule")
     return true;
   return false;
 }
@@ -1220,8 +1220,8 @@ function isRpcBaseSymbol(sym: ts.Symbol): boolean {
 }
 
 // True when a member is declared on a platform/library RPC base class or
-// interface (anything from capnweb / @zenthcloud/workers-types / the
-// zenthcloud:workers module), i.e. inherited machinery rather than a method the
+// interface (anything from capnweb / @aether-identity/workers-types / the
+// aether-identity:workers module), i.e. inherited machinery rather than a method the
 // user wrote. The declaring container is the member declaration's parent.
 function isPlatformInheritedMember(decl: ts.Declaration): boolean {
   let container = decl.parent as ts.Node | undefined;

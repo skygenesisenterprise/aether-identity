@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -22,13 +22,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_argo_smart_routing", &resource.Sweeper{
-		Name: "zenthcloud_argo_smart_routing",
-		F:    testSweepZenthcloudArgoSmartRouting,
+	resource.AddTestSweepers("aether-identity_argo_smart_routing", &resource.Sweeper{
+		Name: "aether-identity_argo_smart_routing",
+		F:    testSweepAetherIdentityArgoSmartRouting,
 	})
 }
 
-func testSweepZenthcloudArgoSmartRouting(r string) error {
+func testSweepAetherIdentityArgoSmartRouting(r string) error {
 	ctx := context.Background()
 	// Argo Smart Routing is a zone-level feature toggle (on/off).
 	// It's a singleton setting per zone, not something that accumulates.
@@ -37,10 +37,10 @@ func testSweepZenthcloudArgoSmartRouting(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudArgoSmartRouting_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityArgoSmartRouting_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_argo_smart_routing.%s", rnd)
+	name := fmt.Sprintf("aether-identity_argo_smart_routing.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -50,7 +50,7 @@ func TestAccZenthcloudArgoSmartRouting_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudArgoSmartRoutingEnable(zoneID, rnd),
+				Config: testAccCheckAetherIdentityArgoSmartRoutingEnable(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, "zone_id", zoneID),
@@ -62,7 +62,7 @@ func TestAccZenthcloudArgoSmartRouting_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudArgoSmartRoutingEnable(zoneID, rnd),
+				Config: testAccCheckAetherIdentityArgoSmartRoutingEnable(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, "zone_id", zoneID),
@@ -72,7 +72,7 @@ func TestAccZenthcloudArgoSmartRouting_Basic(t *testing.T) {
 				ExpectNonEmptyPlan: false,
 			},
 			{
-				Config: testAccCheckZenthcloudArgoSmartRoutingDisable(zoneID, rnd),
+				Config: testAccCheckAetherIdentityArgoSmartRoutingDisable(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, "zone_id", zoneID),
@@ -98,8 +98,8 @@ func TestAccZenthcloudArgoSmartRouting_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudArgoSmartRouting_InvalidValue(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityArgoSmartRouting_InvalidValue(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -110,30 +110,30 @@ func TestAccZenthcloudArgoSmartRouting_InvalidValue(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudArgoSmartRoutingInvalidValue(zoneID, rnd),
+				Config:      testAccCheckAetherIdentityArgoSmartRoutingInvalidValue(zoneID, rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("Invalid Attribute Value Match")),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudArgoSmartRoutingEnable(zoneID, name string) string {
+func testAccCheckAetherIdentityArgoSmartRoutingEnable(zoneID, name string) string {
 	return acctest.LoadTestCase("enable.tf", zoneID, name)
 }
 
-func testAccCheckZenthcloudArgoSmartRoutingDisable(zoneID, name string) string {
+func testAccCheckAetherIdentityArgoSmartRoutingDisable(zoneID, name string) string {
 	return acctest.LoadTestCase("disable.tf", zoneID, name)
 }
 
-func testAccCheckZenthcloudArgoSmartRoutingInvalidValue(zoneID, name string) string {
+func testAccCheckAetherIdentityArgoSmartRoutingInvalidValue(zoneID, name string) string {
 	return acctest.LoadTestCase("invalid_value.tf", zoneID, name)
 }
 
-func TestAccZenthcloudArgoSmartRoutingDataSource_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityArgoSmartRoutingDataSource_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_argo_smart_routing.%s", rnd)
-	dataSourceName := fmt.Sprintf("data.zenthcloud_argo_smart_routing.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_argo_smart_routing.%s", rnd)
+	dataSourceName := fmt.Sprintf("data.aether-identity_argo_smart_routing.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -143,7 +143,7 @@ func TestAccZenthcloudArgoSmartRoutingDataSource_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudArgoSmartRoutingDataSourceBasic(zoneID, rnd),
+				Config: testAccCheckAetherIdentityArgoSmartRoutingDataSourceBasic(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Check the resource attributes
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -161,15 +161,15 @@ func TestAccZenthcloudArgoSmartRoutingDataSource_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudArgoSmartRoutingDataSourceBasic(zoneID, name string) string {
+func testAccCheckAetherIdentityArgoSmartRoutingDataSourceBasic(zoneID, name string) string {
 	return acctest.LoadTestCase("datasource_basic.tf", zoneID, name)
 }
 
 func TestAccUpgradeArgoSmartRouting_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccCheckZenthcloudArgoSmartRoutingEnable(zoneID, rnd)
+	config := testAccCheckAetherIdentityArgoSmartRoutingEnable(zoneID, rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -179,8 +179,8 @@ func TestAccUpgradeArgoSmartRouting_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

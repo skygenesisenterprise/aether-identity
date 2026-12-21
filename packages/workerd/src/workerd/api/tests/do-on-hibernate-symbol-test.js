@@ -1,10 +1,10 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import { strictEqual } from 'node:assert';
-import { DurableObject } from 'zenthcloud:workers';
-import { onHibernate } from 'zenthcloud:durable-objects';
+import { DurableObject } from 'aether-identity:workers';
+import { onHibernate } from 'aether-identity:durable-objects';
 
 export class OnHibernateObject extends DurableObject {
   async [onHibernate]() {}

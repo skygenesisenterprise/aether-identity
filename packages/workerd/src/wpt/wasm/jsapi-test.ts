@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -15,7 +15,7 @@ export default {
   },
   'constructor/compile.any.js': {
     comment:
-      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/zenthcloud)',
+      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/aether-identity)',
     disabledTests: [
       'Branding',
       'Empty buffer',
@@ -27,12 +27,12 @@ export default {
   },
   'constructor/instantiate-bad-imports.any.js': {
     comment:
-      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/zenthcloud)',
+      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/aether-identity)',
     disabledTests: [/^WebAssembly\.instantiate\(buffer\): /],
   },
   'constructor/instantiate.any.js': {
     comment:
-      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/zenthcloud)',
+      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/aether-identity)',
     disabledTests: [
       'Branding',
       /: BufferSource argument$/,
@@ -44,7 +44,7 @@ export default {
   },
   'constructor/multi-value.any.js': {
     comment:
-      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/zenthcloud)',
+      'WebAssembly.compile() and instantiate() of bytes finish on a V8 foreground task, which workerd only runs when other work wakes the isolate, so these promises never settle (https://github.com/skygenesisenterprise/aether-identity)',
     disabledTests: true,
   },
   'constructor/toStringTag.any.js': {},
@@ -60,8 +60,8 @@ export default {
   'global/valueOf.any.js': {},
   'idlharness.any.js': {
     comment:
-      'idl_test setup compiles /wasm/incrementer.wasm in a promise continuation, where workerd disallows Wasm code generation; where allowed, the compile would never settle (https://github.com/skygenesisenterprise/zenthcloud). ' +
-      'V8 makes WebAssembly.Module extend AbstractModuleSource (source phase imports), which wasm-js-api.idl does not describe (https://github.com/skygenesisenterprise/zenthcloud)',
+      'idl_test setup compiles /wasm/incrementer.wasm in a promise continuation, where workerd disallows Wasm code generation; where allowed, the compile would never settle (https://github.com/skygenesisenterprise/aether-identity). ' +
+      'V8 makes WebAssembly.Module extend AbstractModuleSource (source phase imports), which wasm-js-api.idl does not describe (https://github.com/skygenesisenterprise/aether-identity)',
     expectedFailures: [
       'idl_test setup',
       'Module interface: existence and properties of interface object',

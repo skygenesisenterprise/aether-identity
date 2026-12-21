@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_list Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_list Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_list (Resource)
+# aether-identity_zero_trust_list (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_list" "example_zero_trust_list" {
+resource "aether-identity_zero_trust_list" "example_zero_trust_list" {
   account_id = "699d98642c564d2e855e9661899b7252"
   name = "Admin Serial Numbers"
   type = "SERIAL"
@@ -29,7 +29,7 @@ resource "zenthcloud_zero_trust_list" "example_zero_trust_list" {
 
 ### Required
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `name` (String) Specify the list name.
 - `type` (String) Specify the list type.
 Available values: "SERIAL", "URL", "DOMAIN", "EMAIL", "IP", "CATEGORY", "LOCATION", "DEVICE", "AAGUID".
@@ -59,7 +59,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_list.example '<account_id>/<list_id>'
+$ terraform import aether-identity_zero_trust_list.example '<account_id>/<list_id>'
 ```
 
 

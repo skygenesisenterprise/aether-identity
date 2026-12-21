@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2023 Zenthcloud, Inc.
+// Copyright (c) 2022-2023 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -69,22 +69,22 @@ function getMaybeFlags(maybe: MaybeType): {
 
 // Returns `true` iff this number type represents a character
 function isCharNumber(number: NumberType): boolean {
-  // https://github.com/skygenesisenterprise/zenthcloud
+  // https://github.com/skygenesisenterprise/aether-identity
   const name = number.name;
   return name === 'char';
 }
 
 // Returns `true` iff this number type represents a byte
 function isByteNumber(number: NumberType): boolean {
-  // https://github.com/skygenesisenterprise/zenthcloud
+  // https://github.com/skygenesisenterprise/aether-identity
   const name = number.name;
   return name === 'unsigned char';
 }
 
 // Returns `true` iff this number type represents `number | bigint`
 function isBigNumber(number: NumberType): boolean {
-  // https://github.com/skygenesisenterprise/zenthcloud
-  // https://github.com/skygenesisenterprise/zenthcloud
+  // https://github.com/skygenesisenterprise/aether-identity
+  // https://github.com/skygenesisenterprise/aether-identity
   const name = number.name;
   return (
     name === 'long' ||
@@ -105,7 +105,7 @@ function isArrayPointer(array: ArrayType): boolean {
 
 // Returns `true` iff this array type represents an iterable
 function isIterable(array: ArrayType): boolean {
-  // https://github.com/skygenesisenterprise/zenthcloud
+  // https://github.com/skygenesisenterprise/aether-identity
   return array.name === 'jsg::Sequence';
 }
 

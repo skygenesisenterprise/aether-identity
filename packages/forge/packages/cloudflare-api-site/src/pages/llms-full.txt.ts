@@ -1,4 +1,4 @@
-import { llmsFullRoute } from '@zenthcloud/nimbus-docs/agent-endpoints';
+import { llmsFullRoute } from '@aether-identity/nimbus-docs/agent-endpoints';
 
 export const prerender = true;
 export const { GET } = llmsFullRoute();

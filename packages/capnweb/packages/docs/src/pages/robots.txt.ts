@@ -1,4 +1,4 @@
-import { withBase } from "@zenthcloud/nimbus-docs/runtime";
+import { withBase } from "@aether-identity/nimbus-docs/runtime";
 import { config } from "virtual:nimbus/config";
 
 export const prerender = true;

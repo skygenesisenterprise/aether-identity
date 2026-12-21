@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_dns_zone_transfers_incoming Resource - Zenthcloud"
+page_title: "aether-identity_dns_zone_transfers_incoming Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   DNS ReadDNS WriteZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_dns_zone_transfers_incoming (Resource)
+# aether-identity_dns_zone_transfers_incoming (Resource)
 
 Accepted Permissions
 
@@ -19,7 +19,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_dns_zone_transfers_incoming" "example_dns_zone_transfers_incoming" {
+resource "aether-identity_dns_zone_transfers_incoming" "example_dns_zone_transfers_incoming" {
   zone_id = "269d8f4853475ca241c4e730be286b20"
   auto_refresh_seconds = 86400
   name = "www.example.com."
@@ -54,7 +54,7 @@ Not applicable for primary zones.
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_dns_zone_transfers_incoming.example '<zone_id>'
+$ terraform import aether-identity_dns_zone_transfers_incoming.example '<zone_id>'
 ```
 
 

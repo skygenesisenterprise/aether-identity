@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_casb_webhook Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_casb_webhook Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_casb_webhook (Data Source)
+# aether-identity_zero_trust_casb_webhook (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_casb_webhook" "example_zero_trust_casb_webhook" {
+data "aether-identity_zero_trust_casb_webhook" "example_zero_trust_casb_webhook" {
   account_id = "46148281d8a93d002ef242d8b0d5f9f6"
   webhook_id = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
 }

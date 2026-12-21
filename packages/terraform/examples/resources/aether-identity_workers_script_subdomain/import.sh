@@ -1,0 +1,1 @@
+$ terraform import aether-identity_workers_script_subdomain.example '<account_id>/<script_name>'

@@ -5,9 +5,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -22,13 +22,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_regional_tiered_cache", &resource.Sweeper{
-		Name: "zenthcloud_regional_tiered_cache",
-		F:    testSweepZenthcloudRegionalTieredCache,
+	resource.AddTestSweepers("aether-identity_regional_tiered_cache", &resource.Sweeper{
+		Name: "aether-identity_regional_tiered_cache",
+		F:    testSweepAetherIdentityRegionalTieredCache,
 	})
 }
 
-func testSweepZenthcloudRegionalTieredCache(r string) error {
+func testSweepAetherIdentityRegionalTieredCache(r string) error {
 	ctx := context.Background()
 	// Regional Tiered Cache is a zone-level configuration setting.
 	// It's a singleton setting per zone, not something that accumulates.
@@ -37,17 +37,17 @@ func testSweepZenthcloudRegionalTieredCache(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudRegionalTieredCache_Basic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityRegionalTieredCache_Basic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_tiered_cache." + rnd
+	resourceName := "aether-identity_regional_tiered_cache." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudRegionalTieredCache(rnd, zoneID, "off"),
+				Config: testAccAetherIdentityRegionalTieredCache(rnd, zoneID, "off"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Required attributes
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
@@ -59,7 +59,7 @@ func TestAccZenthcloudRegionalTieredCache_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudRegionalTieredCache(rnd, zoneID, "off"),
+				Config: testAccAetherIdentityRegionalTieredCache(rnd, zoneID, "off"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -75,17 +75,17 @@ func TestAccZenthcloudRegionalTieredCache_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRegionalTieredCache_Update(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityRegionalTieredCache_Update(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_tiered_cache." + rnd
+	resourceName := "aether-identity_regional_tiered_cache." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudRegionalTieredCache(rnd, zoneID, "on"),
+				Config: testAccAetherIdentityRegionalTieredCache(rnd, zoneID, "on"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Required attributes
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
@@ -97,7 +97,7 @@ func TestAccZenthcloudRegionalTieredCache_Update(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudRegionalTieredCache(rnd, zoneID, "off"),
+				Config: testAccAetherIdentityRegionalTieredCache(rnd, zoneID, "off"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -121,17 +121,17 @@ func TestAccZenthcloudRegionalTieredCache_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRegionalTieredCache_Default(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityRegionalTieredCache_Default(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_regional_tiered_cache." + rnd
+	resourceName := "aether-identity_regional_tiered_cache." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudRegionalTieredCacheDefault(rnd, zoneID),
+				Config: testAccAetherIdentityRegionalTieredCacheDefault(rnd, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Required attributes
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
@@ -152,8 +152,8 @@ func TestAccZenthcloudRegionalTieredCache_Default(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRegionalTieredCache_InvalidValue(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityRegionalTieredCache_InvalidValue(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -161,21 +161,21 @@ func TestAccZenthcloudRegionalTieredCache_InvalidValue(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccZenthcloudRegionalTieredCacheInvalid(rnd, zoneID),
+				Config:      testAccAetherIdentityRegionalTieredCacheInvalid(rnd, zoneID),
 				ExpectError: regexp.MustCompile(`Attribute value .*must be one of: \["on" "off"\]`),
 			},
 		},
 	})
 }
 
-func testAccZenthcloudRegionalTieredCache(resourceName, zoneID, value string) string {
+func testAccAetherIdentityRegionalTieredCache(resourceName, zoneID, value string) string {
 	return acctest.LoadTestCase("regionaltieredcache.tf", resourceName, zoneID, value)
 }
 
-func testAccZenthcloudRegionalTieredCacheDefault(resourceName, zoneID string) string {
+func testAccAetherIdentityRegionalTieredCacheDefault(resourceName, zoneID string) string {
 	return acctest.LoadTestCase("regionaltieredcache_default.tf", resourceName, zoneID)
 }
 
-func testAccZenthcloudRegionalTieredCacheInvalid(resourceName, zoneID string) string {
+func testAccAetherIdentityRegionalTieredCacheInvalid(resourceName, zoneID string) string {
 	return acctest.LoadTestCase("regionaltieredcache_invalid.tf", resourceName, zoneID)
 }

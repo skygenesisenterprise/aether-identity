@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/custom_hostnames"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/custom_hostnames"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,24 +25,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_custom_hostname", &resource.Sweeper{
-		Name: "zenthcloud_custom_hostname",
-		F:    testSweepZenthcloudCustomHostnames,
+	resource.AddTestSweepers("aether-identity_custom_hostname", &resource.Sweeper{
+		Name: "aether-identity_custom_hostname",
+		F:    testSweepAetherIdentityCustomHostnames,
 	})
 }
 
-func testSweepZenthcloudCustomHostnames(r string) error {
+func testSweepAetherIdentityCustomHostnames(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping custom hostnames sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping custom hostnames sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	hostnames, err := client.CustomHostnames.List(ctx, custom_hostnames.CustomHostnameListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch custom hostnames: %s", err))
@@ -56,7 +56,7 @@ func testSweepZenthcloudCustomHostnames(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting custom hostname: %s", hostname.ID))
 		_, err := client.CustomHostnames.Delete(ctx, hostname.ID, custom_hostnames.CustomHostnameDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete custom hostname %s: %s", hostname.ID, err))
@@ -66,17 +66,17 @@ func testSweepZenthcloudCustomHostnames(r string) error {
 	return nil
 }
 
-func testAccCheckZenthcloudCustomHostnameDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityCustomHostnameDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_custom_hostname" {
+		if rs.Type != "aether-identity_custom_hostname" {
 			continue
 		}
 
 		zoneID := rs.Primary.Attributes[consts.ZoneIDSchemaKey]
 		_, err := client.CustomHostnames.Get(context.Background(), rs.Primary.ID, custom_hostnames.CustomHostnameGetParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			continue
@@ -92,9 +92,9 @@ func testAccCheckZenthcloudCustomHostnameDestroy(s *terraform.State) error {
 // This validates that the resource can be created, read, imported, and deleted.
 func TestAccCustomHostname_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_custom_hostname." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_custom_hostname." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -103,7 +103,7 @@ func TestAccCustomHostname_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudCustomHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityCustomHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccCustomHostnameBasicConfig(zoneID, domain, rnd),
@@ -143,9 +143,9 @@ func TestAccCustomHostname_Basic(t *testing.T) {
 // This validates that optional nested attributes are handled correctly and can be updated.
 func TestAccCustomHostname_WithSSLSettings(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_custom_hostname." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_custom_hostname." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -154,7 +154,7 @@ func TestAccCustomHostname_WithSSLSettings(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudCustomHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityCustomHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccCustomHostnameWithSSLSettingsConfig(zoneID, domain, rnd),
@@ -185,9 +185,9 @@ func TestAccCustomHostname_WithSSLSettings(t *testing.T) {
 // a request with no ssl object (ssl: null).
 func TestAccCustomHostname_WithoutSSL(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_custom_hostname." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	name := "aether-identity_custom_hostname." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -196,7 +196,7 @@ func TestAccCustomHostname_WithoutSSL(t *testing.T) {
 			acctest.TestAccPreCheck_Domain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudCustomHostnameDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityCustomHostnameDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccCustomHostnameWithoutSSLConfig(zoneID, domain, rnd),
@@ -229,7 +229,7 @@ func TestAccCustomHostname_WithoutSSL(t *testing.T) {
 
 func testAccCustomHostnameBasicConfig(zoneID, domain, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_custom_hostname" "%[3]s" {
+resource "aether-identity_custom_hostname" "%[3]s" {
   zone_id  = "%[1]s"
   hostname = "%[3]s.%[2]s"
   ssl = {
@@ -252,7 +252,7 @@ resource "zenthcloud_custom_hostname" "%[3]s" {
 
 func testAccCustomHostnameWithSSLSettingsConfig(zoneID, domain, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_custom_hostname" "%[3]s" {
+resource "aether-identity_custom_hostname" "%[3]s" {
   zone_id  = "%[1]s"
   hostname = "%[3]s.%[2]s"
   ssl = {
@@ -278,7 +278,7 @@ resource "zenthcloud_custom_hostname" "%[3]s" {
 
 func testAccCustomHostnameWithSSLSettingsUpdatedConfig(zoneID, domain, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_custom_hostname" "%[3]s" {
+resource "aether-identity_custom_hostname" "%[3]s" {
   zone_id  = "%[1]s"
   hostname = "%[3]s.%[2]s"
   ssl = {
@@ -308,8 +308,8 @@ func testAccCustomHostnameWithoutSSLConfig(zoneID, domain, rnd string) string {
 
 func TestAccUpgradeCustomHostname_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
 	config := testAccCustomHostnameBasicConfig(zoneID, domain, rnd)
 
@@ -322,8 +322,8 @@ func TestAccUpgradeCustomHostname_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

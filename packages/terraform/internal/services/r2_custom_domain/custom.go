@@ -3,7 +3,7 @@ package r2_custom_domain
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 )
 
 // preserveStateOnDegradedResponse preserves certain state values when the API

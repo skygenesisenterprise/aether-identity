@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_load_balancer_monitor_groups Data Source - Zenthcloud"
+page_title: "aether-identity_load_balancer_monitor_groups Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_load_balancer_monitor_groups (Data Source)
+# aether-identity_load_balancer_monitor_groups (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_load_balancer_monitor_groups" "example_load_balancer_monitor_groups" {
+data "aether-identity_load_balancer_monitor_groups" "example_load_balancer_monitor_groups" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

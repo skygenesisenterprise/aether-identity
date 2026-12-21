@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/ai_search"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/ai_search"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -24,24 +24,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_ai_search_instance", &resource.Sweeper{
-		Name: "zenthcloud_ai_search_instance",
-		F:    testSweepZenthcloudAISearchInstances,
+	resource.AddTestSweepers("aether-identity_ai_search_instance", &resource.Sweeper{
+		Name: "aether-identity_ai_search_instance",
+		F:    testSweepAetherIdentityAISearchInstances,
 	})
 }
 
-func testSweepZenthcloudAISearchInstances(r string) error {
+func testSweepAetherIdentityAISearchInstances(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping AI Search instance sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping AI Search instance sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	instances, err := client.AISearch.Instances.List(ctx, ai_search.InstanceListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AI Search instances: %s", err))
@@ -60,7 +60,7 @@ func testSweepZenthcloudAISearchInstances(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting AI Search instance: %s (account: %s)", instance.ID, accountID))
 		_, err := client.AISearch.Instances.Delete(ctx, instance.ID, ai_search.InstanceDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete AI Search instance %s: %s", instance.ID, err))
@@ -72,17 +72,17 @@ func testSweepZenthcloudAISearchInstances(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAISearchInstance_Basic(t *testing.T) {
+func TestAccAetherIdentityAISearchInstance_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_ai_search_instance." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_ai_search_instance." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAISearchInstanceDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAISearchInstanceDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: acctest.LoadTestCase("aisearchinstancebasic.tf", rnd, accountID),
@@ -115,11 +115,11 @@ func TestAccZenthcloudAISearchInstance_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudAISearchInstanceDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAISearchInstanceDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_ai_search_instance" {
+		if rs.Type != "aether-identity_ai_search_instance" {
 			continue
 		}
 
@@ -128,7 +128,7 @@ func testAccCheckZenthcloudAISearchInstanceDestroy(s *terraform.State) error {
 			context.Background(),
 			rs.Primary.ID,
 			ai_search.InstanceReadParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err == nil {

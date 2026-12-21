@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -22,8 +22,8 @@ import (
 )
 
 var (
-	accountID = os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID    = os.Getenv("ZENTHCLOUD_ZONE_ID")
+	accountID = os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID    = os.Getenv("AETHERIDENTITY_ZONE_ID")
 )
 
 func TestMain(m *testing.M) {
@@ -31,36 +31,36 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_service_token", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_service_token",
-		F:    testSweepZenthcloudAccessServiceTokens,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_service_token", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_service_token",
+		F:    testSweepAetherIdentityAccessServiceTokens,
 	})
 }
 
-func testSweepZenthcloudAccessServiceTokens(r string) error {
+func testSweepAetherIdentityAccessServiceTokens(r string) error {
 	ctx := context.Background()
 
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	// Zone level Access Service Tokens.
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneTokens, _, err := client.ListAccessServiceTokens(context.Background(), zenthcloud.ZoneIdentifier(zoneID), zenthcloud.ListAccessServiceTokensParams{})
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneTokens, _, err := client.ListAccessServiceTokens(context.Background(), aether-identity.ZoneIdentifier(zoneID), aether-identity.ListAccessServiceTokensParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch zone level Access Service Tokens: %s", err))
 	}
 
 	if len(zoneTokens) == 0 {
-		log.Print("[DEBUG] No Zenthcloud zone level Access Service Tokens to sweep")
+		log.Print("[DEBUG] No AetherIdentity zone level Access Service Tokens to sweep")
 	} else {
 		for _, token := range zoneTokens {
 			if !utils.ShouldSweepResource(token.Name) {
 				continue
 			}
 			tflog.Info(ctx, fmt.Sprintf("Deleting zone-level Access Service Token: %s (%s)", token.Name, token.ID))
-			if _, err := client.DeleteAccessServiceToken(context.Background(), zenthcloud.ZoneIdentifier(zoneID), token.ID); err != nil {
+			if _, err := client.DeleteAccessServiceToken(context.Background(), aether-identity.ZoneIdentifier(zoneID), token.ID); err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete zone-level Access Service Token %s (%s): %s", token.Name, token.ID, err))
 				continue
 			}
@@ -69,14 +69,14 @@ func testSweepZenthcloudAccessServiceTokens(r string) error {
 	}
 
 	// Account level Access Service Tokens.
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	accountTokens, _, err := client.ListAccessServiceTokens(context.Background(), zenthcloud.AccountIdentifier(accountID), zenthcloud.ListAccessServiceTokensParams{})
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	accountTokens, _, err := client.ListAccessServiceTokens(context.Background(), aether-identity.AccountIdentifier(accountID), aether-identity.ListAccessServiceTokensParams{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch account level Access Service Tokens: %s", err))
 	}
 
 	if len(accountTokens) == 0 {
-		log.Print("[DEBUG] No Zenthcloud account level Access Service Tokens to sweep")
+		log.Print("[DEBUG] No AetherIdentity account level Access Service Tokens to sweep")
 		return nil
 	}
 
@@ -85,7 +85,7 @@ func testSweepZenthcloudAccessServiceTokens(r string) error {
 			continue
 		}
 		tflog.Info(ctx, fmt.Sprintf("Deleting account-level Access Service Token: %s (%s)", token.Name, token.ID))
-		if _, err := client.DeleteAccessServiceToken(context.Background(), zenthcloud.AccountIdentifier(accountID), token.ID); err != nil {
+		if _, err := client.DeleteAccessServiceToken(context.Background(), aether-identity.AccountIdentifier(accountID), token.ID); err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete account-level Access Service Token %s (%s): %s", token.Name, token.ID, err))
 			continue
 		}
@@ -95,25 +95,25 @@ func testSweepZenthcloudAccessServiceTokens(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAccessServiceToken_BasicAccount(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_BasicAccount(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -124,7 +124,7 @@ func TestAccZenthcloudAccessServiceToken_BasicAccount(t *testing.T) {
 				},
 			},
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.AccountIdentifier(accountID)),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -143,32 +143,32 @@ func TestAccZenthcloudAccessServiceToken_BasicAccount(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_BasicZone(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_BasicZone(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -179,7 +179,7 @@ func TestAccZenthcloudAccessServiceToken_BasicZone(t *testing.T) {
 				},
 			},
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.ZoneIdentifier(zoneID)),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -198,23 +198,23 @@ func TestAccZenthcloudAccessServiceToken_BasicZone(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_DeleteAccount(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_DeleteAccount(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -223,10 +223,10 @@ func TestAccZenthcloudAccessServiceToken_DeleteAccount(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -240,25 +240,25 @@ func TestAccZenthcloudAccessServiceToken_DeleteAccount(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_DeleteZone(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_DeleteZone(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -272,16 +272,16 @@ func TestAccZenthcloudAccessServiceToken_DeleteZone(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_WithDurationAccount(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_WithDurationAccount(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -290,10 +290,10 @@ func TestAccZenthcloudAccessServiceToken_WithDurationAccount(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID), "forever"),
+				Config: testAetherIdentityAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, aether-identity.AccountIdentifier(accountID), "forever"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -304,7 +304,7 @@ func TestAccZenthcloudAccessServiceToken_WithDurationAccount(t *testing.T) {
 				},
 			},
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID), "8760h"),
+				Config: testAetherIdentityAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, aether-identity.AccountIdentifier(accountID), "8760h"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -323,32 +323,32 @@ func TestAccZenthcloudAccessServiceToken_WithDurationAccount(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_WithDurationZone(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_WithDurationZone(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID), "forever"),
+				Config: testAetherIdentityAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID), "forever"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.ZoneIDSchemaKey), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -359,7 +359,7 @@ func TestAccZenthcloudAccessServiceToken_WithDurationZone(t *testing.T) {
 				},
 			},
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID), "8760h"),
+				Config: testAetherIdentityAccessServiceTokenBasicConfigWithDuration(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID), "8760h"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -378,23 +378,23 @@ func TestAccZenthcloudAccessServiceToken_WithDurationZone(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_PlanModifiers_ClientSecretPersistence(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -403,10 +403,10 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -418,7 +418,7 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 			},
 			{
 				// Update the name to test that client_secret is preserved and doesn't show changes in plan
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.AccountIdentifier(accountID)),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -438,7 +438,7 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
@@ -447,10 +447,10 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", resourceName),
@@ -462,7 +462,7 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 			},
 			{
 				// Update the name to test that client_secret is preserved and doesn't show changes in plan
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.ZoneIdentifier(zoneID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", resourceName+"-updated"),
@@ -474,23 +474,23 @@ func TestAccZenthcloudAccessServiceToken_PlanModifiers_ClientSecretPersistence(t
 			},
 			{
 				// Ensures no diff on plan - verifies plan modifier keeps client_secret from showing as change
-				Config:   testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.ZoneIdentifier(zoneID)),
+				Config:   testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.ZoneIdentifier(zoneID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_Import(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_Import(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -499,10 +499,10 @@ func TestAccZenthcloudAccessServiceToken_Import(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "name", resourceName),
@@ -516,7 +516,7 @@ func TestAccZenthcloudAccessServiceToken_Import(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
@@ -525,10 +525,10 @@ func TestAccZenthcloudAccessServiceToken_Import(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.ZoneIdentifier(zoneID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(name, "name", resourceName),
@@ -542,23 +542,23 @@ func TestAccZenthcloudAccessServiceToken_Import(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "zones", zoneID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_ClientSecretBehavior(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_ClientSecretBehavior(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -567,10 +567,10 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretBehavior(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -585,7 +585,7 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretBehavior(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckNoResourceAttr(name, "client_secret"),
@@ -594,7 +594,7 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretBehavior(t *testing.T) {
 			{
 				// Update without changing client_secret_version should preserve client_secret from Step 1
 				// (Import step doesn't actually replace state, so client_secret from Create is still present)
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.AccountIdentifier(accountID)),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -613,15 +613,15 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretBehavior(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_ClientSecretPersistsAcrossUpdates(t *testing.T) {
+func TestAccAetherIdentityAccessServiceToken_ClientSecretPersistsAcrossUpdates(t *testing.T) {
 	// Tests that client_secret is preserved during updates when client_secret_version doesn't change
 	// Validates: Update preserves client_secret from state when API doesn't return a new one (resource.go:161-162)
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -630,11 +630,11 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretPersistsAcrossUpdates(t *te
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Create - client_secret will be populated from API
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -647,7 +647,7 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretPersistsAcrossUpdates(t *te
 			{
 				// Update name without changing client_secret_version
 				// client_secret should be preserved from state since API won't return it
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName+"-updated", aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName+"-updated")),
@@ -662,16 +662,16 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretPersistsAcrossUpdates(t *te
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_ClientSecretNoRefresh(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessServiceToken_ClientSecretNoRefresh(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// Service Tokens endpoint does not yet support the API tokens and it
 	// results in misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -680,10 +680,10 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretNoRefresh(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -711,14 +711,14 @@ func TestAccZenthcloudAccessServiceToken_ClientSecretNoRefresh(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_Minimal(t *testing.T) {
+func TestAccAetherIdentityAccessServiceToken_Minimal(t *testing.T) {
 	// Test service token with only required attributes (name + account_id/zone_id)
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	resource.Test(t, resource.TestCase{
@@ -727,10 +727,10 @@ func TestAccZenthcloudAccessServiceToken_Minimal(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testZenthcloudAccessServiceTokenMinimalConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenMinimalConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -748,21 +748,21 @@ func TestAccZenthcloudAccessServiceToken_Minimal(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_SecretRotation(t *testing.T) {
+func TestAccAetherIdentityAccessServiceToken_SecretRotation(t *testing.T) {
 	// Test client_secret_version increments for secret rotation
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	// Future timestamps for testing secret rotation
@@ -775,11 +775,11 @@ func TestAccZenthcloudAccessServiceToken_SecretRotation(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			// Start with version 1 (default)
 			{
-				Config: testZenthcloudAccessServiceTokenMinimalConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAetherIdentityAccessServiceTokenMinimalConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID)),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -790,7 +790,7 @@ func TestAccZenthcloudAccessServiceToken_SecretRotation(t *testing.T) {
 			},
 			// Rotate to version 2
 			{
-				Config: testZenthcloudAccessServiceTokenSecretRotationConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID), "2", futureTime1),
+				Config: testAetherIdentityAccessServiceTokenSecretRotationConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID), "2", futureTime1),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -806,7 +806,7 @@ func TestAccZenthcloudAccessServiceToken_SecretRotation(t *testing.T) {
 			},
 			// Rotate to version 3
 			{
-				Config: testZenthcloudAccessServiceTokenSecretRotationConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID), "3", futureTime2),
+				Config: testAetherIdentityAccessServiceTokenSecretRotationConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID), "3", futureTime2),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -824,21 +824,21 @@ func TestAccZenthcloudAccessServiceToken_SecretRotation(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessServiceToken_PreviousSecretExpiry(t *testing.T) {
+func TestAccAetherIdentityAccessServiceToken_PreviousSecretExpiry(t *testing.T) {
 	// Test previous_client_secret_expires_at attribute
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
 	// Future timestamp for testing
@@ -850,11 +850,11 @@ func TestAccZenthcloudAccessServiceToken_PreviousSecretExpiry(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessServiceTokenDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessServiceTokenDestroy,
 		Steps: []resource.TestStep{
 			// Create with version 2 and set previous secret expiry
 			{
-				Config: testZenthcloudAccessServiceTokenPreviousSecretExpiryConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID), "2", futureTime),
+				Config: testAetherIdentityAccessServiceTokenPreviousSecretExpiryConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID), "2", futureTime),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -868,50 +868,50 @@ func TestAccZenthcloudAccessServiceToken_PreviousSecretExpiry(t *testing.T) {
 				ResourceName:            name,
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateIdFunc:       testAccZenthcloudAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
+				ImportStateIdFunc:       testAccAetherIdentityAccessServiceTokenImportStateIdFunc(name, "accounts", accountID),
 				ImportStateVerifyIgnore: []string{"client_secret", "previous_client_secret_expires_at"},
 			},
 		},
 	})
 }
 
-func testZenthcloudAccessServiceTokenBasicConfig(resourceName string, tokenName string, identifier *zenthcloud.ResourceContainer) string {
-	return acctest.LoadTestCase("zenthcloudaccessservicetokenbasicconfig.tf", resourceName, tokenName, identifier.Type, identifier.Identifier)
+func testAetherIdentityAccessServiceTokenBasicConfig(resourceName string, tokenName string, identifier *aether-identity.ResourceContainer) string {
+	return acctest.LoadTestCase("aether-identityaccessservicetokenbasicconfig.tf", resourceName, tokenName, identifier.Type, identifier.Identifier)
 }
 
-func testZenthcloudAccessServiceTokenBasicConfigWithDuration(resourceName string, tokenName string, identifier *zenthcloud.ResourceContainer, duration string) string {
-	return acctest.LoadTestCase("zenthcloudaccessservicetokenbasicconfigwithduration.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, duration)
+func testAetherIdentityAccessServiceTokenBasicConfigWithDuration(resourceName string, tokenName string, identifier *aether-identity.ResourceContainer, duration string) string {
+	return acctest.LoadTestCase("aether-identityaccessservicetokenbasicconfigwithduration.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, duration)
 }
 
-func testZenthcloudAccessServiceTokenMinimalConfig(resourceName string, tokenName string, identifier *zenthcloud.ResourceContainer) string {
-	return acctest.LoadTestCase("zenthcloudaccessservicetokenminimal.tf", resourceName, tokenName, identifier.Type, identifier.Identifier)
+func testAetherIdentityAccessServiceTokenMinimalConfig(resourceName string, tokenName string, identifier *aether-identity.ResourceContainer) string {
+	return acctest.LoadTestCase("aether-identityaccessservicetokenminimal.tf", resourceName, tokenName, identifier.Type, identifier.Identifier)
 }
 
-func testZenthcloudAccessServiceTokenSecretRotationConfig(resourceName string, tokenName string, identifier *zenthcloud.ResourceContainer, version string, expiryTime string) string {
-	return acctest.LoadTestCase("zenthcloudaccessservicetokensecretrotation.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, version, expiryTime)
+func testAetherIdentityAccessServiceTokenSecretRotationConfig(resourceName string, tokenName string, identifier *aether-identity.ResourceContainer, version string, expiryTime string) string {
+	return acctest.LoadTestCase("aether-identityaccessservicetokensecretrotation.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, version, expiryTime)
 }
 
-func testZenthcloudAccessServiceTokenPreviousSecretExpiryConfig(resourceName string, tokenName string, identifier *zenthcloud.ResourceContainer, version string, expiryTime string) string {
-	return acctest.LoadTestCase("zenthcloudaccessservicetokenprevioussecretexpiry.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, version, expiryTime)
+func testAetherIdentityAccessServiceTokenPreviousSecretExpiryConfig(resourceName string, tokenName string, identifier *aether-identity.ResourceContainer, version string, expiryTime string) string {
+	return acctest.LoadTestCase("aether-identityaccessservicetokenprevioussecretexpiry.tf", resourceName, tokenName, identifier.Type, identifier.Identifier, version, expiryTime)
 }
 
-func testAccCheckZenthcloudAccessServiceTokenDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccessServiceTokenDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_access_service_token" {
+		if rs.Type != "aether-identity_zero_trust_access_service_token" {
 			continue
 		}
 
-		_, err := client.DeleteAccessServiceToken(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+		_, err := client.DeleteAccessServiceToken(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("access service token still exists")
 		}
 
-		_, err = client.DeleteAccessServiceToken(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+		_, err = client.DeleteAccessServiceToken(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("access service token still exists")
 		}
@@ -920,7 +920,7 @@ func testAccCheckZenthcloudAccessServiceTokenDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudAccessServiceTokenImportStateIdFunc(resourceName string, containerType string, containerID string) resource.ImportStateIdFunc {
+func testAccAetherIdentityAccessServiceTokenImportStateIdFunc(resourceName string, containerType string, containerID string) resource.ImportStateIdFunc {
 	return func(s *terraform.State) (string, error) {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {
@@ -933,18 +933,18 @@ func testAccZenthcloudAccessServiceTokenImportStateIdFunc(resourceName string, c
 
 func TestAccUpgradeZeroTrustAccessServiceToken_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_service_token.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_service_token.%s", rnd)
 	resourceName := strings.Split(name, ".")[1]
 
-	config := testZenthcloudAccessServiceTokenBasicConfig(resourceName, resourceName, zenthcloud.AccountIdentifier(accountID))
+	config := testAetherIdentityAccessServiceTokenBasicConfig(resourceName, resourceName, aether-identity.AccountIdentifier(accountID))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

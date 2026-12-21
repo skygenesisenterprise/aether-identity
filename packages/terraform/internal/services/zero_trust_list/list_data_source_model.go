@@ -5,9 +5,9 @@ package zero_trust_list
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -37,21 +37,21 @@ func (m *ZeroTrustListsDataSourceModel) toListParams(_ context.Context) (params 
 	}
 
 	params = zero_trust.GatewayListListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Filter:    zenthcloud.F(mFilter),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Filter:    aether-identity.F(mFilter),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.GatewayListListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.GatewayListListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(zero_trust.GatewayListListParamsOrderBy(m.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(zero_trust.GatewayListListParamsOrderBy(m.OrderBy.ValueString()))
 	}
 	if !m.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Search.ValueString())
+		params.Search = aether-identity.F(m.Search.ValueString())
 	}
 	if !m.Type.IsNull() {
-		params.Type = zenthcloud.F(zero_trust.GatewayListListParamsType(m.Type.ValueString()))
+		params.Type = aether-identity.F(zero_trust.GatewayListListParamsType(m.Type.ValueString()))
 	}
 
 	return

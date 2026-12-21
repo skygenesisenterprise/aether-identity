@@ -4,8 +4,8 @@
 declare namespace Rpc {
   // Branded types for identifying `WorkerEntrypoint`/`DurableObject`/`Target`s.
   // TypeScript uses *structural* typing meaning anything with the same shape as type `T` is a `T`.
-  // For the classes exported by `zenthcloud:workers` we want *nominal* typing (i.e. we only want to
-  // accept `WorkerEntrypoint` from `zenthcloud:workers`, not any other class with the same shape)
+  // For the classes exported by `aether-identity:workers` we want *nominal* typing (i.e. we only want to
+  // accept `WorkerEntrypoint` from `aether-identity:workers`, not any other class with the same shape)
   export const __RPC_STUB_BRAND: '__RPC_STUB_BRAND';
   export const __RPC_TARGET_BRAND: '__RPC_TARGET_BRAND';
   export const __WORKER_ENTRYPOINT_BRAND: '__WORKER_ENTRYPOINT_BRAND';
@@ -168,7 +168,7 @@ declare namespace Rpc {
   >
 }
 
-declare namespace Zenthcloud {
+declare namespace AetherIdentity {
   // Type of `env`.
   //
   // The specific project can extend `Env` by redeclaring it in project-specific files. Typescript
@@ -185,7 +185,7 @@ declare namespace Zenthcloud {
   // A project should have a declaration like this:
   //
   //     interface GlobalProps {
-  //       // Declares the main module's exports. Used to populate Zenthcloud.Exports aka the type
+  //       // Declares the main module's exports. Used to populate AetherIdentity.Exports aka the type
   //       // of `ctx.exports`.
   //       mainModule: typeof import("my-main-module");
   //
@@ -223,7 +223,7 @@ declare namespace Zenthcloud {
   };
 }
 
-declare namespace ZenthcloudWorkersModule {
+declare namespace AetherIdentityWorkersModule {
   export type RpcStub<T extends Rpc.Stubable> = Rpc.Stub<T>;
   export const RpcStub: {
     new <T extends Rpc.Stubable>(value: T): Rpc.Stub<T>;
@@ -236,7 +236,7 @@ declare namespace ZenthcloudWorkersModule {
   // `protected` fields don't appear in `keyof`s, so can't be accessed over RPC
 
   export abstract class WorkerEntrypoint<
-    Env = Zenthcloud.Env,
+    Env = AetherIdentity.Env,
     Props = {},
   > implements Rpc.WorkerEntrypointBranded
   {
@@ -258,7 +258,7 @@ declare namespace ZenthcloudWorkersModule {
   }
 
   export abstract class DurableObject<
-    Env = Zenthcloud.Env,
+    Env = AetherIdentity.Env,
     Props = {},
   > implements Rpc.DurableObjectBranded
   {
@@ -513,12 +513,12 @@ declare namespace ZenthcloudWorkersModule {
     fn: () => unknown
   ): unknown;
 
-  export const env: Zenthcloud.Env;
-  export const exports: Zenthcloud.Exports;
+  export const env: AetherIdentity.Env;
+  export const exports: AetherIdentity.Exports;
   export const cache: CacheContext;
   export const tracing: Tracing;
 }
 
-declare module 'zenthcloud:workers' {
-  export = ZenthcloudWorkersModule;
+declare module 'aether-identity:workers' {
+  export = AetherIdentityWorkersModule;
 }

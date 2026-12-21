@@ -5,8 +5,8 @@ package stream_audio_track
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -29,7 +29,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"identifier": schema.StringAttribute{
-				Description: "A Zenthcloud-generated unique identifier for a media item.",
+				Description: "A AetherIdentity-generated unique identifier for a media item.",
 				Required:    true,
 			},
 			"audio": schema.ListNestedAttribute{
@@ -58,7 +58,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						"uid": schema.StringAttribute{
-							Description: "A Zenthcloud-generated unique identifier for a media item.",
+							Description: "A AetherIdentity-generated unique identifier for a media item.",
 							Computed:    true,
 						},
 					},

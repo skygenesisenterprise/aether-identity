@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_script_subdomain Resource - Zenthcloud"
+page_title: "aether-identity_workers_script_subdomain Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workers_script_subdomain (Resource)
+# aether-identity_workers_script_subdomain (Resource)
 
 Accepted Permissions
 
@@ -14,13 +14,13 @@ Accepted Permissions
 - `Workers Scripts Write`
 - `Workers Tail Read`
 
--> This resource is redundant with `zenthcloud_worker` and should not be used together. When using the `zenthcloud_worker` resource, use the nested `subdomain` attribute to control subdomain settings instead.
+-> This resource is redundant with `aether-identity_worker` and should not be used together. When using the `aether-identity_worker` resource, use the nested `subdomain` attribute to control subdomain settings instead.
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workers_script_subdomain" "example_workers_script_subdomain" {
+resource "aether-identity_workers_script_subdomain" "example_workers_script_subdomain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   script_name = "this-is_my_script-01"
   enabled = true
@@ -50,5 +50,5 @@ resource "zenthcloud_workers_script_subdomain" "example_workers_script_subdomain
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workers_script_subdomain.example '<account_id>/<script_name>'
+$ terraform import aether-identity_workers_script_subdomain.example '<account_id>/<script_name>'
 ```

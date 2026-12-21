@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_page_rule Data Source - Zenthcloud"
+page_title: "aether-identity_page_rule Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_page_rule (Data Source)
+# aether-identity_page_rule (Data Source)
 
 Accepted Permissions
 
@@ -50,7 +50,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_page_rule" "example_page_rule" {
+data "aether-identity_page_rule" "example_page_rule" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   pagerule_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

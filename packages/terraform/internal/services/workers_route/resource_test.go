@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -26,25 +26,25 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workers_route", &resource.Sweeper{
-		Name: "zenthcloud_workers_route",
-		F:    testSweepZenthcloudWorkersRoute,
+	resource.AddTestSweepers("aether-identity_workers_route", &resource.Sweeper{
+		Name: "aether-identity_workers_route",
+		F:    testSweepAetherIdentityWorkersRoute,
 	})
 }
 
-func testSweepZenthcloudWorkersRoute(r string) error {
+func testSweepAetherIdentityWorkersRoute(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping workers routes sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping workers routes sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	// List all routes in the zone
 	page, err := client.Workers.Routes.List(ctx, workers.RouteListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list workers routes: %s", err))
@@ -65,7 +65,7 @@ func testSweepZenthcloudWorkersRoute(r string) error {
 			hasRoutes = true
 			tflog.Info(ctx, fmt.Sprintf("Deleting worker route: %s (zone: %s)", route.Pattern, zoneID))
 			_, err := client.Workers.Routes.Delete(ctx, route.ID, workers.RouteDeleteParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete worker route %s: %s", route.ID, err))
@@ -87,20 +87,20 @@ func testSweepZenthcloudWorkersRoute(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorkersRoute_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkersRoute_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_workers_route." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_workers_route." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersRouteDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersRouteDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersRouteConfig(rnd, accountID, zoneID, domain),
+				Config: testAccAetherIdentityWorkersRouteConfig(rnd, accountID, zoneID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("pattern"), knownvalue.StringExact(fmt.Sprintf("%s.%s/*", rnd, domain))),
@@ -110,7 +110,7 @@ func TestAccZenthcloudWorkersRoute_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkersRouteConfigUpdate(rnd, accountID, zoneID, domain),
+				Config: testAccAetherIdentityWorkersRouteConfigUpdate(rnd, accountID, zoneID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("pattern"), knownvalue.StringExact(fmt.Sprintf("%s-updated.%s/*", rnd, domain))),
@@ -129,17 +129,17 @@ func TestAccZenthcloudWorkersRoute_Basic(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWorkersRouteDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWorkersRouteDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_workers_route" {
+		if rs.Type != "aether-identity_workers_route" {
 			continue
 		}
 
 		zoneID := rs.Primary.Attributes[consts.ZoneIDSchemaKey]
 		_, err := client.Workers.Routes.Get(context.Background(), rs.Primary.ID, workers.RouteGetParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err == nil {
 			return fmt.Errorf("workers route still exists")
@@ -149,27 +149,27 @@ func testAccCheckZenthcloudWorkersRouteDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccZenthcloudWorkersRouteConfig(rnd, accountID, zoneID, domain string) string {
+func testAccAetherIdentityWorkersRouteConfig(rnd, accountID, zoneID, domain string) string {
 	return acctest.LoadTestCase("basic.tf", rnd, accountID, zoneID, domain)
 }
 
-func testAccZenthcloudWorkersRouteConfigUpdate(rnd, accountID, zoneID, domain string) string {
+func testAccAetherIdentityWorkersRouteConfigUpdate(rnd, accountID, zoneID, domain string) string {
 	return acctest.LoadTestCase("basic_update.tf", rnd, accountID, zoneID, domain)
 }
 
-func TestAccZenthcloudWorkersRoute_NoScript(t *testing.T) {
+func TestAccAetherIdentityWorkersRoute_NoScript(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_workers_route." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_workers_route." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersRouteDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersRouteDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersRouteConfigNoScript(rnd, zoneID, domain),
+				Config: testAccAetherIdentityWorkersRouteConfigNoScript(rnd, zoneID, domain),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("pattern"), knownvalue.StringExact(fmt.Sprintf("%s.%s/*", rnd, domain))),
@@ -189,25 +189,25 @@ func TestAccZenthcloudWorkersRoute_NoScript(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudWorkersRouteConfigNoScript(rnd, zoneID, domain string) string {
+func testAccAetherIdentityWorkersRouteConfigNoScript(rnd, zoneID, domain string) string {
 	return acctest.LoadTestCase("no_script.tf", rnd, zoneID, domain)
 }
 
 func TestAccUpgradeWorkersRoute_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
 
-	config := testAccZenthcloudWorkersRouteConfig(rnd, accountID, zoneID, domain)
+	config := testAccAetherIdentityWorkersRouteConfig(rnd, accountID, zoneID, domain)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_authenticated_origin_pulls_settings Data Source - Zenthcloud"
+page_title: "aether-identity_authenticated_origin_pulls_settings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_authenticated_origin_pulls_settings (Data Source)
+# aether-identity_authenticated_origin_pulls_settings (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_authenticated_origin_pulls_settings" "example_authenticated_origin_pulls_settings" {
+data "aether-identity_authenticated_origin_pulls_settings" "example_authenticated_origin_pulls_settings" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

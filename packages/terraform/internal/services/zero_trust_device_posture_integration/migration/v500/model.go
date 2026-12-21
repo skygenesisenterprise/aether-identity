@@ -8,10 +8,10 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudDevicePostureIntegrationModel represents the legacy resource state from v4.x provider.
+// SourceAetherIdentityDevicePostureIntegrationModel represents the legacy resource state from v4.x provider.
 // Schema version: 0 (SDKv2 implicit)
-// Resource type: zenthcloud_device_posture_integration
-type SourceZenthcloudDevicePostureIntegrationModel struct {
+// Resource type: aether-identity_device_posture_integration
+type SourceAetherIdentityDevicePostureIntegrationModel struct {
 	ID         types.String        `tfsdk:"id"`
 	AccountID  types.String        `tfsdk:"account_id"`
 	Name       types.String        `tfsdk:"name"`
@@ -40,7 +40,7 @@ type SourceConfigModel struct {
 
 // TargetZeroTrustDevicePostureIntegrationModel represents the current resource state from v5.x+ provider.
 // Schema version: 500
-// Resource type: zenthcloud_zero_trust_device_posture_integration
+// Resource type: aether-identity_zero_trust_device_posture_integration
 //
 // Note: This matches the model in the parent package's model.go file.
 // We duplicate it here to keep the migration package self-contained.

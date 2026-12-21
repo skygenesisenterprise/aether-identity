@@ -13,8 +13,8 @@ import (
 
 	"github.com/prometheus/common/model"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/comments"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/comments"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
 )
 
 func resolveNode(node *yaml.Node) *yaml.Node {

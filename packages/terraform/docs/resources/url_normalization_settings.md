@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_url_normalization_settings Resource - Zenthcloud"
+page_title: "aether-identity_url_normalization_settings Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteDynamic URL Redirects ReadDynamic URL Redirects WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass URL Redirects ReadMass URL Redirects WriteOrigin ReadOrigin WriteResponse Compression ReadResponse Compression WriteSanitize ReadSanitize WriteSelect Configuration ReadSelect Configuration WriteTransform Rules ReadTransform Rules WriteZone Transform Rules ReadZone Transform Rules WriteZone WAF ReadZone WAF Write
 ---
 
-# zenthcloud_url_normalization_settings (Resource)
+# aether-identity_url_normalization_settings (Resource)
 
 Accepted Permissions
 
@@ -54,10 +54,10 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_url_normalization_settings" "example_url_normalization_settings" {
+resource "aether-identity_url_normalization_settings" "example_url_normalization_settings" {
   zone_id = "9f1839b6152d298aca64c4e906b6d074"
   scope = "incoming"
-  type = "zenthcloud"
+  type = "aether-identity"
 }
 ```
 
@@ -68,8 +68,8 @@ resource "zenthcloud_url_normalization_settings" "example_url_normalization_sett
 
 - `scope` (String) The scope of the URL normalization.
 Available values: "incoming", "both", "none".
-- `type` (String) The type of URL normalization performed by Zenthcloud.
-Available values: "zenthcloud", "rfc3986".
+- `type` (String) The type of URL normalization performed by AetherIdentity.
+Available values: "aether-identity", "rfc3986".
 - `zone_id` (String) The unique ID of the zone.
 
 ### Read-Only
@@ -81,7 +81,7 @@ Available values: "zenthcloud", "rfc3986".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_url_normalization_settings.example '<zone_id>'
+$ terraform import aether-identity_url_normalization_settings.example '<zone_id>'
 ```
 
 

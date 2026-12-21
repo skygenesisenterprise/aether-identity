@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_moq_relay Data Source - Zenthcloud"
+page_title: "aether-identity_moq_relay Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_moq_relay (Data Source)
+# aether-identity_moq_relay (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_moq_relay" "example_moq_relay" {
+data "aether-identity_moq_relay" "example_moq_relay" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   relay_id = "a1b2c3d4e5f67890a1b2c3d4e5f67890"
 }
@@ -23,7 +23,7 @@ data "zenthcloud_moq_relay" "example_moq_relay" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account identifier.
+- `account_id` (String) AetherIdentity account identifier.
 
 ### Optional
 

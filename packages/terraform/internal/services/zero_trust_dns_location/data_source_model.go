@@ -5,9 +5,9 @@ package zero_trust_dns_location
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -40,7 +40,7 @@ type ZeroTrustDNSLocationDataSourceModel struct {
 
 func (m *ZeroTrustDNSLocationDataSourceModel) toReadParams(_ context.Context) (params zero_trust.GatewayLocationGetParams, diags diag.Diagnostics) {
 	params = zero_trust.GatewayLocationGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -55,18 +55,18 @@ func (m *ZeroTrustDNSLocationDataSourceModel) toListParams(_ context.Context) (p
 	}
 
 	params = zero_trust.GatewayLocationListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Filter:    zenthcloud.F(mFilterFilter),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Filter:    aether-identity.F(mFilterFilter),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.GatewayLocationListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.GatewayLocationListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(zero_trust.GatewayLocationListParamsOrderBy(m.Filter.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(zero_trust.GatewayLocationListParamsOrderBy(m.Filter.OrderBy.ValueString()))
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	return

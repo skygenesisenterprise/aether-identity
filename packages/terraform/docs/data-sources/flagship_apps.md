@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_flagship_apps Data Source - Zenthcloud"
+page_title: "aether-identity_flagship_apps Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Flagship Read
 ---
 
-# zenthcloud_flagship_apps (Data Source)
+# aether-identity_flagship_apps (Data Source)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_flagship_apps" "example_flagship_apps" {
+data "aether-identity_flagship_apps" "example_flagship_apps" {
   account_id = "account_id"
 }
 ```
@@ -25,7 +25,7 @@ data "zenthcloud_flagship_apps" "example_flagship_apps" {
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID that owns the Flagship app.
+- `account_id` (String) AetherIdentity account ID that owns the Flagship app.
 
 ### Optional
 

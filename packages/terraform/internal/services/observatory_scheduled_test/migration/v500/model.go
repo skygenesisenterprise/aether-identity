@@ -1,7 +1,7 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -10,12 +10,12 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudObservatoryScheduledTestModel represents the source zenthcloud_observatory_scheduled_test state structure.
-// This corresponds to schema_version=0 from the legacy (SDKv2) zenthcloud provider.
+// SourceAetherIdentityObservatoryScheduledTestModel represents the source aether-identity_observatory_scheduled_test state structure.
+// This corresponds to schema_version=0 from the legacy (SDKv2) aether-identity provider.
 // Used by UpgradeFromV4 to parse legacy state.
 //
 // All fields are simple strings - no nested structures or complex types.
-type SourceZenthcloudObservatoryScheduledTestModel struct {
+type SourceAetherIdentityObservatoryScheduledTestModel struct {
 	ID        types.String `tfsdk:"id"`
 	ZoneID    types.String `tfsdk:"zone_id"`
 	URL       types.String `tfsdk:"url"`
@@ -27,7 +27,7 @@ type SourceZenthcloudObservatoryScheduledTestModel struct {
 // Target Models (Current Provider - v5.x+)
 // ============================================================================
 
-// TargetObservatoryScheduledTestModel represents the target zenthcloud_observatory_scheduled_test state structure (v500).
+// TargetObservatoryScheduledTestModel represents the target aether-identity_observatory_scheduled_test state structure (v500).
 // This should match the model in the parent package's model.go file.
 //
 // Note: We only include fields that need to be migrated from v4.

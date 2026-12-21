@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_certificate_pack Data Source - Zenthcloud"
+page_title: "aether-identity_certificate_pack Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_certificate_pack (Data Source)
+# aether-identity_certificate_pack (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_certificate_pack" "example_certificate_pack" {
+data "aether-identity_certificate_pack" "example_certificate_pack" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   certificate_pack_id = "3822ff90-ea29-44df-9e55-21300bb9419b"
 }
@@ -33,10 +33,10 @@ data "zenthcloud_certificate_pack" "example_certificate_pack" {
 
 ### Read-Only
 
-- `certificate_authority` (String) Certificate Authority selected for the order.  For information on any certificate authority specific details or restrictions [see this page for more details](https://github.com/skygenesisenterprise/zenthcloud).
+- `certificate_authority` (String) Certificate Authority selected for the order.  For information on any certificate authority specific details or restrictions [see this page for more details](https://github.com/skygenesisenterprise/aether-identity).
 Available values: "google", "lets_encrypt", "ssl_com".
 - `certificates` (Attributes List) Array of certificates in this pack. (see [below for nested schema](#nestedatt--certificates))
-- `zenthcloud_branding` (Boolean) Whether or not to add Zenthcloud Branding for the order.  This will add a subdomain of sni.zenthcloudssl.com as the Common Name if set to true.
+- `aether-identity_branding` (Boolean) Whether or not to add AetherIdentity Branding for the order.  This will add a subdomain of sni.aether-identityssl.com as the Common Name if set to true.
 - `dcv_delegation_records` (Attributes List) DCV Delegation records for domain validation. (see [below for nested schema](#nestedatt--dcv_delegation_records))
 - `hosts` (Set of String) Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
 - `id` (String) The unique identifier for a certificate_pack.
@@ -78,7 +78,7 @@ Read-Only:
 - `priority` (Number) The order/priority in which the certificate will be used.
 - `signature` (String) The type of hash used for the certificate.
 - `status` (String) Certificate status.
-- `uploaded_on` (String) When the certificate was uploaded to Zenthcloud.
+- `uploaded_on` (String) When the certificate was uploaded to AetherIdentity.
 - `zone_id` (String) Identifier.
 
 <a id="nestedatt--certificates--geo_restrictions"></a>

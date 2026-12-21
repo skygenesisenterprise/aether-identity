@@ -5,9 +5,9 @@ package moq_relay
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/moq"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/moq"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -34,20 +34,20 @@ func (m *MoQRelaysDataSourceModel) toListParams(_ context.Context) (params moq.R
 	diags.Append(errs...)
 
 	params = moq.RelayListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Asc.IsNull() {
-		params.Asc = zenthcloud.F(m.Asc.ValueBool())
+		params.Asc = aether-identity.F(m.Asc.ValueBool())
 	}
 	if !m.CreatedAfter.IsNull() {
-		params.CreatedAfter = zenthcloud.F(mCreatedAfter)
+		params.CreatedAfter = aether-identity.F(mCreatedAfter)
 	}
 	if !m.CreatedBefore.IsNull() {
-		params.CreatedBefore = zenthcloud.F(mCreatedBefore)
+		params.CreatedBefore = aether-identity.F(mCreatedBefore)
 	}
 	if !m.PerPage.IsNull() {
-		params.PerPage = zenthcloud.F(m.PerPage.ValueInt64())
+		params.PerPage = aether-identity.F(m.PerPage.ValueInt64())
 	}
 
 	return

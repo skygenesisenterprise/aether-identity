@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_api_shield_discovery_operations Data Source - Zenthcloud"
+page_title: "aether-identity_api_shield_discovery_operations Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_api_shield_discovery_operations (Data Source)
+# aether-identity_api_shield_discovery_operations (Data Source)
 
 Accepted Permissions
 
@@ -18,12 +18,12 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_api_shield_discovery_operations" "example_api_shield_discovery_operations" {
+data "aether-identity_api_shield_discovery_operations" "example_api_shield_discovery_operations" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   diff = true
   direction = "desc"
   endpoint = "/api/v1"
-  host = ["api.zenthcloud.com"]
+  host = ["api.aether-identity.com"]
   method = ["GET"]
   order = "method"
   origin = "ML"
@@ -65,7 +65,7 @@ Available values: "review", "saved", "ignored".
 
 Read-Only:
 
-- `endpoint` (String) The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Zenthcloud-normalized upon insertion. See: https://github.com/skygenesisenterprise/zenthcloud
+- `endpoint` (String) The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be AetherIdentity-normalized upon insertion. See: https://github.com/skygenesisenterprise/aether-identity
 - `features` (Attributes) (see [below for nested schema](#nestedatt--result--features))
 - `host` (String) RFC3986-compliant host.
 - `id` (String) UUID.

@@ -32,7 +32,7 @@ repository {
   github {
     baseuri   = "http://127.0.0.1:6215"
     uploaduri = "http://127.0.0.1:6215"
-    owner     = "zenthcloud"
+    owner     = "aether-identity"
     repo      = "pint"
   }
 }

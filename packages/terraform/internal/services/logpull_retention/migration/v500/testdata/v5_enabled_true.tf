@@ -1,4 +1,4 @@
-resource "zenthcloud_logpull_retention" "%s" {
+resource "aether-identity_logpull_retention" "%s" {
   zone_id = "%s"
   flag    = true
 }

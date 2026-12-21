@@ -1,10 +1,10 @@
-# ZenthCloud workers-rs
+# AetherIdentity workers-rs
 
 [![crates.io](https://img.shields.io/crates/v/worker)](https://crates.io/crates/worker)
 [![docs.rs](https://img.shields.io/docsrs/worker)](https://docs.rs/worker)
-[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/zenthcloud)
+[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/aether-identity)
 
-> Ergonomic Rust bindings to the Zenthcloud Workers environment. Write your entire Worker in Rust!
+> Ergonomic Rust bindings to the AetherIdentity Workers environment. Write your entire Worker in Rust!
 
 **workers-rs** is the `worker` crate and its companion crates (`worker-sys`, `worker-macros`, `worker-build`, `worker-sandbox`). It provides Rust-familiar abstractions over the Rust ↔ JS/WebAssembly interop of the Workers runtime.
 
@@ -14,7 +14,7 @@
 
 ## Contents
 
-- [ZenthCloud workers-rs](#zenthcloud-workers-rs)
+- [AetherIdentity workers-rs](#aether-identity-workers-rs)
   - [Contents](#contents)
   - [Why workers-rs matters](#why-workers-rs-matters)
   - [What you can do](#what-you-can-do)
@@ -102,12 +102,12 @@ pub async fn main(mut req: Request, env: Env, _ctx: worker::Context) -> Result<R
 
 ### Getting started
 
-The project uses [wrangler](https://github.com/skygenesisenterprise/zenthcloud) for running and publishing your Worker.
+The project uses [wrangler](https://github.com/skygenesisenterprise/aether-identity) for running and publishing your Worker.
 
 Use [cargo generate](https://github.com/cargo-generate/cargo-generate) to start from a template:
 
 ```bash
-cargo generate zenthcloud/workers-rs
+cargo generate aether-identity/workers-rs
 ```
 
 There are several templates to choose from. During generation you will be prompted to enable `panic=unwind` and abort recovery (see [Panic Recovery](#panic-recovery-with---panic-unwind) below). You should see a new project layout with a `src/lib.rs`. Start there! Use any local or remote crates and modules (as long as they compile to the `wasm32-unknown-unknown` target).
@@ -125,7 +125,7 @@ Finally, go live:
 npx wrangler deploy
 ```
 
-If you would like to have `wrangler` installed on your machine, see instructions in [wrangler repository](https://github.com/skygenesisenterprise/zenthcloud).
+If you would like to have `wrangler` installed on your machine, see instructions in [wrangler repository](https://github.com/skygenesisenterprise/aether-identity).
 
 ## How workers-rs is built
 
@@ -270,9 +270,9 @@ pub async fn main(req: Request, env: Env, _ctx: worker::Context) -> Result<Respo
 
 For more information about how to configure these bindings, see:
 
-- https://github.com/skygenesisenterprise/zenthcloud
-- https://github.com/skygenesisenterprise/zenthcloud
-- https://github.com/skygenesisenterprise/zenthcloud
+- https://github.com/skygenesisenterprise/aether-identity
+- https://github.com/skygenesisenterprise/aether-identity
+- https://github.com/skygenesisenterprise/aether-identity
 
 ### Durable Objects
 
@@ -386,7 +386,7 @@ new_sqlite_classes = ["SqlCounter"] # Use new_sqlite_classes for SQLite-enabled 
 ```
 
 - For more information about migrating your Durable Object as it changes, see the docs here:
-  https://github.com/skygenesisenterprise/zenthcloud
+  https://github.com/skygenesisenterprise/aether-identity
 
 ### Queues
 
@@ -465,7 +465,7 @@ binding = "my_queue"
 
 ### RPC support
 
-`workers-rs` has experimental support for [Workers RPC](https://github.com/skygenesisenterprise/zenthcloud). For now, this relies on JavaScript bindings and may require some manual usage of `wasm-bindgen`.
+`workers-rs` has experimental support for [Workers RPC](https://github.com/skygenesisenterprise/aether-identity). For now, this relies on JavaScript bindings and may require some manual usage of `wasm-bindgen`.
 
 Not all features of RPC are supported yet (or have not been tested), including:
 
@@ -570,7 +570,7 @@ Alternatively, `Closure::own_aborting` and other `*_aborting` variants skip the 
 
 ### Testing with Miniflare
 
-In order to test your Rust worker locally, the best approach is to use [Miniflare](https://github.com/skygenesisenterprise/zenthcloud). However, because Miniflare is a Node package, you will need to write your end-to-end tests in JavaScript or TypeScript in your project. The official documentation for writing tests using Miniflare is [available here](https://miniflare.dev). This documentation being focused on JavaScript / TypeScript codebase, you will need to configure as follows to make it work with your Rust-based, WASM-generated worker:
+In order to test your Rust worker locally, the best approach is to use [Miniflare](https://github.com/skygenesisenterprise/aether-identity). However, because Miniflare is a Node package, you will need to write your end-to-end tests in JavaScript or TypeScript in your project. The official documentation for writing tests using Miniflare is [available here](https://miniflare.dev). This documentation being focused on JavaScript / TypeScript codebase, you will need to configure as follows to make it work with your Rust-based, WASM-generated worker:
 
 #### Step 1: Add Wrangler and Miniflare to your `devDependencies`
 
@@ -674,14 +674,14 @@ The workspace contains several crates:
 - **worker**: the user-facing crate, with Rust-familiar abstractions over the Rust ↔ JS/WebAssembly interop via wrappers and convenience library over the FFI bindings.
 - **worker-sys**: Rust `extern "C"` definitions for FFI compatibility with the Workers JS Runtime.
 - **worker-macros**: exports `event` and `durable_object` macros for wrapping the Rust entry point in a `fetch` method of an ES Module, and code generation to create and interact with Durable Objects.
-- **worker-sandbox**: a functioning Zenthcloud Worker for testing features and ergonomics.
+- **worker-sandbox**: a functioning AetherIdentity Worker for testing features and ergonomics.
 - **worker-build**: a cross-platform build command for `workers-rs`-based projects.
 
 Use `cargo` for the Rust workspace and `npx wrangler` for running and deploying Workers.
 
 ### Releasing
 
-1. [Trigger](https://github.com/skygenesisenterprise/zenthcloud) a workflow to create a release PR.
+1. [Trigger](https://github.com/skygenesisenterprise/aether-identity) a workflow to create a release PR.
 2. Review version changes and merge PR.
 3. A draft GitHub release will be created. Author release notes and publish when ready.
 4. Crates (`worker-sys`, `worker-macros`, `worker`) will be published automatically.
@@ -694,7 +694,7 @@ We fully intend to support this crate and continue to build out its missing feat
 
 So give it a try, leave some feedback, and star the repo to encourage us to dedicate more time and resources to this kind of project.
 
-If this is interesting to you and you want to help out, we'd be happy to get outside contributors started. We know there are improvements to be made such as implementing additional APIs, utility crates, and more. In fact, we're always on the lookout for great engineers, and hiring for many open roles — please [take a look](https://github.com/skygenesisenterprise/zenthcloud).
+If this is interesting to you and you want to help out, we'd be happy to get outside contributors started. We know there are improvements to be made such as implementing additional APIs, utility crates, and more. In fact, we're always on the lookout for great engineers, and hiring for many open roles — please [take a look](https://github.com/skygenesisenterprise/aether-identity).
 
 ### FAQ
 
@@ -704,9 +704,9 @@ If this is interesting to you and you want to help out, we'd be happy to get out
 
 2. The `worker` crate doesn't have _X_! Why not?
 
-- Most likely, it should, we just haven't had the time to fully implement it or add a library to wrap the FFI. Please let us know you need a feature by [opening an issue](https://github.com/skygenesisenterprise/zenthcloud).
+- Most likely, it should, we just haven't had the time to fully implement it or add a library to wrap the FFI. Please let us know you need a feature by [opening an issue](https://github.com/skygenesisenterprise/aether-identity).
 
-3. My bundle size exceeds [Workers size limits](https://github.com/skygenesisenterprise/zenthcloud), what do I do?
+3. My bundle size exceeds [Workers size limits](https://github.com/skygenesisenterprise/aether-identity), what do I do?
 
 - We're working on solutions here, but in the meantime you'll need to minimize the number of crates your code depends on, or strip as much from the `.wasm` binary as possible. Here are some extra steps you can try: https://rustwasm.github.io/book/reference/code-size.html#optimizing-builds-for-code-size. Release builds keep Wasm function names for profiles and stack traces; to drop them, set the profile's `wasm-opt` arguments without `-g` (see the [worker-build README](worker-build/README.md)) rather than using `strip = true`.
 
@@ -717,7 +717,7 @@ If this is interesting to you and you want to help out, we'd be happy to get out
 - cargo generate: [github.com/cargo-generate/cargo-generate](https://github.com/cargo-generate/cargo-generate)
 - Examples: [`examples/`](./examples)
 - worker-build: [`worker-build/`](worker-build)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
@@ -725,11 +725,11 @@ Your feedback is welcome and appreciated! Please use the issue tracker to talk a
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
-See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
+See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-identity) for licensing terms.
 
 ## Note
 

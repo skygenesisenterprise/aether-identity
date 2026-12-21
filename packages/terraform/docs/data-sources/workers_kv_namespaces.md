@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_kv_namespaces Data Source - Zenthcloud"
+page_title: "aether-identity_workers_kv_namespaces Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers KV Storage ReadWorkers KV Storage Write
 ---
 
-# zenthcloud_workers_kv_namespaces (Data Source)
+# aether-identity_workers_kv_namespaces (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers_kv_namespaces" "example_workers_kv_namespaces" {
+data "aether-identity_workers_kv_namespaces" "example_workers_kv_namespaces" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   direction = "asc"
   order = "id"
@@ -28,7 +28,7 @@ data "zenthcloud_workers_kv_namespaces" "example_workers_kv_namespaces" {
 
 ### Optional
 
-- `account_id` (String) ID of the Zenthcloud account that owns the Workers KV namespaces.
+- `account_id` (String) ID of the AetherIdentity account that owns the Workers KV namespaces.
 - `direction` (String) Sort namespaces in ascending (`asc`) or descending (`desc`) order.
 Available values: "asc", "desc".
 - `max_items` (Number) Max items to fetch, default: 1000

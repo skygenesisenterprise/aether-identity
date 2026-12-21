@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/mtls_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/mtls_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_mtls_certificate", &resource.Sweeper{
-		Name: "zenthcloud_mtls_certificate",
-		F:    testSweepZenthcloudMTLSCertificates,
+	resource.AddTestSweepers("aether-identity_mtls_certificate", &resource.Sweeper{
+		Name: "aether-identity_mtls_certificate",
+		F:    testSweepAetherIdentityMTLSCertificates,
 	})
 }
 
-func testSweepZenthcloudMTLSCertificates(r string) error {
+func testSweepAetherIdentityMTLSCertificates(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping MTLS certificates sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping MTLS certificates sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	certs, err := client.MTLSCertificates.List(ctx, mtls_certificates.MTLSCertificateListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch MTLS certificates: %s", err))
@@ -57,7 +57,7 @@ func testSweepZenthcloudMTLSCertificates(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting MTLS certificate: %s", cert.ID))
 		_, err := client.MTLSCertificates.Delete(ctx, cert.ID, mtls_certificates.MTLSCertificateDeleteParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete MTLS certificate %s: %s", cert.ID, err))
@@ -67,17 +67,17 @@ func testSweepZenthcloudMTLSCertificates(r string) error {
 	return nil
 }
 
-func testAccCheckZenthcloudMTLSCertificateDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityMTLSCertificateDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_mtls_certificate" {
+		if rs.Type != "aether-identity_mtls_certificate" {
 			continue
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
 		_, err := client.MTLSCertificates.Get(context.Background(), rs.Primary.ID, mtls_certificates.MTLSCertificateGetParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			continue
@@ -96,8 +96,8 @@ func testAccCheckZenthcloudMTLSCertificateDestroy(s *terraform.State) error {
 // and the resource has RequiresReplace on all input fields.
 func TestAccMTLSCertificate_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_mtls_certificate." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_mtls_certificate." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	expiry := time.Now().Add(time.Hour * 24 * 365)
 	cert, key, err := utils.GenerateEphemeralCertAndKey([]string{"example.com"}, expiry)
@@ -116,7 +116,7 @@ func TestAccMTLSCertificate_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudMTLSCertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityMTLSCertificateDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccMTLSCertificateBasicConfig(accountID, rnd, cert, key),
@@ -144,7 +144,7 @@ func TestAccMTLSCertificate_Basic(t *testing.T) {
 
 func testAccMTLSCertificateBasicConfig(accountID, rnd, cert, key string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_mtls_certificate" "%[2]s" {
+resource "aether-identity_mtls_certificate" "%[2]s" {
   account_id   = "%[1]s"
   name         = "%[2]s"
   certificates = <<EOT
@@ -159,7 +159,7 @@ EOT
 
 func testAccMTLSCertificateUpdatedConfig(accountID, rnd, cert, key string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_mtls_certificate" "%[2]s" {
+resource "aether-identity_mtls_certificate" "%[2]s" {
   account_id   = "%[1]s"
   name         = "%[2]s_updated"
   certificates = <<EOT
@@ -172,11 +172,11 @@ EOT
 }`, accountID, rnd, cert, key)
 }
 
-func TestAccZenthcloudMTLSCertificate_CertificateNewlineNormalization(t *testing.T) {
+func TestAccAetherIdentityMTLSCertificate_CertificateNewlineNormalization(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	name := "zenthcloud_mtls_certificate." + rnd
+	name := "aether-identity_mtls_certificate." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -184,11 +184,11 @@ func TestAccZenthcloudMTLSCertificate_CertificateNewlineNormalization(t *testing
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudMTLSCertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityMTLSCertificateDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Refresh with config trimmed
-				Config: testAccCheckZenthcloudMTLSCertificateConfigNormalized(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateConfigNormalized(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -196,7 +196,7 @@ func TestAccZenthcloudMTLSCertificate_CertificateNewlineNormalization(t *testing
 			},
 			{
 				// Refresh with config trimmed - should not detect drift
-				Config: testAccCheckZenthcloudMTLSCertificateConfigNormalized(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateConfigNormalized(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -205,7 +205,7 @@ func TestAccZenthcloudMTLSCertificate_CertificateNewlineNormalization(t *testing
 			},
 			{
 				// Create with trailing newlines - should not detect drift
-				Config: testAccCheckZenthcloudMTLSCertificateConfigWithNewline(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateConfigWithNewline(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -215,11 +215,11 @@ func TestAccZenthcloudMTLSCertificate_CertificateNewlineNormalization(t *testing
 	})
 }
 
-func TestAccZenthcloudMTLSCertificate_CertificateChainNewlineNormalization(t *testing.T) {
+func TestAccAetherIdentityMTLSCertificate_CertificateChainNewlineNormalization(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	name := "zenthcloud_mtls_certificate." + rnd
+	name := "aether-identity_mtls_certificate." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -227,11 +227,11 @@ func TestAccZenthcloudMTLSCertificate_CertificateChainNewlineNormalization(t *te
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudMTLSCertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityMTLSCertificateDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Refresh with config trimmed - should not detect drift
-				Config: testAccCheckZenthcloudMTLSCertificateChainConfigNormalized(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateChainConfigNormalized(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -239,7 +239,7 @@ func TestAccZenthcloudMTLSCertificate_CertificateChainNewlineNormalization(t *te
 			},
 			{
 				// Refresh with config trimmed - should not detect drift
-				Config: testAccCheckZenthcloudMTLSCertificateChainConfigNormalized(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateChainConfigNormalized(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -248,7 +248,7 @@ func TestAccZenthcloudMTLSCertificate_CertificateChainNewlineNormalization(t *te
 			},
 			{
 				// Create with certificate chain with trailing newlines
-				Config: testAccCheckZenthcloudMTLSCertificateChainConfigWithNewline(accountID, rnd),
+				Config: testAccCheckAetherIdentityMTLSCertificateChainConfigWithNewline(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -258,25 +258,25 @@ func TestAccZenthcloudMTLSCertificate_CertificateChainNewlineNormalization(t *te
 	})
 }
 
-func testAccCheckZenthcloudMTLSCertificateConfigWithNewline(accountID, name string) string {
+func testAccCheckAetherIdentityMTLSCertificateConfigWithNewline(accountID, name string) string {
 	return acctest.LoadTestCase("mtlscertificateconfigwithnewline.tf", accountID, name)
 }
 
-func testAccCheckZenthcloudMTLSCertificateConfigNormalized(accountID, name string) string {
+func testAccCheckAetherIdentityMTLSCertificateConfigNormalized(accountID, name string) string {
 	return acctest.LoadTestCase("mtlscertificateconfignormalized.tf", accountID, name)
 }
 
-func testAccCheckZenthcloudMTLSCertificateChainConfigWithNewline(accountID, name string) string {
+func testAccCheckAetherIdentityMTLSCertificateChainConfigWithNewline(accountID, name string) string {
 	return acctest.LoadTestCase("mtlscertificatechainwithnewline.tf", accountID, name)
 }
 
-func testAccCheckZenthcloudMTLSCertificateChainConfigNormalized(accountID, name string) string {
+func testAccCheckAetherIdentityMTLSCertificateChainConfigNormalized(accountID, name string) string {
 	return acctest.LoadTestCase("mtlscertificatechainnormalized.tf", accountID, name)
 }
 
 func TestAccUpgradeMtlsCertificate_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	expiry := time.Now().Add(time.Hour * 24 * 365)
 	cert, key, err := utils.GenerateEphemeralCertAndKey([]string{"example.com"}, expiry)
 	if err != nil {
@@ -296,8 +296,8 @@ func TestAccUpgradeMtlsCertificate_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

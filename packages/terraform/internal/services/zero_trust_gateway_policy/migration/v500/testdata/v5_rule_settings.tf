@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_gateway_policy" "%[1]s" {
+resource "aether-identity_zero_trust_gateway_policy" "%[1]s" {
   account_id  = "%[2]s"
   name        = "tf-test-settings-%[1]s"
   description = "Policy with rule settings"

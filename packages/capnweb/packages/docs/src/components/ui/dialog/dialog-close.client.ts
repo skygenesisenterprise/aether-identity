@@ -1,4 +1,4 @@
-import { mount } from "@zenthcloud/nimbus-docs/client";
+import { mount } from "@aether-identity/nimbus-docs/client";
 
 mount("[data-dialog-close]", (btn) => {
   const close = () => btn.closest("dialog")?.close();

@@ -3,7 +3,7 @@
  * {@link File}, and it works out their imports when it renders.
  *
  * ```ts
- * import { file, module } from "@zenthcloud/forge/ts";
+ * import { file, module } from "@aether-identity/forge/ts";
  *
  * const models = module("pets/models.ts");
  * const f = file("pets/client.ts");

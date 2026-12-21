@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_access_short_lived_certificate Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_short_lived_certificate Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies Write
 ---
 
-# zenthcloud_zero_trust_access_short_lived_certificate (Resource)
+# aether-identity_zero_trust_access_short_lived_certificate (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_access_short_lived_certificate" "example_zero_trust_access_short_lived_certificate" {
+resource "aether-identity_zero_trust_access_short_lived_certificate" "example_zero_trust_access_short_lived_certificate" {
   app_id = "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
   zone_id = "zone_id"
 }
@@ -45,7 +45,7 @@ resource "zenthcloud_zero_trust_access_short_lived_certificate" "example_zero_tr
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_access_short_lived_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<app_id>'
+$ terraform import aether-identity_zero_trust_access_short_lived_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<app_id>'
 ```
 
 

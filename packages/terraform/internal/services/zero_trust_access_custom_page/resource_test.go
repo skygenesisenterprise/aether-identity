@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -17,13 +17,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_custom_page", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_custom_page",
-		F:    testSweepZenthcloudZeroTrustAccessCustomPage,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_custom_page", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_custom_page",
+		F:    testSweepAetherIdentityZeroTrustAccessCustomPage,
 	})
 }
 
-func testSweepZenthcloudZeroTrustAccessCustomPage(r string) error {
+func testSweepAetherIdentityZeroTrustAccessCustomPage(r string) error {
 	ctx := context.Background()
 	// Access Custom Pages are account-level custom HTML page configurations.
 	// They are managed as configuration and don't accumulate.
@@ -32,14 +32,14 @@ func testSweepZenthcloudZeroTrustAccessCustomPage(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAccessCustomPage_IdentityDenied(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityAccessCustomPage_IdentityDenied(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_access_custom_page.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_access_custom_page.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -48,7 +48,7 @@ func TestAccZenthcloudAccessCustomPage_IdentityDenied(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudAccessCustomPage_CustomHTML(rnd, accountID, "identity_denied", "<html><body><h1>Access Denied</h1></body></html>"),
+				Config: testAccCheckAetherIdentityAccessCustomPage_CustomHTML(rnd, accountID, "identity_denied", "<html><body><h1>Access Denied</h1></body></html>"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, "type", "identity_denied"),
@@ -59,14 +59,14 @@ func TestAccZenthcloudAccessCustomPage_IdentityDenied(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccessCustomPage_Forbidden(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityAccessCustomPage_Forbidden(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_access_custom_page.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_access_custom_page.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -75,7 +75,7 @@ func TestAccZenthcloudAccessCustomPage_Forbidden(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudAccessCustomPage_CustomHTML(rnd, accountID, "forbidden", "<html><body><h1>Forbidden</h1></body></html>"),
+				Config: testAccCheckAetherIdentityAccessCustomPage_CustomHTML(rnd, accountID, "forbidden", "<html><body><h1>Forbidden</h1></body></html>"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, "type", "forbidden"),
@@ -86,6 +86,6 @@ func TestAccZenthcloudAccessCustomPage_Forbidden(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudAccessCustomPage_CustomHTML(rnd, accountID, pageType, markup string) string {
+func testAccCheckAetherIdentityAccessCustomPage_CustomHTML(rnd, accountID, pageType, markup string) string {
 	return acctest.LoadTestCase("customhtml.tf", rnd, accountID, pageType, markup)
 }

@@ -4,28 +4,28 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-// TestAccZenthcloudD1DatabaseDataSource_ByID verifies looking up a D1 database
+// TestAccAetherIdentityD1DatabaseDataSource_ByID verifies looking up a D1 database
 // data source by database_id.
-func TestAccZenthcloudD1DatabaseDataSource_ByID(t *testing.T) {
+func TestAccAetherIdentityD1DatabaseDataSource_ByID(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_d1_database." + rnd
-	dataSourceName := "data.zenthcloud_d1_database." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_d1_database." + rnd
+	dataSourceName := "data.aether-identity_d1_database." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudD1DatabaseDataSourceByID(rnd, accountID),
+				Config: testAccAetherIdentityD1DatabaseDataSourceByID(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -43,20 +43,20 @@ func TestAccZenthcloudD1DatabaseDataSource_ByID(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudD1DatabaseDataSource_ByName verifies looking up a D1
+// TestAccAetherIdentityD1DatabaseDataSource_ByName verifies looking up a D1
 // database data source using the filter block with a name match.
-func TestAccZenthcloudD1DatabaseDataSource_ByName(t *testing.T) {
+func TestAccAetherIdentityD1DatabaseDataSource_ByName(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_d1_database." + rnd
-	dataSourceName := "data.zenthcloud_d1_database." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_d1_database." + rnd
+	dataSourceName := "data.aether-identity_d1_database." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudD1DatabaseDataSourceByName(rnd, accountID),
+				Config: testAccAetherIdentityD1DatabaseDataSourceByName(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -72,19 +72,19 @@ func TestAccZenthcloudD1DatabaseDataSource_ByName(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudD1DatabasesDataSource_List verifies the plural list data
+// TestAccAetherIdentityD1DatabasesDataSource_List verifies the plural list data
 // source returns results after creating a D1 database.
-func TestAccZenthcloudD1DatabasesDataSource_List(t *testing.T) {
+func TestAccAetherIdentityD1DatabasesDataSource_List(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	dataSourceName := "data.zenthcloud_d1_databases." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	dataSourceName := "data.aether-identity_d1_databases." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudD1DatabasesDataSourceList(rnd, accountID),
+				Config: testAccAetherIdentityD1DatabasesDataSourceList(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("result"), knownvalue.NotNull()),
 					statecheck.ExpectKnownValue(dataSourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -96,14 +96,14 @@ func TestAccZenthcloudD1DatabasesDataSource_List(t *testing.T) {
 
 // Config helpers
 
-func testAccZenthcloudD1DatabaseDataSourceByID(rnd, accountID string) string {
+func testAccAetherIdentityD1DatabaseDataSourceByID(rnd, accountID string) string {
 	return acctest.LoadTestCase("d1databasedatasourcebyid.tf", rnd, accountID)
 }
 
-func testAccZenthcloudD1DatabaseDataSourceByName(rnd, accountID string) string {
+func testAccAetherIdentityD1DatabaseDataSourceByName(rnd, accountID string) string {
 	return acctest.LoadTestCase("d1databasedatasourcebyname.tf", rnd, accountID)
 }
 
-func testAccZenthcloudD1DatabasesDataSourceList(rnd, accountID string) string {
+func testAccAetherIdentityD1DatabasesDataSourceList(rnd, accountID string) string {
 	return acctest.LoadTestCase("d1databaseslist.tf", rnd, accountID)
 }

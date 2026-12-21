@@ -126,7 +126,7 @@
 //! ```
 //!
 //! # RPC Support
-//! `workers-rs` has experimental support for [Workers RPC](https://github.com/skygenesisenterprise/zenthcloud).
+//! `workers-rs` has experimental support for [Workers RPC](https://github.com/skygenesisenterprise/aether-identity).
 //! For now, this relies on JavaScript bindings and may require some manual usage of `wasm-bindgen`.
 //!
 //! Not all features of RPC are supported yet (or have not been tested), including:
@@ -138,13 +138,13 @@
 //!
 //! Writing an RPC server with `workers-rs` is relatively simple. Simply export methods using `wasm-bindgen`. These
 //! will be automatically detected by `worker-build` and made available to other Workers. See
-//! [example](https://github.com/skygenesisenterprise/zenthcloud).
+//! [example](https://github.com/skygenesisenterprise/aether-identity).
 //!
 //! ## RPC Client
 //!
 //! Creating types and bindings for invoking another Worker's RPC methods is a bit more involved. You will need to
 //! write more complex `wasm-bindgen` bindings and some boilerplate to make interacting with the RPC methods more
-//! idiomatic. See [example](https://github.com/skygenesisenterprise/zenthcloud).
+//! idiomatic. See [example](https://github.com/skygenesisenterprise/aether-identity).
 //!
 //! With manually written bindings, it should be possible to support non-primitive argument and return types, using
 //! `serde-wasm-bindgen`.
@@ -160,9 +160,9 @@
 //! [WIT](https://github.com/WebAssembly/component-model/blob/main/design/mvp/WIT.md). This is a lightweight format
 //! designed for the WebAssembly Component model. `workers-rs` includes an **experimental** code generator which
 //! allows you to describe your RPC interface using WIT and generate JavaScript bindings as shown in the
-//! [rpc-client example](https://github.com/skygenesisenterprise/zenthcloud).
+//! [rpc-client example](https://github.com/skygenesisenterprise/aether-identity).
 //! The easiest way to use this code generator is using a
-//! [build script](https://github.com/skygenesisenterprise/zenthcloud) as shown in the example.
+//! [build script](https://github.com/skygenesisenterprise/aether-identity) as shown in the example.
 //! This code generator is pre-alpha, with no support guarantee, and implemented only for primitive types at this time.
 
 #[doc(hidden)]

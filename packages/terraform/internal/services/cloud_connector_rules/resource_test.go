@@ -6,12 +6,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/cloud_connector"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/cloud_connector"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -21,19 +21,19 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_cloud_connector_rules", &resource.Sweeper{
-		Name: "zenthcloud_cloud_connector_rules",
-		F:    testSweepZenthcloudCloudConnectorRules,
+	resource.AddTestSweepers("aether-identity_cloud_connector_rules", &resource.Sweeper{
+		Name: "aether-identity_cloud_connector_rules",
+		F:    testSweepAetherIdentityCloudConnectorRules,
 	})
 }
 
-func testSweepZenthcloudCloudConnectorRules(r string) error {
+func testSweepAetherIdentityCloudConnectorRules(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping cloud connector rules sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping cloud connector rules sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
@@ -41,7 +41,7 @@ func testSweepZenthcloudCloudConnectorRules(r string) error {
 	_, err := client.CloudConnector.Rules.Update(
 		ctx,
 		cloud_connector.RuleUpdateParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		},
 		option.WithRequestBody("application/json", []byte(`[]`)),
 	)
@@ -54,18 +54,18 @@ func testSweepZenthcloudCloudConnectorRules(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudCloudConnectorRules(t *testing.T) {
+func TestAccAetherIdentityCloudConnectorRules(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	resourceName := "zenthcloud_cloud_connector_rules." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	resourceName := "aether-identity_cloud_connector_rules." + rnd
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudCloudConnectorRules(rnd, zoneID),
+				Config: testAccCheckAetherIdentityCloudConnectorRules(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "rules.#", "3"),
@@ -89,7 +89,7 @@ func TestAccZenthcloudCloudConnectorRules(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudCloudConnectorRulesRemovedRule(rnd, zoneID),
+				Config: testAccCheckAetherIdentityCloudConnectorRulesRemovedRule(rnd, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttr(resourceName, "rules.#", "2"),
@@ -111,9 +111,9 @@ func TestAccZenthcloudCloudConnectorRules(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudCloudConnectorRules(rnd, zoneID string) string {
+func testAccCheckAetherIdentityCloudConnectorRules(rnd, zoneID string) string {
 	return fmt.Sprintf(`
-  resource "zenthcloud_cloud_connector_rules" "%[1]s" {
+  resource "aether-identity_cloud_connector_rules" "%[1]s" {
 	zone_id  = "%[2]s"
 	rules = [{
 		enabled = true
@@ -145,9 +145,9 @@ func testAccCheckZenthcloudCloudConnectorRules(rnd, zoneID string) string {
   }`, rnd, zoneID)
 }
 
-func testAccCheckZenthcloudCloudConnectorRulesRemovedRule(rnd, zoneID string) string {
+func testAccCheckAetherIdentityCloudConnectorRulesRemovedRule(rnd, zoneID string) string {
 	return fmt.Sprintf(`
-  resource "zenthcloud_cloud_connector_rules" "%[1]s" {
+  resource "aether-identity_cloud_connector_rules" "%[1]s" {
 	zone_id  = "%[2]s"
 	rules = [{
 		enabled = true

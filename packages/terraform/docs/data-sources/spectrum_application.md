@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_spectrum_application Data Source - Zenthcloud"
+page_title: "aether-identity_spectrum_application Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_spectrum_application (Data Source)
+# aether-identity_spectrum_application (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_spectrum_application" "example_spectrum_application" {
+data "aether-identity_spectrum_application" "example_spectrum_application" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   app_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
@@ -47,12 +47,12 @@ Notes: Only available for TCP applications.
 - `origin_port` (Dynamic) The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
 Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
 - `origin_worker_id` (String) Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. tls may only be "off" or "flexible".
-- `protocol` (String) The port configuration at Zenthcloud's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.
-- `proxy_protocol` (String) Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://github.com/skygenesisenterprise/zenthcloud) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
+- `protocol` (String) The port configuration at AetherIdentity's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.
+- `proxy_protocol` (String) Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://github.com/skygenesisenterprise/aether-identity) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
 Available values: "off", "v1", "v2", "simple".
 - `tls` (String) The type of TLS termination associated with the application.
 Available values: "off", "flexible", "full", "strict".
-- `traffic_type` (String) Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Zenthcloud's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
+- `traffic_type` (String) Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply AetherIdentity's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
 Available values: "direct", "http", "https", "worker".
 - `virtual_network_id` (String) Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
 

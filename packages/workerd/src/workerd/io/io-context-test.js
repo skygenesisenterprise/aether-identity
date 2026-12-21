@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import assert from 'node:assert';
@@ -12,7 +12,7 @@ export let testHangingPromise = {
         message:
           "The Workers runtime canceled this request because it detected that your Worker's " +
           'code had hung and would never generate a response. Refer to: ' +
-          'https://github.com/skygenesisenterprise/zenthcloud',
+          'https://github.com/skygenesisenterprise/aether-identity',
       }
     );
   },

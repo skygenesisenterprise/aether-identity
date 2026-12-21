@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_dlp_predefined_profile" "%[1]s" {
+resource "aether-identity_zero_trust_dlp_predefined_profile" "%[1]s" {
   account_id          = "%[2]s"
   profile_id          = "%[3]s"
   allowed_match_count = 0

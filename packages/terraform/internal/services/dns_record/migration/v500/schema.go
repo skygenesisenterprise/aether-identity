@@ -5,10 +5,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudRecordSchema returns the legacy zenthcloud_record schema (schema_version=3).
+// SourceAetherIdentityRecordSchema returns the legacy aether-identity_record schema (schema_version=3).
 // This is used by MoveState and UpgradeFromLegacyV3 to parse state from the legacy SDKv2 provider.
-// Reference: https://github.com/skygenesisenterprise/zenthcloud
-func SourceZenthcloudRecordSchema() schema.Schema {
+// Reference: https://github.com/skygenesisenterprise/aether-identity
+func SourceAetherIdentityRecordSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

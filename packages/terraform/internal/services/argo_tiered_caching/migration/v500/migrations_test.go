@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/config"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -73,7 +73,7 @@ func TestMigrateArgoTieredCaching_V4ToV5_TieredCachingOnly(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			// Test setup
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
 			tmpDir := t.TempDir()
 			testConfig := tc.configFn(rnd, zoneID)
@@ -89,8 +89,8 @@ func TestMigrateArgoTieredCaching_V4ToV5_TieredCachingOnly(t *testing.T) {
 					{
 						// Step 1: Create with specific provider version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -101,25 +101,25 @@ func TestMigrateArgoTieredCaching_V4ToV5_TieredCachingOnly(t *testing.T) {
 						[]statecheck.StateCheck{
 							// Verify zone_id is preserved
 							statecheck.ExpectKnownValue(
-								"zenthcloud_argo_tiered_caching."+rnd,
+								"aether-identity_argo_tiered_caching."+rnd,
 								tfjsonpath.New("zone_id"),
 								knownvalue.StringExact(zoneID),
 							),
 							// Verify tiered_caching → value transformation
 							statecheck.ExpectKnownValue(
-								"zenthcloud_argo_tiered_caching."+rnd,
+								"aether-identity_argo_tiered_caching."+rnd,
 								tfjsonpath.New("value"),
 								knownvalue.StringExact("on"),
 							),
 							// Verify id changed from checksum to zone_id
 							statecheck.ExpectKnownValue(
-								"zenthcloud_argo_tiered_caching."+rnd,
+								"aether-identity_argo_tiered_caching."+rnd,
 								tfjsonpath.New("id"),
 								knownvalue.StringExact(zoneID),
 							),
 							// Verify editable is set (computed field)
 							statecheck.ExpectKnownValue(
-								"zenthcloud_argo_tiered_caching."+rnd,
+								"aether-identity_argo_tiered_caching."+rnd,
 								tfjsonpath.New("editable"),
 								knownvalue.Bool(true),
 							),

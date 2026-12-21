@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_csr Data Source - Zenthcloud"
+page_title: "aether-identity_custom_csr Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account: SSL and Certificates ReadAccount: SSL and Certificates Write
 ---
 
-# zenthcloud_custom_csr (Data Source)
+# aether-identity_custom_csr (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_csr" "example_custom_csr" {
+data "aether-identity_custom_csr" "example_custom_csr" {
   custom_csr_id = "7b163417-1d2b-4c84-a38a-2fb7a0cd7752"
   account_id = "account_id"
   zone_id = "zone_id"

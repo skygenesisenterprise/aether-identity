@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_routing_settings Data Source - Zenthcloud"
+page_title: "aether-identity_email_routing_settings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone Settings ReadZone Settings Write
 ---
 
-# zenthcloud_email_routing_settings (Data Source)
+# aether-identity_email_routing_settings (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_routing_settings" "example_email_routing_settings" {
+data "aether-identity_email_routing_settings" "example_email_routing_settings" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

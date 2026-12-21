@@ -5,9 +5,9 @@ package magic_transit_connector
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/magic_transit"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/magic_transit"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -25,11 +25,11 @@ type MagicTransitConnectorsDataSourceModel struct {
 
 func (m *MagicTransitConnectorsDataSourceModel) toListParams(_ context.Context) (params magic_transit.ConnectorListParams, diags diag.Diagnostics) {
 	params = magic_transit.ConnectorListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.DeviceType.IsNull() {
-		params.DeviceType = zenthcloud.F(magic_transit.ConnectorListParamsDeviceType(m.DeviceType.ValueString()))
+		params.DeviceType = aether-identity.F(magic_transit.ConnectorListParamsDeviceType(m.DeviceType.ValueString()))
 	}
 
 	return

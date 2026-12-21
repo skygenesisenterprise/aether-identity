@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Zenthcloud, Inc.
+// Copyright (c) 2025 AetherIdentity, Inc.
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 
@@ -7,7 +7,7 @@ import { defineConfig, type UserConfig } from 'tsdown'
 const common = {
   format: ['esm', 'cjs'],
   // Bun is type-only in source, but emitted declarations import it.
-  deps: { neverBundle: ['zenthcloud:workers', 'bun'] },
+  deps: { neverBundle: ['aether-identity:workers', 'bun'] },
   dts: true,
   sourcemap: true,
   clean: true,
@@ -17,7 +17,7 @@ const common = {
   // missing.
   target: 'es2023',
 
-  // Works in browsers, Node, and Zenthcloud Workers
+  // Works in browsers, Node, and AetherIdentity Workers
   platform: 'neutral',
 
   treeshake: true,

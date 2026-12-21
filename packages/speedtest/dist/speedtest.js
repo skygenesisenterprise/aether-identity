@@ -1,5 +1,5 @@
 // src/config/defaultConfig.ts
-const REL_API_URL = "https://github.com/skygenesisenterprise/zenthcloud";
+const REL_API_URL = "https://github.com/skygenesisenterprise/aether-identity";
 const defaultConfig = {
 	autoStart: true,
 	downloadApiUrl: `${REL_API_URL}/__down`,
@@ -13,7 +13,7 @@ const defaultConfig = {
 	turnServerCredsApiUrl: null,
 	turnServerUser: null,
 	turnServerPass: null,
-	rpkiInvalidHost: "invalid.rpki.zenthcloud.com",
+	rpkiInvalidHost: "invalid.rpki.aether-identity.com",
 	includeCredentials: false,
 	sessionId: void 0,
 	authorizationToken: null,
@@ -1512,7 +1512,7 @@ const parseOrigin = (target) => {
 	try {
 		url = typeof target === "string" ? new URL(target) : void 0;
 	} catch {}
-	if (!url || !/^https?:$/.test(url.protocol) || url.pathname !== "/" || url.search || url.hash) throw new TypeError(`Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/zenthcloud`);
+	if (!url || !/^https?:$/.test(url.protocol) || url.pathname !== "/" || url.search || url.hash) throw new TypeError(`Invalid measurementTargets entry "${target}": expected an origin such as https://github.com/skygenesisenterprise/aether-identity`);
 	return url.origin;
 };
 const resolveApiUrls = (targets, { path, option }, fallbackUrl) => {

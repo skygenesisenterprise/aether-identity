@@ -1,29 +1,29 @@
 ---
-page_title: "zenthcloud_rate_limit Resource - Zenthcloud"
+page_title: "aether-identity_rate_limit Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Firewall Services ReadFirewall Services Write
 ---
 
-# zenthcloud_rate_limit (Resource)
+# aether-identity_rate_limit (Resource)
 
 Accepted Permissions
 
 - `Firewall Services Read`
 - `Firewall Services Write`
 
-~> `zenthcloud_rate_limit` is in a deprecation phase until June 15th, 2025.
+~> `aether-identity_rate_limit` is in a deprecation phase until June 15th, 2025.
   During this time period, this resource is still
   fully supported but you are strongly advised to move to the
-  `zenthcloud_ruleset` resource. Full details can be found in the
-  [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).
+  `aether-identity_ruleset` resource. Full details can be found in the
+  [developer documentation](https://github.com/skygenesisenterprise/aether-identity).
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_rate_limit" "example_rate_limit" {
+resource "aether-identity_rate_limit" "example_rate_limit" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   action = {
     mode = "challenge"
@@ -59,7 +59,7 @@ resource "zenthcloud_rate_limit" "example_rate_limit" {
 
 - `action` (Attributes) The action to perform when the threshold of matched traffic within the configured period is exceeded. (see [below for nested schema](#nestedatt--action))
 - `match` (Attributes) Determines which traffic the rate limit counts towards the threshold. (see [below for nested schema](#nestedatt--match))
-- `period` (Number) The time in seconds (an integer value) to count matching traffic. If the count exceeds the configured threshold within this period, Zenthcloud will perform the configured action.
+- `period` (Number) The time in seconds (an integer value) to count matching traffic. If the count exceeds the configured threshold within this period, AetherIdentity will perform the configured action.
 - `threshold` (Number) The threshold that will trigger the configured mitigation action. Configure this value along with the `period` property to establish a threshold per period.
 - `zone_id` (String) Defines an identifier.
 
@@ -75,9 +75,9 @@ Optional:
 - `mode` (String) The action to perform.
 Available values: "simulate", "ban", "challenge", "js_challenge", "managed_challenge".
 - `response` (Attributes) A custom content type and reponse to return when the threshold is exceeded. The custom response configured in this object will override the custom error for the zone. This object is optional.
-Notes: If you omit this object, Zenthcloud will use the default HTML error page. If "mode" is "challenge", "managed_challenge", or "js_challenge", Zenthcloud will use the zone challenge pages and you should not provide the "response" object. (see [below for nested schema](#nestedatt--action--response))
-- `timeout` (Number) The time in seconds during which Zenthcloud will perform the mitigation action. Must be an integer value greater than or equal to the period.
-Notes: If "mode" is "challenge", "managed_challenge", or "js_challenge", Zenthcloud will use the zone's Challenge Passage time and you should not provide this value.
+Notes: If you omit this object, AetherIdentity will use the default HTML error page. If "mode" is "challenge", "managed_challenge", or "js_challenge", AetherIdentity will use the zone challenge pages and you should not provide the "response" object. (see [below for nested schema](#nestedatt--action--response))
+- `timeout` (Number) The time in seconds during which AetherIdentity will perform the mitigation action. Must be an integer value greater than or equal to the period.
+Notes: If "mode" is "challenge", "managed_challenge", or "js_challenge", AetherIdentity will use the zone's Challenge Passage time and you should not provide this value.
 
 <a id="nestedatt--action--response"></a>
 ### Nested Schema for `action.response`
@@ -124,7 +124,7 @@ Optional:
 
 Optional:
 
-- `origin_traffic` (Boolean) When true, only the uncached traffic served from your origin servers will count towards rate limiting. In this case, any cached traffic served by Zenthcloud will not count towards rate limiting. This field is optional.
+- `origin_traffic` (Boolean) When true, only the uncached traffic served from your origin servers will count towards rate limiting. In this case, any cached traffic served by AetherIdentity will not count towards rate limiting. This field is optional.
 Notes: This field is deprecated. Instead, use response headers and set "origin_traffic" to "false" to avoid legacy behaviour interacting with the "response_headers" property.
 
 ## Import
@@ -132,5 +132,5 @@ Notes: This field is deprecated. Instead, use response headers and set "origin_t
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_rate_limit.example '<zone_id>/<rate_limit_id>'
+$ terraform import aether-identity_rate_limit.example '<zone_id>/<rate_limit_id>'
 ```

@@ -7,11 +7,11 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/healthchecks"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/healthchecks"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_healthcheck", &resource.Sweeper{
-		Name: "zenthcloud_healthcheck",
-		F:    testSweepZenthcloudHealthcheck,
+	resource.AddTestSweepers("aether-identity_healthcheck", &resource.Sweeper{
+		Name: "aether-identity_healthcheck",
+		F:    testSweepAetherIdentityHealthcheck,
 	})
 }
 
-func testSweepZenthcloudHealthcheck(r string) error {
+func testSweepAetherIdentityHealthcheck(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping healthchecks sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping healthchecks sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	healthchecksList, err := client.Healthchecks.List(ctx, healthchecks.HealthcheckListParams{
-		ZoneID: zenthcloud.F(zoneID),
+		ZoneID: aether-identity.F(zoneID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch healthchecks: %s", err))
@@ -63,7 +63,7 @@ func testSweepZenthcloudHealthcheck(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting healthcheck: %s (%s) (zone: %s)", healthcheck.Name, healthcheck.ID, zoneID))
 		_, err := client.Healthchecks.Delete(ctx, healthcheck.ID, healthchecks.HealthcheckDeleteParams{
-			ZoneID: zenthcloud.F(zoneID),
+			ZoneID: aether-identity.F(zoneID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete healthcheck %s: %s", healthcheck.ID, err))
@@ -75,23 +75,23 @@ func testSweepZenthcloudHealthcheck(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudHealthcheck_TCP(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityHealthcheck_TCP(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_healthcheck.%s", rnd)
+	name := fmt.Sprintf("aether-identity_healthcheck.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudHealthcheckDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityHealthcheckDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: Create
-				Config: testAccZenthcloudHealthcheckTCP(zoneID, rnd, rnd),
+				Config: testAccAetherIdentityHealthcheckTCP(zoneID, rnd, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -111,7 +111,7 @@ func TestAccZenthcloudHealthcheck_TCP(t *testing.T) {
 			},
 			{
 				// Step 2: Update
-				Config: testAccZenthcloudHealthcheckTCPUpdated(zoneID, rnd+"-updated", rnd),
+				Config: testAccAetherIdentityHealthcheckTCPUpdated(zoneID, rnd+"-updated", rnd),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -142,23 +142,23 @@ func TestAccZenthcloudHealthcheck_TCP(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudHealthcheck_HTTP(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityHealthcheck_HTTP(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_healthcheck.%s", rnd)
+	name := fmt.Sprintf("aether-identity_healthcheck.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudHealthcheckDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityHealthcheckDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: Create
-				Config: testAccZenthcloudHealthcheckHTTP(zoneID, rnd),
+				Config: testAccAetherIdentityHealthcheckHTTP(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -183,7 +183,7 @@ func TestAccZenthcloudHealthcheck_HTTP(t *testing.T) {
 			},
 			{
 				// Step 2: Update
-				Config: testAccZenthcloudHealthcheckHTTPUpdated(zoneID, rnd),
+				Config: testAccAetherIdentityHealthcheckHTTPUpdated(zoneID, rnd),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -218,8 +218,8 @@ func TestAccZenthcloudHealthcheck_HTTP(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudHealthcheckMissingRequired(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityHealthcheckMissingRequired(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	rnd := utils.GenerateRandomResourceName()
 
@@ -235,23 +235,23 @@ func TestAccZenthcloudHealthcheckMissingRequired(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudHealthcheck_HTTPS(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityHealthcheck_HTTPS(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_healthcheck.%s", rnd)
+	name := fmt.Sprintf("aether-identity_healthcheck.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudHealthcheckDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityHealthcheckDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Step 1: Create with all attributes
-				Config: testAccZenthcloudHealthcheckHTTPS(zoneID, rnd),
+				Config: testAccAetherIdentityHealthcheckHTTPS(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -276,7 +276,7 @@ func TestAccZenthcloudHealthcheck_HTTPS(t *testing.T) {
 			},
 			{
 				// Step 2: Update all mutable attributes
-				Config: testAccZenthcloudHealthcheckHTTPSUpdated(zoneID, rnd),
+				Config: testAccAetherIdentityHealthcheckHTTPSUpdated(zoneID, rnd),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -317,11 +317,11 @@ func TestAccZenthcloudHealthcheck_HTTPS(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudHealthcheckDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityHealthcheckDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_healthcheck" {
+		if rs.Type != "aether-identity_healthcheck" {
 			continue
 		}
 
@@ -330,7 +330,7 @@ func testAccCheckZenthcloudHealthcheckDestroy(s *terraform.State) error {
 			context.Background(),
 			rs.Primary.ID,
 			healthchecks.HealthcheckGetParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			},
 		)
 		if err == nil {
@@ -345,50 +345,50 @@ func testAccCheckHealthcheckConfigMissingRequired(zoneID, ID string) string {
 	return acctest.LoadTestCase("acccheckhealthcheckconfigmissingrequired.tf", zoneID, ID)
 }
 
-func testAccZenthcloudHealthcheckTCP(zoneID, name, ID string) string {
+func testAccAetherIdentityHealthcheckTCP(zoneID, name, ID string) string {
 	return acctest.LoadTestCase("tcp.tf", zoneID, name, ID)
 }
 
-func testAccZenthcloudHealthcheckTCPUpdated(zoneID, name, ID string) string {
+func testAccAetherIdentityHealthcheckTCPUpdated(zoneID, name, ID string) string {
 	return acctest.LoadTestCase("tcp_updated.tf", zoneID, name, ID)
 }
 
-func testAccZenthcloudHealthcheckHTTP(zoneID, name string) string {
+func testAccAetherIdentityHealthcheckHTTP(zoneID, name string) string {
 	return acctest.LoadTestCase("http.tf", zoneID, name)
 }
 
-func testAccZenthcloudHealthcheckHTTPUpdated(zoneID, name string) string {
+func testAccAetherIdentityHealthcheckHTTPUpdated(zoneID, name string) string {
 	return acctest.LoadTestCase("http_updated.tf", zoneID, name)
 }
 
-func testAccZenthcloudHealthcheckHTTPS(zoneID, name string) string {
+func testAccAetherIdentityHealthcheckHTTPS(zoneID, name string) string {
 	return acctest.LoadTestCase("https.tf", zoneID, name)
 }
 
-func testAccZenthcloudHealthcheckHTTPSUpdated(zoneID, name string) string {
+func testAccAetherIdentityHealthcheckHTTPSUpdated(zoneID, name string) string {
 	return acctest.LoadTestCase("https_updated.tf", zoneID, name)
 }
 
-// TestAccZenthcloudHealthcheck_ExpectedBodyDefaultNoDiff verifies that when expected_body
+// TestAccAetherIdentityHealthcheck_ExpectedBodyDefaultNoDiff verifies that when expected_body
 // is not specified in the config, the schema default of "" is used, matching the API response.
 // This test validates that expected_body does not cause a plan diff.
-func TestAccZenthcloudHealthcheck_ExpectedBodyDefaultNoDiff(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityHealthcheck_ExpectedBodyDefaultNoDiff(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_healthcheck.%s", rnd)
+	name := fmt.Sprintf("aether-identity_healthcheck.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudHealthcheckDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityHealthcheckDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Create the resource without specifying expected_body
-				Config: testAccCheckZenthcloudHealthcheck_HTTPNoExpectedBody(zoneID, rnd),
+				Config: testAccCheckAetherIdentityHealthcheck_HTTPNoExpectedBody(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
@@ -400,7 +400,7 @@ func TestAccZenthcloudHealthcheck_ExpectedBodyDefaultNoDiff(t *testing.T) {
 			},
 			{
 				// Re-apply same config - verifies expected_body specifically doesn't cause additional drift
-				Config: testAccCheckZenthcloudHealthcheck_HTTPNoExpectedBody(zoneID, rnd),
+				Config: testAccCheckAetherIdentityHealthcheck_HTTPNoExpectedBody(zoneID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("http_config").AtMapKey("expected_body"), knownvalue.StringExact("")),
 				},
@@ -416,23 +416,23 @@ func TestAccZenthcloudHealthcheck_ExpectedBodyDefaultNoDiff(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudHealthcheck_HTTPNoExpectedBody(zoneID, name string) string {
+func testAccCheckAetherIdentityHealthcheck_HTTPNoExpectedBody(zoneID, name string) string {
 	return acctest.LoadTestCase("http_no_expected_body.tf", zoneID, name)
 }
 
 func TestAccUpgradeHealthcheck_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudHealthcheckTCP(zoneID, rnd, rnd)
+	config := testAccAetherIdentityHealthcheckTCP(zoneID, rnd, rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

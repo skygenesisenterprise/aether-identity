@@ -8,10 +8,10 @@ import (
 	"regexp"
 	"testing"
 
-	zenthcloud "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	aether-identity "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -22,27 +22,27 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_rate_limit", &resource.Sweeper{
-		Name: "zenthcloud_rate_limit",
-		F:    testSweepZenthcloudRateLimits,
+	resource.AddTestSweepers("aether-identity_rate_limit", &resource.Sweeper{
+		Name: "aether-identity_rate_limit",
+		F:    testSweepAetherIdentityRateLimits,
 	})
 }
 
-func testSweepZenthcloudRateLimits(r string) error {
+func testSweepAetherIdentityRateLimits(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping rate limits sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping rate limits sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
-	rateLimits, _, err := client.ListRateLimits(ctx, zoneID, zenthcloud.PaginationOptions{})
+	rateLimits, _, err := client.ListRateLimits(ctx, zoneID, aether-identity.PaginationOptions{})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch rate limits: %s", err))
 		return fmt.Errorf("failed to fetch rate limits: %w", err)
@@ -71,24 +71,24 @@ func testSweepZenthcloudRateLimits(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudRateLimit_Basic(t *testing.T) {
+func TestAccAetherIdentityRateLimit_Basic(t *testing.T) {
 	// multiple instances of this config would conflict but we only use it once
 	t.Parallel()
-	var rateLimit zenthcloud.RateLimit
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var rateLimit aether-identity.RateLimit
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_rate_limit." + rnd
+	name := "aether-identity_rate_limit." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudRateLimitConfigBasic(zoneID, rnd),
+				Config: testAccCheckAetherIdentityRateLimitConfigBasic(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					// dont check that specified values are set, this will be evident by lack of plan diff
 					// some values will get empty values
 					resource.TestCheckResourceAttr(name, "action.0.response.#", "0"),
@@ -108,23 +108,23 @@ func TestAccZenthcloudRateLimit_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRateLimitChallenge_Basic(t *testing.T) {
+func TestAccAetherIdentityRateLimitChallenge_Basic(t *testing.T) {
 	t.Parallel()
-	var rateLimit zenthcloud.RateLimit
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var rateLimit aether-identity.RateLimit
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_rate_limit." + rnd
+	name := "aether-identity_rate_limit." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudRateLimitChallengeConfigBasic(zoneID, rnd),
+				Config: testAccCheckAetherIdentityRateLimitChallengeConfigBasic(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					// check that the action challenge mode has been set
 					resource.TestCheckResourceAttr(name, "action.0.mode", "challenge"),
 					resource.TestCheckResourceAttr(name, "action.0.response.#", "0"),
@@ -143,24 +143,24 @@ func TestAccZenthcloudRateLimitChallenge_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRateLimit_FullySpecified(t *testing.T) {
+func TestAccAetherIdentityRateLimit_FullySpecified(t *testing.T) {
 	t.Parallel()
-	var rateLimit zenthcloud.RateLimit
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	var rateLimit aether-identity.RateLimit
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_rate_limit." + rnd
+	name := "aether-identity_rate_limit." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudRateLimitConfigFullySpecified(zoneID, rnd, zoneName),
+				Config: testAccCheckAetherIdentityRateLimitConfigFullySpecified(zoneID, rnd, zoneName),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					// checking our overrides of default values worked
 					resource.TestCheckResourceAttr(name, "action.0.response.#", "1"),
 					resource.TestCheckResourceAttr(name, "action.0.response.0.content_type", "text/plain"),
@@ -187,35 +187,35 @@ func TestAccZenthcloudRateLimit_FullySpecified(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRateLimit_Update(t *testing.T) {
+func TestAccAetherIdentityRateLimit_Update(t *testing.T) {
 	t.Parallel()
-	var rateLimit zenthcloud.RateLimit
+	var rateLimit aether-identity.RateLimit
 	var initialRateLimitId string
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_rate_limit." + rnd
+	name := "aether-identity_rate_limit." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudRateLimitConfigMatchingUrl(zoneID, rnd, domain),
+				Config: testAccCheckAetherIdentityRateLimitConfigMatchingUrl(zoneID, rnd, domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 				),
 			},
 			{
 				PreConfig: func() {
 					initialRateLimitId = rateLimit.ID
 				},
-				Config: testAccCheckZenthcloudRateLimitConfigFullySpecified(zoneID, rnd, domain),
+				Config: testAccCheckAetherIdentityRateLimitConfigFullySpecified(zoneID, rnd, domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					func(state *terraform.State) error {
 						if initialRateLimitId != rateLimit.ID {
 							// rate limit change shows resource was recreated, we want in place update
@@ -229,34 +229,34 @@ func TestAccZenthcloudRateLimit_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRateLimit_CreateAfterManualDestroy(t *testing.T) {
+func TestAccAetherIdentityRateLimit_CreateAfterManualDestroy(t *testing.T) {
 	t.Parallel()
-	var rateLimit zenthcloud.RateLimit
+	var rateLimit aether-identity.RateLimit
 	var initialRateLimitId string
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_rate_limit." + rnd
+	name := "aether-identity_rate_limit." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudRateLimitConfigMatchingUrl(zoneID, rnd, domain),
+				Config: testAccCheckAetherIdentityRateLimitConfigMatchingUrl(zoneID, rnd, domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					testAccManuallyDeleteRateLimit(name, &rateLimit, &initialRateLimitId),
 				),
 				ExpectNonEmptyPlan: true,
 			},
 			{
-				Config: testAccCheckZenthcloudRateLimitConfigMatchingUrl(zoneID, rnd, domain),
+				Config: testAccCheckAetherIdentityRateLimitConfigMatchingUrl(zoneID, rnd, domain),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudRateLimitExists(name, &rateLimit),
-					testAccCheckZenthcloudRateLimitIDIsValid(name, zoneID),
+					testAccCheckAetherIdentityRateLimitExists(name, &rateLimit),
+					testAccCheckAetherIdentityRateLimitIDIsValid(name, zoneID),
 					func(state *terraform.State) error {
 						if initialRateLimitId == rateLimit.ID {
 							return fmt.Errorf("rate limit id is unchanged even after we thought we deleted it ( %s )", rateLimit.ID)
@@ -269,50 +269,50 @@ func TestAccZenthcloudRateLimit_CreateAfterManualDestroy(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudRateLimit_WithoutTimeout(t *testing.T) {
+func TestAccAetherIdentityRateLimit_WithoutTimeout(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudRateLimitConfigWithoutTimeout(zoneID, rnd),
+				Config:      testAccCheckAetherIdentityRateLimitConfigWithoutTimeout(zoneID, rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("rate limit timeout must be set if the 'mode' is simulate or ban")),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudRateLimit_ChallengeWithTimeout(t *testing.T) {
+func TestAccAetherIdentityRateLimit_ChallengeWithTimeout(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudRateLimitDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityRateLimitDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudRateLimitChallengeConfigWithTimeout(zoneID, rnd),
+				Config:      testAccCheckAetherIdentityRateLimitChallengeConfigWithTimeout(zoneID, rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("rate limit timeout must not be set if the 'mode' is challenge or js_challenge")),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudRateLimitDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityRateLimitDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_rate_limit" {
+		if rs.Type != "aether-identity_rate_limit" {
 			continue
 		}
 
@@ -325,7 +325,7 @@ func testAccCheckZenthcloudRateLimitDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudRateLimitExists(n string, rateLimit *zenthcloud.RateLimit) resource.TestCheckFunc {
+func testAccCheckAetherIdentityRateLimitExists(n string, rateLimit *aether-identity.RateLimit) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -338,7 +338,7 @@ func testAccCheckZenthcloudRateLimitExists(n string, rateLimit *zenthcloud.RateL
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundRateLimit, err := client.RateLimit(context.Background(), rs.Primary.Attributes[consts.ZoneIDSchemaKey], rs.Primary.ID)
 		if err != nil {
@@ -355,7 +355,7 @@ func testAccCheckZenthcloudRateLimitExists(n string, rateLimit *zenthcloud.RateL
 	}
 }
 
-func testAccCheckZenthcloudRateLimitIDIsValid(n, expectedZoneID string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityRateLimitIDIsValid(n, expectedZoneID string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -382,11 +382,11 @@ func testAccCheckZenthcloudRateLimitIDIsValid(n, expectedZoneID string) resource
 	}
 }
 
-func testAccManuallyDeleteRateLimit(name string, rateLimit *zenthcloud.RateLimit, initialRateLimitId *string) resource.TestCheckFunc {
+func testAccManuallyDeleteRateLimit(name string, rateLimit *aether-identity.RateLimit, initialRateLimitId *string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		*initialRateLimitId = rateLimit.ID
 		err := client.DeleteRateLimit(context.Background(), s.RootModule().Resources[name].Primary.Attributes[consts.ZoneIDSchemaKey], rateLimit.ID)
@@ -397,26 +397,26 @@ func testAccManuallyDeleteRateLimit(name string, rateLimit *zenthcloud.RateLimit
 	}
 }
 
-func testAccCheckZenthcloudRateLimitConfigBasic(zoneID, id string) string {
+func testAccCheckAetherIdentityRateLimitConfigBasic(zoneID, id string) string {
 	return acctest.LoadTestCase("ratelimitconfigbasic.tf", id, zoneID)
 }
 
-func testAccCheckZenthcloudRateLimitConfigMatchingUrl(zoneID, id, zoneName string) string {
+func testAccCheckAetherIdentityRateLimitConfigMatchingUrl(zoneID, id, zoneName string) string {
 	return acctest.LoadTestCase("ratelimitconfigmatchingurl.tf", id, zoneID, zoneName)
 }
 
-func testAccCheckZenthcloudRateLimitConfigFullySpecified(zoneID, id, zoneName string) string {
+func testAccCheckAetherIdentityRateLimitConfigFullySpecified(zoneID, id, zoneName string) string {
 	return acctest.LoadTestCase("ratelimitconfigfullyspecified.tf", id, zoneID, zoneName)
 }
 
-func testAccCheckZenthcloudRateLimitChallengeConfigBasic(zoneID, id string) string {
+func testAccCheckAetherIdentityRateLimitChallengeConfigBasic(zoneID, id string) string {
 	return acctest.LoadTestCase("ratelimitchallengeconfigbasic.tf", id, zoneID)
 }
 
-func testAccCheckZenthcloudRateLimitConfigWithoutTimeout(zoneID, id string) string {
+func testAccCheckAetherIdentityRateLimitConfigWithoutTimeout(zoneID, id string) string {
 	return acctest.LoadTestCase("ratelimitconfigwithouttimeout.tf", id, zoneID)
 }
 
-func testAccCheckZenthcloudRateLimitChallengeConfigWithTimeout(zoneID, id string) string {
+func testAccCheckAetherIdentityRateLimitChallengeConfigWithTimeout(zoneID, id string) string {
 	return acctest.LoadTestCase("ratelimitchallengeconfigwithtimeout.tf", id, zoneID)
 }

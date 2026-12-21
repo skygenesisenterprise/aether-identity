@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -322,7 +322,7 @@ JSG_DECLARE_ISOLATE_TYPE(ProtoIsolate, ProtoContext, NumberBox, BoxBox, Extended
 
 const auto kIllegalInvocation =
     "TypeError: Illegal invocation: function called with incorrect `this` reference. "
-    "See https://github.com/skygenesisenterprise/zenthcloud for details."_kj;
+    "See https://github.com/skygenesisenterprise/aether-identity for details."_kj;
 
 KJ_TEST("can't invoke builtin methods with alternative 'this'") {
   Evaluator<ProtoContext, ProtoIsolate> e(v8System);

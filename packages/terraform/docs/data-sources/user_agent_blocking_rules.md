@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_user_agent_blocking_rules Data Source - Zenthcloud"
+page_title: "aether-identity_user_agent_blocking_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Firewall Services ReadFirewall Services Write
 ---
 
-# zenthcloud_user_agent_blocking_rules (Data Source)
+# aether-identity_user_agent_blocking_rules (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_user_agent_blocking_rules" "example_user_agent_blocking_rules" {
+data "aether-identity_user_agent_blocking_rules" "example_user_agent_blocking_rules" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   description = "abusive"
   paused = false

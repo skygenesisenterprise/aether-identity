@@ -6,12 +6,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 )
@@ -21,23 +21,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_magic_wan_static_route", &resource.Sweeper{
-		Name: "zenthcloud_magic_wan_static_route",
-		F:    testSweepZenthcloudMagicWanStaticRoute,
+	resource.AddTestSweepers("aether-identity_magic_wan_static_route", &resource.Sweeper{
+		Name: "aether-identity_magic_wan_static_route",
+		F:    testSweepAetherIdentityMagicWanStaticRoute,
 	})
 }
 
-func testSweepZenthcloudMagicWanStaticRoute(r string) error {
+func testSweepAetherIdentityMagicWanStaticRoute(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
-		return fmt.Errorf("failed to create Zenthcloud client: %w", clientErr)
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
+		return fmt.Errorf("failed to create AetherIdentity client: %w", clientErr)
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping static routes sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping static routes sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -81,18 +81,18 @@ func testSweepZenthcloudMagicWanStaticRoute(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudStaticRoute_Exists(t *testing.T) {
+func TestAccAetherIdentityStaticRoute_Exists(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_static_route.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_static_route.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Generate unique interface address and corresponding nexthop to avoid conflicts
 	subnetBase := utils.RandIntRange(1, 254)
 	interfaceAddr := fmt.Sprintf("10.214.%d.9/31", subnetBase)
 	nexthop := fmt.Sprintf("10.214.%d.8", subnetBase) // Peer IP in /31 subnet
-	config := testAccCheckZenthcloudStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop)
+	config := testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop)
 
-	var StaticRoute zenthcloud.MagicTransitStaticRoute
+	var StaticRoute aether-identity.MagicTransitStaticRoute
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
@@ -101,7 +101,7 @@ func TestAccZenthcloudStaticRoute_Exists(t *testing.T) {
 			{
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					resource.TestCheckResourceAttr(name, "description", rnd),
 					resource.TestCheckResourceAttr(name, "prefix", "10.100.0.0/24"),
 					resource.TestCheckResourceAttr(name, "nexthop", nexthop),
@@ -131,9 +131,9 @@ func TestAccZenthcloudStaticRoute_Exists(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudStaticRouteExists(n string, route *zenthcloud.MagicTransitStaticRoute) resource.TestCheckFunc {
+func testAccCheckAetherIdentityStaticRouteExists(n string, route *aether-identity.MagicTransitStaticRoute) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
-		accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+		accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
 			return fmt.Errorf("not found: %s", n)
@@ -145,7 +145,7 @@ func testAccCheckZenthcloudStaticRouteExists(n string, route *zenthcloud.MagicTr
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundStaticRoute, err := client.GetMagicTransitStaticRoute(context.Background(), accountID, rs.Primary.ID)
 		if err != nil {
@@ -158,40 +158,40 @@ func testAccCheckZenthcloudStaticRouteExists(n string, route *zenthcloud.MagicTr
 	}
 }
 
-func TestAccZenthcloudStaticRoute_UpdateDescription(t *testing.T) {
+func TestAccAetherIdentityStaticRoute_UpdateDescription(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_static_route.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_static_route.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Generate unique interface address and corresponding nexthop to avoid conflicts
 	subnetBase := utils.RandIntRange(1, 254)
 	interfaceAddr := fmt.Sprintf("10.214.%d.9/31", subnetBase)
 	nexthop := fmt.Sprintf("10.214.%d.8", subnetBase) // Peer IP in /31 subnet
 
-	var StaticRoute zenthcloud.MagicTransitStaticRoute
+	var StaticRoute aether-identity.MagicTransitStaticRoute
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
+				Config: testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					resource.TestCheckResourceAttr(name, "description", rnd),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudStaticRouteSimple(rnd, rnd+"-updated", accountID, 100, cfIP, interfaceAddr, nexthop),
+				Config: testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd+"-updated", accountID, 100, cfIP, interfaceAddr, nexthop),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					resource.TestCheckResourceAttr(name, "description", rnd+"-updated"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudStaticRouteNoDescription(rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
+				Config: testAccCheckAetherIdentityStaticRouteNoDescription(rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					resource.TestCheckResourceAttr(name, "description", rnd+"-updated"),
 				),
 			},
@@ -199,17 +199,17 @@ func TestAccZenthcloudStaticRoute_UpdateDescription(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudStaticRoute_UpdateWeight(t *testing.T) {
+func TestAccAetherIdentityStaticRoute_UpdateWeight(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_static_route.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_static_route.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Generate unique interface address and corresponding nexthop to avoid conflicts
 	subnetBase := utils.RandIntRange(1, 254)
 	interfaceAddr := fmt.Sprintf("10.214.%d.9/31", subnetBase)
 	nexthop := fmt.Sprintf("10.214.%d.8", subnetBase) // Peer IP in /31 subnet
 
-	var StaticRoute zenthcloud.MagicTransitStaticRoute
+	var StaticRoute aether-identity.MagicTransitStaticRoute
 	var initialID string
 
 	resource.Test(t, resource.TestCase{
@@ -217,9 +217,9 @@ func TestAccZenthcloudStaticRoute_UpdateWeight(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
+				Config: testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					resource.TestCheckResourceAttr(name, "weight", "100"),
 				),
 			},
@@ -227,9 +227,9 @@ func TestAccZenthcloudStaticRoute_UpdateWeight(t *testing.T) {
 				PreConfig: func() {
 					initialID = StaticRoute.ID
 				},
-				Config: testAccCheckZenthcloudStaticRouteSimple(rnd, rnd+"-updated", accountID, 200, cfIP, interfaceAddr, nexthop),
+				Config: testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd+"-updated", accountID, 200, cfIP, interfaceAddr, nexthop),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudStaticRouteExists(name, &StaticRoute),
+					testAccCheckAetherIdentityStaticRouteExists(name, &StaticRoute),
 					func(state *terraform.State) error {
 						if initialID != StaticRoute.ID {
 							return fmt.Errorf("Static Route should be updated but foreced created instead (id %q -> %q)", initialID, StaticRoute.ID)
@@ -244,30 +244,30 @@ func TestAccZenthcloudStaticRoute_UpdateWeight(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudStaticRouteSimple(ID, description, accountID string, weight int, cfIP, interfaceAddr, nexthop string) string {
+func testAccCheckAetherIdentityStaticRouteSimple(ID, description, accountID string, weight int, cfIP, interfaceAddr, nexthop string) string {
 	return acctest.LoadTestCase("staticroutesimple.tf", ID, description, accountID, weight, cfIP, interfaceAddr, nexthop)
 }
 
-func testAccCheckZenthcloudStaticRouteNoDescription(ID, accountID string, weight int, cfIP, interfaceAddr, nexthop string) string {
+func testAccCheckAetherIdentityStaticRouteNoDescription(ID, accountID string, weight int, cfIP, interfaceAddr, nexthop string) string {
 	return acctest.LoadTestCase("staticroutenodescription.tf", ID, accountID, weight, cfIP, interfaceAddr, nexthop)
 }
 
 func TestAccUpgradeMagicWanStaticRoute_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	subnetBase := utils.RandIntRange(1, 254)
 	interfaceAddr := fmt.Sprintf("10.214.%d.9/31", subnetBase)
 	nexthop := fmt.Sprintf("10.214.%d.8", subnetBase)
-	config := testAccCheckZenthcloudStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop)
+	config := testAccCheckAetherIdentityStaticRouteSimple(rnd, rnd, accountID, 100, cfIP, interfaceAddr, nexthop)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck_AccountID(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

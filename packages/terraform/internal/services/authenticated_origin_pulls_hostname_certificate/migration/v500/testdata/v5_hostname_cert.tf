@@ -1,4 +1,4 @@
-resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "%s" {
+resource "aether-identity_authenticated_origin_pulls_hostname_certificate" "%s" {
   zone_id     = "%s"
   certificate = <<-EOT
 %s
@@ -9,6 +9,6 @@ resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "%s" {
 }
 
 moved {
-  from = zenthcloud_authenticated_origin_pulls_certificate.%s
-  to   = zenthcloud_authenticated_origin_pulls_hostname_certificate.%s
+  from = aether-identity_authenticated_origin_pulls_certificate.%s
+  to   = aether-identity_authenticated_origin_pulls_hostname_certificate.%s
 }

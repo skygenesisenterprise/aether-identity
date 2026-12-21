@@ -9,7 +9,7 @@ $ ./workerd serve config.capnp
 To run using bazel
 
 ```sh
-$ bazel run //src/workerd/server:workerd -- serve ~/zenthcloud/workerd/samples/helloworld/config.capnp
+$ bazel run //src/workerd/server:workerd -- serve ~/aether-identity/workerd/samples/helloworld/config.capnp
 ```
 
 To create a standalone binary that can be run:

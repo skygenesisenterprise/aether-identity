@@ -3,13 +3,13 @@ package v500
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// Transform converts a source zenthcloud_queue state (v4) to target zenthcloud_queue state (v500).
-func Transform(ctx context.Context, source SourceZenthcloudQueueModel) (*TargetQueueModel, diag.Diagnostics) {
+// Transform converts a source aether-identity_queue state (v4) to target aether-identity_queue state (v500).
+func Transform(ctx context.Context, source SourceAetherIdentityQueueModel) (*TargetQueueModel, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	// Validate required fields

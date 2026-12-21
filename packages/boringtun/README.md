@@ -1,6 +1,6 @@
 ![boringtun logo banner](./banner.png)
 
-# ZenthCloud BoringTun
+# AetherIdentity BoringTun
 
 [![crates.io](https://img.shields.io/crates/v/boringtun.svg)](https://crates.io/crates/boringtun)
 [![crates.io](https://img.shields.io/crates/v/boringtun-cli.svg)](https://crates.io/crates/boringtun-cli)
@@ -9,7 +9,7 @@
 
 > A fast, portable implementation of the WireGuard® protocol.
 
-**BoringTun** is an implementation of the [WireGuard<sup>®</sup>](https://www.wireguard.com/) protocol designed for portability and speed. It is successfully deployed on millions of [iOS](https://apps.apple.com/us/app/1-1-1-1-faster-internet/id1423538627) and [Android](https://github.com/skygenesisenterprise/zenthcloud) consumer devices as well as thousands of Zenthcloud Linux servers.
+**BoringTun** is an implementation of the [WireGuard<sup>®</sup>](https://www.wireguard.com/) protocol designed for portability and speed. It is successfully deployed on millions of [iOS](https://apps.apple.com/us/app/1-1-1-1-faster-internet/id1423538627) and [Android](https://github.com/skygenesisenterprise/aether-identity) consumer devices as well as thousands of AetherIdentity Linux servers.
 
 **Perfect for:** client applications that need WireGuard in userspace, platforms that cannot run the kernel module, and services that embed the protocol through a Rust, C or JNI API.
 
@@ -17,7 +17,7 @@
 
 ## Contents
 
-- [ZenthCloud BoringTun](#zenthcloud-boringtun)
+- [AetherIdentity BoringTun](#aether-identity-boringtun)
   - [Contents](#contents)
   - [Why BoringTun matters](#why-boringtun-matters)
   - [What you can do](#what-you-can-do)
@@ -177,17 +177,17 @@ Yes. The library target supports iOS and Android, and the C ABI and JNI bindings
 - Userspace WireGuard: [xplatform](https://www.wireguard.com/xplatform/)
 - `wg` tool: [wg(8)](https://git.zx2c4.com/WireGuard/about/src/tools/man/wg.8)
 - `wg-quick`: [wg-quick(8)](https://git.zx2c4.com/WireGuard/about/src/tools/man/wg-quick.8)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the 3-Clause BSD License, shall be licensed as above, without any additional terms or conditions.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 

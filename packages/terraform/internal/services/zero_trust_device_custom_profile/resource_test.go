@@ -7,10 +7,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -25,21 +25,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_device_custom_profile", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_device_custom_profile",
-		F:    testSweepZenthcloudZeroTrustDeviceCustomProfile,
+	resource.AddTestSweepers("aether-identity_zero_trust_device_custom_profile", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_device_custom_profile",
+		F:    testSweepAetherIdentityZeroTrustDeviceCustomProfile,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDeviceCustomProfile(r string) error {
+func testSweepAetherIdentityZeroTrustDeviceCustomProfile(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	profilesResp, err := client.ZeroTrust.Devices.Policies.Custom.List(
 		ctx,
 		zero_trust.DevicePolicyCustomListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 	)
 	if err != nil {
@@ -57,7 +57,7 @@ func testSweepZenthcloudZeroTrustDeviceCustomProfile(r string) error {
 			ctx,
 			profile.PolicyID,
 			zero_trust.DevicePolicyCustomDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err != nil {
@@ -68,20 +68,20 @@ func testSweepZenthcloudZeroTrustDeviceCustomProfile(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Create
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileBasic(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileBasic(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -103,21 +103,21 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_Complete(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_Complete(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 	updatedPrecedence := 299
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Create with all optional fields
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileComplete(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileComplete(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -141,7 +141,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_Complete(t *testing.T) {
 			},
 			// Update
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileUpdated(accountID, rnd, updatedPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileUpdated(accountID, rnd, updatedPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -167,20 +167,20 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_Complete(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_WithExclude(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_WithExclude(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Create with exclude
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithExclude(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithExclude(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -189,7 +189,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_WithExclude(t *testing.T) {
 			},
 			// Update to include
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithInclude(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithInclude(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -211,20 +211,20 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_WithExclude(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_ServiceMode(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_ServiceMode(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Create with service_mode_v2
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithServiceMode(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithServiceMode(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -244,21 +244,21 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_ServiceMode(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_VirtualNetworks(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_VirtualNetworks(t *testing.T) {
 	t.Skip("This is a closed beta that your account must opt into")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Create with virtual_networks (2 allowed, default = vnet1)
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -267,14 +267,14 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_VirtualNetworks(t *testing.T)
 			},
 			// Refresh produces no plan changes
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
 				},
 			},
 			// Update virtual_networks (shrink allowed to 1, rotate default to vnet2)
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithVirtualNetworksUpdated(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithVirtualNetworksUpdated(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -296,27 +296,27 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_VirtualNetworks(t *testing.T)
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_ExcludeNoDrift(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_ExcludeNoDrift(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create with exclude (mixed address + host-less entries)
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("exclude"), knownvalue.ListSizeExact(2)),
 				},
 			},
 			// Step 2: Re-plan with same config -> expect empty plan (no drift)
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -326,7 +326,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_ExcludeNoDrift(t *testing.T) 
 			// Step 3: Add a new entry to exclude -> only exclude should change,
 			// default/include/target_tests must NOT show as "known after apply"
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -340,7 +340,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_ExcludeNoDrift(t *testing.T) 
 			},
 			// Step 4: Re-plan after the update -> expect empty plan (no perpetual drift)
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -351,27 +351,27 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_ExcludeNoDrift(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_UpgradeExcludeNoDrift(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_UpgradeExcludeNoDrift(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
-	initialConfig := testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence)
-	updatedConfig := testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence)
+	initialConfig := testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd, randomPrecedence)
+	updatedConfig := testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd, randomPrecedence)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
-		CheckDestroy: testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy: testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create with the latest released provider version.
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.22.0",
 					},
 				},
@@ -411,12 +411,12 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_UpgradeExcludeNoDrift(t *test
 	})
 }
 
-func testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_device_custom_profile" {
+		if rs.Type != "aether-identity_zero_trust_device_custom_profile" {
 			continue
 		}
 
@@ -424,7 +424,7 @@ func testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy(s *terraform.Stat
 			context.Background(),
 			rs.Primary.ID,
 			zero_trust.DevicePolicyCustomGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err == nil {
@@ -435,76 +435,76 @@ func testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy(s *terraform.Stat
 	return nil
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileBasic(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileBasic(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilebasic.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileComplete(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileComplete(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilecomplete.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileUpdated(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileUpdated(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofileupdated.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithExclude(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithExclude(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithexclude.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithInclude(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithInclude(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithinclude.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithServiceMode(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithServiceMode(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithservicemode.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithVirtualNetworks(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithvirtualnetworks.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithVirtualNetworksUpdated(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithVirtualNetworksUpdated(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithvirtualnetworksupdated.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDrift(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithexcludedrift.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileWithExcludeDriftUpdated(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilewithexcludedriftupdated.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileMixedIncludeInitial(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileMixedIncludeInitial(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilemixedincludeinitial.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd string, precedence int) string {
+func testAccAetherIdentityZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd string, precedence int) string {
 	return acctest.LoadTestCase("devicecustomprofilemixedincludeupdated.tf", rnd, accountID, precedence)
 }
 
-// TestAccZenthcloudZeroTrustDeviceCustomProfile_MixedIncludePrependHost
+// TestAccAetherIdentityZeroTrustDeviceCustomProfile_MixedIncludePrependHost
 // reproduces GH-7307: prepending a host entry in front of an existing address
 // entry causes the split-tunnel normalizer to match plan[0] (the new host entry,
 // with unknown address) against state[0] (the former address entry). Without
 // the fix, the state address is inherited, producing a PATCH body that contains
 // both host and address in the same object. The API rejects this with error 2049:
 // "cannot update split tunnels: host and Address both cannot be present".
-func TestAccZenthcloudZeroTrustDeviceCustomProfile_MixedIncludePrependHost(t *testing.T) {
+func TestAccAetherIdentityZeroTrustDeviceCustomProfile_MixedIncludePrependHost(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_custom_profile.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_custom_profile.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	randomPrecedence := rand.Intn(250)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudZeroTrustDeviceCustomProfileDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityZeroTrustDeviceCustomProfileDestroy,
 		Steps: []resource.TestStep{
 			// Step 1: Create with a single address entry.
 			// State will have include[0] = { address: "172.64.128.0/20", host: null }.
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileMixedIncludeInitial(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileMixedIncludeInitial(accountID, rnd, randomPrecedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("include"), knownvalue.ListSizeExact(1)),
 					statecheck.ExpectKnownValue(resourceName,
@@ -517,7 +517,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_MixedIncludePrependHost(t *te
 			// and the PATCH fails with API error 2049. With the fix, the unknown
 			// address is resolved to null because host is already set in the plan.
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -535,7 +535,7 @@ func TestAccZenthcloudZeroTrustDeviceCustomProfile_MixedIncludePrependHost(t *te
 			},
 			// Step 3: Verify the plan is stable (no perpetual diff).
 			{
-				Config: testAccZenthcloudZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd, randomPrecedence),
+				Config: testAccAetherIdentityZeroTrustDeviceCustomProfileMixedIncludeUpdated(accountID, rnd, randomPrecedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
 				},

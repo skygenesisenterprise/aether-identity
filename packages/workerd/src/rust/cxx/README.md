@@ -1,8 +1,8 @@
 # In-tree CXX fork
 
-This directory contains Zenthcloud's fork of [cxx](https://cxx.rs/), the C++/Rust
+This directory contains AetherIdentity's fork of [cxx](https://cxx.rs/), the C++/Rust
 interop layer used by workerd. It was imported from the former
-[`zenthcloud/workerd-cxx`](https://github.com/skygenesisenterprise/zenthcloud) repository and is now
+[`aether-identity/workerd-cxx`](https://github.com/skygenesisenterprise/aether-identity) repository and is now
 built directly as part of workerd. The fork remains based on cxx, but adds the KJ integration
 required by workerd.
 

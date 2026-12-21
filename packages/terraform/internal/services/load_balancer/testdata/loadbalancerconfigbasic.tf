@@ -1,10 +1,10 @@
-resource "zenthcloud_load_balancer" "%[3]s" {
+resource "aether-identity_load_balancer" "%[3]s" {
   zone_id          = "%[1]s"
   name             = "tf-testacc-lb-%[3]s.%[2]s"
   steering_policy  = "off"
   session_affinity = "none"
-  fallback_pool    = "${zenthcloud_load_balancer_pool.%[3]s.id}"
+  fallback_pool    = "${aether-identity_load_balancer_pool.%[3]s.id}"
   default_pools    = [
-    "${zenthcloud_load_balancer_pool.%[3]s.id}"
+    "${aether-identity_load_balancer_pool.%[3]s.id}"
   ]
 }

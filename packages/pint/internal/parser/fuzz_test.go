@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 )
 
 func FuzzParse(f *testing.F) {

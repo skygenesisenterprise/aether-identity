@@ -3,7 +3,7 @@ package magic_wan_ipsec_tunnel
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -32,8 +32,8 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
-			"zenthcloud_endpoint": schema.StringAttribute{
-				Description: "The IP address assigned to the Zenthcloud side of the IPsec tunnel.",
+			"aether-identity_endpoint": schema.StringAttribute{
+				Description: "The IP address assigned to the AetherIdentity side of the IPsec tunnel.",
 				Required:    true,
 			},
 			"interface_address": schema.StringAttribute{
@@ -85,11 +85,11 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 						Optional:    true,
 					},
 					"import_filter_id": schema.StringAttribute{
-						Description: "UUID of the BGP filter profile to apply to routes advertised to Zenthcloud.",
+						Description: "UUID of the BGP filter profile to apply to routes advertised to AetherIdentity.",
 						Optional:    true,
 					},
 					"export_filter_id": schema.StringAttribute{
-						Description: "UUID of the BGP filter profile to apply to routes advertised by Zenthcloud.",
+						Description: "UUID of the BGP filter profile to apply to routes advertised by AetherIdentity.",
 						Optional:    true,
 					},
 				},
@@ -98,7 +98,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 				Optional: true,
 				Attributes: map[string]schema.Attribute{
 					"fqdn_id": schema.StringAttribute{
-						Description: "A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The\ngenerated IKE IDs can still be used even if this custom value is specified.\n\nMust be of the form `<custom label>.<account ID>.custom.ipsec.zenthcloud.com`.\n\nThis custom ID does not need to be unique. Two IPsec tunnels may have the same custom \nfqdn_id. However, if another IPsec tunnel has the same value then the two tunnels \ncannot have the same zenthcloud_endpoint.",
+						Description: "A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The\ngenerated IKE IDs can still be used even if this custom value is specified.\n\nMust be of the form `<custom label>.<account ID>.custom.ipsec.aether-identity.com`.\n\nThis custom ID does not need to be unique. Two IPsec tunnels may have the same custom \nfqdn_id. However, if another IPsec tunnel has the same value then the two tunnels \ncannot have the same aether-identity_endpoint.",
 						Optional:    true,
 					},
 				},
@@ -110,7 +110,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
 			},
 			"replay_protection": schema.BoolAttribute{
-				Description:   "If `true`, then IPsec replay protection will be supported in the Zenthcloud-to-customer direction.",
+				Description:   "If `true`, then IPsec replay protection will be supported in the AetherIdentity-to-customer direction.",
 				Computed:      true,
 				Optional:      true,
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
@@ -121,7 +121,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 				CustomType: customfield.NewNestedObjectType[MagicWANIPSECTunnelHealthCheckModel](ctx),
 				Attributes: map[string]schema.Attribute{
 					"direction": schema.StringAttribute{
-						Description: "The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Zenthcloud via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.\nAvailable values: \"unidirectional\", \"bidirectional\".",
+						Description: "The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to AetherIdentity via the open Internet, or bidirectional where both the probe and result come and go via the tunnel.\nAvailable values: \"unidirectional\", \"bidirectional\".",
 						Computed:    true,
 						Optional:    true,
 						Validators: []validator.String{
@@ -149,7 +149,7 @@ func customResourceSchema(ctx context.Context) schema.Schema {
 						Default: stringdefault.StaticString("mid"),
 					},
 					"target": schema.SingleNestedAttribute{
-						Description: "The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Zenthcloud side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false.",
+						Description: "The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the AetherIdentity side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false.",
 						Computed:    true,
 						Optional:    true,
 						CustomType:  customfield.NewNestedObjectType[MagicWANIPSECTunnelHealthCheckTargetModel](ctx),

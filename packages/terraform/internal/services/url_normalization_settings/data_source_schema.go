@@ -5,7 +5,7 @@ package url_normalization_settings
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -81,10 +81,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"type": schema.StringAttribute{
-				Description: "The type of URL normalization performed by Zenthcloud.\nAvailable values: \"zenthcloud\", \"rfc3986\".",
+				Description: "The type of URL normalization performed by AetherIdentity.\nAvailable values: \"aether-identity\", \"rfc3986\".",
 				Computed:    true,
 				Validators: []validator.String{
-					stringvalidator.OneOfCaseInsensitive("zenthcloud", "rfc3986"),
+					stringvalidator.OneOfCaseInsensitive("aether-identity", "rfc3986"),
 				},
 			},
 		},

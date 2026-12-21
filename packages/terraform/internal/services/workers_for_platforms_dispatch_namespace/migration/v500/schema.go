@@ -9,8 +9,8 @@ import (
 )
 
 // SourceWorkersForPlatformsNamespaceSchema returns the v4 schema definition.
-// Both zenthcloud_workers_for_platforms_namespace (deprecated) and
-// zenthcloud_workers_for_platforms_dispatch_namespace (current v4) had identical schemas.
+// Both aether-identity_workers_for_platforms_namespace (deprecated) and
+// aether-identity_workers_for_platforms_dispatch_namespace (current v4) had identical schemas.
 func SourceWorkersForPlatformsNamespaceSchema() schema.Schema {
 	return schema.Schema{
 		Version: 0, // v4 schema version (Plugin Framework resources default to version 0)

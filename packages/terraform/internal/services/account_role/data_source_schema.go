@@ -5,8 +5,8 @@ package account_role
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 )
@@ -22,7 +22,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				"SCIM Provisioning",
 			},
 		}.String(),
-		DeprecationMessage: "Please use the `zenthcloud_account_permission_group` data source instead",
+		DeprecationMessage: "Please use the `aether-identity_account_permission_group` data source instead",
 		Attributes: map[string]schema.Attribute{
 			"account_id": schema.StringAttribute{
 				Description: "Account identifier tag.",

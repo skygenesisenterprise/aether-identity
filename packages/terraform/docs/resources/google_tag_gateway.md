@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_google_tag_gateway Resource - Zenthcloud"
+page_title: "aether-identity_google_tag_gateway Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zaraz AdminZaraz EditZaraz Read
 ---
 
-# zenthcloud_google_tag_gateway (Resource)
+# aether-identity_google_tag_gateway (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_google_tag_gateway" "example_google_tag_gateway" {
+resource "aether-identity_google_tag_gateway" "example_google_tag_gateway" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   enabled = true
   endpoint = "/metrics"
@@ -51,7 +51,7 @@ resource "zenthcloud_google_tag_gateway" "example_google_tag_gateway" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_google_tag_gateway.example '<zone_id>'
+$ terraform import aether-identity_google_tag_gateway.example '<zone_id>'
 ```
 
 

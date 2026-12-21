@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pipeline_streams Data Source - Zenthcloud"
+page_title: "aether-identity_pipeline_streams Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pipelines ReadPipelines Write
 ---
 
-# zenthcloud_pipeline_streams (Data Source)
+# aether-identity_pipeline_streams (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_pipeline_streams" "example_pipeline_streams" {
+data "aether-identity_pipeline_streams" "example_pipeline_streams" {
   account_id = "0123105f4ecef8ad9ca31a8372d0c353"
   name = "x"
   pipeline_id = "043e105f4ecef8ad9ca31a8372d0c353"

@@ -1,4 +1,4 @@
-import { mount } from "@zenthcloud/nimbus-docs/client";
+import { mount } from "@aether-identity/nimbus-docs/client";
 
 function initPageActions(root: HTMLElement): () => void {
   const copyBtn = root.querySelector<HTMLButtonElement>("[data-nb-page-actions-copy]");

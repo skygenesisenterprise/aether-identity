@@ -5,9 +5,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudLoadBalancerSchema returns the legacy zenthcloud_load_balancer schema (schema_version=1).
+// SourceAetherIdentityLoadBalancerSchema returns the legacy aether-identity_load_balancer schema (schema_version=1).
 // This is used by UpgradeState to parse state from the legacy SDKv2 provider (v4).
-// Reference: zenthcloud-terraform-v4/internal/sdkv2provider/schema_zenthcloud_load_balancer.go
+// Reference: aether-identity-terraform-v4/internal/sdkv2provider/schema_aether-identity_load_balancer.go
 //
 // This minimal schema includes only the properties needed for state parsing:
 // - Required, Optional, Computed flags
@@ -19,7 +19,7 @@ import (
 // - PlanModifiers
 // - Descriptions/MarkdownDescription
 // - Default values
-func SourceZenthcloudLoadBalancerSchema() schema.Schema {
+func SourceAetherIdentityLoadBalancerSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

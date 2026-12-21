@@ -158,10 +158,10 @@ type TargetV5ZeroTrustAccessGroupIncludeModel struct {
 	ServiceToken            *TargetV5ServiceTokenModel            `tfsdk:"service_token"`
 	LinkedAppToken          *TargetV5LinkedAppTokenModel          `tfsdk:"linked_app_token"`
 	UserRiskScore           *TargetV5UserRiskScoreModel           `tfsdk:"user_risk_score"`
-	ZenthcloudAccountMember *TargetV5ZenthcloudAccountMemberModel `tfsdk:"zenthcloud_account_member"`
+	AetherIdentityAccountMember *TargetV5AetherIdentityAccountMemberModel `tfsdk:"aether-identity_account_member"`
 }
 
-type TargetV5ZenthcloudAccountMemberModel struct {
+type TargetV5AetherIdentityAccountMemberModel struct {
 	AccountID types.String `tfsdk:"account_id"`
 }
 

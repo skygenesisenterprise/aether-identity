@@ -5,9 +5,9 @@ package user_agent_blocking_rule
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -27,17 +27,17 @@ type UserAgentBlockingRulesDataSourceModel struct {
 
 func (m *UserAgentBlockingRulesDataSourceModel) toListParams(_ context.Context) (params firewall.UARuleListParams, diags diag.Diagnostics) {
 	params = firewall.UARuleListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Description.IsNull() {
-		params.Description = zenthcloud.F(m.Description.ValueString())
+		params.Description = aether-identity.F(m.Description.ValueString())
 	}
 	if !m.Paused.IsNull() {
-		params.Paused = zenthcloud.F(m.Paused.ValueBool())
+		params.Paused = aether-identity.F(m.Paused.ValueBool())
 	}
 	if !m.UserAgent.IsNull() {
-		params.UserAgent = zenthcloud.F(m.UserAgent.ValueString())
+		params.UserAgent = aether-identity.F(m.UserAgent.ValueString())
 	}
 
 	return

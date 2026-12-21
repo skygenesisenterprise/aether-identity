@@ -1,4 +1,4 @@
-resource "zenthcloud_api_token" "%[1]s" {
+resource "aether-identity_api_token" "%[1]s" {
   name = "%[1]s"
   status = "active"
 
@@ -8,12 +8,12 @@ resource "zenthcloud_api_token" "%[1]s" {
       id = "%[2]s"
     }]
     resources = jsonencode({
-      "com.zenthcloud.api.account.zone.*" = "*"
+      "com.aether-identity.api.account.zone.*" = "*"
     })
   }]
 }
 
-data "zenthcloud_api_token" "%[1]s" {
-  token_id = zenthcloud_api_token.%[1]s.id
-  depends_on = [zenthcloud_api_token.%[1]s]
+data "aether-identity_api_token" "%[1]s" {
+  token_id = aether-identity_api_token.%[1]s.id
+  depends_on = [aether-identity_api_token.%[1]s]
 }

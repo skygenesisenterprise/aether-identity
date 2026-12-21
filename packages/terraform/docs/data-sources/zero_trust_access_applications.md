@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_access_applications Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_applications Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_access_applications (Data Source)
+# aether-identity_zero_trust_access_applications (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_applications" "example_zero_trust_access_applications" {
+data "aether-identity_zero_trust_access_applications" "example_zero_trust_access_applications" {
   account_id = "account_id"
   zone_id = "zone_id"
   aud = "aud"
@@ -87,7 +87,7 @@ The header value will be interpreted as a json object similar to:
 - `service_auth_401_redirect` (Boolean) Returns a 401 status code when the request is blocked by a Service Auth policy.
 - `session_duration` (String) The amount of time that tokens issued for this application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. For infrastructure applications, this is the maximum connection duration; connections are terminated once it elapses. Infrastructure durations must use s, m, or h and resolve to whole seconds. Defaults to `24h` for supported application types.
 - `skip_app_launcher_login_page` (Boolean) Determines when to skip the App Launcher landing page.
-- `skip_interstitial` (Boolean) Enables automatic authentication through zenthcloudd.
+- `skip_interstitial` (Boolean) Enables automatic authentication through aether-identityd.
 - `tags` (Set of String) The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard.
 - `target_criteria` (Attributes List) (see [below for nested schema](#nestedatt--result--target_criteria))
 - `type` (String) The application type.
@@ -123,9 +123,9 @@ Read-Only:
 Available values: "tcp", "udp".
 - `port_range` (String) The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 - `type` (String) Available values: "public", "private", "via_mcp_server_portal", "worker", "preview_worker", "all_workers", "all_preview_workers".
-- `uri` (String) The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://github.com/skygenesisenterprise/zenthcloud).
+- `uri` (String) The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://github.com/skygenesisenterprise/aether-identity).
 - `vnet_id` (String) The VNET ID to match the destination. When omitted, all VNETs will match.
-- `worker_id` (String) The ID of the Zenthcloud Worker to protect with Access. Required when type is `worker` or `preview_worker`.
+- `worker_id` (String) The ID of the AetherIdentity Worker to protect with Access. Required when type is `worker` or `preview_worker`.
 
 
 <a id="nestedatt--result--footer_links"></a>
@@ -909,14 +909,14 @@ Available values: "saml", "oidc".
 - `custom_claims` (Attributes List) (see [below for nested schema](#nestedatt--result--saas_app--custom_claims))
 - `default_relay_state` (String) The URL that the user will be redirected to after a successful login for IDP initiated logins.
 - `grant_types` (List of String) The OIDC flows supported by this application
-- `group_filter_regex` (String) A regex to filter Zenthcloud groups returned in ID token and userinfo endpoint
+- `group_filter_regex` (String) A regex to filter AetherIdentity groups returned in ID token and userinfo endpoint
 - `hybrid_and_implicit_options` (Attributes) (see [below for nested schema](#nestedatt--result--saas_app--hybrid_and_implicit_options))
 - `idp_entity_id` (String) The unique identifier for your SaaS application.
 - `name_id_format` (String) The format of the name identifier sent to the SaaS application.
 Available values: "id", "email".
 - `name_id_transform_jsonata` (String) A [JSONata](https://jsonata.org/) expression that transforms an application's user identities into a NameID value for its SAML assertion. This expression should evaluate to a singular string. The output of this expression can override the `name_id_format` setting.
 - `public_key` (String) The Access public certificate that will be used to verify your identity.
-- `redirect_uris` (List of String) The permitted URL's for Zenthcloud to return Authorization codes and Access/ID tokens
+- `redirect_uris` (List of String) The permitted URL's for AetherIdentity to return Authorization codes and Access/ID tokens
 - `refresh_token_options` (Attributes) (see [below for nested schema](#nestedatt--result--saas_app--refresh_token_options))
 - `saml_attribute_transform_jsonata` (String) A [JSONata] (https://jsonata.org/) expression that transforms an application's user identities into attribute assertions in the SAML response. The expression can transform id, email, name, and groups values. It can also transform fields listed in the saml_attributes or oidc_fields of the identity provider used to authenticate. The output of this expression must be a JSON object.
 - `scopes` (List of String) Define the user information shared with access, "offline_access" scope will be automatically enabled if refresh tokens are enabled

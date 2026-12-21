@@ -29,7 +29,7 @@ ci {
 }
 repository {
   github {
-    owner     = "zenthcloud"
+    owner     = "aether-identity"
     repo      = "pint"
   }
 }

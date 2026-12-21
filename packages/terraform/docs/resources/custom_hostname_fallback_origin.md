@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_custom_hostname_fallback_origin Resource - Zenthcloud"
+page_title: "aether-identity_custom_hostname_fallback_origin Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_custom_hostname_fallback_origin (Resource)
+# aether-identity_custom_hostname_fallback_origin (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_custom_hostname_fallback_origin" "example_custom_hostname_fallback_origin" {
+resource "aether-identity_custom_hostname_fallback_origin" "example_custom_hostname_fallback_origin" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   origin = "fallback.example.com"
 }
@@ -44,7 +44,7 @@ Available values: "initializing", "pending_deployment", "pending_deletion", "act
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_custom_hostname_fallback_origin.example '<zone_id>'
+$ terraform import aether-identity_custom_hostname_fallback_origin.example '<zone_id>'
 ```
 
 

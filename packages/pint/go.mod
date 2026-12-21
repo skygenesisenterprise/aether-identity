@@ -1,4 +1,4 @@
-module github.com/skygenesisenterprise/zenthcloud/pint
+module github.com/skygenesisenterprise/aether-identity/pint
 
 go 1.27.0
 

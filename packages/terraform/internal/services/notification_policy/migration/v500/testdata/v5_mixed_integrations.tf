@@ -1,10 +1,10 @@
-resource "zenthcloud_notification_policy_webhooks" "test_webhook" {
+resource "aether-identity_notification_policy_webhooks" "test_webhook" {
   account_id = "%s"
   name       = "tf-test-webhook-%s"
-  url        = "https://github.com/skygenesisenterprise/zenthcloud"
+  url        = "https://github.com/skygenesisenterprise/aether-identity"
 }
 
-resource "zenthcloud_notification_policy" "%s" {
+resource "aether-identity_notification_policy" "%s" {
   account_id  = "%s"
   name        = "%s"
   description = "Test notification policy with mixed integrations"
@@ -21,7 +21,7 @@ resource "zenthcloud_notification_policy" "%s" {
       }
     ]
     webhooks = [{
-      id = zenthcloud_notification_policy_webhooks.test_webhook.id
+      id = aether-identity_notification_policy_webhooks.test_webhook.id
     }]
   }
 }

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_dlp_data_tag_categories Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_dlp_data_tag_categories Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_dlp_data_tag_categories (Data Source)
+# aether-identity_zero_trust_dlp_data_tag_categories (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_dlp_data_tag_categories" "example_zero_trust_dlp_data_tag_categories" {
+data "aether-identity_zero_trust_dlp_data_tag_categories" "example_zero_trust_dlp_data_tag_categories" {
   account_id = "account_id"
 }
 ```

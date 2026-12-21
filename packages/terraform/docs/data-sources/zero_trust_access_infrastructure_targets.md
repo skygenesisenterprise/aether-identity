@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_access_infrastructure_targets Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_access_infrastructure_targets Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_access_infrastructure_targets (Data Source)
+# aether-identity_zero_trust_access_infrastructure_targets (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_access_infrastructure_targets" "example_zero_trust_access_infrastructure_targets" {
+data "aether-identity_zero_trust_access_infrastructure_targets" "example_zero_trust_access_infrastructure_targets" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   created_after = "2019-12-27T18:11:19.117Z"
   created_before = "2019-12-27T18:11:19.117Z"

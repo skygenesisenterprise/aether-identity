@@ -1,4 +1,4 @@
-resource "zenthcloud_record" "%[1]s" {
+resource "aether-identity_record" "%[1]s" {
   zone_id = "%[2]s"
   name    = "%[3]s"
   proxied = true

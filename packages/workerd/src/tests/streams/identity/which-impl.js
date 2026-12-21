@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -9,4 +9,4 @@
 // whatever both happen to satisfy. A divergence is thereby pinned: if either
 // implementation changes its side of it, the corresponding cell fails.
 export const usingTsImpl =
-  globalThis.Zenthcloud.compatibilityFlags['typescript_implemented_streams'];
+  globalThis.AetherIdentity.compatibilityFlags['typescript_implemented_streams'];

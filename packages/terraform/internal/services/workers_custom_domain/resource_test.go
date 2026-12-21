@@ -8,10 +8,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_workers_custom_domain", &resource.Sweeper{
-		Name: "zenthcloud_workers_custom_domain",
-		F:    testSweepZenthcloudWorkersCustomDomains,
+	resource.AddTestSweepers("aether-identity_workers_custom_domain", &resource.Sweeper{
+		Name: "aether-identity_workers_custom_domain",
+		F:    testSweepAetherIdentityWorkersCustomDomains,
 	})
 }
 
-func testSweepZenthcloudWorkersCustomDomains(r string) error {
+func testSweepAetherIdentityWorkersCustomDomains(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping workers custom domains sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping workers custom domains sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	page, err := client.Workers.Domains.List(ctx, workers.DomainListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to fetch workers custom domains: %s", err))
@@ -58,7 +58,7 @@ func testSweepZenthcloudWorkersCustomDomains(r string) error {
 
 			tflog.Info(ctx, fmt.Sprintf("Deleting workers custom domain: %s (account: %s)", domain.Hostname, accountID))
 			_, err := client.Workers.Domains.Delete(ctx, domain.ID, workers.DomainDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete workers custom domain %s: %s", domain.ID, err))
@@ -76,14 +76,14 @@ func testSweepZenthcloudWorkersCustomDomains(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorkersCustomDomain_Basic(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_Basic(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -91,10 +91,10 @@ func TestAccZenthcloudWorkersCustomDomain_Basic(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -114,16 +114,16 @@ func TestAccZenthcloudWorkersCustomDomain_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_Idempotency(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_Idempotency(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID)
+	config := testAccAetherIdentityWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -131,7 +131,7 @@ func TestAccZenthcloudWorkersCustomDomain_Idempotency(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,
@@ -151,14 +151,14 @@ func TestAccZenthcloudWorkersCustomDomain_Idempotency(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_RecreateOnServiceChange(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_RecreateOnServiceChange(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -166,17 +166,17 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnServiceChange(t *testing.T) 
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1", zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1", zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("service"), knownvalue.StringExact("mute-truth-fdb1")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1-staging", zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, "mute-truth-fdb1-staging", zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
@@ -191,14 +191,14 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnServiceChange(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_ComputedFields(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_ComputedFields(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -206,10 +206,10 @@ func TestAccZenthcloudWorkersCustomDomain_ComputedFields(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("id"), knownvalue.NotNull()),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -224,13 +224,13 @@ func TestAccZenthcloudWorkersCustomDomain_ComputedFields(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_MinimalConfigWithImport(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_MinimalConfigWithImport(t *testing.T) {
 	t.Parallel()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -238,10 +238,10 @@ func TestAccZenthcloudWorkersCustomDomain_MinimalConfigWithImport(t *testing.T) 
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
+				Config: testAccAetherIdentityWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -265,14 +265,14 @@ func TestAccZenthcloudWorkersCustomDomain_MinimalConfigWithImport(t *testing.T) 
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_WithZoneNameImport(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_WithZoneNameImport(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -280,10 +280,10 @@ func TestAccZenthcloudWorkersCustomDomain_WithZoneNameImport(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
+				Config: testAccAetherIdentityWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -303,18 +303,18 @@ func TestAccZenthcloudWorkersCustomDomain_WithZoneNameImport(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_RecreateOnZoneIDChange(t *testing.T) {
-	t.Skip("Skipping: step 2 uses ZENTHCLOUD_ALT_ZONE_ID which lacks custom domain permissions in the test account")
+func TestAccAetherIdentityWorkersCustomDomain_RecreateOnZoneIDChange(t *testing.T) {
+	t.Skip("Skipping: step 2 uses AETHERIDENTITY_ALT_ZONE_ID which lacks custom domain permissions in the test account")
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	altZoneID := os.Getenv("ZENTHCLOUD_ALT_ZONE_ID")
-	altZoneName := os.Getenv("ZENTHCLOUD_ALT_DOMAIN")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	altZoneID := os.Getenv("AETHERIDENTITY_ALT_ZONE_ID")
+	altZoneName := os.Getenv("AETHERIDENTITY_ALT_DOMAIN")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname1 := rnd + "." + zoneName
 	hostname2 := rnd + "." + altZoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -324,17 +324,17 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnZoneIDChange(t *testing.T) {
 			acctest.TestAccPreCheck_AlternateDomain(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname1, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname1, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname1)),
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname2, altZoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname2, altZoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
@@ -349,15 +349,15 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnZoneIDChange(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_RecreateOnHostnameChange(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_RecreateOnHostnameChange(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname1 := rnd + "." + zoneName
 	hostname2 := rnd + "-new." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -365,16 +365,16 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnHostnameChange(t *testing.T)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname1, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainConfig(rnd, accountID, hostname1, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname1)),
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname2, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainConfig(rnd, accountID, hostname2, zoneID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
@@ -388,14 +388,14 @@ func TestAccZenthcloudWorkersCustomDomain_RecreateOnHostnameChange(t *testing.T)
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_WithZoneName(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_WithZoneName(t *testing.T) {
 	t.Skip("Skipping: workers custom domain creation via zone name requires permissions not available in the test account")
 	t.Parallel()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -403,10 +403,10 @@ func TestAccZenthcloudWorkersCustomDomain_WithZoneName(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
+				Config: testAccAetherIdentityWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -419,13 +419,13 @@ func TestAccZenthcloudWorkersCustomDomain_WithZoneName(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomain_MinimalConfig(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomain_MinimalConfig(t *testing.T) {
 	t.Parallel()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -433,10 +433,10 @@ func TestAccZenthcloudWorkersCustomDomain_MinimalConfig(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
+				Config: testAccAetherIdentityWorkersCustomDomainMinimalConfig(rnd, accountID, hostname),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -451,23 +451,23 @@ func TestAccZenthcloudWorkersCustomDomain_MinimalConfig(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudWorkersCustomDomainDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityWorkersCustomDomainDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_workers_custom_domain" {
+		if rs.Type != "aether-identity_workers_custom_domain" {
 			continue
 		}
 
 		_, err := client.Workers.Domains.Get(context.Background(), rs.Primary.ID, workers.DomainGetParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err == nil {
 			return fmt.Errorf("workers custom domain with id %s still exists", rs.Primary.ID)
 		}
 
-		var apierr *zenthcloud.Error
+		var apierr *aether-identity.Error
 		if errors.As(err, &apierr) && apierr.StatusCode != http.StatusNotFound {
 			return fmt.Errorf("error checking if workers custom domain %s was destroyed: %w", rs.Primary.ID, err)
 		}
@@ -476,35 +476,35 @@ func testAccCheckZenthcloudWorkersCustomDomainDestroy(s *terraform.State) error 
 	return nil
 }
 
-func testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID string) string {
+func testAccAetherIdentityWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID string) string {
 	return acctest.LoadTestCase("workerdomainattach.tf", rnd, accountID, hostname, zoneID)
 }
 
-func testAccZenthcloudWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName string) string {
+func testAccAetherIdentityWorkersCustomDomainWithZoneNameConfig(rnd, accountID, hostname, zoneName string) string {
 	return acctest.LoadTestCase("workerdomainattach_zonename.tf", rnd, accountID, hostname, zoneName)
 }
 
-func testAccZenthcloudWorkersCustomDomainMinimalConfig(rnd, accountID, hostname string) string {
+func testAccAetherIdentityWorkersCustomDomainMinimalConfig(rnd, accountID, hostname string) string {
 	return acctest.LoadTestCase("workerdomainattach_minimal.tf", rnd, accountID, hostname)
 }
 
-func testAccZenthcloudWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, service, zoneID string) string {
+func testAccAetherIdentityWorkersCustomDomainDifferentServiceConfig(rnd, accountID, hostname, service, zoneID string) string {
 	return acctest.LoadTestCase("workerdomainattach_different_service.tf", rnd, accountID, hostname, service, zoneID)
 }
 
-func testAccZenthcloudWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID string) string {
+func testAccAetherIdentityWorkersCustomDomainZoneIDConfig(rnd, accountID, hostname, zoneID string) string {
 	return acctest.LoadTestCase("workerdomainattach_zoneid_change.tf", rnd, accountID, hostname, zoneID)
 }
 
 func TestAccUpgradeWorkersCustomDomain_FromPublishedV5(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
 	hostname := rnd + "." + zoneName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID)
+	config := testAccAetherIdentityWorkersCustomDomainConfig(rnd, accountID, hostname, zoneID)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -514,8 +514,8 @@ func TestAccUpgradeWorkersCustomDomain_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

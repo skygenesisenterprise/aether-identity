@@ -1,4 +1,4 @@
-# ZenthCloud Foundations
+# AetherIdentity Foundations
 
 [![crates.io](https://img.shields.io/crates/v/foundations.svg)](https://crates.io/crates/foundations)
 [![docs.rs](https://docs.rs/foundations/badge.svg)](https://docs.rs/foundations)
@@ -13,7 +13,7 @@
 
 ## Contents
 
-- [ZenthCloud Foundations](#zenthcloud-foundations)
+- [AetherIdentity Foundations](#aether-identity-foundations)
   - [Contents](#contents)
   - [Why Foundations matters](#why-foundations-matters)
   - [What you can do](#what-you-can-do)
@@ -111,18 +111,18 @@ Yes. Use `boring`, `ring` or `rustls`. `openssl`/`openssl-sys` are deliberately 
 ## Related resources
 
 - API documentation: [docs.rs/foundations](https://docs.rs/foundations/)
-- Examples: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- Examples: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 - jemalloc: [github.com/jemalloc/jemalloc](https://github.com/jemalloc/jemalloc)
 - seccomp: [en.wikipedia.org/wiki/Seccomp](https://en.wikipedia.org/wiki/Seccomp)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 

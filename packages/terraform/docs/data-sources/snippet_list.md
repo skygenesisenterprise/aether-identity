@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_snippet_list Data Source - Zenthcloud"
+page_title: "aether-identity_snippet_list Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Snippets ReadSnippets Write
 ---
 
-# zenthcloud_snippet_list (Data Source)
+# aether-identity_snippet_list (Data Source)
 
 Accepted Permissions
 

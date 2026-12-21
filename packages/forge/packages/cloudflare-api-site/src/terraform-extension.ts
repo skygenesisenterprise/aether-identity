@@ -26,7 +26,7 @@ function loadTerraformIndex(): Map<string, TerraformDeclaration[]> {
 }
 
 /** Build-only bridge from the released Terraform provider into operation artifacts. */
-export const zenthcloudTerraformExtension = defineFernExtension<
+export const aether-identityTerraformExtension = defineFernExtension<
   TerraformOperationData,
   Map<string, TerraformDeclaration[]>
 >({

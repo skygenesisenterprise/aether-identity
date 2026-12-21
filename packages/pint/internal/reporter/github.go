@@ -12,11 +12,11 @@ import (
 	"github.com/google/go-github/v92/github"
 	"golang.org/x/oauth2"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/output"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/output"
 )
 
-var reviewBody = "### This pull request was validated by [pint](https://github.com/skygenesisenterprise/zenthcloud).\n"
+var reviewBody = "### This pull request was validated by [pint](https://github.com/skygenesisenterprise/aether-identity).\n"
 
 type GithubReporter struct {
 	headCommit string

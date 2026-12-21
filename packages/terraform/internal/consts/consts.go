@@ -5,36 +5,36 @@ const (
 	APITokenSchemaKey = "api_token"
 
 	// Environment variable key for the API token configuration.
-	APITokenEnvVarKey = "ZENTHCLOUD_API_TOKEN"
+	APITokenEnvVarKey = "AETHERIDENTITY_API_TOKEN"
 
 	// Schema key for the API key configuration.
 	APIKeySchemaKey = "api_key"
 
 	// Environment variable key for the API key configuration.
-	APIKeyEnvVarKey = "ZENTHCLOUD_API_KEY"
+	APIKeyEnvVarKey = "AETHERIDENTITY_API_KEY"
 
 	// Schema key for the email configuration.
 	EmailSchemaKey = "email"
 
 	// Environment variable key for the email configuration.
-	EmailEnvVarKey = "ZENTHCLOUD_EMAIL"
+	EmailEnvVarKey = "AETHERIDENTITY_EMAIL"
 
 	// Schema key for the API user service key configuration.
 	APIUserServiceKeySchemaKey = "api_user_service_key"
 
 	// Environment variable key for the API user service key configuration.
-	APIUserServiceKeyEnvVarKey = "ZENTHCLOUD_API_USER_SERVICE_KEY"
+	APIUserServiceKeyEnvVarKey = "AETHERIDENTITY_API_USER_SERVICE_KEY"
 
 	// Schema key for the User Agent operator suffix.
 	UserAgentOperatorSuffixSchemaKey = "user_agent_operator_suffix"
 
 	// Environment variable key for the User Agent operator suffix.
-	UserAgentOperatorSuffixEnvVarKey = "ZENTHCLOUD_USER_AGENT_OPERATOR_SUFFIX"
+	UserAgentOperatorSuffixEnvVarKey = "AETHERIDENTITY_USER_AGENT_OPERATOR_SUFFIX"
 
 	// Environment variable key for the account ID configuration.
 	//
 	// Deprecated: Use resource specific account ID values instead.
-	AccountIDEnvVarKey = "ZENTHCLOUD_ACCOUNT_ID"
+	AccountIDEnvVarKey = "AETHERIDENTITY_ACCOUNT_ID"
 
 	// Schema key for the account ID configuration.
 	AccountIDSchemaKey = "account_id"
@@ -58,14 +58,14 @@ const (
 	BaseURLSchemaKey = "base_url"
 
 	// Environment variable key for the client base URL.
-	BaseURLEnvVarKey = "ZENTHCLOUD_BASE_URL"
+	BaseURLEnvVarKey = "AETHERIDENTITY_BASE_URL"
 
 	R2JurisdictionHTTPHeaderName = "cf-r2-jurisdiction"
 
 	R2StorageClassHTTPHeaderName = "cf-r2-storage-class"
 
 	// Environment variable key for a pre-verified email routing destination address.
-	// The address must already be verified in the Zenthcloud account under test before
+	// The address must already be verified in the AetherIdentity account under test before
 	// email routing rule acceptance tests can run.
-	EmailRoutingDestinationAddressEnvVarKey = "ZENTHCLOUD_EMAIL_ROUTING_DESTINATION_ADDRESS"
+	EmailRoutingDestinationAddressEnvVarKey = "AETHERIDENTITY_EMAIL_ROUTING_DESTINATION_ADDRESS"
 )

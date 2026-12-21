@@ -1,10 +1,10 @@
 {
-  "name": "@zenthcloud/containers",
+  "name": "@aether-identity/containers",
   "version": "0.3.7",
-  "description": "Helper class for ZenthCloud container-enabled Durable Objects",
+  "description": "Helper class for AetherIdentity container-enabled Durable Objects",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+    "url": "git+https://github.com/skygenesisenterprise/aether-identity.git"
   },
   "scripts": {
     "build": "tsc -p .",

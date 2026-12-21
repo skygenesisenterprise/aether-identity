@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_gateway_logging Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_gateway_logging Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_gateway_logging (Resource)
+# aether-identity_zero_trust_gateway_logging (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_gateway_logging" "example_zero_trust_gateway_logging" {
+resource "aether-identity_zero_trust_gateway_logging" "example_zero_trust_gateway_logging" {
   account_id = "699d98642c564d2e855e9661899b7252"
   redact_pii = true
   settings_by_rule_type = {
@@ -37,7 +37,7 @@ resource "zenthcloud_zero_trust_gateway_logging" "example_zero_trust_gateway_log
 
 ### Required
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 
 ### Optional
 
@@ -46,7 +46,7 @@ resource "zenthcloud_zero_trust_gateway_logging" "example_zero_trust_gateway_log
 
 ### Read-Only
 
-- `id` (String) Specify the Zenthcloud account identifier.
+- `id` (String) Specify the AetherIdentity account identifier.
 
 <a id="nestedatt--settings_by_rule_type"></a>
 ### Nested Schema for `settings_by_rule_type`
@@ -88,7 +88,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_gateway_logging.example '<account_id>'
+$ terraform import aether-identity_zero_trust_gateway_logging.example '<account_id>'
 ```
 
 

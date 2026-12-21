@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_secrets_stores Data Source - Zenthcloud"
+page_title: "aether-identity_secrets_stores Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Secrets Store ReadSecrets Store Write
 ---
 
-# zenthcloud_secrets_stores (Data Source)
+# aether-identity_secrets_stores (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_secrets_stores" "example_secrets_stores" {
+data "aether-identity_secrets_stores" "example_secrets_stores" {
   account_id = "985e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

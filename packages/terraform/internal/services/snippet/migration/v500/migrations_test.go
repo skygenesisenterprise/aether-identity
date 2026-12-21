@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/config"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -18,22 +18,22 @@ import (
 )
 
 //go:embed testdata/v4_basic.tf
-var testAccZenthcloudSnippetMigrationConfigBasic string
+var testAccAetherIdentitySnippetMigrationConfigBasic string
 
 //go:embed testdata/v4_multiple_files.tf
-var testAccZenthcloudSnippetMigrationConfigMultipleFiles string
+var testAccAetherIdentitySnippetMigrationConfigMultipleFiles string
 
 //go:embed testdata/v4_complex_content.tf
-var testAccZenthcloudSnippetMigrationConfigComplexContent string
+var testAccAetherIdentitySnippetMigrationConfigComplexContent string
 
 //go:embed testdata/v4_url_rewrite.tf
-var testAccZenthcloudSnippetMigrationConfigURLRewrite string
+var testAccAetherIdentitySnippetMigrationConfigURLRewrite string
 
 //go:embed testdata/v4_header_manipulation.tf
-var testAccZenthcloudSnippetMigrationConfigHeaderManipulation string
+var testAccAetherIdentitySnippetMigrationConfigHeaderManipulation string
 
 //go:embed testdata/v4_edge_cases.tf
-var testAccZenthcloudSnippetMigrationConfigEdgeCases string
+var testAccAetherIdentitySnippetMigrationConfigEdgeCases string
 
 // Configs for _Migration_ tests (zoneID=%[1]s, rnd=%[2]s arg order)
 
@@ -50,10 +50,10 @@ var v4MigrationComplexContentConfig string
 // Tests ported from migrations_test.go (original PreConfig/RunMigrationV2Command style)
 // ============================================================================
 
-func TestMigrateZenthcloudSnippetBasic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetBasic(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -65,17 +65,17 @@ func TestMigrateZenthcloudSnippetBasic(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -99,10 +99,10 @@ func TestMigrateZenthcloudSnippetBasic(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetMultipleFiles(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetMultipleFiles(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -114,17 +114,17 @@ func TestMigrateZenthcloudSnippetMultipleFiles(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigMultipleFiles, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigMultipleFiles, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigMultipleFiles, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigMultipleFiles, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigMultipleFiles, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigMultipleFiles, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -154,10 +154,10 @@ func TestMigrateZenthcloudSnippetMultipleFiles(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetComplexContent(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetComplexContent(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -169,17 +169,17 @@ func TestMigrateZenthcloudSnippetComplexContent(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigComplexContent, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigComplexContent, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigComplexContent, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigComplexContent, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigComplexContent, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigComplexContent, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -203,10 +203,10 @@ func TestMigrateZenthcloudSnippetComplexContent(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetWithImport(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetWithImport(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -218,17 +218,17 @@ func TestMigrateZenthcloudSnippetWithImport(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigBasic, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigBasic, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -246,10 +246,10 @@ func TestMigrateZenthcloudSnippetWithImport(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetURLRewrite(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetURLRewrite(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -261,17 +261,17 @@ func TestMigrateZenthcloudSnippetURLRewrite(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigURLRewrite, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigURLRewrite, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigURLRewrite, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigURLRewrite, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigURLRewrite, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigURLRewrite, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -295,10 +295,10 @@ func TestMigrateZenthcloudSnippetURLRewrite(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetHeaderManipulation(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetHeaderManipulation(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -310,17 +310,17 @@ func TestMigrateZenthcloudSnippetHeaderManipulation(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigHeaderManipulation, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigHeaderManipulation, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigHeaderManipulation, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigHeaderManipulation, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigHeaderManipulation, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigHeaderManipulation, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -344,10 +344,10 @@ func TestMigrateZenthcloudSnippetHeaderManipulation(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippetEdgeCases(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippetEdgeCases(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_snippet.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_snippet.%s", rnd)
 	tmpDir := t.TempDir()
 
 	resource.Test(t, resource.TestCase{
@@ -359,17 +359,17 @@ func TestMigrateZenthcloudSnippetEdgeCases(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
-				Config: fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigEdgeCases, rnd, zoneID),
+				Config: fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigEdgeCases, rnd, zoneID),
 			},
 			{
 				PreConfig: func() {
-					acctest.WriteOutConfig(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigEdgeCases, rnd, zoneID), tmpDir)
-					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccZenthcloudSnippetMigrationConfigEdgeCases, rnd, zoneID), tmpDir, "v4", "v5")
+					acctest.WriteOutConfig(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigEdgeCases, rnd, zoneID), tmpDir)
+					acctest.RunMigrationV2Command(t, fmt.Sprintf(testAccAetherIdentitySnippetMigrationConfigEdgeCases, rnd, zoneID), tmpDir, "v4", "v5")
 				},
 				ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 				ConfigDirectory:          config.StaticDirectory(tmpDir),
@@ -397,7 +397,7 @@ func TestMigrateZenthcloudSnippetEdgeCases(t *testing.T) {
 // Tests ported from migrations_v4_to_v5_test.go (MigrationV2TestStepWithStateNormalization style)
 // ============================================================================
 
-func TestMigrateZenthcloudSnippet_Migration_Basic_MultiVersion(t *testing.T) {
+func TestMigrateAetherIdentitySnippet_Migration_Basic_MultiVersion(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -412,9 +412,9 @@ func TestMigrateZenthcloudSnippet_Migration_Basic_MultiVersion(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_snippet." + rnd
+			resourceName := "aether-identity_snippet." + rnd
 			testConfig := tc.configFn(zoneID, rnd)
 			tmpDir := t.TempDir()
 
@@ -428,9 +428,9 @@ func TestMigrateZenthcloudSnippet_Migration_Basic_MultiVersion(t *testing.T) {
 					[]resource.TestStep{
 						{
 							ExternalProviders: map[string]resource.ExternalProvider{
-								"zenthcloud": {
+								"aether-identity": {
 									VersionConstraint: tc.version,
-									Source:            "zenthcloud/zenthcloud",
+									Source:            "aether-identity/aether-identity",
 								},
 							},
 							Config: testConfig,
@@ -454,10 +454,10 @@ func TestMigrateZenthcloudSnippet_Migration_Basic_MultiVersion(t *testing.T) {
 	}
 }
 
-func TestMigrateZenthcloudSnippet_Migration_WithMultipleFiles(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippet_Migration_WithMultipleFiles(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_snippet." + rnd
+	resourceName := "aether-identity_snippet." + rnd
 	v4Config := fmt.Sprintf(v4MigrationMultipleFilesConfig, zoneID, rnd)
 	tmpDir := t.TempDir()
 
@@ -471,9 +471,9 @@ func TestMigrateZenthcloudSnippet_Migration_WithMultipleFiles(t *testing.T) {
 			[]resource.TestStep{
 				{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
+						"aether-identity": {
 							VersionConstraint: "4.52.1",
-							Source:            "zenthcloud/zenthcloud",
+							Source:            "aether-identity/aether-identity",
 						},
 					},
 					Config: v4Config,
@@ -496,10 +496,10 @@ func TestMigrateZenthcloudSnippet_Migration_WithMultipleFiles(t *testing.T) {
 	})
 }
 
-func TestMigrateZenthcloudSnippet_Migration_ComplexContent(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestMigrateAetherIdentitySnippet_Migration_ComplexContent(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_snippet." + rnd
+	resourceName := "aether-identity_snippet." + rnd
 	v4Config := fmt.Sprintf(v4MigrationComplexContentConfig, zoneID, rnd)
 	tmpDir := t.TempDir()
 
@@ -513,9 +513,9 @@ func TestMigrateZenthcloudSnippet_Migration_ComplexContent(t *testing.T) {
 			[]resource.TestStep{
 				{
 					ExternalProviders: map[string]resource.ExternalProvider{
-						"zenthcloud": {
+						"aether-identity": {
 							VersionConstraint: "4.52.1",
-							Source:            "zenthcloud/zenthcloud",
+							Source:            "aether-identity/aether-identity",
 						},
 					},
 					Config: v4Config,

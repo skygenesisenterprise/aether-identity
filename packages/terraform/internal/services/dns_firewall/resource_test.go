@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns_firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns_firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -19,20 +19,20 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_dns_firewall", &resource.Sweeper{
-		Name: "zenthcloud_dns_firewall",
+	resource.AddTestSweepers("aether-identity_dns_firewall", &resource.Sweeper{
+		Name: "aether-identity_dns_firewall",
 		F: func(region string) error {
 			ctx := context.Background()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			client := acctest.SharedClient()
 
 			if accountID == "" {
-				tflog.Info(ctx, "Skipping DNS Firewall clusters sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+				tflog.Info(ctx, "Skipping DNS Firewall clusters sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 				return nil
 			}
 
 			clusters, err := client.DNSFirewall.List(ctx, dns_firewall.DNSFirewallListParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to fetch DNS Firewall clusters: %s", err))
@@ -50,7 +50,7 @@ func init() {
 				}
 				tflog.Info(ctx, fmt.Sprintf("Deleting DNS Firewall cluster: %s (%s) (account: %s)", cluster.Name, cluster.ID, accountID))
 				_, err := client.DNSFirewall.Delete(ctx, cluster.ID, dns_firewall.DNSFirewallDeleteParams{
-					AccountID: zenthcloud.F(accountID),
+					AccountID: aether-identity.F(accountID),
 				})
 				if err != nil {
 					tflog.Error(ctx, fmt.Sprintf("Failed to delete DNS Firewall cluster %s: %s", cluster.Name, err))
@@ -64,10 +64,10 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudDNSFirewall_Basic(t *testing.T) {
+func TestAccAetherIdentityDNSFirewall_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_firewall." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_dns_firewall." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -88,10 +88,10 @@ func TestAccZenthcloudDNSFirewall_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudDNSFirewall_Update(t *testing.T) {
+func TestAccAetherIdentityDNSFirewall_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_dns_firewall." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_dns_firewall." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

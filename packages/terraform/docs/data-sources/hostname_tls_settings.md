@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_hostname_tls_settings Data Source - Zenthcloud"
+page_title: "aether-identity_hostname_tls_settings Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   SSL and Certificates ReadSSL and Certificates Write
 ---
 
-# zenthcloud_hostname_tls_settings (Data Source)
+# aether-identity_hostname_tls_settings (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_hostname_tls_settings" "example_hostname_tls_settings" {
+data "aether-identity_hostname_tls_settings" "example_hostname_tls_settings" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   setting_id = "ciphers"
 }

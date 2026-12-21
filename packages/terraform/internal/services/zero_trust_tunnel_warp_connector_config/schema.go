@@ -5,7 +5,7 @@ package zero_trust_tunnel_warp_connector_config
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -21,10 +21,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud One Connector: WARP Read",
-				"Zenthcloud One Connector: WARP Write",
-				"Zenthcloud One Connectors Read",
-				"Zenthcloud One Connectors Write",
+				"AetherIdentity One Connector: WARP Read",
+				"AetherIdentity One Connector: WARP Write",
+				"AetherIdentity One Connectors Read",
+				"AetherIdentity One Connectors Write",
 			},
 		}.String(),
 		Version: 500,
@@ -65,7 +65,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Optional:    true,
 					},
 					"vips": schema.ListNestedAttribute{
-						Description: "VIPs to assign on the ZenthcloudWARP interface.",
+						Description: "VIPs to assign on the AetherIdentityWARP interface.",
 						Optional:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{

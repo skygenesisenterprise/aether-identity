@@ -4,30 +4,30 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-// TestAccZenthcloudUserGroup_DataSource verifies both list and single data sources.
-func TestAccZenthcloudUserGroup_DataSource(t *testing.T) {
+// TestAccAetherIdentityUserGroup_DataSource verifies both list and single data sources.
+func TestAccAetherIdentityUserGroup_DataSource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	listDataName := "data.zenthcloud_user_groups." + rnd
-	singleDataName := "data.zenthcloud_user_group." + rnd
-	resourceName := "zenthcloud_user_group." + rnd
+	listDataName := "data.aether-identity_user_groups." + rnd
+	singleDataName := "data.aether-identity_user_group." + rnd
+	resourceName := "aether-identity_user_group." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudUserGroupDataSourceConfig(rnd, accountID),
+				Config: testAccAetherIdentityUserGroupDataSourceConfig(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// LIST data source verification
 					statecheck.ExpectKnownValue(listDataName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
@@ -51,6 +51,6 @@ func TestAccZenthcloudUserGroup_DataSource(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudUserGroupDataSourceConfig(rnd, accountID string) string {
+func testAccAetherIdentityUserGroupDataSourceConfig(rnd, accountID string) string {
 	return acctest.LoadTestCase("usergroupdatasource.tf", rnd, accountID)
 }

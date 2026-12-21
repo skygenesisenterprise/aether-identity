@@ -12,17 +12,17 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
-// TestMigrateZenthcloudPageRule_Basic tests the most fundamental
+// TestMigrateAetherIdentityPageRule_Basic tests the most fundamental
 // page rule migration scenario with minimal configuration. This test ensures that:
 // 1. The actions block is converted to an attribute (actions {} → actions = {})
 // 2. Boolean string values are properly converted ("on" → true, "off" → false)
 // 3. State transformation handles schema_version reset to 0
 // 4. Resources remain functional after migration without requiring manual intervention
-func TestMigrateZenthcloudPageRule_Basic(t *testing.T) {
+func TestMigrateAetherIdentityPageRule_Basic(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -31,16 +31,16 @@ func TestMigrateZenthcloudPageRule_Basic(t *testing.T) {
 		{
 			name:     "from_v4_52_1", // Last v4 release
 			version:  "4.52.1",
-			configFn: testAccZenthcloudPageRuleMigrationConfigV4Basic,
+			configFn: testAccAetherIdentityPageRuleMigrationConfigV4Basic,
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_page_rule." + rnd
+			resourceName := "aether-identity_page_rule." + rnd
 			target := fmt.Sprintf("%s.%s/*", rnd, zone)
 			testConfig := tc.configFn(zoneID, target, rnd)
 			tmpDir := t.TempDir()
@@ -51,15 +51,15 @@ func TestMigrateZenthcloudPageRule_Basic(t *testing.T) {
 					acctest.TestAccPreCheck_ZoneID(t)
 					acctest.TestAccPreCheck_Domain(t)
 				},
-				CheckDestroy: testAccCheckZenthcloudPageRuleDestroy,
+				CheckDestroy: testAccCheckAetherIdentityPageRuleDestroy,
 				WorkingDir:   tmpDir,
 				Steps: []resource.TestStep{
 					{
 						// Step 1: Create page rule with specific version
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
+							"aether-identity": {
 								VersionConstraint: tc.version,
-								Source:            "zenthcloud/zenthcloud",
+								Source:            "aether-identity/aether-identity",
 							},
 						},
 						Config: testConfig,
@@ -67,7 +67,7 @@ func TestMigrateZenthcloudPageRule_Basic(t *testing.T) {
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("target"), knownvalue.StringExact(target)),
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("status"), knownvalue.StringExact("active")),
-							// Note: priority is auto-managed by Zenthcloud API, so we don't validate it
+							// Note: priority is auto-managed by AetherIdentity API, so we don't validate it
 						},
 					},
 					// Step 2: Migrate to v5 provider
@@ -97,9 +97,9 @@ func TestMigrateZenthcloudPageRule_Basic(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudPageRule_CacheDeceptionArmor tests migration of
+// TestMigrateAetherIdentityPageRule_CacheDeceptionArmor tests migration of
 // cache deception armor settings, which is commonly used for security.
-func TestMigrateZenthcloudPageRule_CacheDeceptionArmor(t *testing.T) {
+func TestMigrateAetherIdentityPageRule_CacheDeceptionArmor(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -108,16 +108,16 @@ func TestMigrateZenthcloudPageRule_CacheDeceptionArmor(t *testing.T) {
 		{
 			name:     "from_v4_52_1",
 			version:  "4.52.1",
-			configFn: testAccZenthcloudPageRuleMigrationConfigV4CacheDeceptionArmor,
+			configFn: testAccAetherIdentityPageRuleMigrationConfigV4CacheDeceptionArmor,
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_page_rule." + rnd
+			resourceName := "aether-identity_page_rule." + rnd
 			target := fmt.Sprintf("*.%s.%s/*", rnd, zone)
 			testConfig := tc.configFn(zoneID, target, rnd)
 			tmpDir := t.TempDir()
@@ -128,21 +128,21 @@ func TestMigrateZenthcloudPageRule_CacheDeceptionArmor(t *testing.T) {
 					acctest.TestAccPreCheck_ZoneID(t)
 					acctest.TestAccPreCheck_Domain(t)
 				},
-				CheckDestroy: testAccCheckZenthcloudPageRuleDestroy,
+				CheckDestroy: testAccCheckAetherIdentityPageRuleDestroy,
 				WorkingDir:   tmpDir,
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
+							"aether-identity": {
 								VersionConstraint: tc.version,
-								Source:            "zenthcloud/zenthcloud",
+								Source:            "aether-identity/aether-identity",
 							},
 						},
 						Config: testConfig,
 						ConfigStateChecks: []statecheck.StateCheck{
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("zone_id"), knownvalue.StringExact(zoneID)),
 							statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("target"), knownvalue.StringExact(target)),
-							// Note: priority is auto-managed by Zenthcloud API, so we don't validate it
+							// Note: priority is auto-managed by AetherIdentity API, so we don't validate it
 						},
 					},
 					acctest.MigrationV2TestStep(t, testConfig, tmpDir, tc.version, "v4", "v5", []statecheck.StateCheck{
@@ -169,9 +169,9 @@ func TestMigrateZenthcloudPageRule_CacheDeceptionArmor(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudPageRule_CacheKeyFields tests migration of
+// TestMigrateAetherIdentityPageRule_CacheKeyFields tests migration of
 // cache key fields configuration, including the ignore → exclude/include transformation.
-func TestMigrateZenthcloudPageRule_CacheKeyFields(t *testing.T) {
+func TestMigrateAetherIdentityPageRule_CacheKeyFields(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -180,16 +180,16 @@ func TestMigrateZenthcloudPageRule_CacheKeyFields(t *testing.T) {
 		{
 			name:     "from_v4_52_1",
 			version:  "4.52.1",
-			configFn: testAccZenthcloudPageRuleMigrationConfigV4CacheKeyFields,
+			configFn: testAccAetherIdentityPageRuleMigrationConfigV4CacheKeyFields,
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_page_rule." + rnd
+			resourceName := "aether-identity_page_rule." + rnd
 			target := fmt.Sprintf("%s.%s/api/*", rnd, zone)
 			testConfig := tc.configFn(zoneID, target, rnd)
 			tmpDir := t.TempDir()
@@ -200,14 +200,14 @@ func TestMigrateZenthcloudPageRule_CacheKeyFields(t *testing.T) {
 					acctest.TestAccPreCheck_ZoneID(t)
 					acctest.TestAccPreCheck_Domain(t)
 				},
-				CheckDestroy: testAccCheckZenthcloudPageRuleDestroy,
+				CheckDestroy: testAccCheckAetherIdentityPageRuleDestroy,
 				WorkingDir:   tmpDir,
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
+							"aether-identity": {
 								VersionConstraint: tc.version,
-								Source:            "zenthcloud/zenthcloud",
+								Source:            "aether-identity/aether-identity",
 							},
 						},
 						Config: testConfig,
@@ -282,9 +282,9 @@ func TestMigrateZenthcloudPageRule_CacheKeyFields(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudPageRule_ForwardingURL tests migration of
+// TestMigrateAetherIdentityPageRule_ForwardingURL tests migration of
 // forwarding URL configuration (redirect rules).
-func TestMigrateZenthcloudPageRule_ForwardingURL(t *testing.T) {
+func TestMigrateAetherIdentityPageRule_ForwardingURL(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -293,16 +293,16 @@ func TestMigrateZenthcloudPageRule_ForwardingURL(t *testing.T) {
 		{
 			name:     "from_v4_52_1",
 			version:  "4.52.1",
-			configFn: testAccZenthcloudPageRuleMigrationConfigV4ForwardingURL,
+			configFn: testAccAetherIdentityPageRuleMigrationConfigV4ForwardingURL,
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_page_rule." + rnd
+			resourceName := "aether-identity_page_rule." + rnd
 			target := fmt.Sprintf("%s.%s/old-path/*", rnd, zone)
 			testConfig := tc.configFn(zoneID, target, rnd)
 			tmpDir := t.TempDir()
@@ -313,14 +313,14 @@ func TestMigrateZenthcloudPageRule_ForwardingURL(t *testing.T) {
 					acctest.TestAccPreCheck_ZoneID(t)
 					acctest.TestAccPreCheck_Domain(t)
 				},
-				CheckDestroy: testAccCheckZenthcloudPageRuleDestroy,
+				CheckDestroy: testAccCheckAetherIdentityPageRuleDestroy,
 				WorkingDir:   tmpDir,
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
+							"aether-identity": {
 								VersionConstraint: tc.version,
-								Source:            "zenthcloud/zenthcloud",
+								Source:            "aether-identity/aether-identity",
 							},
 						},
 						Config: testConfig,
@@ -359,9 +359,9 @@ func TestMigrateZenthcloudPageRule_ForwardingURL(t *testing.T) {
 	}
 }
 
-// TestMigrateZenthcloudPageRule_CompleteSettings tests migration with
+// TestMigrateAetherIdentityPageRule_CompleteSettings tests migration with
 // a comprehensive set of page rule settings including cache, security, and performance options.
-func TestMigrateZenthcloudPageRule_CompleteSettings(t *testing.T) {
+func TestMigrateAetherIdentityPageRule_CompleteSettings(t *testing.T) {
 	testCases := []struct {
 		name     string
 		version  string
@@ -370,16 +370,16 @@ func TestMigrateZenthcloudPageRule_CompleteSettings(t *testing.T) {
 		{
 			name:     "from_v4_52_1",
 			version:  "4.52.1",
-			configFn: testAccZenthcloudPageRuleMigrationConfigV4Complete,
+			configFn: testAccAetherIdentityPageRuleMigrationConfigV4Complete,
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-			zone := os.Getenv("ZENTHCLOUD_DOMAIN")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+			zone := os.Getenv("AETHERIDENTITY_DOMAIN")
 			rnd := utils.GenerateRandomResourceName()
-			resourceName := "zenthcloud_page_rule." + rnd
+			resourceName := "aether-identity_page_rule." + rnd
 			target := fmt.Sprintf("%s.%s/assets/*", rnd, zone)
 			testConfig := tc.configFn(zoneID, target, rnd)
 			tmpDir := t.TempDir()
@@ -390,14 +390,14 @@ func TestMigrateZenthcloudPageRule_CompleteSettings(t *testing.T) {
 					acctest.TestAccPreCheck_ZoneID(t)
 					acctest.TestAccPreCheck_Domain(t)
 				},
-				CheckDestroy: testAccCheckZenthcloudPageRuleDestroy,
+				CheckDestroy: testAccCheckAetherIdentityPageRuleDestroy,
 				WorkingDir:   tmpDir,
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
+							"aether-identity": {
 								VersionConstraint: tc.version,
-								Source:            "zenthcloud/zenthcloud",
+								Source:            "aether-identity/aether-identity",
 							},
 						},
 						Config:                 testConfig,
@@ -458,9 +458,9 @@ func TestMigrateZenthcloudPageRule_CompleteSettings(t *testing.T) {
 
 // V4 Configuration Functions
 
-func testAccZenthcloudPageRuleMigrationConfigV4Basic(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV4Basic(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   priority = 1
@@ -472,9 +472,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV4CacheDeceptionArmor(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV4CacheDeceptionArmor(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   priority = 1
@@ -486,9 +486,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV4CacheKeyFields(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV4CacheKeyFields(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   priority = 1
@@ -516,9 +516,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV4ForwardingURL(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV4ForwardingURL(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   priority = 1
@@ -533,9 +533,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV4Complete(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV4Complete(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   priority = 1
@@ -569,9 +569,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 
 // V5 Configuration Functions
 
-func testAccZenthcloudPageRuleMigrationConfigV5Basic(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV5Basic(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   status   = "active"
@@ -582,9 +582,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV5CacheDeceptionArmor(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV5CacheDeceptionArmor(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   status   = "active"
@@ -595,9 +595,9 @@ resource "zenthcloud_page_rule" "%[3]s" {
 }`, zoneID, target, rnd)
 }
 
-func testAccZenthcloudPageRuleMigrationConfigV5ForwardingURL(zoneID, target, rnd string) string {
+func testAccAetherIdentityPageRuleMigrationConfigV5ForwardingURL(zoneID, target, rnd string) string {
 	return fmt.Sprintf(`
-resource "zenthcloud_page_rule" "%[3]s" {
+resource "aether-identity_page_rule" "%[3]s" {
   zone_id  = "%[1]s"
   target   = "%[2]s"
   status   = "active"

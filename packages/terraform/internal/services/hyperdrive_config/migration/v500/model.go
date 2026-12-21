@@ -6,19 +6,19 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// SourceZenthcloudHyperdriveConfigModel represents the source zenthcloud_hyperdrive_config state structure.
-// This corresponds to schema_version=0 from the legacy (framework) zenthcloud provider v4.
+// SourceAetherIdentityHyperdriveConfigModel represents the source aether-identity_hyperdrive_config state structure.
+// This corresponds to schema_version=0 from the legacy (framework) aether-identity provider v4.
 // Used by UpgradeFromV0 to parse legacy state.
-type SourceZenthcloudHyperdriveConfigModel struct {
+type SourceAetherIdentityHyperdriveConfigModel struct {
 	ID        types.String                                 `tfsdk:"id"`
 	AccountID types.String                                 `tfsdk:"account_id"`
 	Name      types.String                                 `tfsdk:"name"`
-	Origin    *SourceZenthcloudHyperdriveConfigOriginModel `tfsdk:"origin"`
+	Origin    *SourceAetherIdentityHyperdriveConfigOriginModel `tfsdk:"origin"`
 	Caching   types.Object                                 `tfsdk:"caching"`
 }
 
-// SourceZenthcloudHyperdriveConfigOriginModel represents the v4 origin nested object.
-type SourceZenthcloudHyperdriveConfigOriginModel struct {
+// SourceAetherIdentityHyperdriveConfigOriginModel represents the v4 origin nested object.
+type SourceAetherIdentityHyperdriveConfigOriginModel struct {
 	Database           types.String `tfsdk:"database"`
 	Password           types.String `tfsdk:"password"`
 	Host               types.String `tfsdk:"host"`
@@ -29,7 +29,7 @@ type SourceZenthcloudHyperdriveConfigOriginModel struct {
 	AccessClientSecret types.String `tfsdk:"access_client_secret"`
 }
 
-// TargetHyperdriveConfigModel represents the target zenthcloud_hyperdrive_config state structure (v500).
+// TargetHyperdriveConfigModel represents the target aether-identity_hyperdrive_config state structure (v500).
 // Must match the v5 HyperdriveConfigModel structure exactly.
 type TargetHyperdriveConfigModel struct {
 	ID                    types.String                        `tfsdk:"id"`

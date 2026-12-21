@@ -5,9 +5,9 @@ package user_agent_blocking_rule
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ type UserAgentBlockingRuleDataSourceModel struct {
 
 func (m *UserAgentBlockingRuleDataSourceModel) toReadParams(_ context.Context) (params firewall.UARuleGetParams, diags diag.Diagnostics) {
 	params = firewall.UARuleGetParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	return
@@ -37,17 +37,17 @@ func (m *UserAgentBlockingRuleDataSourceModel) toReadParams(_ context.Context) (
 
 func (m *UserAgentBlockingRuleDataSourceModel) toListParams(_ context.Context) (params firewall.UARuleListParams, diags diag.Diagnostics) {
 	params = firewall.UARuleListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Filter.Description.IsNull() {
-		params.Description = zenthcloud.F(m.Filter.Description.ValueString())
+		params.Description = aether-identity.F(m.Filter.Description.ValueString())
 	}
 	if !m.Filter.Paused.IsNull() {
-		params.Paused = zenthcloud.F(m.Filter.Paused.ValueBool())
+		params.Paused = aether-identity.F(m.Filter.Paused.ValueBool())
 	}
 	if !m.Filter.UserAgent.IsNull() {
-		params.UserAgent = zenthcloud.F(m.Filter.UserAgent.ValueString())
+		params.UserAgent = aether-identity.F(m.Filter.UserAgent.ValueString())
 	}
 
 	return

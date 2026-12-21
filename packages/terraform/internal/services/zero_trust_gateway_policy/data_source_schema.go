@@ -5,7 +5,7 @@ package zero_trust_gateway_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/datasourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
@@ -32,7 +32,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"account_id": schema.StringAttribute{
-				Description: "Specify the Zenthcloud account identifier.",
+				Description: "Specify the AetherIdentity account identifier.",
 				Optional:    true,
 			},
 			"action": schema.StringAttribute{
@@ -89,7 +89,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"precedence": schema.Int64Attribute{
-				Description: "Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](https://github.com/skygenesisenterprise/zenthcloud) to manage precedence via Terraform.",
+				Description: "Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](https://github.com/skygenesisenterprise/aether-identity) to manage precedence via Terraform.",
 				Computed:    true,
 			},
 			"read_only": schema.BoolAttribute{
@@ -329,7 +329,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						ElementType: types.StringType,
 					},
 					"dns_resolvers": schema.SingleNestedAttribute{
-						Description: "Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_zenthcloud' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
+						Description: "Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_aether-identity' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[ZeroTrustGatewayPolicyRuleSettingsDNSResolversDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
@@ -540,7 +540,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"resolve_dns_internally": schema.SingleNestedAttribute{
-						Description: "Configure to forward the query to the internal DNS service, passing the specified 'view_id' as input. Not used when 'dns_resolvers' is specified or 'resolve_dns_through_zenthcloud' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
+						Description: "Configure to forward the query to the internal DNS service, passing the specified 'view_id' as input. Not used when 'dns_resolvers' is specified or 'resolve_dns_through_aether-identity' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectType[ZeroTrustGatewayPolicyRuleSettingsResolveDNSInternallyDataSourceModel](ctx),
 						Attributes: map[string]schema.Attribute{
@@ -557,8 +557,8 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 					},
-					"resolve_dns_through_zenthcloud": schema.BoolAttribute{
-						Description: "Enable to send queries that match the policy to Zenthcloud's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
+					"resolve_dns_through_aether-identity": schema.BoolAttribute{
+						Description: "Enable to send queries that match the policy to AetherIdentity's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.",
 						Computed:    true,
 					},
 					"set_headers": schema.MapAttribute{

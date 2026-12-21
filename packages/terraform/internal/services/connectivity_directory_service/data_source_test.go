@@ -5,17 +5,17 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudConnectivityDirectoryServiceDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityConnectivityDirectoryServiceDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_connectivity_directory_service." + rnd
-	dataSourceName := "data.zenthcloud_connectivity_directory_service." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_connectivity_directory_service." + rnd
+	dataSourceName := "data.aether-identity_connectivity_directory_service." + rnd
 
 	// Test configuration values
 	serviceName := fmt.Sprintf("test-directory-service-%s", rnd)
@@ -33,7 +33,7 @@ func TestAccZenthcloudConnectivityDirectoryServiceDataSource_Basic(t *testing.T)
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudConnectivityDirectoryServiceDataSource_Basic(
+				Config: testAccAetherIdentityConnectivityDirectoryServiceDataSource_Basic(
 					rnd,
 					accountID,
 					serviceName,
@@ -69,7 +69,7 @@ func TestAccZenthcloudConnectivityDirectoryServiceDataSource_Basic(t *testing.T)
 	})
 }
 
-func testAccZenthcloudConnectivityDirectoryServiceDataSource_Basic(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
+func testAccAetherIdentityConnectivityDirectoryServiceDataSource_Basic(rnd, accountID, serviceName, hostname, resolverIP1, resolverIP2 string, httpPort, httpsPort int) string {
 	return acctest.LoadTestCase("datasource_basic.tf",
 		rnd,
 		accountID,

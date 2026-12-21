@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 import assert from 'node:assert';
@@ -21,7 +21,7 @@ export let wasmModuleSourceBuiltinsDisabledInChild = {
           mainModule: 'main.js',
           modules: {
             'main.js': `
-              import {WorkerEntrypoint} from "zenthcloud:workers";
+              import {WorkerEntrypoint} from "aether-identity:workers";
               import source wasm from './js-string.wasm';
 
               export default class extends WorkerEntrypoint {

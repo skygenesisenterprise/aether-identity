@@ -5,9 +5,9 @@ package zero_trust_resource_library_application
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -42,7 +42,7 @@ type ZeroTrustResourceLibraryApplicationDataSourceModel struct {
 
 func (m *ZeroTrustResourceLibraryApplicationDataSourceModel) toReadParams(_ context.Context) (params zero_trust.ResourceLibraryApplicationGetParams, diags diag.Diagnostics) {
 	params = zero_trust.ResourceLibraryApplicationGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -50,29 +50,29 @@ func (m *ZeroTrustResourceLibraryApplicationDataSourceModel) toReadParams(_ cont
 
 func (m *ZeroTrustResourceLibraryApplicationDataSourceModel) toListParams(_ context.Context) (params zero_trust.ResourceLibraryApplicationListParams, diags diag.Diagnostics) {
 	params = zero_trust.ResourceLibraryApplicationListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Fields.IsNull() {
-		params.Fields = zenthcloud.F(m.Filter.Fields.ValueString())
+		params.Fields = aether-identity.F(m.Filter.Fields.ValueString())
 	}
 	if !m.Filter.Filter.IsNull() {
-		params.Filter = zenthcloud.F(m.Filter.Filter.ValueString())
+		params.Filter = aether-identity.F(m.Filter.Filter.ValueString())
 	}
 	if !m.Filter.Limit.IsNull() {
-		params.Limit = zenthcloud.F(m.Filter.Limit.ValueInt64())
+		params.Limit = aether-identity.F(m.Filter.Limit.ValueInt64())
 	}
 	if !m.Filter.Lookup.IsNull() {
-		params.Lookup = zenthcloud.F(m.Filter.Lookup.ValueString())
+		params.Lookup = aether-identity.F(m.Filter.Lookup.ValueString())
 	}
 	if !m.Filter.Offset.IsNull() {
-		params.Offset = zenthcloud.F(m.Filter.Offset.ValueInt64())
+		params.Offset = aether-identity.F(m.Filter.Offset.ValueInt64())
 	}
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(m.Filter.OrderBy.ValueString())
+		params.OrderBy = aether-identity.F(m.Filter.OrderBy.ValueString())
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	return

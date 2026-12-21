@@ -1,4 +1,4 @@
-resource "zenthcloud_field_extractor" "source" {
+resource "aether-identity_field_extractor" "source" {
   account_id = "%[1]s"
   extractor  = "llm_prompts"
   rules = [{
@@ -11,9 +11,9 @@ resource "zenthcloud_field_extractor" "source" {
   }]
 }
 
-data "zenthcloud_field_extractor" "test" {
+data "aether-identity_field_extractor" "test" {
   account_id = "%[1]s"
   extractor  = "llm_prompts"
 
-  depends_on = [zenthcloud_field_extractor.source]
+  depends_on = [aether-identity_field_extractor.source]
 }

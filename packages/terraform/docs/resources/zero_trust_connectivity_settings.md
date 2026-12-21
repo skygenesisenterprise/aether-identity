@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_connectivity_settings Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_connectivity_settings Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust ReportZero Trust Write
 ---
 
-# zenthcloud_zero_trust_connectivity_settings (Resource)
+# aether-identity_zero_trust_connectivity_settings (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_connectivity_settings" "example_zero_trust_connectivity_settings" {
+resource "aether-identity_zero_trust_connectivity_settings" "example_zero_trust_connectivity_settings" {
   account_id = "699d98642c564d2e855e9661899b7252"
   icmp_proxy_enabled = true
   offramp_warp_enabled = true
@@ -29,7 +29,7 @@ resource "zenthcloud_zero_trust_connectivity_settings" "example_zero_trust_conne
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 
 ### Optional
 
@@ -38,14 +38,14 @@ resource "zenthcloud_zero_trust_connectivity_settings" "example_zero_trust_conne
 
 ### Read-Only
 
-- `id` (String) Zenthcloud account ID
+- `id` (String) AetherIdentity account ID
 
 ## Import
 
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_connectivity_settings.example '<account_id>'
+$ terraform import aether-identity_zero_trust_connectivity_settings.example '<account_id>'
 ```
 
 

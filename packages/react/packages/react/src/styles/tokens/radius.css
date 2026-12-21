@@ -1,0 +1,16 @@
+/**
+ * AetherIdentity — radius tokens
+ *
+ * Keep radii restrained: this is an infrastructure console, not a consumer
+ * marketing surface. Pills are reserved for badges and status chips.
+ */
+@theme {
+  --radius-aether-none: 0;
+  --radius-aether-xs: 0.125rem; /* 2px */
+  --radius-aether-sm: 0.25rem; /* 4px */
+  --radius-aether-md: 0.375rem; /* 6px */
+  --radius-aether-lg: 0.5rem; /* 8px */
+  --radius-aether-xl: 0.75rem; /* 12px */
+  --radius-aether-2xl: 1rem; /* 16px */
+  --radius-aether-pill: 9999px;
+}

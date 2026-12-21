@@ -4,7 +4,7 @@ use std::panic::AssertUnwindSafe;
 use wasm_bindgen::prelude::*;
 use worker_sys::{ScheduleContext as EdgeScheduleContext, ScheduledEvent as EdgeScheduledEvent};
 
-/// [Schedule](https://github.com/skygenesisenterprise/zenthcloud)
+/// [Schedule](https://github.com/skygenesisenterprise/aether-identity)
 #[derive(Debug, Clone)]
 pub struct ScheduledEvent {
     cron: String,

@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zone Data Source - Zenthcloud"
+page_title: "aether-identity_zone Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone WriteZone Zone Read
 ---
 
-# zenthcloud_zone (Data Source)
+# aether-identity_zone (Data Source)
 
 Accepted Permissions
 
@@ -51,7 +51,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zone" "example_zone" {
+data "aether-identity_zone" "example_zone" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -79,21 +79,21 @@ domain. If development mode has never been enabled, this value is 0.
 - `meta` (Attributes) Metadata about the zone. (see [below for nested schema](#nestedatt--meta))
 - `modified_on` (String) When the zone was last modified.
 - `name` (String) The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters.
-- `name_servers` (List of String) The name servers Zenthcloud assigns to a zone.
-- `original_dnshost` (String) DNS host at the time of switching to Zenthcloud.
-- `original_name_servers` (List of String) Original name servers before moving to Zenthcloud.
-- `original_registrar` (String) Registrar for the domain at the time of switching to Zenthcloud.
+- `name_servers` (List of String) The name servers AetherIdentity assigns to a zone.
+- `original_dnshost` (String) DNS host at the time of switching to AetherIdentity.
+- `original_name_servers` (List of String) Original name servers before moving to AetherIdentity.
+- `original_registrar` (String) Registrar for the domain at the time of switching to AetherIdentity.
 - `owner` (Attributes) The owner of the zone. (see [below for nested schema](#nestedatt--owner))
-- `paused` (Boolean) Indicates whether the zone is only using Zenthcloud DNS services. A
+- `paused` (Boolean) Indicates whether the zone is only using AetherIdentity DNS services. A
 true value means the zone will not receive security or performance
 benefits.
 - `permissions` (List of String, Deprecated) Legacy permissions based on legacy user membership information.
 - `plan` (Attributes, Deprecated) A Zones subscription information. (see [below for nested schema](#nestedatt--plan))
-- `status` (String) The zone status on Zenthcloud.
+- `status` (String) The zone status on AetherIdentity.
 Available values: "initializing", "pending", "active", "moved".
 - `tenant` (Attributes) The root organizational unit that this zone belongs to (such as a tenant or organization). (see [below for nested schema](#nestedatt--tenant))
 - `tenant_unit` (Attributes) The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). (see [below for nested schema](#nestedatt--tenant_unit))
-- `type` (String) A full zone implies that DNS is hosted with Zenthcloud. A partial zone is
+- `type` (String) A full zone implies that DNS is hosted with AetherIdentity. A partial zone is
 typically a partner-hosted zone or a CNAME setup.
 Available values: "full", "partial", "secondary", "internal".
 - `vanity_name_servers` (List of String) An array of domains used for custom name servers. This is only available for Business and Enterprise plans.

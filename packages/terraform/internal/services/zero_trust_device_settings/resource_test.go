@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -19,13 +19,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_device_settings", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_device_settings",
-		F:    testSweepZenthcloudZeroTrustDeviceSettings,
+	resource.AddTestSweepers("aether-identity_zero_trust_device_settings", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_device_settings",
+		F:    testSweepAetherIdentityZeroTrustDeviceSettings,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDeviceSettings(r string) error {
+func testSweepAetherIdentityZeroTrustDeviceSettings(r string) error {
 	ctx := context.Background()
 	// Device Settings is an account-level device configuration setting.
 	// It's a singleton setting per account, not something that accumulates.
@@ -34,27 +34,27 @@ func testSweepZenthcloudZeroTrustDeviceSettings(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZTDeviceSettings(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityZTDeviceSettings(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_device_settings.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_device_settings.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsDeviceSettingsDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsDeviceSettingsDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZTDeviceSettings(rnd, accountID),
+				Config: testAccAetherIdentityZTDeviceSettings(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "disable_for_time", "20"),
@@ -65,7 +65,7 @@ func TestAccZenthcloudZTDeviceSettings(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccZenthcloudZTDeviceSomeSettings(rnd, accountID),
+				Config: testAccAetherIdentityZTDeviceSomeSettings(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "disable_for_time", "0"),
@@ -79,22 +79,22 @@ func TestAccZenthcloudZTDeviceSettings(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudZTDeviceSettings(rnd, accountID string) string {
+func testAccAetherIdentityZTDeviceSettings(rnd, accountID string) string {
 	return acctest.LoadTestCase("zt_device_settings_init.tf", rnd, accountID)
 }
 
-func testAccZenthcloudZTDeviceSomeSettings(rnd, accountID string) string {
+func testAccAetherIdentityZTDeviceSomeSettings(rnd, accountID string) string {
 	return acctest.LoadTestCase("zt_device_settings_update.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTeamsDeviceSettingsDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityTeamsDeviceSettingsDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_device_settings" {
+		if rs.Type != "aether-identity_zero_trust_device_settings" {
 			continue
 		}
 

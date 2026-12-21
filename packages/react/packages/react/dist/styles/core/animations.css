@@ -1,0 +1,149 @@
+/**
+ * AetherIdentity — animation layer
+ *
+ * Keyframes and small animation utilities. All motion is functional and
+ * respects `prefers-reduced-motion` (handled both here and in
+ * `core/accessibility.css`).
+ */
+@theme {
+  --animate-aether-refresh: aether-refresh 0.5s ease-in-out infinite;
+  --animate-aether-skeleton: aether-shimmer 1.5s ease-in-out infinite;
+  --animate-aether-toast-bump: aether-toast-bump 0.4s
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-aether-bounce-in: aether-bounce-in 0.4s ease-out;
+}
+
+@keyframes aether-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes aether-refresh {
+  to {
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+
+@keyframes aether-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aether-float {
+  to {
+    transform: translate(5px, 15px);
+  }
+}
+
+@keyframes aether-bounce-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes aether-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aether-toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Identical to toast-bump: switching names lets repeated bumps replay. */
+@keyframes aether-toast-bump-alternate {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes aether-clipboard-toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .aether-animate-refresh {
+    animation: aether-refresh 1s linear infinite;
+  }
+
+  .aether-animate-bounce-in {
+    animation: aether-bounce-in 0.4s ease-out;
+  }
+
+  .aether-animate-toast-bump {
+    animation: aether-toast-bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .aether-animate-toast-bump-alternate {
+    animation: aether-toast-bump-alternate 0.4s
+      cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .aether-animate-clipboard-toast-bump {
+    animation: aether-clipboard-toast-bump 0.35s
+      cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .aether-float {
+    animation: aether-float 5s linear infinite alternate;
+  }
+
+  .aether-chart-shimmer {
+    animation: aether-shimmer 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aether-animate-refresh,
+    .aether-animate-bounce-in,
+    .aether-animate-toast-bump,
+    .aether-animate-toast-bump-alternate,
+    .aether-animate-clipboard-toast-bump,
+    .aether-float,
+    .aether-chart-shimmer {
+      animation: none;
+    }
+  }
+}

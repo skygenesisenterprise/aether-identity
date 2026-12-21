@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_share_resource Data Source - Zenthcloud"
+page_title: "aether-identity_share_resource Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_share_resource (Data Source)
+# aether-identity_share_resource (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_share_resource" "example_share_resource" {
+data "aether-identity_share_resource" "example_share_resource" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   share_id = "3fd85f74b32742f1bff64a85009dda07"
   share_resource_id = "023e105f4ecef8ad9ca31a8372d0c353"

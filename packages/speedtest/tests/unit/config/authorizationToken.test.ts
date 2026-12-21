@@ -29,7 +29,7 @@ describe('authorizationToken', () => {
     const config = resolveConfig({
       authorizationToken: TOKEN,
       // Null by default, so set them to cover every key in the list.
-      logMeasurementApiUrl: 'https://github.com/skygenesisenterprise/zenthcloud',
+      logMeasurementApiUrl: 'https://github.com/skygenesisenterprise/aether-identity',
       turnServerCredsApiUrl: 'https://speed.example.com/turn-credentials'
     });
 
@@ -111,21 +111,21 @@ describe('authorizationToken', () => {
   it('leaves the non-HTTP endpoints untouched', () => {
     const config = resolveConfig({
       authorizationToken: TOKEN,
-      turnServerUri: 'turn.zenthcloud.com:3478'
+      turnServerUri: 'turn.aether-identity.com:3478'
     });
 
-    expect(config.rpkiInvalidHost).toBe('invalid.rpki.zenthcloud.com');
-    expect(config.turnServerUri).toBe('turn.zenthcloud.com:3478');
+    expect(config.rpkiInvalidHost).toBe('invalid.rpki.aether-identity.com');
+    expect(config.turnServerUri).toBe('turn.aether-identity.com:3478');
   });
 
   it('does not mutate the shared defaultConfig object', () => {
     resolveConfig({ authorizationToken: TOKEN });
 
     expect(defaultConfig.downloadApiUrl).toBe(
-      'https://github.com/skygenesisenterprise/zenthcloud'
+      'https://github.com/skygenesisenterprise/aether-identity'
     );
     expect(defaultConfig.logAimApiUrl).toBe(
-      'https://github.com/skygenesisenterprise/zenthcloud'
+      'https://github.com/skygenesisenterprise/aether-identity'
     );
     expect(defaultConfig.authorizationToken).toBeNull();
   });

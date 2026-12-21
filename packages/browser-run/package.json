@@ -1,14 +1,14 @@
 {
-  "name": "@zenthcloud/browser-run",
+  "name": "@aether-identity/browser-run",
   "private": true,
-  "description": "ZenthCloud Browser Run packages",
+  "description": "AetherIdentity Browser Run packages",
   "workspaces": [
     "packages/*",
     "examples/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace @zenthcloud/playwright && npm run build --workspace @zenthcloud/puppeteer && npm run build --workspace @zenthcloud/playwright-mcp",
-    "build:puppeteer": "npm run build --workspace @zenthcloud/browser-test-runtime && npm run build --workspace @zenthcloud/puppeteer",
+    "build": "npm run build --workspace @aether-identity/playwright && npm run build --workspace @aether-identity/puppeteer && npm run build --workspace @aether-identity/playwright-mcp",
+    "build:puppeteer": "npm run build --workspace @aether-identity/browser-test-runtime && npm run build --workspace @aether-identity/puppeteer",
     "check:patch:playwright": "git -C submodules/playwright apply --check ../../patches/playwright.patch",
     "check:patch:playwright-mcp": "git -C submodules/playwright-mcp apply --check ../../patches/playwright-mcp.patch",
     "check:patch:puppeteer": "git -C submodules/puppeteer apply --check ../../patches/puppeteer.patch",

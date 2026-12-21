@@ -1,4 +1,4 @@
-resource "zenthcloud_email_routing_rule" "%[1]s" {
+resource "aether-identity_email_routing_rule" "%[1]s" {
   zone_id = "%[2]s"
   enabled = "%[3]t"
   priority = "%[4]d"

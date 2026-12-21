@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_queue Resource - Zenthcloud"
+page_title: "aether-identity_queue Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
 ---
 
-# zenthcloud_queue (Resource)
+# aether-identity_queue (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_queue" "example_queue" {
+resource "aether-identity_queue" "example_queue" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   queue_name = "example-queue"
   jurisdiction = "eu"
@@ -100,7 +100,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_queue.example '<account_id>/<queue_id>'
+$ terraform import aether-identity_queue.example '<account_id>/<queue_id>'
 ```
 
 

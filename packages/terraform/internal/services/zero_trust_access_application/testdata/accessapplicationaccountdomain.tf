@@ -1,12 +1,12 @@
 
-	resource "zenthcloud_zero_trust_access_application" "%[1]s" {
+	resource "aether-identity_zero_trust_access_application" "%[1]s" {
 		account_id = "%[2]s"
 		name = "%[1]s"
 		domain = "%[1]s.%[3]s"
 	}
 
-	data "zenthcloud_zero_trust_access_application" "%[1]s" {
+	data "aether-identity_zero_trust_access_application" "%[1]s" {
 		account_id = "%[2]s"
 		domain = "%[1]s.%[3]s"
-		depends_on = [zenthcloud_zero_trust_access_application.%[1]s]
+		depends_on = [aether-identity_zero_trust_access_application.%[1]s]
 	}

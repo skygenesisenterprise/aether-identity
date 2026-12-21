@@ -13,13 +13,13 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -39,7 +39,7 @@ func NewResource() resource.Resource {
 
 // WorkersScriptResource defines the resource implementation.
 type WorkersScriptResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *WorkersScriptResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -51,12 +51,12 @@ func (r *WorkersScriptResource) Configure(ctx context.Context, req resource.Conf
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -120,11 +120,11 @@ func (r *WorkersScriptResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 	params := workers.ScriptUpdateParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.BindingsInherit.IsNull() && !data.BindingsInherit.IsUnknown() {
-		params.BindingsInherit = zenthcloud.F(
+		params.BindingsInherit = aether-identity.F(
 			workers.ScriptUpdateParamsBindingsInherit(data.BindingsInherit.ValueString()),
 		)
 	}
@@ -234,11 +234,11 @@ func (r *WorkersScriptResource) Update(ctx context.Context, req resource.UpdateR
 		return
 	}
 	params := workers.ScriptUpdateParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.BindingsInherit.IsNull() && !data.BindingsInherit.IsUnknown() {
-		params.BindingsInherit = zenthcloud.F(
+		params.BindingsInherit = aether-identity.F(
 			workers.ScriptUpdateParamsBindingsInherit(data.BindingsInherit.ValueString()),
 		)
 	}
@@ -380,7 +380,7 @@ func (r *WorkersScriptResource) Read(ctx context.Context, req resource.ReadReque
 		ctx,
 		data.ScriptName.ValueString(),
 		workers.ScriptContentGetParams{
-			AccountID: zenthcloud.F(accountId),
+			AccountID: aether-identity.F(accountId),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -616,11 +616,11 @@ func (r *WorkersScriptResource) Delete(ctx context.Context, req resource.DeleteR
 	}
 
 	params := workers.ScriptDeleteParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Force.IsNull() && !data.Force.IsUnknown() {
-		params.Force = zenthcloud.F(data.Force.ValueBool())
+		params.Force = aether-identity.F(data.Force.ValueBool())
 	}
 
 	_, err := r.client.Workers.Scripts.Delete(
@@ -662,7 +662,7 @@ func (r *WorkersScriptResource) ImportState(ctx context.Context, req resource.Im
 		ctx,
 		path_script_name,
 		workers.ScriptGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

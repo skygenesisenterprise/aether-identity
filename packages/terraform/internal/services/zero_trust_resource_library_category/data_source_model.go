@@ -5,8 +5,8 @@ package zero_trust_resource_library_category
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -25,7 +25,7 @@ type ZeroTrustResourceLibraryCategoryDataSourceModel struct {
 
 func (m *ZeroTrustResourceLibraryCategoryDataSourceModel) toReadParams(_ context.Context) (params zero_trust.ResourceLibraryCategoryGetParams, diags diag.Diagnostics) {
 	params = zero_trust.ResourceLibraryCategoryGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return

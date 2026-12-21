@@ -7,6 +7,6 @@ if [ -z "${TERRAFORM_REGISTRY_COOKIE}" ]; then
   exit 1
 fi
 
-curl -X POST https://github.com/skygenesisenterprise/zenthcloud \
+curl -X POST https://github.com/skygenesisenterprise/aether-identity \
   -H 'Content-Type: application/vnd.api+json' \
   --cookie $TERRAFORM_REGISTRY_COOKIE

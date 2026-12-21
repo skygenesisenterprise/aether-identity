@@ -10,16 +10,16 @@ import (
 	"context"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/notification_policy_webhooks"
-	v500 "github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/notification_policy_webhooks/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/test_helpers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/notification_policy_webhooks"
+	v500 "github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/notification_policy_webhooks/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/test_helpers"
 )
 
-// TestNotificationPolicyWebhooksMigrationModelSchemaParity verifies that TargetZenthcloudNotificationPolicyWebhooksModel
+// TestNotificationPolicyWebhooksMigrationModelSchemaParity verifies that TargetAetherIdentityNotificationPolicyWebhooksModel
 // (used in UpgradeFromV4 → resp.State.Set) stays in sync with the live ResourceSchema.
 func TestNotificationPolicyWebhooksMigrationModelSchemaParity(t *testing.T) {
 	t.Parallel()
-	model := (*v500.TargetZenthcloudNotificationPolicyWebhooksModel)(nil)
+	model := (*v500.TargetAetherIdentityNotificationPolicyWebhooksModel)(nil)
 	schema := notification_policy_webhooks.ResourceSchema(context.TODO())
 	errs := test_helpers.ValidateMigrationModelSchemaIntegrity(model, schema)
 	errs.Report(t)

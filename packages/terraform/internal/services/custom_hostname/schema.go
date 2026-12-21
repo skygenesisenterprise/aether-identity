@@ -5,8 +5,8 @@ package custom_hostname
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -76,8 +76,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 							),
 						},
 					},
-					"zenthcloud_branding": schema.BoolAttribute{
-						Description: "Whether or not to add Zenthcloud Branding for the order.  This will add a subdomain of sni.zenthcloudssl.com as the Common Name if set to true.",
+					"aether-identity_branding": schema.BoolAttribute{
+						Description: "Whether or not to add AetherIdentity Branding for the order.  This will add a subdomain of sni.aether-identityssl.com as the Common Name if set to true.",
 						Optional:    true,
 					},
 					"custom_cert_bundle": schema.ListNestedAttribute{

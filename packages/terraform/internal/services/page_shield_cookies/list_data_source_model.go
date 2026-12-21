@@ -5,9 +5,9 @@ package page_shield_cookies
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/page_shield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/page_shield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -39,50 +39,50 @@ type PageShieldCookiesListDataSourceModel struct {
 
 func (m *PageShieldCookiesListDataSourceModel) toListParams(_ context.Context) (params page_shield.CookieListParams, diags diag.Diagnostics) {
 	params = page_shield.CookieListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(page_shield.CookieListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(page_shield.CookieListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Domain.IsNull() {
-		params.Domain = zenthcloud.F(m.Domain.ValueString())
+		params.Domain = aether-identity.F(m.Domain.ValueString())
 	}
 	if !m.Export.IsNull() {
-		params.Export = zenthcloud.F(page_shield.CookieListParamsExport(m.Export.ValueString()))
+		params.Export = aether-identity.F(page_shield.CookieListParamsExport(m.Export.ValueString()))
 	}
 	if !m.Hosts.IsNull() {
-		params.Hosts = zenthcloud.F(m.Hosts.ValueString())
+		params.Hosts = aether-identity.F(m.Hosts.ValueString())
 	}
 	if !m.HTTPOnly.IsNull() {
-		params.HTTPOnly = zenthcloud.F(m.HTTPOnly.ValueBool())
+		params.HTTPOnly = aether-identity.F(m.HTTPOnly.ValueBool())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(page_shield.CookieListParamsOrderBy(m.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(page_shield.CookieListParamsOrderBy(m.OrderBy.ValueString()))
 	}
 	if !m.Page.IsNull() {
-		params.Page = zenthcloud.F(m.Page.ValueString())
+		params.Page = aether-identity.F(m.Page.ValueString())
 	}
 	if !m.PageURL.IsNull() {
-		params.PageURL = zenthcloud.F(m.PageURL.ValueString())
+		params.PageURL = aether-identity.F(m.PageURL.ValueString())
 	}
 	if !m.Path.IsNull() {
-		params.Path = zenthcloud.F(m.Path.ValueString())
+		params.Path = aether-identity.F(m.Path.ValueString())
 	}
 	if !m.PerPage.IsNull() {
-		params.PerPage = zenthcloud.F(m.PerPage.ValueFloat64())
+		params.PerPage = aether-identity.F(m.PerPage.ValueFloat64())
 	}
 	if !m.SameSite.IsNull() {
-		params.SameSite = zenthcloud.F(page_shield.CookieListParamsSameSite(m.SameSite.ValueString()))
+		params.SameSite = aether-identity.F(page_shield.CookieListParamsSameSite(m.SameSite.ValueString()))
 	}
 	if !m.Secure.IsNull() {
-		params.Secure = zenthcloud.F(m.Secure.ValueBool())
+		params.Secure = aether-identity.F(m.Secure.ValueBool())
 	}
 	if !m.Type.IsNull() {
-		params.Type = zenthcloud.F(page_shield.CookieListParamsType(m.Type.ValueString()))
+		params.Type = aether-identity.F(page_shield.CookieListParamsType(m.Type.ValueString()))
 	}
 
 	return

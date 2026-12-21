@@ -1,11 +1,11 @@
-// Copyright (c) 2017-2026 Zenthcloud, Inc.
+// Copyright (c) 2017-2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
-import wrappedBinding from 'zenthcloud-internal:wrapped-binding';
+import wrappedBinding from 'aether-identity-internal:wrapped-binding';
 
 // A minimal wrapped-binding wrapper module, modeled after real wrapped bindings (e.g. D1's
-// `zenthcloud-internal:d1-api`): the default export receives `env` containing the inner stub and
+// `aether-identity-internal:d1-api`): the default export receives `env` containing the inner stub and
 // returns the user-facing class instance.
 //
 class Door extends wrappedBinding.WrappedBinding {

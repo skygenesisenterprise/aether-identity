@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -21,24 +21,24 @@ func TestMain(m *testing.M) {
 
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zone_cache_variants", &resource.Sweeper{
-		Name: "zenthcloud_zone_cache_variants",
-		F:    testSweepZenthcloudZoneCacheVariants,
+	resource.AddTestSweepers("aether-identity_zone_cache_variants", &resource.Sweeper{
+		Name: "aether-identity_zone_cache_variants",
+		F:    testSweepAetherIdentityZoneCacheVariants,
 	})
 }
 
-func testSweepZenthcloudZoneCacheVariants(r string) error {
+func testSweepAetherIdentityZoneCacheVariants(r string) error {
 	ctx := context.Background()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping zone cache variants sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping zone cache variants sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
@@ -58,17 +58,17 @@ func testSweepZenthcloudZoneCacheVariants(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudZoneCacheVariants_OneExt(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneCacheVariants_OneExt(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zone_cache_variants.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zone_cache_variants.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneCacheVariants_OneExt(zoneID, rnd),
+				Config: testAccAetherIdentityZoneCacheVariants_OneExt(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
@@ -91,17 +91,17 @@ func TestAccZenthcloudZoneCacheVariants_OneExt(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudZoneCacheVariants_AllExt(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityZoneCacheVariants_AllExt(t *testing.T) {
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zone_cache_variants.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zone_cache_variants.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudZoneCacheVariants_AllExt(zoneID, rnd),
+				Config: testAccAetherIdentityZoneCacheVariants_AllExt(zoneID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "id", zoneID),
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
@@ -142,27 +142,27 @@ func TestAccZenthcloudZoneCacheVariants_AllExt(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudZoneCacheVariants_OneExt(zoneID, name string) string {
+func testAccAetherIdentityZoneCacheVariants_OneExt(zoneID, name string) string {
 	return acctest.LoadTestCase("oneext.tf", zoneID, name)
 }
 
-func testAccZenthcloudZoneCacheVariants_AllExt(zoneID, name string) string {
+func testAccAetherIdentityZoneCacheVariants_AllExt(zoneID, name string) string {
 	return acctest.LoadTestCase("allext.tf", zoneID, name)
 }
 
 func TestAccUpgradeZoneCacheVariants_FromPublishedV5(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudZoneCacheVariants_OneExt(zoneID, rnd)
+	config := testAccAetherIdentityZoneCacheVariants_OneExt(zoneID, rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -5,8 +5,8 @@ package api_shield_operation
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_operation/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_operation/migration/v501"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_operation/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_operation/migration/v501"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -14,7 +14,7 @@ var _ resource.ResourceWithUpgradeState = (*APIShieldOperationResource)(nil)
 
 func (r *APIShieldOperationResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
-	sourceSchema := v500.SourceZenthcloudAPIShieldOperationSchema()
+	sourceSchema := v500.SourceAetherIdentityAPIShieldOperationSchema()
 
 	return map[int64]resource.StateUpgrader{
 		0: {

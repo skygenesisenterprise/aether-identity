@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_schema_validation_schemas Resource - Zenthcloud"
+page_title: "aether-identity_schema_validation_schemas Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_schema_validation_schemas (Resource)
+# aether-identity_schema_validation_schemas (Resource)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_schema_validation_schemas" "example_schema_validation_schemas" {
+resource "aether-identity_schema_validation_schemas" "example_schema_validation_schemas" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   kind = "openapi_v3"
   name = "petstore schema"
@@ -54,7 +54,7 @@ Available values: "openapi_v3".
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_schema_validation_schemas.example '<zone_id>/<schema_id>'
+$ terraform import aether-identity_schema_validation_schemas.example '<zone_id>/<schema_id>'
 ```
 
 

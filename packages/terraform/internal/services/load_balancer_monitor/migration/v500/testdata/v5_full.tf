@@ -1,4 +1,4 @@
-resource "zenthcloud_load_balancer_monitor" "%s" {
+resource "aether-identity_load_balancer_monitor" "%s" {
   account_id        = "%s"
   type              = "https"
   method            = "GET"

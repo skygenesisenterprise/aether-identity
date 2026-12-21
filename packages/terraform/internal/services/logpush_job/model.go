@@ -3,7 +3,7 @@
 package logpush_job
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijsoncustom"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijsoncustom"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )

@@ -5,9 +5,9 @@ package pipeline_stream
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/pipelines"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/pipelines"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -35,7 +35,7 @@ type PipelineStreamDataSourceModel struct {
 
 func (m *PipelineStreamDataSourceModel) toReadParams(_ context.Context) (params pipelines.StreamGetParams, diags diag.Diagnostics) {
 	params = pipelines.StreamGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -43,14 +43,14 @@ func (m *PipelineStreamDataSourceModel) toReadParams(_ context.Context) (params 
 
 func (m *PipelineStreamDataSourceModel) toListParams(_ context.Context) (params pipelines.StreamListParams, diags diag.Diagnostics) {
 	params = pipelines.StreamListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Filter.Name.ValueString())
+		params.Name = aether-identity.F(m.Filter.Name.ValueString())
 	}
 	if !m.Filter.PipelineID.IsNull() {
-		params.PipelineID = zenthcloud.F(m.Filter.PipelineID.ValueString())
+		params.PipelineID = aether-identity.F(m.Filter.PipelineID.ValueString())
 	}
 
 	return

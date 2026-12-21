@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_magic_wan_bgp_filter_profile Data Source - Zenthcloud"
+page_title: "aether-identity_magic_wan_bgp_filter_profile Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_magic_wan_bgp_filter_profile (Data Source)
+# aether-identity_magic_wan_bgp_filter_profile (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_magic_wan_bgp_filter_profile" "example_magic_wan_bgp_filter_profile" {
+data "aether-identity_magic_wan_bgp_filter_profile" "example_magic_wan_bgp_filter_profile" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   profile_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

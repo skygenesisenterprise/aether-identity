@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zone_tracing_rules Resource - Zenthcloud"
+page_title: "aether-identity_zone_tracing_rules Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zone_tracing_rules (Resource)
+# aether-identity_zone_tracing_rules (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zone_tracing_rules" "example_zone_tracing_rules" {
+resource "aether-identity_zone_tracing_rules" "example_zone_tracing_rules" {
   zone_id = "zone_id"
   rules = [{
     action = "set_trace_settings"
@@ -61,7 +61,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zone_tracing_rules.example '<zone_id>'
+$ terraform import aether-identity_zone_tracing_rules.example '<zone_id>'
 ```
 
 

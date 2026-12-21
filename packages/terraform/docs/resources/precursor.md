@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_precursor Resource - Zenthcloud"
+page_title: "aether-identity_precursor Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_precursor (Resource)
+# aether-identity_precursor (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_precursor" "example_precursor" {
+resource "aether-identity_precursor" "example_precursor" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   default_mode = "min-friction"
   enforcement_rules = [{
@@ -59,14 +59,14 @@ Optional:
 
 Read-Only:
 
-- `id` (String) The read-only identifier that Zenthcloud assigns to the rule.
+- `id` (String) The read-only identifier that AetherIdentity assigns to the rule.
 
 ## Import
 
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_precursor.example '<zone_id>'
+$ terraform import aether-identity_precursor.example '<zone_id>'
 ```
 
 

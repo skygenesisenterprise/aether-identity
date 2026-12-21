@@ -10,22 +10,22 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 // TestMigrateCustomHostnameFallbackOriginBasic tests basic fallback origin migration from v4 to v5
 // This is a simple pass-through migration - no field renames, no type conversions, no structural changes
 func TestMigrateCustomHostnameFallbackOriginBasic(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_custom_hostname_fallback_origin." + rnd
+	resourceName := "aether-identity_custom_hostname_fallback_origin." + rnd
 	tmpDir := t.TempDir()
 	originHostname := fmt.Sprintf("cftftest-fallback-%s.cf-tf-test.com", rnd)
 
 	// V4 config - basic fallback origin with required fields
 	v4Config := fmt.Sprintf(`
-resource "zenthcloud_custom_hostname_fallback_origin" "%[1]s" {
+resource "aether-identity_custom_hostname_fallback_origin" "%[1]s" {
   zone_id = "%[2]s"
   origin  = "%[3]s"
 }`, rnd, zoneID, originHostname)
@@ -40,8 +40,8 @@ resource "zenthcloud_custom_hostname_fallback_origin" "%[1]s" {
 			{
 				// Step 1: Create with v4 provider
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},
@@ -63,15 +63,15 @@ resource "zenthcloud_custom_hostname_fallback_origin" "%[1]s" {
 
 // TestMigrateCustomHostnameFallbackOriginMinimal tests migration with absolutely minimal configuration
 func TestMigrateCustomHostnameFallbackOriginMinimal(t *testing.T) {
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_custom_hostname_fallback_origin." + rnd
+	resourceName := "aether-identity_custom_hostname_fallback_origin." + rnd
 	tmpDir := t.TempDir()
 	originHostname := fmt.Sprintf("cftftest-minimal-%s.cf-tf-test.com", rnd)
 
 	// V4 config - absolutely minimal configuration (only required fields)
 	v4Config := fmt.Sprintf(`
-resource "zenthcloud_custom_hostname_fallback_origin" "%[1]s" {
+resource "aether-identity_custom_hostname_fallback_origin" "%[1]s" {
   zone_id = "%[2]s"
   origin  = "%[3]s"
 }`, rnd, zoneID, originHostname)
@@ -86,8 +86,8 @@ resource "zenthcloud_custom_hostname_fallback_origin" "%[1]s" {
 			{
 				// Step 1: Create with v4 provider
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "4.52.1",
 					},
 				},

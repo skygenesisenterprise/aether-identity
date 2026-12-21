@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers Data Source - Zenthcloud"
+page_title: "aether-identity_workers Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workers (Data Source)
+# aether-identity_workers (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers" "example_workers" {
+data "aether-identity_workers" "example_workers" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```
@@ -84,7 +84,7 @@ Read-Only:
 - `destinations` (List of String) A list of destinations where logs will be exported to.
 - `enabled` (Boolean) Whether logs are enabled for the Worker.
 - `head_sampling_rate` (Number) The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%).
-- `invocation_logs` (Boolean) Whether [invocation logs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.
+- `invocation_logs` (Boolean) Whether [invocation logs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.
 - `persist` (Boolean) Whether log persistence is enabled for the Worker.
 
 
@@ -172,7 +172,7 @@ Read-Only:
 - `destinations` (List of String) A list of destinations where logs will be exported to.
 - `enabled` (Boolean) Whether logs are enabled for the Worker.
 - `head_sampling_rate` (Number) The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%).
-- `invocation_logs` (Boolean) Whether [invocation logs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.
+- `invocation_logs` (Boolean) Whether [invocation logs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.
 - `persist` (Boolean) Whether log persistence is enabled for the Worker.
 
 
@@ -197,7 +197,7 @@ Read-Only:
 
 - `host` (String) TCP host and port for targeted placement.
 - `hostname` (String) HTTP hostname for targeted placement.
-- `mode` (String) Enables [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).
+- `mode` (String) Enables [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).
 Available values: "smart", "targeted".
 - `region` (String) Cloud region for targeted placement in format 'provider:region'.
 - `target` (Attributes List) Array of placement targets (currently limited to single target). (see [below for nested schema](#nestedatt--result--previews_base_config--placement--target))
@@ -231,7 +231,7 @@ Read-Only:
 - `domains` (Attributes List) Custom domains connected to the Worker. (see [below for nested schema](#nestedatt--result--references--domains))
 - `durable_objects` (Attributes List) Other Workers that reference Durable Object classes implemented by the Worker. (see [below for nested schema](#nestedatt--result--references--durable_objects))
 - `queues` (Attributes List) Queues that send messages to the Worker. (see [below for nested schema](#nestedatt--result--references--queues))
-- `workers` (Attributes List) Other Workers that reference the Worker using [service bindings](https://github.com/skygenesisenterprise/zenthcloud). (see [below for nested schema](#nestedatt--result--references--workers))
+- `workers` (Attributes List) Other Workers that reference the Worker using [service bindings](https://github.com/skygenesisenterprise/aether-identity). (see [below for nested schema](#nestedatt--result--references--workers))
 
 <a id="nestedatt--result--references--dispatch_namespace_outbounds"></a>
 ### Nested Schema for `result.references.dispatch_namespace_outbounds`
@@ -293,8 +293,8 @@ Read-Only:
 Read-Only:
 
 - `enabled` (Boolean) Whether the *.workers.dev subdomain is enabled for the Worker.
-- `preview_url_suffix` (String) Prepend a version or preview prefix to this host suffix to form the *.workers.dev [preview URL](https://github.com/skygenesisenterprise/zenthcloud) the Worker would serve on once previews are enabled, e.g. `https://<prefix>-my-worker.my-subdomain.workers.dev`. Present whenever the account owns a workers.dev subdomain, regardless of whether `previews_enabled` is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain.
-- `previews_enabled` (Boolean) Whether [preview URLs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.
+- `preview_url_suffix` (String) Prepend a version or preview prefix to this host suffix to form the *.workers.dev [preview URL](https://github.com/skygenesisenterprise/aether-identity) the Worker would serve on once previews are enabled, e.g. `https://<prefix>-my-worker.my-subdomain.workers.dev`. Present whenever the account owns a workers.dev subdomain, regardless of whether `previews_enabled` is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain.
+- `previews_enabled` (Boolean) Whether [preview URLs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.
 - `url` (String) The address the Worker would serve on once its *.workers.dev subdomain is enabled. Present whenever the account owns a workers.dev subdomain, regardless of whether `enabled` is true, so presence does not imply the Worker is currently live at this URL. Absent only when the account owns no workers.dev subdomain.
 
 

@@ -3,11 +3,11 @@ package user_group_members
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -17,7 +17,7 @@ import (
 //
 // Used by the Delete implementation to support:
 //
-//	terraform destroy -target zenthcloud_user_group_members.xxx
+//	terraform destroy -target aether-identity_user_group_members.xxx
 //
 // This matches the pattern used by cloud_connector_rules (PR #5559).
 func removeAllMembers(ctx context.Context, r *UserGroupMembersResource, accountID, userGroupID string, resp *resource.DeleteResponse) {
@@ -25,7 +25,7 @@ func removeAllMembers(ctx context.Context, r *UserGroupMembersResource, accountI
 		ctx,
 		userGroupID,
 		iam.UserGroupMemberUpdateParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 		option.WithRequestBody("application/json", []byte(`[]`)),
 		option.WithMiddleware(logging.Middleware(ctx)),

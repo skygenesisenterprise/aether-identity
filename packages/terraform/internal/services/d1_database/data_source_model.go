@@ -5,9 +5,9 @@ package d1_database
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/d1"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/d1"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -42,8 +42,8 @@ func (m *D1DatabaseDataSourceModel) toReadParams(_ context.Context) (params d1.D
 	}
 
 	params = d1.DatabaseGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Fields:    zenthcloud.F(mFields),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Fields:    aether-identity.F(mFields),
 	}
 
 	return
@@ -51,11 +51,11 @@ func (m *D1DatabaseDataSourceModel) toReadParams(_ context.Context) (params d1.D
 
 func (m *D1DatabaseDataSourceModel) toListParams(_ context.Context) (params d1.DatabaseListParams, diags diag.Diagnostics) {
 	params = d1.DatabaseListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Filter.Name.ValueString())
+		params.Name = aether-identity.F(m.Filter.Name.ValueString())
 	}
 
 	return

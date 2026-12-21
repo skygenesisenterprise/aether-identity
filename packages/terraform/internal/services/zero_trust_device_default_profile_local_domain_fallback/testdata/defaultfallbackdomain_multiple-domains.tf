@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_device_default_profile_local_domain_fallback" "%[1]s" {
+resource "aether-identity_zero_trust_device_default_profile_local_domain_fallback" "%[1]s" {
     account_id = "%[2]s"
     domains = [
         {

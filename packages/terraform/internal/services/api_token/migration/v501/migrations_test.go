@@ -12,8 +12,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 )
 
 //go:embed testdata/v501_multi_policy.tf
@@ -57,7 +57,7 @@ func TestMigrateAPITokenFromV1_MultiPolicy(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			rnd := utils.GenerateRandomResourceName()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			tmpDir := t.TempDir()
 
 			config := fmt.Sprintf(v501MultiPolicyConfig, rnd, accountID)
@@ -71,8 +71,8 @@ func TestMigrateAPITokenFromV1_MultiPolicy(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -88,12 +88,12 @@ func TestMigrateAPITokenFromV1_MultiPolicy(t *testing.T) {
 						},
 						ConfigStateChecks: []statecheck.StateCheck{
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("name"),
 								knownvalue.StringExact(rnd),
 							),
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("policies"),
 								knownvalue.ListSizeExact(2),
 							),
@@ -126,7 +126,7 @@ func TestMigrateAPITokenFromV1_MultiPermGroups(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			rnd := utils.GenerateRandomResourceName()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			tmpDir := t.TempDir()
 
 			config := fmt.Sprintf(v501MultiPermgroupsConfig, rnd, accountID)
@@ -140,8 +140,8 @@ func TestMigrateAPITokenFromV1_MultiPermGroups(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -157,12 +157,12 @@ func TestMigrateAPITokenFromV1_MultiPermGroups(t *testing.T) {
 						},
 						ConfigStateChecks: []statecheck.StateCheck{
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("name"),
 								knownvalue.StringExact(rnd),
 							),
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("policies").AtSliceIndex(0).AtMapKey("permission_groups"),
 								knownvalue.ListSizeExact(3),
 							),
@@ -197,12 +197,12 @@ func TestMigrateAPITokenFromV1_Basic(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			rnd := utils.GenerateRandomResourceName()
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 			tmpDir := t.TempDir()
 
 			// Single-policy token with one permission group — simplest possible case
 			config := fmt.Sprintf(`
-resource "zenthcloud_api_token" "%[1]s" {
+resource "aether-identity_api_token" "%[1]s" {
   name = "%[1]s"
 
   policies = [
@@ -212,7 +212,7 @@ resource "zenthcloud_api_token" "%[1]s" {
         id = "82e64a83756745bbbb1c9c2701bf816b"
       }]
       resources = jsonencode({
-        "com.zenthcloud.api.account.%[2]s" = "*"
+        "com.aether-identity.api.account.%[2]s" = "*"
       })
     }
   ]
@@ -228,8 +228,8 @@ resource "zenthcloud_api_token" "%[1]s" {
 					{
 						// Step 1: Create with v5.16/v5.18 (stores schema_version=1, Set-based)
 						ExternalProviders: map[string]resource.ExternalProvider{
-							"zenthcloud": {
-								Source:            "zenthcloud/zenthcloud",
+							"aether-identity": {
+								Source:            "aether-identity/aether-identity",
 								VersionConstraint: tc.version,
 							},
 						},
@@ -249,17 +249,17 @@ resource "zenthcloud_api_token" "%[1]s" {
 						},
 						ConfigStateChecks: []statecheck.StateCheck{
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("name"),
 								knownvalue.StringExact(rnd),
 							),
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("policies"),
 								knownvalue.ListSizeExact(1),
 							),
 							statecheck.ExpectKnownValue(
-								fmt.Sprintf("zenthcloud_api_token.%s", rnd),
+								fmt.Sprintf("aether-identity_api_token.%s", rnd),
 								tfjsonpath.New("policies").AtSliceIndex(0).AtMapKey("effect"),
 								knownvalue.StringExact("allow"),
 							),

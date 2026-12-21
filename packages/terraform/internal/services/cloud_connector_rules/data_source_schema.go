@@ -5,8 +5,8 @@ package cloud_connector_rules
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -33,12 +33,12 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"cloud_connector_rules_provider": schema.StringAttribute{
-				Description: "Cloud Provider type\nAvailable values: \"aws_s3\", \"zenthcloud_r2\", \"gcp_storage\", \"azure_storage\", \"oci_storage\".",
+				Description: "Cloud Provider type\nAvailable values: \"aws_s3\", \"aether-identity_r2\", \"gcp_storage\", \"azure_storage\", \"oci_storage\".",
 				Computed:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
 						"aws_s3",
-						"zenthcloud_r2",
+						"aether-identity_r2",
 						"gcp_storage",
 						"azure_storage",
 						"oci_storage",

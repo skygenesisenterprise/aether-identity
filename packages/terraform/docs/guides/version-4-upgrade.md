@@ -1,22 +1,22 @@
 ---
-layout: "zenthcloud"
+layout: "aether-identity"
 page_title: "Upgrading to version 4 (from 3.x)"
-description: Terraform Zenthcloud Provider Version 4 Upgrade Guide
+description: Terraform AetherIdentity Provider Version 4 Upgrade Guide
 ---
 
-# Terraform Zenthcloud Provider Version 4 Upgrade Guide
+# Terraform AetherIdentity Provider Version 4 Upgrade Guide
 
-Version 4 of the Zenthcloud Terraform Provider is introducing several breaking
+Version 4 of the AetherIdentity Terraform Provider is introducing several breaking
 changes to accommodate better user experience and broader resource support for
 more customer types.
 
 ## Provider Version Configuration
 
-If you are not ready to make a move to version 4 of the Zenthcloud provider,
+If you are not ready to make a move to version 4 of the AetherIdentity provider,
 you may keep the 3.x branch active for your Terraform project by specifying:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 3.0"
   # ... any other configuration
 }
@@ -33,7 +33,7 @@ security fixes.
 Once ready, make the following change to use the latest 4.x release:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 4.0"
   # ... any other configuration
 }
@@ -58,11 +58,11 @@ explicitly.
 Before:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   account_id = "..."
 }
 
-resource "zenthcloud_resource" "example" {
+resource "aether-identity_resource" "example" {
   name = "..."
 }
 ```
@@ -70,9 +70,9 @@ resource "zenthcloud_resource" "example" {
 After:
 
 ```hcl
-provider "zenthcloud" {}
+provider "aether-identity" {}
 
-resource "zenthcloud_resource" "example" {
+resource "aether-identity_resource" "example" {
   account_id = "..."
   name = "..."
 }
@@ -86,14 +86,14 @@ attribute.
 To accommodate the removal of `account_id` at the provider level, the following
 resources now require the `account_id` value to be defined.
 
-- `zenthcloud_zone`
-- `zenthcloud_load_balancer_pool`
-- `zenthcloud_load_balancer_monitor`
-- `zenthcloud_account_member`
-- `zenthcloud_workers_kv_namespace`
-- `zenthcloud_workers_kv`
-- `zenthcloud_workers_script`
-- `zenthcloud_worker_cron_trigger`
+- `aether-identity_zone`
+- `aether-identity_load_balancer_pool`
+- `aether-identity_load_balancer_monitor`
+- `aether-identity_account_member`
+- `aether-identity_workers_kv_namespace`
+- `aether-identity_workers_kv`
+- `aether-identity_workers_script`
+- `aether-identity_worker_cron_trigger`
 
 
 ## Removed ability to create user level resources
@@ -102,10 +102,10 @@ User level resources are an older concept that are superseded by account level
 resources. In previous versions, the following resources allowed a fallback in
 the event `zone_id` or `account_id` were provided.
 
-- `zenthcloud_access_rule`
-- `zenthcloud_load_balancer`
-- `zenthcloud_load_balancer_monitor`
-- `zenthcloud_load_balancer_pool`
+- `aether-identity_access_rule`
+- `aether-identity_load_balancer`
+- `aether-identity_load_balancer_monitor`
+- `aether-identity_load_balancer_pool`
 
 In 4.x, these resources do not have automatic fallback to user level resources
 but instead, require an explicit `account_id` to use the account level. Zone
@@ -113,16 +113,16 @@ level resources remain unchanged.
 
 ## `userBaseUrl` is no longer used internally
 
-`userBaseUrl` is a helper method provided by `zenthcloud-go` to automatically
+`userBaseUrl` is a helper method provided by `aether-identity-go` to automatically
 detect and build parts of the HTTP request URL if the global `AccountID` value
 is provided. While internal, this has been removed in favour of explicit
 `account_id` configurations mentioned above.
 
-## `zenthcloud_ruleset`
+## `aether-identity_ruleset`
 
-`zenthcloud_ruleset` resource has been migrated internally to use the
+`aether-identity_ruleset` resource has been migrated internally to use the
 `terraform-plugin-framework` to better handle zero/nil values (see
-[zenthcloud/terraform-provider-zenthcloud#2170](https://github.com/skygenesisenterprise/zenthcloud)
+[aether-identity/terraform-provider-aether-identity#2170](https://github.com/skygenesisenterprise/aether-identity)
 for full details).
 
 As part of the migration to the `terraform-plugin-framework`, the workaround
@@ -131,16 +131,16 @@ you will need to replace it with `enabled = true` and similar for `status = "dis
 to be replaced with `enabled = false`. This change realigns the Terraform
 resource with the API response.
 
-[v4.2.0](https://github.com/skygenesisenterprise/zenthcloud)
+[v4.2.0](https://github.com/skygenesisenterprise/aether-identity)
 introduced the change and to get all the benefits with a smooth upgrade path,
 we recommend you:
 
 - Ensure you are on the latest 3.x release
 - Remove the resource from your state file (`terraform state rm ...`)
 - Upgrade to 4.x
-- Import the `zenthcloud_ruleset` resource back into your state file (`terraform import ...`)
+- Import the `aether-identity_ruleset` resource back into your state file (`terraform import ...`)
 
-## `zenthcloud_spectrum_application`
+## `aether-identity_spectrum_application`
 
 - `edge_ips` is now a nested block that holds all edge IP configuration such as
   `type`, `connectivity` and `ips`.
@@ -150,7 +150,7 @@ we recommend you:
 Before:
 
 ```hcl
-resource "zenthcloud_spectrum_application" "..." {
+resource "aether-identity_spectrum_application" "..." {
   zone_id = "..."
   edge_ip_connectivity = "all"
   edge_ips = ["203.0.113.1", "203.0.113.2"]
@@ -160,7 +160,7 @@ resource "zenthcloud_spectrum_application" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_spectrum_application" "..." {
+resource "aether-identity_spectrum_application" "..." {
   zone_id = "..."
   edge_ips {
     type = "static"
@@ -169,14 +169,14 @@ resource "zenthcloud_spectrum_application" "..." {
 }
 ```
 
-## `zenthcloud_load_balancer`
+## `aether-identity_load_balancer`
 
 - `session_affinity_attributes` has been migrated from `TypeMap` to `TypeSet`.
 
 Before:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   session_affinity_attributes = {
     ...
@@ -187,7 +187,7 @@ resource "zenthcloud_load_balancer" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   session_affinity_attributes {
     ...
@@ -203,7 +203,7 @@ constraints and the current values may have been invalid in previous states.
 Before:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   session_affinity_attributes = {
     secure = "Always"
@@ -215,7 +215,7 @@ resource "zenthcloud_load_balancer" "..." {
 After:
 
 ```hcl
-resource "zenthcloud_load_balancer" "..." {
+resource "aether-identity_load_balancer" "..." {
   zone_id = "..."
   session_affinity_attributes { # note the type change from above
     secure = "Always"
@@ -228,22 +228,22 @@ resource "zenthcloud_load_balancer" "..." {
 
 ### Resources
 
-- `zenthcloud_argo_tunnel` is now `zenthcloud_tunnel`
+- `aether-identity_argo_tunnel` is now `aether-identity_tunnel`
 
 ## Removals
 
 ### Resources
 
-- `zenthcloud_access_bookmark`: Use `zenthcloud_access_application` configuration
+- `aether-identity_access_bookmark`: Use `aether-identity_access_application` configuration
   attributes instead.
-- `zenthcloud_waf_group`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_waf_override`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_waf_package`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_waf_rule`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_ip_list`: Use `zenthcloud_list` instead.
+- `aether-identity_waf_group`: Use `aether-identity_ruleset` instead.
+- `aether-identity_waf_override`: Use `aether-identity_ruleset` instead.
+- `aether-identity_waf_package`: Use `aether-identity_ruleset` instead.
+- `aether-identity_waf_rule`: Use `aether-identity_ruleset` instead.
+- `aether-identity_ip_list`: Use `aether-identity_list` instead.
 
 ### Data source
 
-- `zenthcloud_waf_groups`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_waf_packages`: Use `zenthcloud_ruleset` instead.
-- `zenthcloud_waf_rules`: Use `zenthcloud_ruleset` instead.
+- `aether-identity_waf_groups`: Use `aether-identity_ruleset` instead.
+- `aether-identity_waf_packages`: Use `aether-identity_ruleset` instead.
+- `aether-identity_waf_rules`: Use `aether-identity_ruleset` instead.

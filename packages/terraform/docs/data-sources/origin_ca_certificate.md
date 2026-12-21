@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_origin_ca_certificate Data Source - Zenthcloud"
+page_title: "aether-identity_origin_ca_certificate Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_origin_ca_certificate (Data Source)
+# aether-identity_origin_ca_certificate (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_origin_ca_certificate" "example_origin_ca_certificate" {
+data "aether-identity_origin_ca_certificate" "example_origin_ca_certificate" {
   certificate_id = "328578533902268680212849205732770752308931942346"
 }
 ```

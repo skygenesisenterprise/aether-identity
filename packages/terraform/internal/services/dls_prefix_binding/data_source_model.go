@@ -5,8 +5,8 @@ package dls_prefix_binding
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dls"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dls"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -26,7 +26,7 @@ type DLSPrefixBindingDataSourceModel struct {
 
 func (m *DLSPrefixBindingDataSourceModel) toReadParams(_ context.Context) (params dls.RegionalServicePrefixBindingGetParams, diags diag.Diagnostics) {
 	params = dls.RegionalServicePrefixBindingGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return

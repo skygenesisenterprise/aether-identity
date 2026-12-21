@@ -1,4 +1,4 @@
-resource "zenthcloud_custom_hostname" "%s" {
+resource "aether-identity_custom_hostname" "%s" {
   zone_id  = "%s"
   hostname = "%s.%s"
 

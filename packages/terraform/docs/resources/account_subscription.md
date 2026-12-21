@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_subscription Resource - Zenthcloud"
+page_title: "aether-identity_account_subscription Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Billing ReadBilling Write
 ---
 
-# zenthcloud_account_subscription (Resource)
+# aether-identity_account_subscription (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_account_subscription" "example_account_subscription" {
+resource "aether-identity_account_subscription" "example_account_subscription" {
   account_id = "account_id"
   frequency = "monthly"
   rate_plan = {
@@ -62,7 +62,7 @@ Optional:
 Read-Only:
 
 - `currency` (String) The currency applied to the rate plan subscription.
-- `externally_managed` (Boolean) Whether this rate plan is managed externally from Zenthcloud.
+- `externally_managed` (Boolean) Whether this rate plan is managed externally from AetherIdentity.
 - `is_contract` (Boolean) Whether a rate plan is enterprise-based (or newly adopted term contract).
 - `public_name` (String) The full name of the rate plan.
 - `sets` (List of String) The list of sets this rate plan applies to. Returns array of strings.
@@ -72,7 +72,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_account_subscription.example '<account_id>/<subscription_id>'
+$ terraform import aether-identity_account_subscription.example '<account_id>/<subscription_id>'
 ```
 
 

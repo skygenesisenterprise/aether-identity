@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_member Data Source - Zenthcloud"
+page_title: "aether-identity_account_member Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Settings ReadAccount Settings WriteSCIM Provisioning
 ---
 
-# zenthcloud_account_member (Data Source)
+# aether-identity_account_member (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_account_member" "example_account_member" {
+data "aether-identity_account_member" "example_account_member" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   member_id = "4536bcfad5faccb111b47003c79917fa"
 }

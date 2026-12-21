@@ -5,9 +5,9 @@ package zone
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zones"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zones"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -38,33 +38,33 @@ func (m *ZonesDataSourceModel) toListParams(_ context.Context) (params zones.Zon
 	}
 
 	params = zones.ZoneListParams{
-		Type: zenthcloud.F(mType),
+		Type: aether-identity.F(mType),
 	}
 
 	if m.Account != nil {
 		paramsAccount := zones.ZoneListParamsAccount{}
 		if !m.Account.ID.IsNull() {
-			paramsAccount.ID = zenthcloud.F(m.Account.ID.ValueString())
+			paramsAccount.ID = aether-identity.F(m.Account.ID.ValueString())
 		}
 		if !m.Account.Name.IsNull() {
-			paramsAccount.Name = zenthcloud.F(m.Account.Name.ValueString())
+			paramsAccount.Name = aether-identity.F(m.Account.Name.ValueString())
 		}
-		params.Account = zenthcloud.F(paramsAccount)
+		params.Account = aether-identity.F(paramsAccount)
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zones.ZoneListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(zones.ZoneListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Match.IsNull() {
-		params.Match = zenthcloud.F(zones.ZoneListParamsMatch(m.Match.ValueString()))
+		params.Match = aether-identity.F(zones.ZoneListParamsMatch(m.Match.ValueString()))
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 	if !m.Order.IsNull() {
-		params.Order = zenthcloud.F(zones.ZoneListParamsOrder(m.Order.ValueString()))
+		params.Order = aether-identity.F(zones.ZoneListParamsOrder(m.Order.ValueString()))
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(zones.ZoneListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(zones.ZoneListParamsStatus(m.Status.ValueString()))
 	}
 
 	return

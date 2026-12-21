@@ -1,12 +1,12 @@
 {
-  "name": "@zenthcloud/workerd-root",
+  "name": "@aether-identity/workerd-root",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+    "url": "git+https://github.com/skygenesisenterprise/aether-identity.git"
   },
-  "homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+  "homepage": "https://github.com/skygenesisenterprise/aether-identity",
   "bugs": {
-    "url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+    "url": "https://github.com/skygenesisenterprise/aether-identity/issues"
   },
   "private": true,
   "scripts": {},
@@ -32,7 +32,7 @@
       "esbuild"
     ],
     "packageExtensions": {
-      "@opennextjs/zenthcloud": {
+      "@opennextjs/aether-identity": {
         "dependencies": {
           "esbuild": "^0.27.7"
         }

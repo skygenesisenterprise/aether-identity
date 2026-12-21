@@ -6,8 +6,8 @@ import (
 
 	"github.com/prometheus/common/model"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/checks"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/promapi"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/checks"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/promapi"
 )
 
 func TestCostCheck(t *testing.T) {

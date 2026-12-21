@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_tunnel_warp_connector_config Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_tunnel_warp_connector_config Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Connector: WARP ReadZenthcloud One Connector: WARP WriteZenthcloud One Connectors ReadZenthcloud One Connectors Write
+  AetherIdentity One Connector: WARP ReadAetherIdentity One Connector: WARP WriteAetherIdentity One Connectors ReadAetherIdentity One Connectors Write
 ---
 
-# zenthcloud_zero_trust_tunnel_warp_connector_config (Data Source)
+# aether-identity_zero_trust_tunnel_warp_connector_config (Data Source)
 
 Accepted Permissions
 
-- `Zenthcloud One Connector: WARP Read`
-- `Zenthcloud One Connector: WARP Write`
-- `Zenthcloud One Connectors Read`
-- `Zenthcloud One Connectors Write`
+- `AetherIdentity One Connector: WARP Read`
+- `AetherIdentity One Connector: WARP Write`
+- `AetherIdentity One Connectors Read`
+- `AetherIdentity One Connectors Write`
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_tunnel_warp_connector_config" "example_zero_trust_tunnel_warp_connector_config" {
+data "aether-identity_zero_trust_tunnel_warp_connector_config" "example_zero_trust_tunnel_warp_connector_config" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   tunnel_id = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
 }
@@ -47,7 +47,7 @@ Available values: "none", "disabled", "aws", "local".
 Read-Only:
 
 - `fnr_id` (String) Floating Network Resource ID — the secondary ENI that is moved between nodes on failover.
-- `vips` (Attributes List) VIPs to assign on the ZenthcloudWARP interface. (see [below for nested schema](#nestedatt--config--vips))
+- `vips` (Attributes List) VIPs to assign on the AetherIdentityWARP interface. (see [below for nested schema](#nestedatt--config--vips))
 - `vips_previous` (Attributes List) VIPs to clean up on demotion or version drift. (see [below for nested schema](#nestedatt--config--vips_previous))
 
 <a id="nestedatt--config--vips"></a>

@@ -1,11 +1,11 @@
-resource "zenthcloud_r2_bucket" "%[1]s" {
+resource "aether-identity_r2_bucket" "%[1]s" {
   account_id = "%[2]s"
   name       = "%[1]s"
 }
 
-resource "zenthcloud_r2_bucket_lock" "%[1]s" {
+resource "aether-identity_r2_bucket_lock" "%[1]s" {
   account_id  = "%[2]s"
-  bucket_name = zenthcloud_r2_bucket.%[1]s.name
+  bucket_name = aether-identity_r2_bucket.%[1]s.name
 
   rules = [{
     id      = "datasource-test-rule"
@@ -18,7 +18,7 @@ resource "zenthcloud_r2_bucket_lock" "%[1]s" {
   }]
 }
 
-data "zenthcloud_r2_bucket_lock" "%[1]s" {
+data "aether-identity_r2_bucket_lock" "%[1]s" {
   account_id  = "%[2]s"
-  bucket_name = zenthcloud_r2_bucket_lock.%[1]s.bucket_name
+  bucket_name = aether-identity_r2_bucket_lock.%[1]s.bucket_name
 }

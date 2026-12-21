@@ -1,7 +1,7 @@
 package v500
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -9,10 +9,10 @@ import (
 // Source Models (Legacy Provider - v4.x)
 // ============================================================================
 
-// SourceZenthcloudDLPProfileModel represents the legacy DLP profile state from v4.x provider.
+// SourceAetherIdentityDLPProfileModel represents the legacy DLP profile state from v4.x provider.
 // Schema version: 0 (SDKv2 default)
-// Resource types: zenthcloud_dlp_profile, zenthcloud_zero_trust_dlp_profile
-type SourceZenthcloudDLPProfileModel struct {
+// Resource types: aether-identity_dlp_profile, aether-identity_zero_trust_dlp_profile
+type SourceAetherIdentityDLPProfileModel struct {
 	ID                types.String                  `tfsdk:"id"`
 	AccountID         types.String                  `tfsdk:"account_id"`
 	Name              types.String                  `tfsdk:"name"`
@@ -55,7 +55,7 @@ type SourceContextAwarenessSkipModel struct {
 
 // TargetZeroTrustDLPPredefinedProfileModel represents the current resource state.
 // Schema version: 500
-// Resource type: zenthcloud_zero_trust_dlp_predefined_profile
+// Resource type: aether-identity_zero_trust_dlp_predefined_profile
 type TargetZeroTrustDLPPredefinedProfileModel struct {
 	ID                  types.String                                                            `tfsdk:"id"`
 	ProfileID           types.String                                                            `tfsdk:"profile_id"`

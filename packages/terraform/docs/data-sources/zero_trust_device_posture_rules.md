@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_zero_trust_device_posture_rules Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_posture_rules Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_zero_trust_device_posture_rules (Data Source)
+# aether-identity_zero_trust_device_posture_rules (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_device_posture_rules" "example_zero_trust_device_posture_rules" {
+data "aether-identity_zero_trust_device_posture_rules" "example_zero_trust_device_posture_rules" {
   account_id = "699d98642c564d2e855e9661899b7252"
 }
 ```
@@ -52,7 +52,7 @@ Read-Only:
 
 - `active_threats` (Number) The Number of active threats.
 - `auth_state` (List of String) The set of Kolide device authentication states that pass the posture check. Device must match one of the specified states.
-- `certificate_id` (String) UUID of Zenthcloud managed certificate.
+- `certificate_id` (String) UUID of AetherIdentity managed certificate.
 - `check_disks` (List of String) List of volume names to be checked for encryption.
 - `check_private_key` (Boolean) Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
 - `cn` (String) Common Name that is protected by the certificate.

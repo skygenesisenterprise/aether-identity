@@ -5,7 +5,7 @@ package zero_trust_gateway_settings
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -25,12 +25,12 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 		Version: 500,
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Description:   "Specify the Zenthcloud account identifier.",
+				Description:   "Specify the AetherIdentity account identifier.",
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown(), stringplanmodifier.RequiresReplace()},
 			},
 			"account_id": schema.StringAttribute{
-				Description:   "Specify the Zenthcloud account identifier.",
+				Description:   "Specify the AetherIdentity account identifier.",
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown(), stringplanmodifier.RequiresReplace()},
 			},
@@ -134,7 +134,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								Optional:    true,
 							},
 							"mode": schema.StringAttribute{
-								Description: "Specify whether to redirect users to a Zenthcloud-hosted block page or a customer-provided URI.\nAvailable values: \"\", \"customized_block_page\", \"redirect_uri\".",
+								Description: "Specify whether to redirect users to a AetherIdentity-hosted block page or a customer-provided URI.\nAvailable values: \"\", \"customized_block_page\", \"redirect_uri\".",
 								Optional:    true,
 								Validators: []validator.String{
 									stringvalidator.OneOfCaseInsensitive(
@@ -201,11 +201,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"certificate": schema.SingleNestedAttribute{
-						Description: "Specify certificate settings for Gateway TLS interception. If unset, the Zenthcloud Root CA handles interception.",
+						Description: "Specify certificate settings for Gateway TLS interception. If unset, the AetherIdentity Root CA handles interception.",
 						Optional:    true,
 						Attributes: map[string]schema.Attribute{
 							"id": schema.StringAttribute{
-								Description: "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Zenthcloud to use the Root CA.",
+								Description: "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs AetherIdentity to use the Root CA.",
 								Required:    true,
 							},
 						},

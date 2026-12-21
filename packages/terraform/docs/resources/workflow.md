@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workflow Resource - Zenthcloud"
+page_title: "aether-identity_workflow Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 ---
 
-# zenthcloud_workflow (Resource)
+# aether-identity_workflow (Resource)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_workflow" "example_workflow" {
+resource "aether-identity_workflow" "example_workflow" {
   account_id = "account_id"
   workflow_name = "x"
   class_name = "x"
@@ -105,7 +105,7 @@ Required:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_workflow.example '<account_id>/<workflow_name>'
+$ terraform import aether-identity_workflow.example '<account_id>/<workflow_name>'
 ```
 
 

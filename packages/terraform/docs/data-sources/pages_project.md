@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pages_project Data Source - Zenthcloud"
+page_title: "aether-identity_pages_project Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pages ReadPages Write
 ---
 
-# zenthcloud_pages_project (Data Source)
+# aether-identity_pages_project (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_pages_project" "example_pages_project" {
+data "aether-identity_pages_project" "example_pages_project" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   project_name = "this-is-my-project-01"
 }
@@ -50,7 +50,7 @@ data "zenthcloud_pages_project" "example_pages_project" {
 - `production_branch` (String) Production branch of the project. Used to identify production deployments.
 - `production_script_name` (String) Name of the production script.
 - `source` (Attributes) Configs for the project source control. (see [below for nested schema](#nestedatt--source))
-- `subdomain` (String) The Zenthcloud subdomain associated with the project.
+- `subdomain` (String) The AetherIdentity subdomain associated with the project.
 - `uses_functions` (Boolean) Whether the project uses functions.
 
 <a id="nestedatt--build_config"></a>

@@ -1,4 +1,4 @@
-resource "zenthcloud_api_shield_operation" "%s" {
+resource "aether-identity_api_shield_operation" "%s" {
   zone_id  = "%s"
   method   = "GET"
   host     = "api.example.com"

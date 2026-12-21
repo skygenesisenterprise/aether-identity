@@ -1,16 +1,16 @@
 {
-  "name": "@zenthcloud/agents",
-  "description": "The monorepo for ZenthCloud Agents and related work",
+  "name": "@aether-identity/agents",
+  "description": "The monorepo for AetherIdentity Agents and related work",
   "type": "module",
   "keywords": [
-    "zenthcloud",
+    "aether-identity",
     "workers",
     "ai",
     "agents",
     "durable objects",
     "workflows"
   ],
-  "author": "Zenth Cloud <agents@zenthcloud.com>",
+  "author": "Aether Identity <agents@aether-identity.com>",
   "private": true,
   "scripts": {
     "build": "nx run-many -t build",
@@ -23,7 +23,7 @@
     "test": "nx run-many -t test",
     "ci": "oxfmt --write . && nx run-many -t build test && pnpm run check",
     "test:e2e": "nx run-many -t test:e2e --parallel=1",
-    "test:recovery:live": "RUN_DEPLOYED_E2E=1 pnpm --filter @zenthcloud/ai-chat run test:e2e:deployed && RUN_DEPLOYED_E2E=1 pnpm --filter @zenthcloud/agents-chat-recovery-probe run test:e2e:deployed",
+    "test:recovery:live": "RUN_DEPLOYED_E2E=1 pnpm --filter @aether-identity/ai-chat run test:e2e:deployed && RUN_DEPLOYED_E2E=1 pnpm --filter @aether-identity/agents-chat-recovery-probe run test:e2e:deployed",
     "test:react": "pnpm --filter agents run test:react",
     "prepare:playwright": "playwright install --with-deps chromium"
   },

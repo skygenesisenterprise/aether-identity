@@ -2,7 +2,7 @@
 nav_exclude: true
 ---
 
-# ZenthCloud Pint
+# AetherIdentity Pint
 
 [![Go](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
@@ -16,7 +16,7 @@ nav_exclude: true
 
 ## Contents
 
-- [ZenthCloud Pint](#zenthcloud-pint)
+- [AetherIdentity Pint](#aether-identity-pint)
   - [Contents](#contents)
   - [Why pint matters](#why-pint-matters)
   - [What you can do](#what-you-can-do)
@@ -52,7 +52,7 @@ nav_exclude: true
 
 ## Quick start
 
-You can find [online docs](https://github.com/skygenesisenterprise/zenthcloud) on GitHub Pages.
+You can find [online docs](https://github.com/skygenesisenterprise/aether-identity) on GitHub Pages.
 
 Alternatively, read the raw Markdown documentation [here](/docs/index.md). The changelog is kept at [docs/changelog.md](/docs/changelog.md). Check the [examples](/docs/examples) directory for sample config files.
 
@@ -98,20 +98,20 @@ At [docs/changelog.md](/docs/changelog.md).
 - Changelog: [docs/changelog.md](/docs/changelog.md)
 - Examples: [docs/examples](/docs/examples)
 - Prometheus: [prometheus.io](https://prometheus.io)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
-Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating.
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/aether-identity) before participating.
 
 ## Security
 
-Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
 ```text
-Copyright (c) Zenthcloud, Inc.
+Copyright (c) AetherIdentity, Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

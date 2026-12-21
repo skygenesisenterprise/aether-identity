@@ -1,5 +1,5 @@
 
-resource "zenthcloud_rate_limit" "%[1]s" {
+resource "aether-identity_rate_limit" "%[1]s" {
   zone_id = "%[2]s"
   threshold = 2000
   period = 10

@@ -11,9 +11,9 @@ import (
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
-	cfv1 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	cfv1 "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -28,18 +28,18 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_r2_managed_domain", &resource.Sweeper{
-		Name: "zenthcloud_r2_managed_domain",
-		F:    testSweepZenthcloudR2ManagedDomain,
+	resource.AddTestSweepers("aether-identity_r2_managed_domain", &resource.Sweeper{
+		Name: "aether-identity_r2_managed_domain",
+		F:    testSweepAetherIdentityR2ManagedDomain,
 	})
 	// TODO: fixme - auth error
-	//resource.AddTestSweepers("zenthcloud_r2_bucket", &resource.Sweeper{
-	//	Name: "zenthcloud_r2_bucket",
-	//	F:    testSweepZenthcloudR2Bucket,
+	//resource.AddTestSweepers("aether-identity_r2_bucket", &resource.Sweeper{
+	//	Name: "aether-identity_r2_bucket",
+	//	F:    testSweepAetherIdentityR2Bucket,
 	//})
 }
 
-func testSweepZenthcloudR2ManagedDomain(r string) error {
+func testSweepAetherIdentityR2ManagedDomain(r string) error {
 	ctx := context.Background()
 	// R2 Managed Domain is a bucket-level configuration.
 	// When R2 buckets are swept, managed domains are cleaned up automatically.
@@ -48,19 +48,19 @@ func testSweepZenthcloudR2ManagedDomain(r string) error {
 	return nil
 }
 
-func testSweepZenthcloudR2Bucket(r string) error {
+func testSweepAetherIdentityR2Bucket(r string) error {
 	client, err := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	accessKeyId := os.Getenv("ZENTHCLOUD_R2_ACCESS_KEY_ID")
-	accessKeySecret := os.Getenv("ZENTHCLOUD_R2_ACCESS_KEY_SECRET")
+	accessKeyId := os.Getenv("AETHERIDENTITY_R2_ACCESS_KEY_ID")
+	accessKeySecret := os.Getenv("AETHERIDENTITY_R2_ACCESS_KEY_SECRET")
 
 	if accessKeyId == "" {
-		return errors.New("ZENTHCLOUD_R2_ACCESS_KEY_ID must be set for this acceptance test")
+		return errors.New("AETHERIDENTITY_R2_ACCESS_KEY_ID must be set for this acceptance test")
 	}
 
 	if accessKeySecret == "" {
-		return errors.New("ZENTHCLOUD_R2_ACCESS_KEY_SECRET must be set for this acceptance test")
+		return errors.New("AETHERIDENTITY_R2_ACCESS_KEY_SECRET must be set for this acceptance test")
 	}
 
 	if err != nil {
@@ -82,7 +82,7 @@ func testSweepZenthcloudR2Bucket(r string) error {
 
 		r2Resolver := aws.EndpointResolverWithOptionsFunc(func(service, region string, options ...interface{}) (aws.Endpoint, error) {
 			return aws.Endpoint{
-				URL: fmt.Sprintf("https://github.com/skygenesisenterprise/zenthcloud", accountID),
+				URL: fmt.Sprintf("https://github.com/skygenesisenterprise/aether-identity", accountID),
 			}, nil
 		})
 
@@ -122,10 +122,10 @@ func testSweepZenthcloudR2Bucket(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudR2ManagedDomain_Basic(t *testing.T) {
+func TestAccAetherIdentityR2ManagedDomain_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_managed_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_managed_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -173,10 +173,10 @@ func TestAccZenthcloudR2ManagedDomain_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2ManagedDomain_Jurisdiction(t *testing.T) {
+func TestAccAetherIdentityR2ManagedDomain_Jurisdiction(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_managed_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_managed_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -207,10 +207,10 @@ func TestAccZenthcloudR2ManagedDomain_Jurisdiction(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2ManagedDomain_JurisdictionFedramp(t *testing.T) {
+func TestAccAetherIdentityR2ManagedDomain_JurisdictionFedramp(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_managed_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_managed_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

@@ -5,8 +5,8 @@ package account_token
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_token/migration/v500"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_token/migration/v501"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_token/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_token/migration/v501"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 

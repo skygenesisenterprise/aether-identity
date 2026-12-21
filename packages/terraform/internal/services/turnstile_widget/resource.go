@@ -8,11 +8,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/turnstile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/turnstile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -28,7 +28,7 @@ func NewResource() resource.Resource {
 
 // TurnstileWidgetResource defines the resource implementation.
 type TurnstileWidgetResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *TurnstileWidgetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -40,12 +40,12 @@ func (r *TurnstileWidgetResource) Configure(ctx context.Context, req resource.Co
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -64,27 +64,27 @@ func (r *TurnstileWidgetResource) Create(ctx context.Context, req resource.Creat
 	}
 
 	params := turnstile.WidgetNewParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Direction.IsNull() && !data.Direction.IsUnknown() {
-		params.Direction = zenthcloud.F(turnstile.WidgetNewParamsDirection(data.Direction.ValueString()))
+		params.Direction = aether-identity.F(turnstile.WidgetNewParamsDirection(data.Direction.ValueString()))
 	}
 
 	if !data.Filter.IsNull() && !data.Filter.IsUnknown() {
-		params.Filter = zenthcloud.F(data.Filter.ValueString())
+		params.Filter = aether-identity.F(data.Filter.ValueString())
 	}
 
 	if !data.Order.IsNull() && !data.Order.IsUnknown() {
-		params.Order = zenthcloud.F(turnstile.WidgetNewParamsOrder(data.Order.ValueString()))
+		params.Order = aether-identity.F(turnstile.WidgetNewParamsOrder(data.Order.ValueString()))
 	}
 
 	if !data.Page.IsNull() && !data.Page.IsUnknown() {
-		params.Page = zenthcloud.F(data.Page.ValueFloat64())
+		params.Page = aether-identity.F(data.Page.ValueFloat64())
 	}
 
 	if !data.PerPage.IsNull() && !data.PerPage.IsUnknown() {
-		params.PerPage = zenthcloud.F(data.PerPage.ValueFloat64())
+		params.PerPage = aether-identity.F(data.PerPage.ValueFloat64())
 	}
 
 	dataBytes, err := data.MarshalJSON()
@@ -145,7 +145,7 @@ func (r *TurnstileWidgetResource) Update(ctx context.Context, req resource.Updat
 		ctx,
 		data.Sitekey.ValueString(),
 		turnstile.WidgetUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -182,7 +182,7 @@ func (r *TurnstileWidgetResource) Read(ctx context.Context, req resource.ReadReq
 		ctx,
 		data.Sitekey.ValueString(),
 		turnstile.WidgetGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -221,7 +221,7 @@ func (r *TurnstileWidgetResource) Delete(ctx context.Context, req resource.Delet
 		ctx,
 		data.Sitekey.ValueString(),
 		turnstile.WidgetDeleteParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -259,7 +259,7 @@ func (r *TurnstileWidgetResource) ImportState(ctx context.Context, req resource.
 		ctx,
 		path_sitekey,
 		turnstile.WidgetGetParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

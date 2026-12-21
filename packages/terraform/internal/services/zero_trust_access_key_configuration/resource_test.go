@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -18,13 +18,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_key_configuration", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_key_configuration",
-		F:    testSweepZenthcloudZeroTrustAccessKeyConfiguration,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_key_configuration", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_key_configuration",
+		F:    testSweepAetherIdentityZeroTrustAccessKeyConfiguration,
 	})
 }
 
-func testSweepZenthcloudZeroTrustAccessKeyConfiguration(r string) error {
+func testSweepAetherIdentityZeroTrustAccessKeyConfiguration(r string) error {
 	ctx := context.Background()
 	// Access Key Configuration is an account-level key rotation setting.
 	// It's a singleton setting per account, not something that accumulates.
@@ -33,17 +33,17 @@ func testSweepZenthcloudZeroTrustAccessKeyConfiguration(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAccessKeysConfiguration_WithKeyRotationIntervalDaysSet(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityAccessKeysConfiguration_WithKeyRotationIntervalDaysSet(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_key_configuration.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_access_key_configuration.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -67,7 +67,7 @@ func testAccessKeysConfigurationWithKeyRotationIntervalDays(rnd, accountID strin
 
 func TestAccUpgradeZeroTrustAccessKeyConfiguration_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	config := testAccessKeysConfigurationWithKeyRotationIntervalDays(rnd, accountID, 60)
 
@@ -78,8 +78,8 @@ func TestAccUpgradeZeroTrustAccessKeyConfiguration_FromPublishedV5(t *testing.T)
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

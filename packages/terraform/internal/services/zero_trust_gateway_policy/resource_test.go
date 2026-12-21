@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -23,23 +23,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_gateway_policy", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_gateway_policy",
-		F:    testSweepZenthcloudZeroTrustGatewayPolicy,
+	resource.AddTestSweepers("aether-identity_zero_trust_gateway_policy", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_gateway_policy",
+		F:    testSweepAetherIdentityZeroTrustGatewayPolicy,
 	})
 }
 
-func testSweepZenthcloudZeroTrustGatewayPolicy(r string) error {
+func testSweepAetherIdentityZeroTrustGatewayPolicy(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
-		return fmt.Errorf("failed to create Zenthcloud client: %w", clientErr)
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
+		return fmt.Errorf("failed to create AetherIdentity client: %w", clientErr)
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		return fmt.Errorf("ZENTHCLOUD_ACCOUNT_ID must be set")
+		return fmt.Errorf("AETHERIDENTITY_ACCOUNT_ID must be set")
 	}
 
 	tflog.Info(ctx, "Starting to list Teams Rules for sweeping")
@@ -80,45 +80,45 @@ func testSweepZenthcloudZeroTrustGatewayPolicy(r string) error {
 	return nil
 }
 
-func testAccZenthcloudTeamsRuleConfigDns(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigDns(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigdns.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigDnsResolve(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigDnsResolve(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigdns-resolve.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpAllow(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpAllow(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpBlock(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpBlock(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-block.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpIsolate(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpIsolate(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-isolate.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpIsolateV2(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpIsolateV2(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-isolate-v2.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigL4(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigL4(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigl4.tf", rnd, accountID, precedence)
 }
 
-func TestAccZenthcloudTeamsRule_Dns(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_Dns(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -126,10 +126,10 @@ func TestAccZenthcloudTeamsRule_Dns(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigDns(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigDns(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -166,17 +166,17 @@ func TestAccZenthcloudTeamsRule_Dns(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_DNS_Resolve(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_DNS_Resolve(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -184,10 +184,10 @@ func TestAccZenthcloudTeamsRule_DNS_Resolve(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigDnsResolve(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigDnsResolve(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -211,17 +211,17 @@ func TestAccZenthcloudTeamsRule_DNS_Resolve(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HttpAllow(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_HttpAllow(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -229,10 +229,10 @@ func TestAccZenthcloudTeamsRule_HttpAllow(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpAllow(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpAllow(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -258,17 +258,17 @@ func TestAccZenthcloudTeamsRule_HttpAllow(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HttpBlock(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_HttpBlock(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -276,10 +276,10 @@ func TestAccZenthcloudTeamsRule_HttpBlock(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpBlock(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpBlock(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -304,17 +304,17 @@ func TestAccZenthcloudTeamsRule_HttpBlock(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HttpIsolate(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_HttpIsolate(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -322,10 +322,10 @@ func TestAccZenthcloudTeamsRule_HttpIsolate(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpIsolate(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpIsolate(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -340,7 +340,7 @@ func TestAccZenthcloudTeamsRule_HttpIsolate(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpIsolateV2(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpIsolateV2(rnd, accountID, precedence),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -373,17 +373,17 @@ func TestAccZenthcloudTeamsRule_HttpIsolate(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_L4(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_L4(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -391,10 +391,10 @@ func TestAccZenthcloudTeamsRule_L4(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigL4(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigL4(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -419,17 +419,17 @@ func TestAccZenthcloudTeamsRule_L4(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_NoSettings(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_NoSettings(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedenceDns := utils.RandIntRange(1, 10001)
 	precedenceNoSettings := utils.RandIntRange(1, 10001)
 
@@ -438,17 +438,17 @@ func TestAccZenthcloudTeamsRule_NoSettings(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigDns(rnd, accountID, precedenceDns),
+				Config: testAccAetherIdentityTeamsRuleConfigDns(rnd, accountID, precedenceDns),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 				},
 			},
 			{
-				Config: testAccZenthcloudTeamsRuleConfigNoSettings(rnd, accountID, precedenceNoSettings),
+				Config: testAccAetherIdentityTeamsRuleConfigNoSettings(rnd, accountID, precedenceNoSettings),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -470,21 +470,21 @@ func TestAccZenthcloudTeamsRule_NoSettings(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudTeamsRuleConfigNoSettings(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigNoSettings(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfignosettings.tf", rnd, accountID, precedence)
 }
 
-func TestAccZenthcloudTeamsRule_DNS_Override(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_DNS_Override(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -492,10 +492,10 @@ func TestAccZenthcloudTeamsRule_DNS_Override(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigDnsOverride(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigDnsOverride(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -519,17 +519,17 @@ func TestAccZenthcloudTeamsRule_DNS_Override(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HTTP_Redirect(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_HTTP_Redirect(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -537,10 +537,10 @@ func TestAccZenthcloudTeamsRule_HTTP_Redirect(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpRedirect(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpRedirect(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -565,13 +565,13 @@ func TestAccZenthcloudTeamsRule_HTTP_Redirect(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HTTP_Quarantine(t *testing.T) {
+func TestAccAetherIdentityTeamsRule_HTTP_Quarantine(t *testing.T) {
 	// SKIP: Quarantine action requires account-level feature enablement
 	//
 	// Investigation notes:
 	// - "quarantine" IS a valid action according to:
 	//   * Terraform provider schema (schema.go:56)
-	//   * Zenthcloud-Go v6 API (GatewayRuleActionQuarantine)
+	//   * AetherIdentity-Go v6 API (GatewayRuleActionQuarantine)
 	//   * Provider documentation (shows quarantine examples)
 	// - API returns: 400 Bad Request "invalid action \"quarantine\"" (error code 2087)
 	// - Root cause: Test account lacks required feature enablement
@@ -581,8 +581,8 @@ func TestAccZenthcloudTeamsRule_HTTP_Quarantine(t *testing.T) {
 	// - DLP (Data Loss Prevention) feature flag
 	// - Malware scanning feature enablement
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -590,10 +590,10 @@ func TestAccZenthcloudTeamsRule_HTTP_Quarantine(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpQuarantine(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpQuarantine(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -616,17 +616,17 @@ func TestAccZenthcloudTeamsRule_HTTP_Quarantine(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_HTTP_Scan(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_HTTP_Scan(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -634,10 +634,10 @@ func TestAccZenthcloudTeamsRule_HTTP_Scan(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigHttpScan(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigHttpScan(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -660,17 +660,17 @@ func TestAccZenthcloudTeamsRule_HTTP_Scan(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_Egress(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_Egress(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -678,10 +678,10 @@ func TestAccZenthcloudTeamsRule_Egress(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigEgressLocal(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigEgressLocal(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -703,8 +703,8 @@ func TestAccZenthcloudTeamsRule_Egress(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudTeamsRule_EgressDedicated - Test with dedicated IPs (DISABLED)
-func TestAccZenthcloudTeamsRule_EgressDedicated(t *testing.T) {
+// TestAccAetherIdentityTeamsRule_EgressDedicated - Test with dedicated IPs (DISABLED)
+func TestAccAetherIdentityTeamsRule_EgressDedicated(t *testing.T) {
 	t.Skip("Dedicated egress IPs require Enterprise plan purchase and configuration")
 	// SKIP: Dedicated egress IPs require Enterprise plan purchase and configuration
 	//
@@ -715,15 +715,15 @@ func TestAccZenthcloudTeamsRule_EgressDedicated(t *testing.T) {
 	//
 	// Dedicated egress IPs are:
 	// - Enterprise feature that must be purchased ($50/month per data center)
-	// - Assigned to specific Zenthcloud data centers
+	// - Assigned to specific AetherIdentity data centers
 	// - Consist of IPv4 address + IPv6 range
-	// - Can be Zenthcloud-provided or BYOIP (Bring Your Own IP)
+	// - Can be AetherIdentity-provided or BYOIP (Bring Your Own IP)
 	//
 	// Alternative: Basic egress policies work without dedicated IPs (use WARP IPs)
 	//
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -731,10 +731,10 @@ func TestAccZenthcloudTeamsRule_EgressDedicated(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigEgressDedicated(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigEgressDedicated(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -751,17 +751,17 @@ func TestAccZenthcloudTeamsRule_EgressDedicated(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_SafeSearch(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_SafeSearch(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -769,10 +769,10 @@ func TestAccZenthcloudTeamsRule_SafeSearch(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigSafeSearch(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigSafeSearch(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -795,20 +795,20 @@ func TestAccZenthcloudTeamsRule_SafeSearch(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_CreateBasic(t *testing.T) {
+func TestAccAetherIdentityTeamsRule_CreateBasic(t *testing.T) {
 	// Test creating a basic DNS policy - simplified version of existing DNS test
-	// Uses the same proven configuration pattern as TestAccZenthcloudTeamsRule_Dns
+	// Uses the same proven configuration pattern as TestAccAetherIdentityTeamsRule_Dns
 	// but with focus on creation and basic CRUD operations
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
 	resource.Test(t, resource.TestCase{
@@ -816,10 +816,10 @@ func TestAccZenthcloudTeamsRule_CreateBasic(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigBasic(rnd, accountID, precedence),
+				Config: testAccAetherIdentityTeamsRuleConfigBasic(rnd, accountID, precedence),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -843,19 +843,19 @@ func TestAccZenthcloudTeamsRule_CreateBasic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_UpdateToMaximal(t *testing.T) {
+func TestAccAetherIdentityTeamsRule_UpdateToMaximal(t *testing.T) {
 	// Test updating a policy from basic to fully configured
 	// Starts with a well-defined baseline to avoid API drift issues
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedenceDns := utils.RandIntRange(1, 10001)
 	precedenceMaximal := utils.RandIntRange(1, 10001)
 
@@ -864,11 +864,11 @@ func TestAccZenthcloudTeamsRule_UpdateToMaximal(t *testing.T) {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
 				// Start with a basic but well-defined configuration
-				Config: testAccZenthcloudTeamsRuleConfigDns(rnd, accountID, precedenceDns),
+				Config: testAccAetherIdentityTeamsRuleConfigDns(rnd, accountID, precedenceDns),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -877,7 +877,7 @@ func TestAccZenthcloudTeamsRule_UpdateToMaximal(t *testing.T) {
 			},
 			{
 				// Update to maximal configuration
-				Config: testAccZenthcloudTeamsRuleConfigMaximal(rnd, accountID, precedenceMaximal),
+				Config: testAccAetherIdentityTeamsRuleConfigMaximal(rnd, accountID, precedenceMaximal),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionUpdate),
@@ -914,28 +914,28 @@ func TestAccZenthcloudTeamsRule_UpdateToMaximal(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTeamsRule_DNS_ResolveInternal(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the Access
+func TestAccAetherIdentityTeamsRule_DNS_ResolveInternal(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the Access
 	// service does not yet support the API tokens and it results in
 	// misleading state error messages.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_gateway_policy.%s", rnd)
-	viewName := fmt.Sprintf("zenthcloud_account_dns_settings_internal_view.%s_view", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_zero_trust_gateway_policy.%s", rnd)
+	viewName := fmt.Sprintf("aether-identity_account_dns_settings_internal_view.%s_view", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudTeamsRuleDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityTeamsRuleDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudTeamsRuleConfigDnsResolveInternalWithView(rnd, accountID),
+				Config: testAccAetherIdentityTeamsRuleConfigDnsResolveInternalWithView(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -964,75 +964,75 @@ func TestAccZenthcloudTeamsRule_DNS_ResolveInternal(t *testing.T) {
 }
 
 // Helper functions for test configurations
-func testAccZenthcloudTeamsRuleConfigDnsOverride(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigDnsOverride(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigdns-override.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpRedirect(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpRedirect(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-redirect.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpScan(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpScan(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-scan.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigHttpQuarantine(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigHttpQuarantine(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfighttp-quarantine.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigEgressLocal(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigEgressLocal(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigegress-local.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigEgressDedicated(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigEgressDedicated(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigegress.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigSafeSearch(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigSafeSearch(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigsafesearch.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigMinimalIgnoreChanges(rnd, accountID string) string {
+func testAccAetherIdentityTeamsRuleConfigMinimalIgnoreChanges(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsruleconfigminimal-ignore-changes.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsRuleConfigMinimalDebug(rnd, accountID string) string {
+func testAccAetherIdentityTeamsRuleConfigMinimalDebug(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsruleconfigminimal-debug.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsRuleConfigMinimal(rnd, accountID string) string {
+func testAccAetherIdentityTeamsRuleConfigMinimal(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsruleconfigminimal.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsRuleConfigMinimalStable(rnd, accountID string) string {
+func testAccAetherIdentityTeamsRuleConfigMinimalStable(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsruleconfigminimal-stable.tf", rnd, accountID)
 }
 
-func testAccZenthcloudTeamsRuleConfigBasic(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigBasic(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigbasic.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigMaximal(rnd, accountID string, precedence int) string {
+func testAccAetherIdentityTeamsRuleConfigMaximal(rnd, accountID string, precedence int) string {
 	return acctest.LoadTestCase("teamsruleconfigmaximal.tf", rnd, accountID, precedence)
 }
 
-func testAccZenthcloudTeamsRuleConfigDnsResolveInternalWithView(rnd, accountID string) string {
+func testAccAetherIdentityTeamsRuleConfigDnsResolveInternalWithView(rnd, accountID string) string {
 	return acctest.LoadTestCase("teamsruleconfigdns-resolve-internal-with-view.tf", rnd, accountID)
 }
 
-// testAccZenthcloudTeamsRuleConfigDnsResolveInternal - DISABLED (requires valid view_id)
-// func testAccZenthcloudTeamsRuleConfigDnsResolveInternal(rnd, accountID string) string {
+// testAccAetherIdentityTeamsRuleConfigDnsResolveInternal - DISABLED (requires valid view_id)
+// func testAccAetherIdentityTeamsRuleConfigDnsResolveInternal(rnd, accountID string) string {
 // 	return acctest.LoadTestCase("teamsruleconfigdns-resolve-internal.tf", rnd, accountID)
 // }
 
-func testAccCheckZenthcloudTeamsRuleDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityTeamsRuleDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_gateway_policy" {
+		if rs.Type != "aether-identity_zero_trust_gateway_policy" {
 			continue
 		}
 
@@ -1047,10 +1047,10 @@ func testAccCheckZenthcloudTeamsRuleDestroy(s *terraform.State) error {
 
 func TestAccUpgradeZeroTrustGatewayPolicy_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	precedence := utils.RandIntRange(1, 10001)
 
-	config := testAccZenthcloudTeamsRuleConfigDns(rnd, accountID, precedence)
+	config := testAccAetherIdentityTeamsRuleConfigDns(rnd, accountID, precedence)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -1060,8 +1060,8 @@ func TestAccUpgradeZeroTrustGatewayPolicy_FromPublishedV5(t *testing.T) {
 			{
 				// Step 1: Create with v5.16.0 (schema version 0)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -1070,8 +1070,8 @@ func TestAccUpgradeZeroTrustGatewayPolicy_FromPublishedV5(t *testing.T) {
 			{
 				// Step 2: Upgrade to v5.17.0 (stepping stone - schema version 1)
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.17.0",
 					},
 				},

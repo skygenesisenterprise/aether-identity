@@ -1,17 +1,17 @@
 terraform {
   required_providers {
-    zenthcloud = {
-      source  = "zenthcloud/zenthcloud"
+    aether-identity = {
+      source  = "aether-identity/aether-identity"
       version = "~> 5"
     }
   }
 }
 
-provider "zenthcloud" {
-  api_token = var.zenthcloud_api_token
+provider "aether-identity" {
+  api_token = var.aether-identity_api_token
 }
 
 # Create a DNS record
-resource "zenthcloud_dns_record" "www" {
+resource "aether-identity_dns_record" "www" {
   # ...
 }

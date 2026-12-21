@@ -42,8 +42,8 @@ use proc_macro::TokenStream;
 /// Arguments may be provided to the macro to only generate the desired events, and reduce the generated JS & Wasm output:
 ///
 /// * `fetch`: simple `fetch` target
-/// * `alarm`: with [Alarms API](https://github.com/skygenesisenterprise/zenthcloud)
-/// * `websocket`: [WebSocket server](https://github.com/skygenesisenterprise/zenthcloud)
+/// * `alarm`: with [Alarms API](https://github.com/skygenesisenterprise/aether-identity)
+/// * `websocket`: [WebSocket server](https://github.com/skygenesisenterprise/aether-identity)
 ///
 /// ```rust
 /// #[durable_object(fetch)]
@@ -61,15 +61,15 @@ pub fn durable_object(attr: TokenStream, item: TokenStream) -> TokenStream {
         .into()
 }
 
-/// The `event` macro is used to denote a [Worker handler](https://github.com/skygenesisenterprise/zenthcloud), essentially binding from
+/// The `event` macro is used to denote a [Worker handler](https://github.com/skygenesisenterprise/aether-identity), essentially binding from
 /// the JS runtime to a Rust function.
 ///
 /// As of right now, the following attributes are supported:
-/// * `fetch`: [Fetch Handler](https://github.com/skygenesisenterprise/zenthcloud)
-/// * `scheduled`: [Scheduled Handler](https://github.com/skygenesisenterprise/zenthcloud)
-/// * `queue`: [Queue Handler](https://github.com/skygenesisenterprise/zenthcloud)
+/// * `fetch`: [Fetch Handler](https://github.com/skygenesisenterprise/aether-identity)
+/// * `scheduled`: [Scheduled Handler](https://github.com/skygenesisenterprise/aether-identity)
+/// * `queue`: [Queue Handler](https://github.com/skygenesisenterprise/aether-identity)
 ///   * This attribute is only available when the `queue` feature is enabled.
-/// * `connect`: [TCP Socket Connect Handler](https://github.com/skygenesisenterprise/zenthcloud)
+/// * `connect`: [TCP Socket Connect Handler](https://github.com/skygenesisenterprise/aether-identity)
 /// * `connect(tcp)`: Explicit TCP Socket Connect Handler
 /// * `connect(udp)`: UDP Socket Connect Handler
 /// * `start`: merely creates a [wasm-bindgen start function](https://rustwasm.github.io/wasm-bindgen/reference/attributes/on-rust-exports/start.html)

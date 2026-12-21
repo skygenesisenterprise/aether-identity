@@ -9,10 +9,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 )
@@ -22,23 +22,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_magic_wan_ipsec_tunnel", &resource.Sweeper{
-		Name: "zenthcloud_magic_wan_ipsec_tunnel",
-		F:    testSweepZenthcloudMagicWanIPsecTunnel,
+	resource.AddTestSweepers("aether-identity_magic_wan_ipsec_tunnel", &resource.Sweeper{
+		Name: "aether-identity_magic_wan_ipsec_tunnel",
+		F:    testSweepAetherIdentityMagicWanIPsecTunnel,
 	})
 }
 
-func testSweepZenthcloudMagicWanIPsecTunnel(r string) error {
+func testSweepAetherIdentityMagicWanIPsecTunnel(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
-		return fmt.Errorf("failed to create Zenthcloud client: %w", clientErr)
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
+		return fmt.Errorf("failed to create AetherIdentity client: %w", clientErr)
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping IPsec tunnels sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping IPsec tunnels sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -82,16 +82,16 @@ func testSweepZenthcloudMagicWanIPsecTunnel(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudIPsecTunnelExists(t *testing.T) {
+func TestAccAetherIdentityIPsecTunnelExists(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_ipsec_tunnel.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_ipsec_tunnel.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	psk := "asdf1234"
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Use unique interface address per test to avoid conflicts
 	interfaceAddr := "10.212.0.10/31"
-	config := testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr)
-	var Tunnel zenthcloud.MagicTransitIPsecTunnel
+	config := testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr)
+	var Tunnel aether-identity.MagicTransitIPsecTunnel
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
@@ -100,11 +100,11 @@ func TestAccZenthcloudIPsecTunnelExists(t *testing.T) {
 			{
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "description", rnd),
 					resource.TestCheckResourceAttr(name, "name", rnd),
 					resource.TestCheckResourceAttr(name, "customer_endpoint", "203.0.113.1"),
-					resource.TestCheckResourceAttr(name, "zenthcloud_endpoint", cfIP),
+					resource.TestCheckResourceAttr(name, "aether-identity_endpoint", cfIP),
 					resource.TestCheckResourceAttr(name, "interface_address", "10.212.0.10/31"),
 					resource.TestCheckResourceAttr(name, "health_check.enabled", "true"),
 					resource.TestCheckResourceAttr(name, "health_check.target.effective", "203.0.113.1"),
@@ -139,7 +139,7 @@ func TestAccZenthcloudIPsecTunnelExists(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudIPsecTunnelExists(n string, tunnel *zenthcloud.MagicTransitIPsecTunnel) resource.TestCheckFunc {
+func testAccCheckAetherIdentityIPsecTunnelExists(n string, tunnel *aether-identity.MagicTransitIPsecTunnel) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[n]
 		if !ok {
@@ -152,7 +152,7 @@ func testAccCheckZenthcloudIPsecTunnelExists(n string, tunnel *zenthcloud.MagicT
 
 		client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 		if clientErr != nil {
-			tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+			tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 		}
 		foundIPsecTunnel, err := client.GetMagicTransitIPsecTunnel(context.Background(), rs.Primary.Attributes[consts.AccountIDSchemaKey], rs.Primary.ID)
 		if err != nil {
@@ -165,39 +165,39 @@ func testAccCheckZenthcloudIPsecTunnelExists(n string, tunnel *zenthcloud.MagicT
 	}
 }
 
-func TestAccZenthcloudIPsecTunnelUpdateDescription(t *testing.T) {
+func TestAccAetherIdentityIPsecTunnelUpdateDescription(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_ipsec_tunnel.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_ipsec_tunnel.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	psk := "asdf1234"
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Use unique interface address per test to avoid conflicts
 	interfaceAddr := "10.212.0.12/31"
 
-	var Tunnel zenthcloud.MagicTransitIPsecTunnel
+	var Tunnel aether-identity.MagicTransitIPsecTunnel
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr),
+				Config: testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "description", rnd),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd+"-updated", accountID, psk, cfIP, interfaceAddr),
+				Config: testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd+"-updated", accountID, psk, cfIP, interfaceAddr),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "description", rnd+"-updated"),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudIPsecTunnelNoDescription(rnd, accountID, cfIP, interfaceAddr, psk),
+				Config: testAccCheckAetherIdentityIPsecTunnelNoDescription(rnd, accountID, cfIP, interfaceAddr, psk),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "description", rnd+"-updated"),
 				),
 			},
@@ -205,33 +205,33 @@ func TestAccZenthcloudIPsecTunnelUpdateDescription(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudIPsecTunnelUpdatePsk(t *testing.T) {
+func TestAccAetherIdentityIPsecTunnelUpdatePsk(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_magic_wan_ipsec_tunnel.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := fmt.Sprintf("aether-identity_magic_wan_ipsec_tunnel.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	psk := "asdf1234"
 	pskUpdated := "1234asd"
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	// Use unique interface address per test to avoid conflicts
 	interfaceAddr := "10.212.0.14/31"
 
-	var Tunnel zenthcloud.MagicTransitIPsecTunnel
+	var Tunnel aether-identity.MagicTransitIPsecTunnel
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr),
+				Config: testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "psk", psk),
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd, accountID, pskUpdated, cfIP, interfaceAddr),
+				Config: testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd, accountID, pskUpdated, cfIP, interfaceAddr),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPsecTunnelExists(name, &Tunnel),
+					testAccCheckAetherIdentityIPsecTunnelExists(name, &Tunnel),
 					resource.TestCheckResourceAttr(name, "psk", pskUpdated),
 				),
 			},
@@ -239,29 +239,29 @@ func TestAccZenthcloudIPsecTunnelUpdatePsk(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudIPsecTunnelSimple(ID, description, accountID, psk, cfIP, interfaceAddr string) string {
+func testAccCheckAetherIdentityIPsecTunnelSimple(ID, description, accountID, psk, cfIP, interfaceAddr string) string {
 	return acctest.LoadTestCase("ipsectunnelsimple.tf", ID, description, accountID, psk, cfIP, interfaceAddr)
 }
 
-func testAccCheckZenthcloudIPsecTunnelNoDescription(ID, accountID, cfIP, interfaceAddr, psk string) string {
+func testAccCheckAetherIdentityIPsecTunnelNoDescription(ID, accountID, cfIP, interfaceAddr, psk string) string {
 	return acctest.LoadTestCase("ipsectunnelnodescription.tf", ID, accountID, cfIP, interfaceAddr, psk)
 }
 
 func TestAccUpgradeMagicWanIpsecTunnel_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	psk := "asdf1234"
 	cfIP := utils.LookupMagicWanCfIP(t, accountID)
 	interfaceAddr := "10.212.0.10/31"
-	config := testAccCheckZenthcloudIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr)
+	config := testAccCheckAetherIdentityIPsecTunnelSimple(rnd, rnd, accountID, psk, cfIP, interfaceAddr)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck_AccountID(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

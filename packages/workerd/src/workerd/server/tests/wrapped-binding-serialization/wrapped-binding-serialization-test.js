@@ -1,9 +1,9 @@
-// Copyright (c) 2017-2026 Zenthcloud, Inc.
+// Copyright (c) 2017-2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
 import * as assert from 'node:assert';
-import { WorkerEntrypoint } from 'zenthcloud:workers';
+import { WorkerEntrypoint } from 'aether-identity:workers';
 
 // The backend service that the wrapped binding's inner stub points at.
 export const backend = {

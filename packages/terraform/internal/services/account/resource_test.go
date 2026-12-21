@@ -7,11 +7,11 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	cfaccounts "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/accounts"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/organizations"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	cfaccounts "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/accounts"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/organizations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,13 +26,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_account", &resource.Sweeper{
-		Name: "zenthcloud_account",
-		F:    testSweepZenthcloudAccount,
+	resource.AddTestSweepers("aether-identity_account", &resource.Sweeper{
+		Name: "aether-identity_account",
+		F:    testSweepAetherIdentityAccount,
 	})
 }
 
-func testSweepZenthcloudAccount(r string) error {
+func testSweepAetherIdentityAccount(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
@@ -44,7 +44,7 @@ func testSweepZenthcloudAccount(r string) error {
 	}
 
 	if len(accountsResp.Result) == 0 {
-		tflog.Info(ctx, "No Zenthcloud accounts to sweep")
+		tflog.Info(ctx, "No AetherIdentity accounts to sweep")
 		return nil
 	}
 
@@ -55,7 +55,7 @@ func testSweepZenthcloudAccount(r string) error {
 
 		tflog.Info(ctx, fmt.Sprintf("Deleting account: %s (%s)", account.Name, account.ID))
 		_, err := client.Accounts.Delete(ctx, cfaccounts.AccountDeleteParams{
-			AccountID: zenthcloud.F(account.ID),
+			AccountID: aether-identity.F(account.ID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to delete account %s (%s): %s", account.Name, account.ID, err))
@@ -67,20 +67,20 @@ func testSweepZenthcloudAccount(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAccount_Basic(t *testing.T) {
+func TestAccAetherIdentityAccount_Basic(t *testing.T) {
 	acctest.TestAccSkipForDefaultAccount(t, "Requires account creation permissions not available on default test account.")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_account.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_account.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccountDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccountDestroy,
 		Steps: []resource.TestStep{
 			// Create an enterprise account
 			{
-				Config: testAccCheckZenthcloudAccountWithType(rnd, fmt.Sprintf("%s_old", rnd), "enterprise"),
+				Config: testAccCheckAetherIdentityAccountWithType(rnd, fmt.Sprintf("%s_old", rnd), "enterprise"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(fmt.Sprintf("%s_old", rnd))),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("enterprise")),
@@ -89,7 +89,7 @@ func TestAccZenthcloudAccount_Basic(t *testing.T) {
 			},
 			// Update step
 			{
-				Config: testAccCheckZenthcloudAccountName(rnd, fmt.Sprintf("%s_new", rnd)),
+				Config: testAccCheckAetherIdentityAccountName(rnd, fmt.Sprintf("%s_new", rnd)),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -104,7 +104,7 @@ func TestAccZenthcloudAccount_Basic(t *testing.T) {
 			},
 			// 2FA update step
 			{
-				Config: testAccCheckZenthcloudAccountWith2FA(rnd, rnd, true),
+				Config: testAccCheckAetherIdentityAccountWith2FA(rnd, rnd, true),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -127,22 +127,22 @@ func TestAccZenthcloudAccount_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccount_2FAEnforced(t *testing.T) {
+func TestAccAetherIdentityAccount_2FAEnforced(t *testing.T) {
 	acctest.TestAccSkipForDefaultAccount(t, "Requires account creation permissions not available on default test account.")
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_account.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_account.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccountDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccountDestroy,
 		Steps: []resource.TestStep{
 			// The POST endpoint ignores the settings on the create so we
 			// need to first create and then update for 2FA enforcement.
 			// Tracking with the service team via PT-792.
 			{
-				Config: testAccCheckZenthcloudAccountName(rnd, rnd),
+				Config: testAccCheckAetherIdentityAccountName(rnd, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("standard")),
@@ -150,7 +150,7 @@ func TestAccZenthcloudAccount_2FAEnforced(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudAccountWith2FA(rnd, rnd, true),
+				Config: testAccCheckAetherIdentityAccountWith2FA(rnd, rnd, true),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -164,7 +164,7 @@ func TestAccZenthcloudAccount_2FAEnforced(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudAccountWith2FA(rnd, rnd, false),
+				Config: testAccCheckAetherIdentityAccountWith2FA(rnd, rnd, false),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
@@ -186,19 +186,19 @@ func TestAccZenthcloudAccount_2FAEnforced(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccount_WithMulti(t *testing.T) {
+func TestAccAetherIdentityAccount_WithMulti(t *testing.T) {
 	t.Skip(`Skipped: 403 Forbidden {"success":false,"errors":[{"code":1002,"message":"Forbidden. Account creation is not allowed"}],"messages":[],"result":null}`)
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_account.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_account.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccountDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccountDestroy,
 		Steps: []resource.TestStep{
 			// Create an enterprise account
 			{
-				Config: testAccCheckZenthcloudAccountWithType(rnd, rnd, "enterprise"),
+				Config: testAccCheckAetherIdentityAccountWithType(rnd, rnd, "enterprise"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("enterprise")),
@@ -207,7 +207,7 @@ func TestAccZenthcloudAccount_WithMulti(t *testing.T) {
 			},
 			// Update to add abuse email
 			{
-				Config: testAccCheckZenthcloudAccountWithMulti(rnd, rnd, "enterprise", false, "abuse@example.com"),
+				Config: testAccCheckAetherIdentityAccountWithMulti(rnd, rnd, "enterprise", false, "abuse@example.com"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("enterprise")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("abuse_contact_email"), knownvalue.StringExact("abuse@example.com")),
@@ -215,7 +215,7 @@ func TestAccZenthcloudAccount_WithMulti(t *testing.T) {
 			},
 			// Update to enable 2FA
 			{
-				Config: testAccCheckZenthcloudAccountWithMulti(rnd, rnd, "enterprise", true, "abuse@example.com"),
+				Config: testAccCheckAetherIdentityAccountWithMulti(rnd, rnd, "enterprise", true, "abuse@example.com"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("enterprise")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("enforce_twofactor"), knownvalue.Bool(true)),
@@ -224,7 +224,7 @@ func TestAccZenthcloudAccount_WithMulti(t *testing.T) {
 			},
 			// Update email
 			{
-				Config: testAccCheckZenthcloudAccountWithMulti(rnd, rnd, "enterprise", true, "updated@example.com"),
+				Config: testAccCheckAetherIdentityAccountWithMulti(rnd, rnd, "enterprise", true, "updated@example.com"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("enterprise")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("abuse_contact_email"), knownvalue.StringExact("updated@example.com")),
@@ -240,10 +240,10 @@ func TestAccZenthcloudAccount_WithMulti(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccount_WithUnit(t *testing.T) {
+func TestAccAetherIdentityAccount_WithUnit(t *testing.T) {
 	t.Skip(`Skipped: 403 Forbidden {"success":false,"errors":[{"code":1002,"message":"Forbidden. Account creation is not allowed"}],"messages":[],"result":null}`)
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_account.%s", rnd)
+	resourceName := fmt.Sprintf("aether-identity_account.%s", rnd)
 
 	// Get organization IDs to determine unit_id and alternate_unit_id
 	orgIDs, err := getOrganizationIDs(t)
@@ -261,10 +261,10 @@ func TestAccZenthcloudAccount_WithUnit(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccountDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccountDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudAccountWithUnit(rnd, rnd, unitID),
+				Config: testAccCheckAetherIdentityAccountWithUnit(rnd, rnd, unitID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, "type", "standard"),
@@ -292,7 +292,7 @@ func TestAccZenthcloudAccount_WithUnit(t *testing.T) {
 			// Use second org (if exists) or "invalid-unit-id"
 			func() resource.TestStep {
 				step := resource.TestStep{
-					Config: testAccCheckZenthcloudAccountWithUnit(rnd, rnd, alternateUnitID),
+					Config: testAccCheckAetherIdentityAccountWithUnit(rnd, rnd, alternateUnitID),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionDestroyBeforeCreate),
@@ -328,7 +328,7 @@ func TestAccZenthcloudAccount_WithUnit(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudAccount_InvalidType(t *testing.T) {
+func TestAccAetherIdentityAccount_InvalidType(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -336,30 +336,30 @@ func TestAccZenthcloudAccount_InvalidType(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudAccountWithType(rnd, rnd, "invalid_type"),
+				Config:      testAccCheckAetherIdentityAccountWithType(rnd, rnd, "invalid_type"),
 				ExpectError: regexp.MustCompile(`Attribute type value must be one of`),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudAccountName(rnd, name string) string {
+func testAccCheckAetherIdentityAccountName(rnd, name string) string {
 	return acctest.LoadTestCase("accountname.tf", rnd, name)
 }
 
-func testAccCheckZenthcloudAccountWithType(rnd, name, account_type string) string {
+func testAccCheckAetherIdentityAccountWithType(rnd, name, account_type string) string {
 	return acctest.LoadTestCase("accountwithtype.tf", rnd, name, account_type)
 }
 
-func testAccCheckZenthcloudAccountWith2FA(rnd, name string, enforce_twofactor bool) string {
+func testAccCheckAetherIdentityAccountWith2FA(rnd, name string, enforce_twofactor bool) string {
 	return acctest.LoadTestCase("accountwith2fa.tf", rnd, name, enforce_twofactor)
 }
 
-func testAccCheckZenthcloudAccountWithMulti(rnd, name, accountType string, enforce2FA bool, email string) string {
+func testAccCheckAetherIdentityAccountWithMulti(rnd, name, accountType string, enforce2FA bool, email string) string {
 	return acctest.LoadTestCase("accountwithmulti.tf", rnd, name, accountType, enforce2FA, email)
 }
 
-func testAccCheckZenthcloudAccountWithUnit(rnd, name, unitID string) string {
+func testAccCheckAetherIdentityAccountWithUnit(rnd, name, unitID string) string {
 	return acctest.LoadTestCase("accountwithunit.tf", rnd, name, unitID)
 }
 
@@ -386,16 +386,16 @@ func getOrganizationIDs(t *testing.T) ([]string, error) {
 	return orgIDs, nil
 }
 
-func testAccCheckZenthcloudAccountDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccountDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_account" {
+		if rs.Type != "aether-identity_account" {
 			continue
 		}
 
 		_, err := client.Accounts.Get(context.Background(), cfaccounts.AccountGetParams{
-			AccountID: zenthcloud.F(rs.Primary.ID),
+			AccountID: aether-identity.F(rs.Primary.ID),
 		})
 		if err == nil {
 			return fmt.Errorf("account %s still exists", rs.Primary.ID)
@@ -412,15 +412,15 @@ func TestAccUpgradeAccount_FromPublishedV5(t *testing.T) {
 	// Use a config without "type" to avoid API normalization issues.
 	// The API may return type="standard" regardless of what was configured,
 	// causing "inconsistent result after apply" errors when type is explicitly set.
-	config := testAccCheckZenthcloudAccountName(rnd, fmt.Sprintf("%s_old", rnd))
+	config := testAccCheckAetherIdentityAccountName(rnd, fmt.Sprintf("%s_old", rnd))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { acctest.TestAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

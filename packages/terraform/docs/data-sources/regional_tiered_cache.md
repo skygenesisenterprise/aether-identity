@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_regional_tiered_cache Data Source - Zenthcloud"
+page_title: "aether-identity_regional_tiered_cache Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zone ReadZone Settings ReadZone Settings WriteZone Write
 ---
 
-# zenthcloud_regional_tiered_cache (Data Source)
+# aether-identity_regional_tiered_cache (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_regional_tiered_cache" "example_regional_tiered_cache" {
+data "aether-identity_regional_tiered_cache" "example_regional_tiered_cache" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

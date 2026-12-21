@@ -1,1 +1,1 @@
-resource "zenthcloud_zero_trust_tunnel_warp_connector" "%[1]s" {}
+resource "aether-identity_zero_trust_tunnel_warp_connector" "%[1]s" {}

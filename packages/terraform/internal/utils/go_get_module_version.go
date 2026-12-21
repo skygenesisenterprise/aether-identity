@@ -4,7 +4,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
 )
 
 // FindGoModuleVersion digs into the build information and extracts the version
@@ -26,7 +26,7 @@ func FindGoModuleVersion(modulePath string) *string {
 			version = strings.TrimPrefix(version, "v")
 		}
 
-		return zenthcloud.StringPtr(version)
+		return aether-identity.StringPtr(version)
 	}
 
 	return nil

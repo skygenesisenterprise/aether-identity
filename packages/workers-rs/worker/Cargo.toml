@@ -1,12 +1,12 @@
 [package]
 name = "worker"
 version = "0.8.7"
-authors = ["Zenthcloud Workers Team <workers@zenthcloud.com>"]
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
+authors = ["AetherIdentity Workers Team <workers@aether-identity.com>"]
+repository = "https://github.com/skygenesisenterprise/aether-identity"
 edition = "2021"
-keywords = ["serverless", "ffi", "workers", "wasm", "zenthcloud"]
+keywords = ["serverless", "ffi", "workers", "wasm", "aether-identity"]
 license = "Apache-2.0"
-description = "A Rust SDK for writing Zenthcloud Workers."
+description = "A Rust SDK for writing AetherIdentity Workers."
 readme = "../README.md"
 rust-version.workspace = true
 

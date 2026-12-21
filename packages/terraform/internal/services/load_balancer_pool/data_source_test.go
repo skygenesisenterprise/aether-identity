@@ -5,22 +5,22 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudLoadBalancerPools(t *testing.T) {
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityLoadBalancerPools(t *testing.T) {
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_load_balancer_pools.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_load_balancer_pools.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudLoadBalancerPoolsConfig(rnd, accountID),
+				Config: testAccAetherIdentityLoadBalancerPoolsConfig(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet(name, "result.0.name"),
 					resource.TestCheckResourceAttrSet(name, "result.1.name"),
@@ -30,6 +30,6 @@ func TestAccZenthcloudLoadBalancerPools(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudLoadBalancerPoolsConfig(name, accountID string) string {
+func testAccAetherIdentityLoadBalancerPoolsConfig(name, accountID string) string {
 	return acctest.LoadTestCase("loadbalancerpoolsconfig.tf", name, accountID)
 }

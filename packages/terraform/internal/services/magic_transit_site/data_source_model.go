@@ -5,9 +5,9 @@ package magic_transit_site
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/magic_transit"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/magic_transit"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -31,7 +31,7 @@ type MagicTransitSiteDataSourceModel struct {
 
 func (m *MagicTransitSiteDataSourceModel) toReadParams(_ context.Context) (params magic_transit.SiteGetParams, diags diag.Diagnostics) {
 	params = magic_transit.SiteGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -39,11 +39,11 @@ func (m *MagicTransitSiteDataSourceModel) toReadParams(_ context.Context) (param
 
 func (m *MagicTransitSiteDataSourceModel) toListParams(_ context.Context) (params magic_transit.SiteListParams, diags diag.Diagnostics) {
 	params = magic_transit.SiteListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Connectorid.IsNull() {
-		params.Connectorid = zenthcloud.F(m.Filter.Connectorid.ValueString())
+		params.Connectorid = aether-identity.F(m.Filter.Connectorid.ValueString())
 	}
 
 	return

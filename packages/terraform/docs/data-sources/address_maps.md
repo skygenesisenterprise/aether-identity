@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_address_maps Data Source - Zenthcloud"
+page_title: "aether-identity_address_maps Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Address Maps ReadAddress Maps Write
 ---
 
-# zenthcloud_address_maps (Data Source)
+# aether-identity_address_maps (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_address_maps" "example_address_maps" {
+data "aether-identity_address_maps" "example_address_maps" {
   account_id = "258def64c72dae45f3e4c8516e2111f2"
 }
 ```
@@ -26,7 +26,7 @@ data "zenthcloud_address_maps" "example_address_maps" {
 
 ### Optional
 
-- `account_id` (String) Identifier of a Zenthcloud account.
+- `account_id` (String) Identifier of a AetherIdentity account.
 - `max_items` (Number) Max items to fetch, default: 1000
 
 ### Read-Only
@@ -38,12 +38,12 @@ data "zenthcloud_address_maps" "example_address_maps" {
 
 Read-Only:
 
-- `can_delete` (Boolean) If set to false, then the Address Map cannot be deleted via API. This is true for Zenthcloud-managed maps.
-- `can_modify_ips` (Boolean) If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Zenthcloud-managed maps.
+- `can_delete` (Boolean) If set to false, then the Address Map cannot be deleted via API. This is true for AetherIdentity-managed maps.
+- `can_modify_ips` (Boolean) If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for AetherIdentity-managed maps.
 - `created_at` (String)
-- `default_sni` (String) If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Zenthcloud receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
+- `default_sni` (String) If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If AetherIdentity receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
 - `description` (String) An optional description field which may be used to describe the types of IPs or zones on the map.
-- `enabled` (Boolean) Whether the Address Map is enabled or not. Zenthcloud's DNS will not respond with IP addresses on an Address Map until the map is enabled.
+- `enabled` (Boolean) Whether the Address Map is enabled or not. AetherIdentity's DNS will not respond with IP addresses on an Address Map until the map is enabled.
 - `id` (String) Identifier of an Address Map.
 - `modified_at` (String)
 

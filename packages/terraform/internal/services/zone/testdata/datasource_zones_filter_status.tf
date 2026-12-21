@@ -1,5 +1,5 @@
 # Filter zones by account and status
-data "zenthcloud_zones" "%[1]s" {
+data "aether-identity_zones" "%[1]s" {
   account = {
     id = "%[2]s"
   }

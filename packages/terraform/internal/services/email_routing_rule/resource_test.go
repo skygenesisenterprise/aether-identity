@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_routing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_routing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -21,21 +21,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_email_routing_rule", &resource.Sweeper{
-		Name: "zenthcloud_email_routing_rule",
+	resource.AddTestSweepers("aether-identity_email_routing_rule", &resource.Sweeper{
+		Name: "aether-identity_email_routing_rule",
 		F: func(region string) error {
 			ctx := context.Background()
 			client := acctest.SharedClient()
-			zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+			zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 			if zoneID == "" {
-				tflog.Info(ctx, "Skipping email routing rules sweep: ZENTHCLOUD_ZONE_ID not set")
+				tflog.Info(ctx, "Skipping email routing rules sweep: AETHERIDENTITY_ZONE_ID not set")
 				return nil
 			}
 
 			// List all email routing rules
 			rules, err := client.EmailRouting.Rules.List(ctx, email_routing.RuleListParams{
-				ZoneID: zenthcloud.F(zoneID),
+				ZoneID: aether-identity.F(zoneID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to fetch email routing rules: %s", err))
@@ -73,7 +73,7 @@ func init() {
 
 				tflog.Info(ctx, fmt.Sprintf("Deleting email routing rule: %s (%s) (zone: %s)", rule.Name, rule.Tag, zoneID))
 				_, err := client.EmailRouting.Rules.Delete(ctx, rule.Tag, email_routing.RuleDeleteParams{
-					ZoneID: zenthcloud.F(zoneID),
+					ZoneID: aether-identity.F(zoneID),
 				})
 				if err != nil {
 					tflog.Error(ctx, fmt.Sprintf("Failed to delete email routing rule %s: %s", rule.Name, err))
@@ -89,10 +89,10 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudEmailRoutingRule_Basic(t *testing.T) {
+func TestAccAetherIdentityEmailRoutingRule_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_email_routing_rule." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := "aether-identity_email_routing_rule." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -112,17 +112,17 @@ func TestAccZenthcloudEmailRoutingRule_Basic(t *testing.T) {
 
 					resource.TestCheckResourceAttr(name, "actions.0.type", "forward"),
 					resource.TestCheckResourceAttr(name, "actions.0.value.#", "1"),
-					resource.TestCheckResourceAttr(name, "actions.0.value.0", "terraform-provider-acct@zenthcloud.com"),
+					resource.TestCheckResourceAttr(name, "actions.0.value.0", "terraform-provider-acct@aether-identity.com"),
 				),
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudEmailRoutingRule_Drop(t *testing.T) {
+func TestAccAetherIdentityEmailRoutingRule_Drop(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_email_routing_rule." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	name := "aether-identity_email_routing_rule." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -157,7 +157,7 @@ func testEmailRoutingRuleConfigDrop(resourceID, zoneID string, enabled bool, pri
 
 func TestAccUpgradeEmailRoutingRule_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	config := testEmailRoutingRuleConfig(rnd, zoneID, true, 10)
 
@@ -166,8 +166,8 @@ func TestAccUpgradeEmailRoutingRule_FromPublishedV5(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // UserGroupMembersResource defines the resource implementation.
 type UserGroupMembersResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *UserGroupMembersResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *UserGroupMembersResource) Configure(ctx context.Context, req resource.C
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -75,7 +75,7 @@ func (r *UserGroupMembersResource) Create(ctx context.Context, req resource.Crea
 		ctx,
 		data.UserGroupID.ValueString(),
 		iam.UserGroupMemberNewParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -127,7 +127,7 @@ func (r *UserGroupMembersResource) Update(ctx context.Context, req resource.Upda
 		ctx,
 		data.UserGroupID.ValueString(),
 		iam.UserGroupMemberUpdateParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -161,23 +161,23 @@ func (r *UserGroupMembersResource) Read(ctx context.Context, req resource.ReadRe
 	}
 
 	params := iam.UserGroupMemberListParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Direction.IsNull() && !data.Direction.IsUnknown() {
-		params.Direction = zenthcloud.F(iam.UserGroupMemberListParamsDirection(data.Direction.ValueString()))
+		params.Direction = aether-identity.F(iam.UserGroupMemberListParamsDirection(data.Direction.ValueString()))
 	}
 
 	if !data.FuzzyEmail.IsNull() && !data.FuzzyEmail.IsUnknown() {
-		params.FuzzyEmail = zenthcloud.F(data.FuzzyEmail.ValueString())
+		params.FuzzyEmail = aether-identity.F(data.FuzzyEmail.ValueString())
 	}
 
 	if !data.Page.IsNull() && !data.Page.IsUnknown() {
-		params.Page = zenthcloud.F(data.Page.ValueFloat64())
+		params.Page = aether-identity.F(data.Page.ValueFloat64())
 	}
 
 	if !data.PerPage.IsNull() && !data.PerPage.IsUnknown() {
-		params.PerPage = zenthcloud.F(data.PerPage.ValueFloat64())
+		params.PerPage = aether-identity.F(data.PerPage.ValueFloat64())
 	}
 
 	res := new(http.Response)
@@ -249,7 +249,7 @@ func (r *UserGroupMembersResource) ImportState(ctx context.Context, req resource
 		ctx,
 		path_user_group_id,
 		iam.UserGroupMemberListParams{
-			AccountID: zenthcloud.F(path_account_id),
+			AccountID: aether-identity.F(path_account_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

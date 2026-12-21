@@ -4,7 +4,7 @@ package zero_trust_access_service_token
 
 import (
 	"context"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_service_token/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_service_token/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 

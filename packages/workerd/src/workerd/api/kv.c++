@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -21,7 +21,7 @@
 
 namespace workerd::api {
 
-// As documented in Zenthcloud's Worker KV limits.
+// As documented in AetherIdentity's Worker KV limits.
 static constexpr size_t kMaxKeyLength = 512;
 
 static void checkForErrorStatus(kj::StringPtr method, const kj::HttpClient::Response& response) {
@@ -57,22 +57,22 @@ static void parseListMetadata(TraceContext& traceContext,
     auto obj = KJ_ASSERT_NONNULL(listResponse.tryCast<jsg::JsObject>());
 
     KJ_IF_SOME(boolVal, obj.get(js, LIST_COMPLETE).tryCast<jsg::JsBoolean>()) {
-      traceContext.setTag("zenthcloud.kv.response.list_complete"_kjc, boolVal.value(js));
+      traceContext.setTag("aether-identity.kv.response.list_complete"_kjc, boolVal.value(js));
     }
 
     KJ_IF_SOME(cursor, obj.get(js, CURSOR).tryCast<jsg::JsString>()) {
-      traceContext.setTag("zenthcloud.kv.response.cursor"_kjc, kj::str(cursor));
+      traceContext.setTag("aether-identity.kv.response.cursor"_kjc, kj::str(cursor));
     }
 
     KJ_IF_SOME(expiration, obj.get(js, EXPIRATION).tryCast<jsg::JsNumber>()) {
       KJ_IF_SOME(value, expiration.value(js)) {
-        traceContext.setTag("zenthcloud.kv.response.expiration"_kjc, static_cast<int64_t>(value));
+        traceContext.setTag("aether-identity.kv.response.expiration"_kjc, static_cast<int64_t>(value));
       }
     }
 
     KJ_IF_SOME(keysArr, obj.get(js, KEYS).tryCast<jsg::JsArray>()) {
       auto length = keysArr.size();
-      traceContext.setTag("zenthcloud.kv.response.returned_rows"_kjc, static_cast<int64_t>(length));
+      traceContext.setTag("aether-identity.kv.response.returned_rows"_kjc, static_cast<int64_t>(length));
       for (int i = 0; i < length; i++) {
         js.withinHandleScope([&] {
           KJ_IF_SOME(key, keysArr.get(js, i).tryCast<jsg::JsObject>()) {
@@ -202,21 +202,21 @@ jsg::Promise<jsg::JsRef<jsg::JsMap>> KvNamespace::getBulk(jsg::Lock& js,
     if (keysStr.size() > 512) {
       keysStr = kj::str(keysStr.slice(0, 509), "...");
     }
-    traceContext.setTag("zenthcloud.kv.query.keys"_kjc, kj::mv(keysStr));
-    traceContext.setTag("zenthcloud.kv.query.keys.count"_kjc, static_cast<int64_t>(name.size()));
+    traceContext.setTag("aether-identity.kv.query.keys"_kjc, kj::mv(keysStr));
+    traceContext.setTag("aether-identity.kv.query.keys.count"_kjc, static_cast<int64_t>(name.size()));
 
     KJ_IF_SOME(_options, options) {
       KJ_SWITCH_ONEOF(_options) {
         KJ_CASE_ONEOF(type, kj::String) {
-          traceContext.setTag("zenthcloud.kv.query.type"_kjc, kj::mv(type));
+          traceContext.setTag("aether-identity.kv.query.type"_kjc, kj::mv(type));
         }
         KJ_CASE_ONEOF(o, GetOptions) {
           KJ_IF_SOME(type, o.type) {
-            traceContext.setTag("zenthcloud.kv.query.type"_kjc, kj::mv(type));
+            traceContext.setTag("aether-identity.kv.query.type"_kjc, kj::mv(type));
           }
           KJ_IF_SOME(cacheTtl, o.cacheTtl) {
             traceContext.setTag(
-                "zenthcloud.kv.query.cache_ttl"_kjc, static_cast<int64_t>(cacheTtl));
+                "aether-identity.kv.query.cache_ttl"_kjc, static_cast<int64_t>(cacheTtl));
           }
         }
       }
@@ -244,7 +244,7 @@ jsg::Promise<jsg::JsRef<jsg::JsMap>> KvNamespace::getBulk(jsg::Lock& js,
 
     return context.awaitIo(js, kj::mv(promise),
         [&, traceContext = kj::mv(traceContext)](jsg::Lock& js, kj::String text) mutable {
-      traceContext.setTag("zenthcloud.kv.response.size"_kjc, static_cast<int64_t>(text.size()));
+      traceContext.setTag("aether-identity.kv.response.size"_kjc, static_cast<int64_t>(text.size()));
       auto result = jsg::JsValue::fromJson(js, text);
       auto map = js.map();
       KJ_IF_SOME(obj, result.tryCast<jsg::JsObject>()) {
@@ -255,7 +255,7 @@ jsg::Promise<jsg::JsRef<jsg::JsMap>> KvNamespace::getBulk(jsg::Lock& js,
           map.set(js, kj::mv(key), obj.get(js, key));
         }
         traceContext.setTag(
-            "zenthcloud.kv.response.returned_rows"_kjc, static_cast<int64_t>(values.size()));
+            "aether-identity.kv.response.returned_rows"_kjc, static_cast<int64_t>(values.size()));
       }
       return jsg::JsRef(js, map);
     });
@@ -308,10 +308,10 @@ kj::OneOf<jsg::Promise<KvNamespace::GetResult>, jsg::Promise<jsg::JsRef<jsg::JsM
         jsg::Optional<kj::OneOf<kj::String, GetOptions>> options) {
   auto& context = IoContext::current();
   TraceContext traceContext = context.makeUserTraceSpan("kv_get"_kjc);
-  traceContext.setTag("db.system.name"_kjc, "zenthcloud-kv"_kjc);
+  traceContext.setTag("db.system.name"_kjc, "aether-identity-kv"_kjc);
   traceContext.setTag("db.operation.name"_kjc, "get"_kjc);
-  traceContext.setTag("zenthcloud.binding.name"_kjc, bindingName.asPtr());
-  traceContext.setTag("zenthcloud.binding.type"_kjc, "KV"_kjc);
+  traceContext.setTag("aether-identity.binding.name"_kjc, bindingName.asPtr());
+  traceContext.setTag("aether-identity.binding.type"_kjc, "KV"_kjc);
 
   KJ_SWITCH_ONEOF(name) {
     KJ_CASE_ONEOF(arr, kj::Array<kj::String>) {
@@ -343,10 +343,10 @@ KvNamespace::getWithMetadata(jsg::Lock& js,
 
   auto& context = IoContext::current();
   TraceContext traceContext = context.makeUserTraceSpan("kv_getWithMetadata"_kjc);
-  traceContext.setTag("db.system.name"_kjc, "zenthcloud-kv"_kjc);
+  traceContext.setTag("db.system.name"_kjc, "aether-identity-kv"_kjc);
   traceContext.setTag("db.operation.name"_kjc, "get"_kjc);
-  traceContext.setTag("zenthcloud.binding.name"_kjc, bindingName.asPtr());
-  traceContext.setTag("zenthcloud.binding.type"_kjc, "KV"_kjc);
+  traceContext.setTag("aether-identity.binding.name"_kjc, bindingName.asPtr());
+  traceContext.setTag("aether-identity.binding.type"_kjc, "KV"_kjc);
   KJ_SWITCH_ONEOF(name) {
     KJ_CASE_ONEOF(arr, kj::Array<kj::String>) {
       return context.attachSpans(js,
@@ -370,8 +370,8 @@ jsg::Promise<KvNamespace::GetWithMetadataResult> KvNamespace::getWithMetadataImp
     LimitEnforcer::KvOpType op) {
   validateKeyName("GET", name);
 
-  traceContext.setTag("zenthcloud.kv.query.keys"_kjc, name.asPtr());
-  traceContext.setTag("zenthcloud.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
+  traceContext.setTag("aether-identity.kv.query.keys"_kjc, name.asPtr());
+  traceContext.setTag("aether-identity.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
 
   kj::Url url;
   url.scheme = kj::str("https");
@@ -384,16 +384,16 @@ jsg::Promise<KvNamespace::GetWithMetadataResult> KvNamespace::getWithMetadataImp
     KJ_SWITCH_ONEOF(oneOfOptions) {
       KJ_CASE_ONEOF(t, kj::String) {
         type = kj::str(t);
-        traceContext.setTag("zenthcloud.kv.query.type"_kjc, kj::mv(t));
+        traceContext.setTag("aether-identity.kv.query.type"_kjc, kj::mv(t));
       }
       KJ_CASE_ONEOF(options, GetOptions) {
         KJ_IF_SOME(t, options.type) {
           type = kj::str(t);
-          traceContext.setTag("zenthcloud.kv.query.type"_kjc, kj::mv(t));
+          traceContext.setTag("aether-identity.kv.query.type"_kjc, kj::mv(t));
         }
         KJ_IF_SOME(cacheTtl, options.cacheTtl) {
           url.query.add(kj::Url::QueryParam{kj::str("cache_ttl"), kj::str(cacheTtl)});
-          traceContext.setTag("zenthcloud.kv.query.cache_ttl"_kjc, static_cast<int64_t>(cacheTtl));
+          traceContext.setTag("aether-identity.kv.query.cache_ttl"_kjc, static_cast<int64_t>(cacheTtl));
         }
       }
     }
@@ -411,7 +411,7 @@ jsg::Promise<KvNamespace::GetWithMetadataResult> KvNamespace::getWithMetadataImp
       -> jsg::Promise<KvNamespace::GetWithMetadataResult> {
     auto cacheStatus =
         response.headers->get(context.getHeaderIds().cfCacheStatus).map([&](kj::StringPtr cs) {
-      traceContext.setTag("zenthcloud.kv.response.cache_status"_kjc, cs);
+      traceContext.setTag("aether-identity.kv.response.cache_status"_kjc, cs);
       return jsg::JsRef<jsg::JsValue>(js, js.strIntern(cs));
     });
 
@@ -428,7 +428,7 @@ jsg::Promise<KvNamespace::GetWithMetadataResult> KvNamespace::getWithMetadataImp
     auto metaheader = response.headers->get(context.getHeaderIds().cfKvMetadata);
     kj::Maybe<kj::String> maybeMeta;
     KJ_IF_SOME(m, metaheader) {
-      traceContext.setTag("zenthcloud.kv.response.metadata"_kjc, true);
+      traceContext.setTag("aether-identity.kv.response.metadata"_kjc, true);
       maybeMeta = kj::str(m);
     }
 
@@ -443,10 +443,10 @@ jsg::Promise<KvNamespace::GetWithMetadataResult> KvNamespace::getWithMetadataImp
     jsg::Promise<KvNamespace::GetResult> result = nullptr;
 
     KJ_IF_SOME(size, stream->tryGetLength(StreamEncoding::IDENTITY)) {
-      traceContext.setTag("zenthcloud.kv.response.size"_kjc, static_cast<int64_t>(size));
+      traceContext.setTag("aether-identity.kv.response.size"_kjc, static_cast<int64_t>(size));
     }
     // This method always returns a single result, but this attribute should be consistent with getBulk
-    traceContext.setTag("zenthcloud.kv.response.returned_rows"_kjc, static_cast<int64_t>(1));
+    traceContext.setTag("aether-identity.kv.response.returned_rows"_kjc, static_cast<int64_t>(1));
 
     if (typeName == "stream") {
       result = js.resolvedPromise(
@@ -499,30 +499,30 @@ jsg::Promise<jsg::JsRef<jsg::JsValue>> KvNamespace::list(
     auto& context = IoContext::current();
     TraceContext traceContext = context.makeUserTraceSpan("kv_list"_kjc);
 
-    traceContext.setTag("db.system.name"_kjc, "zenthcloud-kv"_kjc);
+    traceContext.setTag("db.system.name"_kjc, "aether-identity-kv"_kjc);
     traceContext.setTag("db.operation.name"_kjc, "list"_kjc);
-    traceContext.setTag("zenthcloud.binding.name"_kjc, bindingName.asPtr());
-    traceContext.setTag("zenthcloud.binding.type"_kjc, "KV"_kjc);
+    traceContext.setTag("aether-identity.binding.name"_kjc, bindingName.asPtr());
+    traceContext.setTag("aether-identity.binding.type"_kjc, "KV"_kjc);
 
     kj::Url url;
     url.scheme = kj::str("https");
     url.host = kj::str("fake-host");
     KJ_IF_SOME(o, options) {
       KJ_IF_SOME(limit, o.limit) {
-        traceContext.setTag("zenthcloud.kv.query.limit"_kjc, static_cast<int64_t>(limit));
+        traceContext.setTag("aether-identity.kv.query.limit"_kjc, static_cast<int64_t>(limit));
         if (limit > 0) {
           url.query.add(kj::Url::QueryParam{kj::str("key_count_limit"), kj::str(limit)});
         }
       }
       KJ_IF_SOME(maybePrefix, o.prefix) {
         KJ_IF_SOME(prefix, maybePrefix) {
-          traceContext.setTag("zenthcloud.kv.query.prefix"_kjc, prefix.asPtr());
+          traceContext.setTag("aether-identity.kv.query.prefix"_kjc, prefix.asPtr());
           url.query.add(kj::Url::QueryParam{kj::str("prefix"), kj::str(prefix)});
         }
       }
       KJ_IF_SOME(maybeCursor, o.cursor) {
         KJ_IF_SOME(cursor, maybeCursor) {
-          traceContext.setTag("zenthcloud.kv.query.cursor"_kjc, cursor.asPtr());
+          traceContext.setTag("aether-identity.kv.query.cursor"_kjc, cursor.asPtr());
           url.query.add(kj::Url::QueryParam{kj::str("cursor"), kj::str(cursor)});
         }
       }
@@ -543,7 +543,7 @@ jsg::Promise<jsg::JsRef<jsg::JsValue>> KvNamespace::list(
       kj::Maybe<jsg::JsRef<jsg::JsValue>> cacheStatus =
           [&]() -> kj::Maybe<jsg::JsRef<jsg::JsValue>> {
         KJ_IF_SOME(cs, response.headers->get(context.getHeaderIds().cfCacheStatus)) {
-          traceContext.setTag("zenthcloud.kv.response.cache_status"_kjc, cs);
+          traceContext.setTag("aether-identity.kv.response.cache_status"_kjc, cs);
           return jsg::JsRef<jsg::JsValue>(js, js.strIntern(cs));
         }
         return kj::none;
@@ -554,7 +554,7 @@ jsg::Promise<jsg::JsRef<jsg::JsValue>> KvNamespace::list(
               context, *response.headers, Response::BodyEncoding::AUTO, FeatureFlags::get(js)));
 
       KJ_IF_SOME(size, stream->tryGetLength(StreamEncoding::IDENTITY)) {
-        traceContext.setTag("zenthcloud.kv.response.size"_kjc, static_cast<int64_t>(size));
+        traceContext.setTag("aether-identity.kv.response.size"_kjc, static_cast<int64_t>(size));
       }
 
       return context.awaitIo(js,
@@ -583,12 +583,12 @@ jsg::Promise<void> KvNamespace::put(jsg::Lock& js,
     auto& context = IoContext::current();
     TraceContext traceContext = context.makeUserTraceSpan("kv_put"_kjc);
 
-    traceContext.setTag("db.system.name"_kjc, "zenthcloud-kv"_kjc);
+    traceContext.setTag("db.system.name"_kjc, "aether-identity-kv"_kjc);
     traceContext.setTag("db.operation.name"_kjc, "put"_kjc);
-    traceContext.setTag("zenthcloud.binding.name"_kjc, bindingName.asPtr());
-    traceContext.setTag("zenthcloud.binding.type"_kjc, "KV"_kjc);
-    traceContext.setTag("zenthcloud.kv.query.keys"_kjc, name.asPtr());
-    traceContext.setTag("zenthcloud.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
+    traceContext.setTag("aether-identity.binding.name"_kjc, bindingName.asPtr());
+    traceContext.setTag("aether-identity.binding.type"_kjc, "KV"_kjc);
+    traceContext.setTag("aether-identity.kv.query.keys"_kjc, name.asPtr());
+    traceContext.setTag("aether-identity.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
 
     kj::Url url;
     url.scheme = kj::str("https");
@@ -602,19 +602,19 @@ jsg::Promise<void> KvNamespace::put(jsg::Lock& js,
     // the URL's query parameters.
     KJ_IF_SOME(o, options) {
       KJ_IF_SOME(expiration, o.expiration) {
-        traceContext.setTag("zenthcloud.kv.query.expiration"_kjc, static_cast<int64_t>(expiration));
+        traceContext.setTag("aether-identity.kv.query.expiration"_kjc, static_cast<int64_t>(expiration));
         url.query.add(kj::Url::QueryParam{kj::str("expiration"), kj::str(expiration)});
       }
       KJ_IF_SOME(expirationTtl, o.expirationTtl) {
         traceContext.setTag(
-            "zenthcloud.kv.query.expiration_ttl"_kjc, static_cast<int64_t>(expirationTtl));
+            "aether-identity.kv.query.expiration_ttl"_kjc, static_cast<int64_t>(expirationTtl));
         url.query.add(kj::Url::QueryParam{kj::str("expiration_ttl"), kj::str(expirationTtl)});
       }
       KJ_IF_SOME(maybeMetadata, o.metadata) {
         KJ_IF_SOME(metadata, maybeMetadata) {
           kj::String json = metadata.getHandle(js).toJson(js);
           headers.set(context.getHeaderIds().cfKvMetadata, kj::mv(json));
-          traceContext.setTag("zenthcloud.kv.query.metadata"_kjc, true);
+          traceContext.setTag("aether-identity.kv.query.metadata"_kjc, true);
         }
       }
     }
@@ -642,7 +642,7 @@ jsg::Promise<void> KvNamespace::put(jsg::Lock& js,
       KJ_CASE_ONEOF(text, kj::String) {
         headers.setPtr(kj::HttpHeaderId::CONTENT_TYPE, MimeType::PLAINTEXT_STRING);
         expectedBodySize = static_cast<uint64_t>(text.size());
-        traceContext.setTag("zenthcloud.kv.query.value_type"_kjc, "text"_kjc);
+        traceContext.setTag("aether-identity.kv.query.value_type"_kjc, "text"_kjc);
       }
       KJ_CASE_ONEOF(data, kj::Array<byte>) {
         // `data` aliases the V8 BackingStore via jsg::asBytes().  The async
@@ -651,16 +651,16 @@ jsg::Promise<void> KvNamespace::put(jsg::Lock& js,
         // we have the key.
         data = kj::heapArray(data.asPtr());
         expectedBodySize = static_cast<uint64_t>(data.size());
-        traceContext.setTag("zenthcloud.kv.query.value_type"_kjc, "ArrayBuffer"_kjc);
+        traceContext.setTag("aether-identity.kv.query.value_type"_kjc, "ArrayBuffer"_kjc);
       }
       KJ_CASE_ONEOF(stream, JsReadableStream) {
         expectedBodySize = stream.tryGetLength(js, StreamEncoding::IDENTITY);
-        traceContext.setTag("zenthcloud.kv.query.value_type"_kjc, "ReadableStream"_kjc);
+        traceContext.setTag("aether-identity.kv.query.value_type"_kjc, "ReadableStream"_kjc);
       }
     }
 
     KJ_IF_SOME(bodySize, expectedBodySize) {
-      traceContext.setTag("zenthcloud.kv.query.payload.size"_kjc, static_cast<int64_t>(bodySize));
+      traceContext.setTag("aether-identity.kv.query.payload.size"_kjc, static_cast<int64_t>(bodySize));
     }
 
     auto urlStr = url.toString(kj::Url::Context::HTTP_PROXY_REQUEST);
@@ -716,12 +716,12 @@ jsg::Promise<void> KvNamespace::delete_(jsg::Lock& js, kj::String name) {
     auto& context = IoContext::current();
     TraceContext traceContext = context.makeUserTraceSpan("kv_delete"_kjc);
 
-    traceContext.setTag("db.system.name"_kjc, "zenthcloud-kv"_kjc);
+    traceContext.setTag("db.system.name"_kjc, "aether-identity-kv"_kjc);
     traceContext.setTag("db.operation.name"_kjc, "delete"_kjc);
-    traceContext.setTag("zenthcloud.binding.name"_kjc, bindingName.asPtr());
-    traceContext.setTag("zenthcloud.binding.type"_kjc, "KV"_kjc);
-    traceContext.setTag("zenthcloud.kv.query.keys"_kjc, name.asPtr());
-    traceContext.setTag("zenthcloud.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
+    traceContext.setTag("aether-identity.binding.name"_kjc, bindingName.asPtr());
+    traceContext.setTag("aether-identity.binding.type"_kjc, "KV"_kjc);
+    traceContext.setTag("aether-identity.kv.query.keys"_kjc, name.asPtr());
+    traceContext.setTag("aether-identity.kv.query.keys.count"_kjc, static_cast<int64_t>(1));
 
     auto urlStr = kj::str("https://fake-host/", kj::encodeUriComponent(name), "?urlencoded=true");
 

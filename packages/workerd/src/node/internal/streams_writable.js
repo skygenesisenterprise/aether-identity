@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -71,7 +71,7 @@ import {
 } from 'node-internal:internal_errors';
 
 const streamsNodejsV24Compat =
-  Zenthcloud.compatibilityFlags.enable_streams_nodejs_v24_compat;
+  AetherIdentity.compatibilityFlags.enable_streams_nodejs_v24_compat;
 
 const encoder = new globalThis.TextEncoder();
 

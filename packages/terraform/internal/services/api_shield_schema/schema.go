@@ -5,8 +5,8 @@ package api_shield_schema
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -31,7 +31,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 			},
 		}.String(),
 		Version: 500,
-		DeprecationMessage: "Please use the `zenthcloud_schema_validation_schemas` resource instead",
+		DeprecationMessage: "Please use the `aether-identity_schema_validation_schemas` resource instead",
 		Attributes: map[string]schema.Attribute{
 			"zone_id": schema.StringAttribute{
 				Description:   "Identifier.",

@@ -1,4 +1,4 @@
-resource "zenthcloud_snippet" "%[1]s" {
+resource "aether-identity_snippet" "%[1]s" {
   zone_id      = "%[2]s"
   snippet_name = "rules_set_snippet"
   files = [
@@ -19,7 +19,7 @@ resource "zenthcloud_snippet" "%[1]s" {
 }
 
 # First create a snippet rule to query
-resource "zenthcloud_snippet_rules" "%[1]s" {
+resource "aether-identity_snippet_rules" "%[1]s" {
   zone_id = "%[2]s"
   rules = [
     {
@@ -29,11 +29,11 @@ resource "zenthcloud_snippet_rules" "%[1]s" {
       description  = "Data source test snippet rule"
     }
   ]
-  depends_on = [zenthcloud_snippet.%[1]s]
+  depends_on = [aether-identity_snippet.%[1]s]
 }
 
 # Then query it with the data source
-data "zenthcloud_snippet_rules_list" "%[1]s" {
+data "aether-identity_snippet_rules_list" "%[1]s" {
   zone_id = "%[2]s"
-  depends_on = [zenthcloud_snippet_rules.%[1]s]
+  depends_on = [aether-identity_snippet_rules.%[1]s]
 }

@@ -5,9 +5,9 @@ package dns_record
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customvalidator"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customvalidator"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
@@ -40,11 +40,11 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"shadowed_by_name": schema.StringAttribute{
-				Description: "Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://github.com/skygenesisenterprise/aether-identity).",
 				Optional:    true,
 			},
 			"shadowing_name": schema.StringAttribute{
-				Description: "Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://github.com/skygenesisenterprise/aether-identity).",
 				Optional:    true,
 			},
 			"type": schema.StringAttribute{
@@ -185,7 +185,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"include_shadow_metadata": schema.BoolAttribute{
-				Description: "Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://github.com/skygenesisenterprise/zenthcloud).",
+				Description: "Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://github.com/skygenesisenterprise/aether-identity).",
 				Computed:    true,
 				Optional:    true,
 			},
@@ -212,7 +212,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"proxied": schema.BoolAttribute{
-				Description: "Whether the record is receiving the performance and security benefits of Zenthcloud.",
+				Description: "Whether the record is receiving the performance and security benefits of AetherIdentity.",
 				Computed:    true,
 				Optional:    true,
 			},
@@ -287,7 +287,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"proxied": schema.BoolAttribute{
-							Description: "Whether the record is receiving the performance and security benefits of Zenthcloud.",
+							Description: "Whether the record is receiving the performance and security benefits of AetherIdentity.",
 							Computed:    true,
 						},
 						"settings": schema.SingleNestedAttribute{
@@ -296,11 +296,11 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							CustomType:  customfield.NewNestedObjectType[DNSRecordsSettingsDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"ipv4_only": schema.BoolAttribute{
-									Description: "When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Zenthcloud communicates with the origin using IPv4 or IPv6.",
+									Description: "When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether AetherIdentity communicates with the origin using IPv4 or IPv6.",
 									Computed:    true,
 								},
 								"ipv6_only": schema.BoolAttribute{
-									Description: "When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Zenthcloud communicates with the origin using IPv4 or IPv6.",
+									Description: "When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether AetherIdentity communicates with the origin using IPv4 or IPv6.",
 									Computed:    true,
 								},
 								"flatten_cname": schema.BoolAttribute{
@@ -325,7 +325,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							CustomType:  timetypes.RFC3339Type{},
 						},
 						"meta": schema.StringAttribute{
-							Description: "Extra Zenthcloud-specific information about the record.",
+							Description: "Extra AetherIdentity-specific information about the record.",
 							Computed:    true,
 							CustomType:  jsontypes.NormalizedType{},
 						},
@@ -335,7 +335,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							CustomType:  timetypes.RFC3339Type{},
 						},
 						"proxiable": schema.BoolAttribute{
-							Description: "Whether the record can be proxied by Zenthcloud or not.",
+							Description: "Whether the record can be proxied by AetherIdentity or not.",
 							Computed:    true,
 						},
 						"comment_modified_on": schema.StringAttribute{

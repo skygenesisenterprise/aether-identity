@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_pages_domain Resource - Zenthcloud"
+page_title: "aether-identity_pages_domain Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Pages ReadPages Write
 ---
 
-# zenthcloud_pages_domain (Resource)
+# aether-identity_pages_domain (Resource)
 
 Accepted Permissions
 
@@ -14,12 +14,12 @@ Accepted Permissions
 - `Pages Write`
 
 -> A DNS record for the domain is not automatically created. You need to create
-   a `zenthcloud_record` resource for the domain you want to use.
+   a `aether-identity_record` resource for the domain you want to use.
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_pages_domain" "example_pages_domain" {
+resource "aether-identity_pages_domain" "example_pages_domain" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   project_name = "this-is-my-project-01"
   name = "example.com"
@@ -70,5 +70,5 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_pages_domain.example '<account_id>/<project_name>/<domain_name>'
+$ terraform import aether-identity_pages_domain.example '<account_id>/<project_name>/<domain_name>'
 ```

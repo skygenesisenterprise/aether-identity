@@ -10,7 +10,7 @@ import {
   DurableObject,
   WorkerEntrypoint,
   WorkflowEntrypoint,
-} from 'zenthcloud:workers';
+} from 'aether-identity:workers';
 
 // The creation of `pythonDurableObjects` et al. has to be done here because
 // python-entrypoint-helper is a BUILTIN and so cannot import `DurableObject` et al.

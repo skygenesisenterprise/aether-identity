@@ -4,15 +4,15 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 )
 
-// SourceZenthcloudAccessOrganizationSchema returns the legacy schema (schema_version=0).
+// SourceAetherIdentityAccessOrganizationSchema returns the legacy schema (schema_version=0).
 // This is used by MoveState and UpgradeFromLegacyV0 to parse state from the legacy SDKv2 provider.
 //
 // Handles BOTH v4 resource names (they share identical schemas):
-// - zenthcloud_access_organization
-// - zenthcloud_zero_trust_access_organization
+// - aether-identity_access_organization
+// - aether-identity_zero_trust_access_organization
 //
-// Reference: https://github.com/skygenesisenterprise/zenthcloud
-func SourceZenthcloudAccessOrganizationSchema() schema.Schema {
+// Reference: https://github.com/skygenesisenterprise/aether-identity
+func SourceAetherIdentityAccessOrganizationSchema() schema.Schema {
 	return schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{

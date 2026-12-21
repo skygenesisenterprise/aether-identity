@@ -1,10 +1,10 @@
-resource "zenthcloud_argo_tiered_caching" "%[2]s" {
+resource "aether-identity_argo_tiered_caching" "%[2]s" {
 	zone_id = "%[1]s"
 	value   = "on"
 }
 
-data "zenthcloud_argo_tiered_caching" "%[2]s" {
-	zone_id = zenthcloud_argo_tiered_caching.%[2]s.zone_id
+data "aether-identity_argo_tiered_caching" "%[2]s" {
+	zone_id = aether-identity_argo_tiered_caching.%[2]s.zone_id
 	
-	depends_on = [zenthcloud_argo_tiered_caching.%[2]s]
+	depends_on = [aether-identity_argo_tiered_caching.%[2]s]
 }

@@ -6,12 +6,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	zenthcloud_v6 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	aether-identity_v6 "github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -23,22 +23,22 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_access_short_lived_certificate", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_access_short_lived_certificate",
-		F:    testSweepZenthcloudZeroTrustAccessShortLivedCertificate,
+	resource.AddTestSweepers("aether-identity_zero_trust_access_short_lived_certificate", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_access_short_lived_certificate",
+		F:    testSweepAetherIdentityZeroTrustAccessShortLivedCertificate,
 	})
 }
 
-func testSweepZenthcloudZeroTrustAccessShortLivedCertificate(r string) error {
+func testSweepAetherIdentityZeroTrustAccessShortLivedCertificate(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	// List all applications to get app names for filtering
 	appsResp, err := client.ZeroTrust.Access.Applications.List(
 		ctx,
 		zero_trust.AccessApplicationListParams{
-			AccountID: zenthcloud_v6.F(accountID),
+			AccountID: aether-identity_v6.F(accountID),
 		},
 	)
 	if err != nil {
@@ -63,7 +63,7 @@ func testSweepZenthcloudZeroTrustAccessShortLivedCertificate(r string) error {
 	casResp, err := client.ZeroTrust.Access.Applications.CAs.List(
 		ctx,
 		zero_trust.AccessApplicationCAListParams{
-			AccountID: zenthcloud_v6.F(accountID),
+			AccountID: aether-identity_v6.F(accountID),
 		},
 	)
 	if err != nil {
@@ -83,7 +83,7 @@ func testSweepZenthcloudZeroTrustAccessShortLivedCertificate(r string) error {
 			ctx,
 			ca.AUD,
 			zero_trust.AccessApplicationCADeleteParams{
-				AccountID: zenthcloud_v6.F(accountID),
+				AccountID: aether-identity_v6.F(accountID),
 			},
 		)
 		if err != nil {
@@ -94,11 +94,11 @@ func testSweepZenthcloudZeroTrustAccessShortLivedCertificate(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudAccessCACertificate_AccountLevel(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+func TestAccAetherIdentityAccessCACertificate_AccountLevel(t *testing.T) {
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_short_lived_certificate.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_short_lived_certificate.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -106,10 +106,10 @@ func TestAccZenthcloudAccessCACertificate_AccountLevel(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessCACertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessCACertificateDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessCACertificateBasic(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config: testAccAetherIdentityAccessCACertificateBasic(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttrSet(name, "app_id"),
@@ -119,18 +119,18 @@ func TestAccZenthcloudAccessCACertificate_AccountLevel(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessCACertificateBasic(rnd, domain, zenthcloud.AccountIdentifier(accountID)),
+				Config:   testAccAetherIdentityAccessCACertificateBasic(rnd, domain, aether-identity.AccountIdentifier(accountID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func TestAccZenthcloudAccessCACertificate_ZoneLevel(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+func TestAccAetherIdentityAccessCACertificate_ZoneLevel(t *testing.T) {
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("zenthcloud_zero_trust_access_short_lived_certificate.%s", rnd)
+	name := fmt.Sprintf("aether-identity_zero_trust_access_short_lived_certificate.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -138,10 +138,10 @@ func TestAccZenthcloudAccessCACertificate_ZoneLevel(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudAccessCACertificateDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityAccessCACertificateDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccessCACertificateBasic(rnd, domain, zenthcloud.ZoneIdentifier(zoneID)),
+				Config: testAccAetherIdentityAccessCACertificateBasic(rnd, domain, aether-identity.ZoneIdentifier(zoneID)),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.ZoneIDSchemaKey, zoneID),
 					resource.TestCheckResourceAttrSet(name, "app_id"),
@@ -151,34 +151,34 @@ func TestAccZenthcloudAccessCACertificate_ZoneLevel(t *testing.T) {
 			},
 			{
 				// Ensures no diff on last plan
-				Config:   testAccZenthcloudAccessCACertificateBasic(rnd, domain, zenthcloud.ZoneIdentifier(zoneID)),
+				Config:   testAccAetherIdentityAccessCACertificateBasic(rnd, domain, aether-identity.ZoneIdentifier(zoneID)),
 				PlanOnly: true,
 			},
 		},
 	})
 }
 
-func testAccZenthcloudAccessCACertificateBasic(resourceName, domain string, identifier *zenthcloud.ResourceContainer) string {
+func testAccAetherIdentityAccessCACertificateBasic(resourceName, domain string, identifier *aether-identity.ResourceContainer) string {
 	return acctest.LoadTestCase("accesscacertificatebasic.tf", resourceName, domain, identifier.Type, identifier.Identifier)
 }
 
-func testAccCheckZenthcloudAccessCACertificateDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityAccessCACertificateDestroy(s *terraform.State) error {
 	client, clientErr := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
 	if clientErr != nil {
-		tflog.Error(context.TODO(), fmt.Sprintf("failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(context.TODO(), fmt.Sprintf("failed to create AetherIdentity client: %s", clientErr))
 	}
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_access_short_lived_certificate" {
+		if rs.Type != "aether-identity_zero_trust_access_short_lived_certificate" {
 			continue
 		}
 
-		_, err := client.GetAccessCACertificate(context.Background(), zenthcloud.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
+		_, err := client.GetAccessCACertificate(context.Background(), aether-identity.AccountIdentifier(rs.Primary.Attributes[consts.AccountIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("Access CA certificate still exists")
 		}
 
-		_, err = client.GetAccessCACertificate(context.Background(), zenthcloud.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
+		_, err = client.GetAccessCACertificate(context.Background(), aether-identity.ZoneIdentifier(rs.Primary.Attributes[consts.ZoneIDSchemaKey]), rs.Primary.ID)
 		if err == nil {
 			return fmt.Errorf("Access CA certificate still exists")
 		}
@@ -188,11 +188,11 @@ func testAccCheckZenthcloudAccessCACertificateDestroy(s *terraform.State) error 
 }
 
 func TestAccUpgradeZeroTrustAccessShortLivedCertificate_FromPublishedV5(t *testing.T) {
-	domain := os.Getenv("ZENTHCLOUD_DOMAIN")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	domain := os.Getenv("AETHERIDENTITY_DOMAIN")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	config := testAccZenthcloudAccessCACertificateBasic(rnd, domain, zenthcloud.AccountIdentifier(accountID))
+	config := testAccAetherIdentityAccessCACertificateBasic(rnd, domain, aether-identity.AccountIdentifier(accountID))
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -202,8 +202,8 @@ func TestAccUpgradeZeroTrustAccessShortLivedCertificate_FromPublishedV5(t *testi
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

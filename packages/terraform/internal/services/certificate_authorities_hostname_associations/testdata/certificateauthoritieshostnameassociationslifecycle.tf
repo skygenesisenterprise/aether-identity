@@ -1,4 +1,4 @@
-resource "zenthcloud_certificate_authorities_hostname_associations" "%[1]s" {
+resource "aether-identity_certificate_authorities_hostname_associations" "%[1]s" {
   zone_id   = "%[2]s"
   hostnames = ["%[3]s"]
 }

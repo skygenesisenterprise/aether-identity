@@ -12,9 +12,9 @@ import (
 	"github.com/prometheus/common/model"
 	"github.com/stretchr/testify/require"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/comments"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/diags"
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/parser"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/comments"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/diags"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/parser"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
@@ -4550,7 +4550,7 @@ groups:
 			input: []byte(`
 groups:
 
-- name: ZenthcloudKafkaZookeeperExporter
+- name: AetherIdentityKafkaZookeeperExporter
 
   rules:
 `),
@@ -4559,7 +4559,7 @@ groups:
 				Groups: []parser.Group{
 					{
 						Name: parser.YamlNode{
-							Value: "ZenthcloudKafkaZookeeperExporter",
+							Value: "AetherIdentityKafkaZookeeperExporter",
 							Pos: diags.PositionRanges{
 								{Line: 4, FirstColumn: 9, LastColumn: 40},
 							},

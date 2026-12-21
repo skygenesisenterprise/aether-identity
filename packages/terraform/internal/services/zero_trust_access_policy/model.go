@@ -3,8 +3,8 @@
 package zero_trust_access_policy
 
 import (
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -90,7 +90,7 @@ type ZeroTrustAccessPolicyExcludeModel struct {
 	ServiceToken            *ZeroTrustAccessPolicyExcludeServiceTokenModel            `tfsdk:"service_token" json:"service_token,optional"`
 	LinkedAppToken          *ZeroTrustAccessPolicyExcludeLinkedAppTokenModel          `tfsdk:"linked_app_token" json:"linked_app_token,optional"`
 	UserRiskScore           *ZeroTrustAccessPolicyExcludeUserRiskScoreModel           `tfsdk:"user_risk_score" json:"user_risk_score,optional"`
-	ZenthcloudAccountMember *ZeroTrustAccessPolicyExcludeZenthcloudAccountMemberModel `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,optional"`
+	AetherIdentityAccountMember *ZeroTrustAccessPolicyExcludeAetherIdentityAccountMemberModel `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,optional"`
 }
 
 type ZeroTrustAccessPolicyExcludeGroupModel struct {
@@ -203,7 +203,7 @@ type ZeroTrustAccessPolicyExcludeUserRiskScoreModel struct {
 	UserRiskScore *[]types.String `tfsdk:"user_risk_score" json:"user_risk_score,required"`
 }
 
-type ZeroTrustAccessPolicyExcludeZenthcloudAccountMemberModel struct {
+type ZeroTrustAccessPolicyExcludeAetherIdentityAccountMemberModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,optional"`
 }
 
@@ -233,7 +233,7 @@ type ZeroTrustAccessPolicyIncludeModel struct {
 	ServiceToken            *ZeroTrustAccessPolicyIncludeServiceTokenModel            `tfsdk:"service_token" json:"service_token,optional"`
 	LinkedAppToken          *ZeroTrustAccessPolicyIncludeLinkedAppTokenModel          `tfsdk:"linked_app_token" json:"linked_app_token,optional"`
 	UserRiskScore           *ZeroTrustAccessPolicyIncludeUserRiskScoreModel           `tfsdk:"user_risk_score" json:"user_risk_score,optional"`
-	ZenthcloudAccountMember *ZeroTrustAccessPolicyIncludeZenthcloudAccountMemberModel `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,optional"`
+	AetherIdentityAccountMember *ZeroTrustAccessPolicyIncludeAetherIdentityAccountMemberModel `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,optional"`
 }
 
 type ZeroTrustAccessPolicyIncludeGroupModel struct {
@@ -346,7 +346,7 @@ type ZeroTrustAccessPolicyIncludeUserRiskScoreModel struct {
 	UserRiskScore *[]types.String `tfsdk:"user_risk_score" json:"user_risk_score,required"`
 }
 
-type ZeroTrustAccessPolicyIncludeZenthcloudAccountMemberModel struct {
+type ZeroTrustAccessPolicyIncludeAetherIdentityAccountMemberModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,optional"`
 }
 
@@ -376,7 +376,7 @@ type ZeroTrustAccessPolicyRequireModel struct {
 	ServiceToken            *ZeroTrustAccessPolicyRequireServiceTokenModel            `tfsdk:"service_token" json:"service_token,optional"`
 	LinkedAppToken          *ZeroTrustAccessPolicyRequireLinkedAppTokenModel          `tfsdk:"linked_app_token" json:"linked_app_token,optional"`
 	UserRiskScore           *ZeroTrustAccessPolicyRequireUserRiskScoreModel           `tfsdk:"user_risk_score" json:"user_risk_score,optional"`
-	ZenthcloudAccountMember *ZeroTrustAccessPolicyRequireZenthcloudAccountMemberModel `tfsdk:"zenthcloud_account_member" json:"zenthcloud_account_member,optional"`
+	AetherIdentityAccountMember *ZeroTrustAccessPolicyRequireAetherIdentityAccountMemberModel `tfsdk:"aether-identity_account_member" json:"aether-identity_account_member,optional"`
 }
 
 type ZeroTrustAccessPolicyRequireGroupModel struct {
@@ -489,6 +489,6 @@ type ZeroTrustAccessPolicyRequireUserRiskScoreModel struct {
 	UserRiskScore *[]types.String `tfsdk:"user_risk_score" json:"user_risk_score,required"`
 }
 
-type ZeroTrustAccessPolicyRequireZenthcloudAccountMemberModel struct {
+type ZeroTrustAccessPolicyRequireAetherIdentityAccountMemberModel struct {
 	AccountID types.String `tfsdk:"account_id" json:"account_id,optional"`
 }

@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_gateway_settings" "%[1]s" {
+resource "aether-identity_zero_trust_gateway_settings" "%[1]s" {
   account_id = "%[2]s"
   settings = {
     protocol_detection = {
@@ -25,7 +25,7 @@ resource "zenthcloud_zero_trust_gateway_settings" "%[1]s" {
       logo_path = "https://example.com"
       name = "%[1]s"
       include_context = true
-      mailto_address = "test@zenthcloud.com"
+      mailto_address = "test@aether-identity.com"
       mailto_subject = "hello"
       target_uri = ""
       suppress_footer = false

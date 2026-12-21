@@ -17,14 +17,14 @@ const worker :Workerd.Worker = (
   containerEngine = (
     localDocker = (
       socketPath = "unix:/var/run/docker.sock",
-      containerEgressInterceptorImage = "zenthcloud/proxy-everything:main",
+      containerEgressInterceptorImage = "aether-identity/proxy-everything:main",
     ),
   ),
   durableObjectNamespaces = [
     (
       className = "ContainerActor",
       uniqueKey = "container-shutdown-test",
-      container = (imageName = "zenthcloud/workerd/container-client-test"),
+      container = (imageName = "aether-identity/workerd/container-client-test"),
     ),
   ],
   durableObjectStorage = (inMemory = void),

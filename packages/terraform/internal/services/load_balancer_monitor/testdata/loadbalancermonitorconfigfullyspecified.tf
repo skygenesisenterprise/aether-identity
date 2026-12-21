@@ -1,5 +1,5 @@
 
-resource "zenthcloud_load_balancer_monitor" "%[3]s" {
+resource "aether-identity_load_balancer_monitor" "%[3]s" {
   account_id = "%[2]s"
   expected_body = "dead"
   expected_codes = "5xx"

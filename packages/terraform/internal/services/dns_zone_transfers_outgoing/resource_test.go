@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/dns"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/dns"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
@@ -19,36 +19,36 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_dns_zone_transfers_outgoing", &resource.Sweeper{
-		Name: "zenthcloud_dns_zone_transfers_outgoing",
-		F:    testSweepZenthcloudSecondaryDNSOutgoing,
+	resource.AddTestSweepers("aether-identity_dns_zone_transfers_outgoing", &resource.Sweeper{
+		Name: "aether-identity_dns_zone_transfers_outgoing",
+		F:    testSweepAetherIdentitySecondaryDNSOutgoing,
 	})
 }
 
-func testSweepZenthcloudSecondaryDNSOutgoing(r string) error {
+func testSweepAetherIdentitySecondaryDNSOutgoing(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
 
 	// Clean up the connections between peers and zones
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 	if zoneID == "" {
-		tflog.Info(ctx, "Skipping DNS zone transfers outgoing sweep: ZENTHCLOUD_ZONE_ID not set")
+		tflog.Info(ctx, "Skipping DNS zone transfers outgoing sweep: AETHERIDENTITY_ZONE_ID not set")
 		return nil
 	}
 
-	outgoingZone, err := client.DNS.ZoneTransfers.Outgoing.Get(ctx, dns.ZoneTransferOutgoingGetParams{ZoneID: zenthcloud.F(zoneID)})
+	outgoingZone, err := client.DNS.ZoneTransfers.Outgoing.Get(ctx, dns.ZoneTransferOutgoingGetParams{ZoneID: aether-identity.F(zoneID)})
 	if err != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to fetch Zenthcloud outgoing secondary zones: %s", err))
-		return fmt.Errorf("failed to fetch Zenthcloud outgoing secondary zones: %w", err)
+		tflog.Error(ctx, fmt.Sprintf("Failed to fetch AetherIdentity outgoing secondary zones: %s", err))
+		return fmt.Errorf("failed to fetch AetherIdentity outgoing secondary zones: %w", err)
 	}
 
 	if len(outgoingZone.Peers) == 0 {
-		tflog.Info(ctx, "No Zenthcloud peers connected to zones records to sweep")
+		tflog.Info(ctx, "No AetherIdentity peers connected to zones records to sweep")
 		return nil
 	}
 
 	tflog.Info(ctx, fmt.Sprintf("Clearing %d peers from outgoing zone transfers (zone: %s)", len(outgoingZone.Peers), zoneID))
-	_, err = client.DNS.ZoneTransfers.Outgoing.Update(ctx, dns.ZoneTransferOutgoingUpdateParams{ZoneID: zenthcloud.F(zoneID), Peers: zenthcloud.F([]string{})})
+	_, err = client.DNS.ZoneTransfers.Outgoing.Update(ctx, dns.ZoneTransferOutgoingUpdateParams{ZoneID: aether-identity.F(zoneID), Peers: aether-identity.F([]string{})})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to clear peers on outgoing zone: %s", err))
 		return fmt.Errorf("failed to clear peers on outgoing zone: %w", err)
@@ -58,12 +58,12 @@ func testSweepZenthcloudSecondaryDNSOutgoing(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudSecondaryDNSOutgoing_Basic(t *testing.T) {
+func TestAccAetherIdentitySecondaryDNSOutgoing_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	name := "zenthcloud_dns_zone_transfers_outgoing." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	name := "aether-identity_dns_zone_transfers_outgoing." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -79,12 +79,12 @@ func TestAccZenthcloudSecondaryDNSOutgoing_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudSecondaryDNSOutgoing_Update(t *testing.T) {
+func TestAccAetherIdentitySecondaryDNSOutgoing_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
-	name := "zenthcloud_dns_zone_transfers_outgoing." + rnd
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
+	name := "aether-identity_dns_zone_transfers_outgoing." + rnd
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

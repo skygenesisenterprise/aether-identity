@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_token_validation_config Data Source - Zenthcloud"
+page_title: "aether-identity_token_validation_config Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account API GatewayAccount API Gateway ReadDomain API GatewayDomain API Gateway Read
 ---
 
-# zenthcloud_token_validation_config (Data Source)
+# aether-identity_token_validation_config (Data Source)
 
 Accepted Permissions
 
@@ -18,7 +18,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_token_validation_config" "example_token_validation_config" {
+data "aether-identity_token_validation_config" "example_token_validation_config" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   config_id = "4a7ee8d3-dd63-4ceb-9d5f-c27831854ce7"
 }

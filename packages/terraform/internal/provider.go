@@ -8,305 +8,305 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customvalidator"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/access_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_api_token_permission_groups"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_dns_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_dns_settings_internal_view"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_member"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_permission_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_role"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_subscription"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/account_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/address_map"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ai_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ai_gateway_dynamic_routing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ai_search_instance"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ai_search_namespace"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ai_search_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_discovery_operation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_operation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_operation_schema_validation_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_schema"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_shield_schema_validation_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/api_token_permission_groups"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/argo_smart_routing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/argo_tiered_caching"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls_hostname_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/authenticated_origin_pulls_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/bot_management"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/botnet_feed_config_asn"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/byo_ip_prefix"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/calls_sfu_app"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/calls_turn_app"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/certificate_authorities_hostname_associations"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/certificate_pack"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/client_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/cloud_connector_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/cloudforce_one_request"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/cloudforce_one_request_asset"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/cloudforce_one_request_message"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/cloudforce_one_request_priority"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/connectivity_directory_service"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/content_scanning"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/content_scanning_expression"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ct_alerting"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_csr"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_hostname"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_hostname_fallback_origin"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_origin_trust_store"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_page_asset"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_pages"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/custom_ssl"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/d1_database"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dcv_delegation"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dls_prefix_binding"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_firewall"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_record"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_zone_transfers_acl"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_zone_transfers_incoming"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_zone_transfers_outgoing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_zone_transfers_peer"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/dns_zone_transfers_tsig"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_address"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_catch_all"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_dns"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_routing_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_security_allow_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_security_block_sender"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_security_domain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_security_impersonation_registry"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_security_trusted_domains"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/email_sending_subdomain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/field_extractor"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/filter"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/firewall_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/flagship_app"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/flagship_flag"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/google_tag_gateway"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/healthcheck"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/hostname_tls_setting"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/hyperdrive_config"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/image"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/image_variant"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ip_ranges"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/keyless_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/leaked_credential_check"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/leaked_credential_check_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/list"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/list_item"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/load_balancer"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/load_balancer_monitor"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/load_balancer_monitor_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/load_balancer_pool"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpull_retention"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpush_dataset_field"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpush_dataset_job"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpush_job"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/logpush_ownership_challenge"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_network_monitoring_configuration"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_network_monitoring_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_cf1_site"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_connector"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_site"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_site_acl"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_site_lan"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_transit_site_wan"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_wan_bgp_filter_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_wan_gre_tunnel"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_wan_ipsec_tunnel"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/magic_wan_static_route"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/managed_transforms"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/monetization_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/moq_relay"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/mtls_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/mtls_certificate_associations"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/nel_setting"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/notification_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/notification_policy_webhooks"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/oauth_client"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/oauth_scope"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/observatory_scheduled_test"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/organization"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/organization_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/origin_ca_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/origin_cloud_region"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/origin_tls_compliance_modes"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/page_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/page_shield_connections"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/page_shield_cookies"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/page_shield_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/page_shield_scripts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pages_domain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pages_project"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pipeline"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pipeline_sink"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/pipeline_stream"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/precursor"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/queue"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/queue_consumer"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket_cors"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket_event_notification"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket_lifecycle"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket_lock"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_bucket_sippy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_custom_domain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_data_catalog"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/r2_managed_domain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/rate_limit"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/regional_hostname"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/regional_tiered_cache"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/resource_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/ruleset"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/schema_validation_operation_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/schema_validation_schemas"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/schema_validation_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/secrets_store"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/secrets_store_secret"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/share"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/share_recipient"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/share_resource"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/snippet"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/snippet_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/snippets"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/spectrum_application"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/spectrum_protocol"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/sso_connector"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_audio_track"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_caption_language"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_download"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_key"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_live_input"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_watermark"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/stream_webhook"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/tiered_cache"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/token_validation_config"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/token_validation_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/total_tls"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/turnstile_widget"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/universal_ssl_setting"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/url_normalization_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/user"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/user_agent_blocking_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/user_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/user_group_members"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/vulnerability_scanner_credential"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/vulnerability_scanner_credential_set"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/vulnerability_scanner_target_environment"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/waiting_room"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/waiting_room_event"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/waiting_room_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/waiting_room_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/web3_hostname"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/web_analytics_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/web_analytics_site"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/worker"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/worker_version"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_cron_trigger"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_custom_domain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_deployment"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_for_platforms_dispatch_namespace"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_kv"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_kv_namespace"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_route"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_script"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_script_subdomain"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workflow"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_ai_controls_mcp_portal"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_ai_controls_mcp_server"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_application"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_custom_page"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_identity_provider"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_infrastructure_target"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_key_configuration"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_mtls_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_mtls_hostname_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_service_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_short_lived_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_access_tag"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_casb_integration"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_casb_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_casb_webhook"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_connectivity_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_custom_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_custom_profile_local_domain_fallback"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_default_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_default_profile_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_default_profile_local_domain_fallback"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_deployment_groups"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_ip_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_managed_networks"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_posture_integration"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_posture_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_subnet"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dex_rule"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dex_test"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_custom_entry"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_custom_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_custom_prompt_topic"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_data_class"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_data_tag"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_data_tag_category"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_dataset"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_entry"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_integration_entry"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_predefined_entry"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_predefined_profile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_sensitivity_group"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_sensitivity_level"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_sensitivity_level_order"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dlp_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_dns_location"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_app_types"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_categories"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_certificate"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_logging"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_pacfile"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_policy"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_proxy_endpoint"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_gateway_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_list"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_network_hostname_route"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_organization"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_resource_library_application"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_resource_library_category"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_risk_behavior"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_risk_scoring_integration"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_zenthcloudd"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_zenthcloudd_config"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_zenthcloudd_route"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_zenthcloudd_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_zenthcloudd_virtual_network"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_warp_connector"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_warp_connector_config"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_tunnel_warp_connector_token"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_auto_origin_tls_kex"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_cache_reserve"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_cache_variants"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_dns_settings"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_dnssec"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_hold"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_lockdown"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_setting"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_subscription"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_tracing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zone_tracing_rules"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customvalidator"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/access_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_api_token_permission_groups"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_dns_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_dns_settings_internal_view"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_member"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_permission_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_role"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_subscription"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/account_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/address_map"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ai_gateway"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ai_gateway_dynamic_routing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ai_search_instance"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ai_search_namespace"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ai_search_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_discovery_operation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_operation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_operation_schema_validation_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_schema"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_shield_schema_validation_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/api_token_permission_groups"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/argo_smart_routing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/argo_tiered_caching"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls_hostname_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/authenticated_origin_pulls_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/bot_management"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/botnet_feed_config_asn"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/byo_ip_prefix"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/calls_sfu_app"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/calls_turn_app"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/certificate_authorities_hostname_associations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/certificate_pack"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/client_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/cloud_connector_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/cloudforce_one_request"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/cloudforce_one_request_asset"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/cloudforce_one_request_message"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/cloudforce_one_request_priority"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/connectivity_directory_service"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/content_scanning"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/content_scanning_expression"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ct_alerting"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_csr"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_hostname"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_hostname_fallback_origin"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_origin_trust_store"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_page_asset"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_pages"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/custom_ssl"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/d1_database"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dcv_delegation"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dls_prefix_binding"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_firewall"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_record"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_zone_transfers_acl"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_zone_transfers_incoming"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_zone_transfers_outgoing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_zone_transfers_peer"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/dns_zone_transfers_tsig"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_address"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_catch_all"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_dns"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_routing_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_security_allow_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_security_block_sender"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_security_domain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_security_impersonation_registry"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_security_trusted_domains"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/email_sending_subdomain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/field_extractor"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/filter"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/firewall_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/flagship_app"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/flagship_flag"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/google_tag_gateway"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/healthcheck"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/hostname_tls_setting"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/hyperdrive_config"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/image"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/image_variant"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ip_ranges"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/keyless_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/leaked_credential_check"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/leaked_credential_check_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/list"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/list_item"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/load_balancer"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/load_balancer_monitor"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/load_balancer_monitor_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/load_balancer_pool"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpull_retention"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpush_dataset_field"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpush_dataset_job"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpush_job"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/logpush_ownership_challenge"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_network_monitoring_configuration"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_network_monitoring_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_cf1_site"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_connector"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_site"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_site_acl"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_site_lan"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_transit_site_wan"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_wan_bgp_filter_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_wan_gre_tunnel"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_wan_ipsec_tunnel"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/magic_wan_static_route"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/managed_transforms"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/monetization_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/moq_relay"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/mtls_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/mtls_certificate_associations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/nel_setting"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/notification_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/notification_policy_webhooks"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/oauth_client"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/oauth_scope"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/observatory_scheduled_test"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/organization"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/organization_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/origin_ca_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/origin_cloud_region"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/origin_tls_compliance_modes"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/page_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/page_shield_connections"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/page_shield_cookies"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/page_shield_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/page_shield_scripts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pages_domain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pages_project"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pipeline"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pipeline_sink"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/pipeline_stream"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/precursor"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/queue"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/queue_consumer"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket_cors"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket_event_notification"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket_lifecycle"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket_lock"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_bucket_sippy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_custom_domain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_data_catalog"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/r2_managed_domain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/rate_limit"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/regional_hostname"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/regional_tiered_cache"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/resource_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/ruleset"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/schema_validation_operation_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/schema_validation_schemas"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/schema_validation_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/secrets_store"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/secrets_store_secret"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/share"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/share_recipient"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/share_resource"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/snippet"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/snippet_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/snippets"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/spectrum_application"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/spectrum_protocol"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/sso_connector"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_audio_track"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_caption_language"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_download"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_key"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_live_input"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_watermark"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/stream_webhook"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/tiered_cache"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/token_validation_config"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/token_validation_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/total_tls"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/turnstile_widget"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/universal_ssl_setting"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/url_normalization_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/user"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/user_agent_blocking_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/user_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/user_group_members"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/vulnerability_scanner_credential"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/vulnerability_scanner_credential_set"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/vulnerability_scanner_target_environment"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/waiting_room"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/waiting_room_event"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/waiting_room_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/waiting_room_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/web3_hostname"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/web_analytics_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/web_analytics_site"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/worker"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/worker_version"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_cron_trigger"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_custom_domain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_deployment"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_for_platforms_dispatch_namespace"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_kv"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_kv_namespace"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_route"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_script"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_script_subdomain"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workflow"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_ai_controls_mcp_portal"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_ai_controls_mcp_server"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_application"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_custom_page"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_identity_provider"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_infrastructure_target"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_key_configuration"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_mtls_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_mtls_hostname_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_service_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_short_lived_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_access_tag"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_casb_integration"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_casb_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_casb_webhook"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_connectivity_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_custom_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_custom_profile_local_domain_fallback"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_default_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_default_profile_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_default_profile_local_domain_fallback"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_deployment_groups"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_ip_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_managed_networks"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_posture_integration"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_posture_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_subnet"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dex_rule"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dex_test"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_custom_entry"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_custom_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_custom_prompt_topic"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_data_class"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_data_tag"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_data_tag_category"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_dataset"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_entry"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_integration_entry"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_predefined_entry"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_predefined_profile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_sensitivity_group"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_sensitivity_level"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_sensitivity_level_order"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dlp_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_dns_location"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_app_types"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_categories"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_certificate"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_logging"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_pacfile"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_policy"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_proxy_endpoint"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_gateway_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_list"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_network_hostname_route"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_organization"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_resource_library_application"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_resource_library_category"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_risk_behavior"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_risk_scoring_integration"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_aether-identityd"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_aether-identityd_config"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_aether-identityd_route"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_aether-identityd_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_aether-identityd_virtual_network"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_warp_connector"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_warp_connector_config"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_tunnel_warp_connector_token"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_auto_origin_tls_kex"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_cache_reserve"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_cache_variants"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_dns_settings"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_dnssec"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_hold"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_lockdown"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_setting"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_subscription"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_tracing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zone_tracing_rules"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -317,18 +317,18 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-var _ provider.ProviderWithConfigValidators = (*ZenthcloudProvider)(nil)
+var _ provider.ProviderWithConfigValidators = (*AetherIdentityProvider)(nil)
 
-// ZenthcloudProvider defines the provider implementation.
-type ZenthcloudProvider struct {
+// AetherIdentityProvider defines the provider implementation.
+type AetherIdentityProvider struct {
 	// version is set to the provider version on release, "dev" when the
 	// provider is built and ran locally, and "test" when running acceptance
 	// testing.
 	version string
 }
 
-// ZenthcloudProviderModel describes the provider data model.
-type ZenthcloudProviderModel struct {
+// AetherIdentityProviderModel describes the provider data model.
+type AetherIdentityProviderModel struct {
 	APIKey                  types.String `tfsdk:"api_key" json:"api_key"`
 	APIUserServiceKey       types.String `tfsdk:"api_user_service_key" json:"api_user_service_key"`
 	Email                   types.String `tfsdk:"email" json:"email"`
@@ -337,8 +337,8 @@ type ZenthcloudProviderModel struct {
 	BaseURL                 types.String `tfsdk:"base_url" json:"base_url"`
 }
 
-func (p *ZenthcloudProvider) Metadata(ctx context.Context, req provider.MetadataRequest, resp *provider.MetadataResponse) {
-	resp.TypeName = "zenthcloud"
+func (p *AetherIdentityProvider) Metadata(ctx context.Context, req provider.MetadataRequest, resp *provider.MetadataResponse) {
+	resp.TypeName = "aether-identity"
 	resp.Version = p.version
 }
 
@@ -347,14 +347,14 @@ func ProviderSchema(ctx context.Context) schema.Schema {
 		Attributes: map[string]schema.Attribute{
 			consts.EmailSchemaKey: schema.StringAttribute{
 				Optional:            true,
-				MarkdownDescription: fmt.Sprintf("A registered Zenthcloud email address. Alternatively, can be configured using the `%s` environment variable. Required when using `api_key`. Conflicts with `api_token`.", consts.EmailEnvVarKey),
+				MarkdownDescription: fmt.Sprintf("A registered AetherIdentity email address. Alternatively, can be configured using the `%s` environment variable. Required when using `api_key`. Conflicts with `api_token`.", consts.EmailEnvVarKey),
 				Validators:          []validator.String{},
 			},
 
 			consts.APIKeySchemaKey: schema.StringAttribute{
 				Optional:            true,
 				Sensitive:           true,
-				MarkdownDescription: fmt.Sprintf("The API key for operations. Alternatively, can be configured using the `%s` environment variable. API keys are [now considered legacy by Zenthcloud](https://github.com/skygenesisenterprise/zenthcloud), API tokens should be used instead. Must provide only one of `api_key`, `api_token`, `api_user_service_key`.", consts.APIKeyEnvVarKey),
+				MarkdownDescription: fmt.Sprintf("The API key for operations. Alternatively, can be configured using the `%s` environment variable. API keys are [now considered legacy by AetherIdentity](https://github.com/skygenesisenterprise/aether-identity), API tokens should be used instead. Must provide only one of `api_key`, `api_token`, `api_user_service_key`.", consts.APIKeyEnvVarKey),
 				Validators: []validator.String{
 					customvalidator.NewSensitiveRegexMatchesValidator(
 						regexp.MustCompile(`^[0-9A-Za-z\-_]{37,60}$`),
@@ -381,7 +381,7 @@ func ProviderSchema(ctx context.Context) schema.Schema {
 			consts.APIUserServiceKeySchemaKey: schema.StringAttribute{
 				Optional:            true,
 				Sensitive:           true,
-				MarkdownDescription: fmt.Sprintf("A special Zenthcloud API key good for a restricted set of endpoints. Alternatively, can be configured using the `%s` environment variable. Must provide only one of `api_key`, `api_token`, `api_user_service_key`.", consts.APIUserServiceKeyEnvVarKey),
+				MarkdownDescription: fmt.Sprintf("A special AetherIdentity API key good for a restricted set of endpoints. Alternatively, can be configured using the `%s` environment variable. Must provide only one of `api_key`, `api_token`, `api_user_service_key`.", consts.APIUserServiceKeyEnvVarKey),
 			},
 
 			consts.UserAgentOperatorSuffixSchemaKey: schema.StringAttribute{
@@ -397,13 +397,13 @@ func ProviderSchema(ctx context.Context) schema.Schema {
 	}
 }
 
-func (p *ZenthcloudProvider) Schema(ctx context.Context, req provider.SchemaRequest, resp *provider.SchemaResponse) {
+func (p *AetherIdentityProvider) Schema(ctx context.Context, req provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = ProviderSchema(ctx)
 }
 
-func (p *ZenthcloudProvider) Configure(ctx context.Context, req provider.ConfigureRequest, resp *provider.ConfigureResponse) {
+func (p *AetherIdentityProvider) Configure(ctx context.Context, req provider.ConfigureRequest, resp *provider.ConfigureResponse) {
 
-	var data ZenthcloudProviderModel
+	var data AetherIdentityProviderModel
 
 	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
 
@@ -411,31 +411,31 @@ func (p *ZenthcloudProvider) Configure(ctx context.Context, req provider.Configu
 
 	if !data.BaseURL.IsNull() && !data.BaseURL.IsUnknown() {
 		opts = append(opts, option.WithBaseURL(data.BaseURL.ValueString()))
-	} else if o, ok := os.LookupEnv("ZENTHCLOUD_BASE_URL"); ok {
+	} else if o, ok := os.LookupEnv("AETHERIDENTITY_BASE_URL"); ok {
 		opts = append(opts, option.WithBaseURL(o))
 	}
 
 	if !data.APIToken.IsNull() && !data.APIToken.IsUnknown() {
 		opts = append(opts, option.WithAPIToken(data.APIToken.ValueString()))
-	} else if o, ok := os.LookupEnv("ZENTHCLOUD_API_TOKEN"); ok {
+	} else if o, ok := os.LookupEnv("AETHERIDENTITY_API_TOKEN"); ok {
 		opts = append(opts, option.WithAPIToken(o))
 	}
 
 	if !data.APIKey.IsNull() && !data.APIKey.IsUnknown() {
 		opts = append(opts, option.WithAPIKey(data.APIKey.ValueString()))
-	} else if o, ok := os.LookupEnv("ZENTHCLOUD_API_KEY"); ok {
+	} else if o, ok := os.LookupEnv("AETHERIDENTITY_API_KEY"); ok {
 		opts = append(opts, option.WithAPIKey(o))
 	}
 
 	if !data.Email.IsNull() && !data.Email.IsUnknown() {
 		opts = append(opts, option.WithAPIEmail(data.Email.ValueString()))
-	} else if o, ok := os.LookupEnv("ZENTHCLOUD_EMAIL"); ok {
+	} else if o, ok := os.LookupEnv("AETHERIDENTITY_EMAIL"); ok {
 		opts = append(opts, option.WithAPIEmail(o))
 	}
 
 	if !data.APIUserServiceKey.IsNull() && !data.APIUserServiceKey.IsUnknown() {
 		opts = append(opts, option.WithUserServiceKey(data.APIUserServiceKey.ValueString()))
-	} else if o, ok := os.LookupEnv("ZENTHCLOUD_API_USER_SERVICE_KEY"); ok {
+	} else if o, ok := os.LookupEnv("AETHERIDENTITY_API_USER_SERVICE_KEY"); ok {
 		opts = append(opts, option.WithUserServiceKey(o))
 	}
 
@@ -464,7 +464,7 @@ func (p *ZenthcloudProvider) Configure(ctx context.Context, req provider.Configu
 		opts = append(opts, option.WithHeader("x-stainless-runtime-version", *pluginVersion))
 	}
 
-	client := zenthcloud.NewClient(
+	client := aether-identity.NewClient(
 		opts...,
 	)
 
@@ -472,11 +472,11 @@ func (p *ZenthcloudProvider) Configure(ctx context.Context, req provider.Configu
 	resp.ResourceData = client
 }
 
-func (p *ZenthcloudProvider) ConfigValidators(_ context.Context) []provider.ConfigValidator {
+func (p *AetherIdentityProvider) ConfigValidators(_ context.Context) []provider.ConfigValidator {
 	return []provider.ConfigValidator{}
 }
 
-func (p *ZenthcloudProvider) Resources(ctx context.Context) []func() resource.Resource {
+func (p *AetherIdentityProvider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		account.NewResource,
 		account_member.NewResource,
@@ -659,8 +659,8 @@ func (p *ZenthcloudProvider) Resources(ctx context.Context) []func() resource.Re
 		zero_trust_casb_policy.NewResource,
 		zero_trust_casb_webhook.NewResource,
 		zero_trust_dex_rule.NewResource,
-		zero_trust_tunnel_zenthcloudd.NewResource,
-		zero_trust_tunnel_zenthcloudd_config.NewResource,
+		zero_trust_tunnel_aether-identityd.NewResource,
+		zero_trust_tunnel_aether-identityd_config.NewResource,
 		zero_trust_tunnel_warp_connector.NewResource,
 		zero_trust_tunnel_warp_connector_config.NewResource,
 		zero_trust_connectivity_settings.NewResource,
@@ -686,8 +686,8 @@ func (p *ZenthcloudProvider) Resources(ctx context.Context) []func() resource.Re
 		zero_trust_gateway_policy.NewResource,
 		zero_trust_gateway_certificate.NewResource,
 		zero_trust_gateway_pacfile.NewResource,
-		zero_trust_tunnel_zenthcloudd_route.NewResource,
-		zero_trust_tunnel_zenthcloudd_virtual_network.NewResource,
+		zero_trust_tunnel_aether-identityd_route.NewResource,
+		zero_trust_tunnel_aether-identityd_virtual_network.NewResource,
 		zero_trust_device_subnet.NewResource,
 		zero_trust_network_hostname_route.NewResource,
 		zero_trust_risk_behavior.NewResource,
@@ -753,7 +753,7 @@ func (p *ZenthcloudProvider) Resources(ctx context.Context) []func() resource.Re
 	}
 }
 
-func (p *ZenthcloudProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
+func (p *AetherIdentityProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
 		account.NewAccountDataSource,
 		account.NewAccountsDataSource,
@@ -1056,10 +1056,10 @@ func (p *ZenthcloudProvider) DataSources(ctx context.Context) []func() datasourc
 		zero_trust_casb_webhook.NewZeroTrustCasbWebhooksDataSource,
 		zero_trust_dex_rule.NewZeroTrustDEXRuleDataSource,
 		zero_trust_dex_rule.NewZeroTrustDEXRulesDataSource,
-		zero_trust_tunnel_zenthcloudd.NewZeroTrustTunnelZenthclouddDataSource,
-		zero_trust_tunnel_zenthcloudd.NewZeroTrustTunnelZenthclouddsDataSource,
-		zero_trust_tunnel_zenthcloudd_config.NewZeroTrustTunnelZenthclouddConfigDataSource,
-		zero_trust_tunnel_zenthcloudd_token.NewZeroTrustTunnelZenthclouddTokenDataSource,
+		zero_trust_tunnel_aether-identityd.NewZeroTrustTunnelAetherIdentitydDataSource,
+		zero_trust_tunnel_aether-identityd.NewZeroTrustTunnelAetherIdentitydsDataSource,
+		zero_trust_tunnel_aether-identityd_config.NewZeroTrustTunnelAetherIdentitydConfigDataSource,
+		zero_trust_tunnel_aether-identityd_token.NewZeroTrustTunnelAetherIdentitydTokenDataSource,
 		zero_trust_tunnel_warp_connector.NewZeroTrustTunnelWARPConnectorDataSource,
 		zero_trust_tunnel_warp_connector.NewZeroTrustTunnelWARPConnectorsDataSource,
 		zero_trust_tunnel_warp_connector_token.NewZeroTrustTunnelWARPConnectorTokenDataSource,
@@ -1107,10 +1107,10 @@ func (p *ZenthcloudProvider) DataSources(ctx context.Context) []func() datasourc
 		zero_trust_gateway_certificate.NewZeroTrustGatewayCertificatesDataSource,
 		zero_trust_gateway_pacfile.NewZeroTrustGatewayPacfileDataSource,
 		zero_trust_gateway_pacfile.NewZeroTrustGatewayPacfilesDataSource,
-		zero_trust_tunnel_zenthcloudd_route.NewZeroTrustTunnelZenthclouddRouteDataSource,
-		zero_trust_tunnel_zenthcloudd_route.NewZeroTrustTunnelZenthclouddRoutesDataSource,
-		zero_trust_tunnel_zenthcloudd_virtual_network.NewZeroTrustTunnelZenthclouddVirtualNetworkDataSource,
-		zero_trust_tunnel_zenthcloudd_virtual_network.NewZeroTrustTunnelZenthclouddVirtualNetworksDataSource,
+		zero_trust_tunnel_aether-identityd_route.NewZeroTrustTunnelAetherIdentitydRouteDataSource,
+		zero_trust_tunnel_aether-identityd_route.NewZeroTrustTunnelAetherIdentitydRoutesDataSource,
+		zero_trust_tunnel_aether-identityd_virtual_network.NewZeroTrustTunnelAetherIdentitydVirtualNetworkDataSource,
+		zero_trust_tunnel_aether-identityd_virtual_network.NewZeroTrustTunnelAetherIdentitydVirtualNetworksDataSource,
 		zero_trust_device_subnet.NewZeroTrustDeviceSubnetDataSource,
 		zero_trust_network_hostname_route.NewZeroTrustNetworkHostnameRouteDataSource,
 		zero_trust_network_hostname_route.NewZeroTrustNetworkHostnameRoutesDataSource,
@@ -1228,7 +1228,7 @@ func (p *ZenthcloudProvider) DataSources(ctx context.Context) []func() datasourc
 
 func NewProvider(version string) func() provider.Provider {
 	return func() provider.Provider {
-		return &ZenthcloudProvider{
+		return &AetherIdentityProvider{
 			version: version,
 		}
 	}

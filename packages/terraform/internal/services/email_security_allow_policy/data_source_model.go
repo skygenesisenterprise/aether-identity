@@ -5,8 +5,8 @@ package email_security_allow_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_security"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_security"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -39,7 +39,7 @@ type EmailSecurityAllowPolicyDataSourceModel struct {
 
 func (m *EmailSecurityAllowPolicyDataSourceModel) toReadParams(_ context.Context) (params email_security.SettingAllowPolicyGetParams, diags diag.Diagnostics) {
 	params = email_security.SettingAllowPolicyGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -47,35 +47,35 @@ func (m *EmailSecurityAllowPolicyDataSourceModel) toReadParams(_ context.Context
 
 func (m *EmailSecurityAllowPolicyDataSourceModel) toListParams(_ context.Context) (params email_security.SettingAllowPolicyListParams, diags diag.Diagnostics) {
 	params = email_security.SettingAllowPolicyListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(email_security.SettingAllowPolicyListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(email_security.SettingAllowPolicyListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.IsAcceptableSender.IsNull() {
-		params.IsAcceptableSender = zenthcloud.F(m.Filter.IsAcceptableSender.ValueBool())
+		params.IsAcceptableSender = aether-identity.F(m.Filter.IsAcceptableSender.ValueBool())
 	}
 	if !m.Filter.IsExemptRecipient.IsNull() {
-		params.IsExemptRecipient = zenthcloud.F(m.Filter.IsExemptRecipient.ValueBool())
+		params.IsExemptRecipient = aether-identity.F(m.Filter.IsExemptRecipient.ValueBool())
 	}
 	if !m.Filter.IsTrustedSender.IsNull() {
-		params.IsTrustedSender = zenthcloud.F(m.Filter.IsTrustedSender.ValueBool())
+		params.IsTrustedSender = aether-identity.F(m.Filter.IsTrustedSender.ValueBool())
 	}
 	if !m.Filter.Order.IsNull() {
-		params.Order = zenthcloud.F(email_security.SettingAllowPolicyListParamsOrder(m.Filter.Order.ValueString()))
+		params.Order = aether-identity.F(email_security.SettingAllowPolicyListParamsOrder(m.Filter.Order.ValueString()))
 	}
 	if !m.Filter.Pattern.IsNull() {
-		params.Pattern = zenthcloud.F(m.Filter.Pattern.ValueString())
+		params.Pattern = aether-identity.F(m.Filter.Pattern.ValueString())
 	}
 	if !m.Filter.PatternType.IsNull() {
-		params.PatternType = zenthcloud.F(email_security.SettingAllowPolicyListParamsPatternType(m.Filter.PatternType.ValueString()))
+		params.PatternType = aether-identity.F(email_security.SettingAllowPolicyListParamsPatternType(m.Filter.PatternType.ValueString()))
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 	if !m.Filter.VerifySender.IsNull() {
-		params.VerifySender = zenthcloud.F(m.Filter.VerifySender.ValueBool())
+		params.VerifySender = aether-identity.F(m.Filter.VerifySender.ValueBool())
 	}
 
 	return

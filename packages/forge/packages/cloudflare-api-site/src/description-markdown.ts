@@ -1,4 +1,4 @@
-import { renderMarkdown } from '@zenthcloud/nimbus-docs/markdown';
+import { renderMarkdown } from '@aether-identity/nimbus-docs/markdown';
 import { defaultSchema } from 'hast-util-sanitize';
 import { markdownToMdast } from 'satteri';
 

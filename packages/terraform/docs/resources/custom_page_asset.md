@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_custom_page_asset Resource - Zenthcloud"
+page_title: "aether-identity_custom_page_asset Resource - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_custom_page_asset (Resource)
+# aether-identity_custom_page_asset (Resource)
 
 
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_custom_page_asset" "example_custom_page_asset" {
+resource "aether-identity_custom_page_asset" "example_custom_page_asset" {
   description = "Custom 500 error page"
   name = "my_custom_error_page"
   url = "https://example.com/error.html"
@@ -45,7 +45,7 @@ resource "zenthcloud_custom_page_asset" "example_custom_page_asset" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_custom_page_asset.example '<{accounts|zones}/{account_id|zone_id}>/<asset_name>'
+$ terraform import aether-identity_custom_page_asset.example '<{accounts|zones}/{account_id|zone_id}>/<asset_name>'
 ```
 
 

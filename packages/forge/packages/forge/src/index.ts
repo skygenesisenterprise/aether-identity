@@ -7,7 +7,7 @@
  * `forge openapi.json --target wasm://plugin.wasm --out sdk`.
  *
  * ```ts
- * import { definePlugin } from "@zenthcloud/forge/plugin";
+ * import { definePlugin } from "@aether-identity/forge/plugin";
  *
  * export const { generate, generateGroup } = definePlugin({
  *   generateGroup(group) {

@@ -5,7 +5,7 @@ package regional_tiered_cache
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/regional_tiered_cache/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/regional_tiered_cache/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
@@ -20,7 +20,7 @@ var _ resource.ResourceWithUpgradeState = (*RegionalTieredCacheResource)(nil)
 // The separation of schema versions (v4=0, v5=1/500) eliminates the need for
 // dual-format detection that was required in earlier implementations.
 func (r *RegionalTieredCacheResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
-	sourceSchema := v500.SourceZenthcloudRegionalTieredCacheSchema()
+	sourceSchema := v500.SourceAetherIdentityRegionalTieredCacheSchema()
 	targetSchema := ResourceSchema(ctx)
 
 	return map[int64]resource.StateUpgrader{

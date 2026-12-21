@@ -6,19 +6,19 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-func TestAccZenthcloudIPRange_Networks(t *testing.T) {
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+func TestAccAetherIdentityIPRange_Networks(t *testing.T) {
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	name := fmt.Sprintf("data.zenthcloud_ip_ranges.%s", rnd)
+	name := fmt.Sprintf("data.aether-identity_ip_ranges.%s", rnd)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -27,20 +27,20 @@ func TestAccZenthcloudIPRange_Networks(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudIPRangesNetworks(rnd),
+				Config: testAccCheckAetherIdentityIPRangesNetworks(rnd),
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckZenthcloudIPRangeCount(name),
+					testAccCheckAetherIdentityIPRangeCount(name),
 				),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudIPRangesNetworks(rnd string) string {
+func testAccCheckAetherIdentityIPRangesNetworks(rnd string) string {
 	return acctest.LoadTestCase("networks.tf", rnd)
 }
 
-func testAccCheckZenthcloudIPRangeCount(resourceName string) resource.TestCheckFunc {
+func testAccCheckAetherIdentityIPRangeCount(resourceName string) resource.TestCheckFunc {
 	return func(s *terraform.State) error {
 		rs, ok := s.RootModule().Resources[resourceName]
 		if !ok {

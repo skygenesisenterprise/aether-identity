@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_google_tag_gateway Data Source - Zenthcloud"
+page_title: "aether-identity_google_tag_gateway Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zaraz AdminZaraz EditZaraz Read
 ---
 
-# zenthcloud_google_tag_gateway (Data Source)
+# aether-identity_google_tag_gateway (Data Source)
 
 Accepted Permissions
 
@@ -17,7 +17,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_google_tag_gateway" "example_google_tag_gateway" {
+data "aether-identity_google_tag_gateway" "example_google_tag_gateway" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

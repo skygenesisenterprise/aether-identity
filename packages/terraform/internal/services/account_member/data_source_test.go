@@ -4,27 +4,27 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudAccountMembers_Datasource(t *testing.T) {
+func TestAccAetherIdentityAccountMembers_Datasource(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	listDataName := "data.zenthcloud_account_members." + rnd
-	singleDataName := "data.zenthcloud_account_member." + rnd
+	listDataName := "data.aether-identity_account_members." + rnd
+	singleDataName := "data.aether-identity_account_member." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck_AccountID(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudAccountMembersDataSourceConfig(rnd, accountID),
+				Config: testAccAetherIdentityAccountMembersDataSourceConfig(rnd, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// verify LIST api call
 					statecheck.ExpectKnownValue(listDataName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
@@ -49,6 +49,6 @@ func TestAccZenthcloudAccountMembers_Datasource(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudAccountMembersDataSourceConfig(rnd, accountID string) string {
-	return acctest.LoadTestCase("zenthcloud_account_member-datasource-basic.tf", rnd, accountID)
+func testAccAetherIdentityAccountMembersDataSourceConfig(rnd, accountID string) string {
+	return acctest.LoadTestCase("aether-identity_account_member-datasource-basic.tf", rnd, accountID)
 }

@@ -19,7 +19,7 @@ libdir={}
 
 Name: quiche
 Description: quiche library
-URL: https://github.com/skygenesisenterprise/zenthcloud
+URL: https://github.com/skygenesisenterprise/aether-identity
 Version: {version}
 Libs: -Wl,-rpath,${{libdir}} -L${{libdir}} -lquiche
 Cflags: -I${{includedir}}

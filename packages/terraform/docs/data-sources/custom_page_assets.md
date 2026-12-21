@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_custom_page_assets Data Source - Zenthcloud"
+page_title: "aether-identity_custom_page_assets Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_custom_page_assets (Data Source)
+# aether-identity_custom_page_assets (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_custom_page_assets" "example_custom_page_assets" {
+data "aether-identity_custom_page_assets" "example_custom_page_assets" {
   account_id = "account_id"
   zone_id = "zone_id"
 }

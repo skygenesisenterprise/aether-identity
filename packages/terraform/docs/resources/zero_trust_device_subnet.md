@@ -1,24 +1,24 @@
 ---
-page_title: "zenthcloud_zero_trust_device_subnet Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_subnet Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
-  Zenthcloud One Networks ReadZenthcloud One Networks Write
+  AetherIdentity One Networks ReadAetherIdentity One Networks Write
 ---
 
-# zenthcloud_zero_trust_device_subnet (Resource)
+# aether-identity_zero_trust_device_subnet (Resource)
 
 Accepted Permissions
 
-- `Zenthcloud One Networks Read`
-- `Zenthcloud One Networks Write`
+- `AetherIdentity One Networks Read`
+- `AetherIdentity One Networks Write`
 
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
+resource "aether-identity_zero_trust_device_subnet" "example_zero_trust_device_subnet" {
   account_id = "699d98642c564d2e855e9661899b7252"
-  name = "IPv4 Zenthcloud Source IPs"
+  name = "IPv4 AetherIdentity Source IPs"
   network = "100.64.0.0/12"
   comment = "example comment"
   is_default_network = true
@@ -30,7 +30,7 @@ resource "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet
 
 ### Required
 
-- `account_id` (String) Zenthcloud account ID
+- `account_id` (String) AetherIdentity account ID
 - `name` (String) A user-friendly name for the subnet.
 - `network` (String) The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
 
@@ -46,7 +46,7 @@ resource "zenthcloud_zero_trust_device_subnet" "example_zero_trust_device_subnet
 - `deleted_at` (String) Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
 - `id` (String) The UUID of the subnet.
 - `subnet_type` (String) The type of subnet.
-Available values: "zenthcloud_source", "initial_resolved_ip", "warp".
+Available values: "aether-identity_source", "initial_resolved_ip", "warp".
 
 <a id="nestedatt--capacity"></a>
 ### Nested Schema for `capacity`
@@ -61,7 +61,7 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_device_subnet.example '<account_id>/<subnet_id>'
+$ terraform import aether-identity_zero_trust_device_subnet.example '<account_id>/<subnet_id>'
 ```
 
 

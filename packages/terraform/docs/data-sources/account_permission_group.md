@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_permission_group Data Source - Zenthcloud"
+page_title: "aether-identity_account_permission_group Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Account Firewall Access Rules ReadAccount Firewall Access Rules WriteAccount Settings ReadAccount Settings WriteBilling ReadBilling WriteDDoS Botnet Feed ReadDDoS Botnet Feed WriteDDoS Protection ReadDDoS Protection WriteDNS Firewall ReadDNS Firewall WriteDNS View ReadDNS View WriteLoad Balancers Account ReadLoad Balancers Account WriteLoad Balancing: Monitors and Pools ReadLoad Balancing: Monitors and Pools WriteSCIM ProvisioningTrust and Safety ReadTrust and Safety WriteWorkers KV Storage ReadWorkers KV Storage WriteWorkers R2 Storage ReadWorkers R2 Storage WriteWorkers Scripts ReadWorkers Scripts WriteWorkers Tail ReadZero Trust: PII Read
 ---
 
-# zenthcloud_account_permission_group (Data Source)
+# aether-identity_account_permission_group (Data Source)
 
 Accepted Permissions
 
@@ -43,7 +43,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_account_permission_group" "example_account_permission_group" {
+data "aether-identity_account_permission_group" "example_account_permission_group" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   permission_group_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }

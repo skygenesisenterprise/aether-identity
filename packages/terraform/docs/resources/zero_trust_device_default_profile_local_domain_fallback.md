@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_device_default_profile_local_domain_fallback Resource - Zenthcloud"
+page_title: "aether-identity_zero_trust_device_default_profile_local_domain_fallback Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust Write
 ---
 
-# zenthcloud_zero_trust_device_default_profile_local_domain_fallback (Resource)
+# aether-identity_zero_trust_device_default_profile_local_domain_fallback (Resource)
 
 Accepted Permissions
 
@@ -15,7 +15,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_zero_trust_device_default_profile_local_domain_fallback" "example_zero_trust_device_default_profile_local_domain_fallback" {
+resource "aether-identity_zero_trust_device_default_profile_local_domain_fallback" "example_zero_trust_device_default_profile_local_domain_fallback" {
   account_id = "699d98642c564d2e855e9661899b7252"
   domains = [{
     suffix = "example.com"
@@ -54,7 +54,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_zero_trust_device_default_profile_local_domain_fallback.example '<account_id>'
+$ terraform import aether-identity_zero_trust_device_default_profile_local_domain_fallback.example '<account_id>'
 ```
 
 

@@ -5,7 +5,7 @@ package zero_trust_device_settings
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -56,7 +56,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"root_certificate_installation_enabled": schema.BoolAttribute{
-				Description: "Enable installation of zenthcloud managed root certificate.",
+				Description: "Enable installation of aether-identity managed root certificate.",
 				Optional:    true,
 			},
 			"use_zt_virtual_ip": schema.BoolAttribute{

@@ -1,10 +1,10 @@
 
-data "zenthcloud_dns_record" "%[1]s" {
+data "aether-identity_dns_record" "%[1]s" {
   zone_id = "%[2]s"
   type = "TXT"
-  hostname = zenthcloud_dns_record.%[1]s.hostname
+  hostname = aether-identity_dns_record.%[1]s.hostname
 }
-resource "zenthcloud_dns_record" "%[1]s" {
+resource "aether-identity_dns_record" "%[1]s" {
 	zone_id = "%[2]s"
 	type = "TXT"
 	name = "%[1]s.%[3]s"

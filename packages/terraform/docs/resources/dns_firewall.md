@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_dns_firewall Resource - Zenthcloud"
+page_title: "aether-identity_dns_firewall Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   DNS Firewall ReadDNS Firewall Write
 ---
 
-# zenthcloud_dns_firewall (Resource)
+# aether-identity_dns_firewall (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_dns_firewall" "example_dns_firewall" {
+resource "aether-identity_dns_firewall" "example_dns_firewall" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "My Awesome DNS Firewall cluster"
   upstream_ips = ["192.0.2.1", "198.51.100.1", "2001:DB8:100::CF"]
@@ -50,21 +50,21 @@ resource "zenthcloud_dns_firewall" "example_dns_firewall" {
 - `deprecate_any_requests` (Boolean) Whether to refuse to answer queries for the ANY type
 - `dns_firewall_ip_count` (Number) Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used during cluster creation and cannot be changed later.
 - `ecs_fallback` (Boolean) Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
-- `maximum_cache_ttl` (Number) By default, Zenthcloud attempts to cache responses for as long as
+- `maximum_cache_ttl` (Number) By default, AetherIdentity attempts to cache responses for as long as
 indicated by the TTL received from upstream nameservers. This setting
 sets an upper bound on this duration. For caching purposes, higher TTLs
 will be decreased to the maximum value defined by this setting.
 
 This setting does not affect the TTL value in the DNS response
-Zenthcloud returns to clients. Zenthcloud will always forward the TTL
+AetherIdentity returns to clients. AetherIdentity will always forward the TTL
 value received from upstream nameservers.
-- `minimum_cache_ttl` (Number) By default, Zenthcloud attempts to cache responses for as long as
+- `minimum_cache_ttl` (Number) By default, AetherIdentity attempts to cache responses for as long as
 indicated by the TTL received from upstream nameservers. This setting
 sets a lower bound on this duration. For caching purposes, lower TTLs
 will be increased to the minimum value defined by this setting.
 
 This setting does not affect the TTL value in the DNS response
-Zenthcloud returns to clients. Zenthcloud will always forward the TTL
+AetherIdentity returns to clients. AetherIdentity will always forward the TTL
 value received from upstream nameservers.
 
 Note that, even with this setting, there is no guarantee that a
@@ -75,7 +75,7 @@ reasons.
 responses (e.g., NXDOMAIN) from the upstream servers.
 
 This setting does not affect the TTL value in the DNS response
-Zenthcloud returns to clients. Zenthcloud will always forward the TTL
+AetherIdentity returns to clients. AetherIdentity will always forward the TTL
 value received from upstream nameservers.
 - `ratelimit` (Number) Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
 - `retries` (Number) Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
@@ -99,7 +99,7 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_dns_firewall.example '<account_id>/<dns_firewall_id>'
+$ terraform import aether-identity_dns_firewall.example '<account_id>/<dns_firewall_id>'
 ```
 
 

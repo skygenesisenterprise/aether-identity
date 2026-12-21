@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.9.0](https://github.com/skygenesisenterprise/zenthcloud) - 2026-09-04
+## [0.9.0](https://github.com/skygenesisenterprise/aether-identity) - 2026-09-04
 
 ### ✨ Highlights
 
@@ -115,7 +115,7 @@ All notable changes to this project will be documented in this file.
 - Return an error for divergent multipart cache progress and remove a panic from maybe_cache_meta.
 - Various flaky test fixes.
 
-## [0.8.0](https://github.com/skygenesisenterprise/zenthcloud) - 2026-03-02
+## [0.8.0](https://github.com/skygenesisenterprise/aether-identity) - 2026-03-02
 
 
 **🚀 Features**
@@ -149,7 +149,7 @@ All notable changes to this project will be documented in this file.
 * Strip {content, transfer}-encoding from 416s to mirror the behavior for 304 Not Modified responses.
 * Disable CONNECT method proxying by default, with an option to enable via server options; unsupported requests will now be automatically rejected.
 
-## [0.7.0](https://github.com/skygenesisenterprise/zenthcloud) - 2026-01-30
+## [0.7.0](https://github.com/skygenesisenterprise/aether-identity) - 2026-01-30
 
 ### Highlights
 
@@ -230,10 +230,10 @@ All notable changes to this project will be documented in this file.
 - Rewind preread bytes when parsing next H1 response
 - Add epoch and epoch_override to CacheMeta
 
-## [0.6.0](https://github.com/skygenesisenterprise/zenthcloud) - 2025-08-15
+## [0.6.0](https://github.com/skygenesisenterprise/aether-identity) - 2025-08-15
 
 ### Highlights
-- This release bumps the minimum h2 crate dependency to guard against the [MadeYouReset]((https://github.com/skygenesisenterprise/zenthcloud)) H2 attack
+- This release bumps the minimum h2 crate dependency to guard against the [MadeYouReset]((https://github.com/skygenesisenterprise/aether-identity)) H2 attack
 
 
 ### 🚀 Features
@@ -290,88 +290,88 @@ All notable changes to this project will be documented in this file.
 
 
 
-## [0.5.0](https://github.com/skygenesisenterprise/zenthcloud) - 2025-05-09
+## [0.5.0](https://github.com/skygenesisenterprise/aether-identity) - 2025-05-09
 
 ### 🚀 Features
 
-- [Add tweak_new_upstream_tcp_connection hook to invoke logic on new upstream TCP sockets prior to connection](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add ability to configure max retries for upstream proxy failures](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow tcp user timeout to be configurable](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add peer address to downstream handshake error logs](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow proxy to set stream level downstream read timeout](https://github.com/skygenesisenterprise/zenthcloud)
-- [Improve support for sending custom response headers and bodies for error messages](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow configuring multiple listener tasks per endpoint](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add get_stale and get_stale_while_update for memory-cache](https://github.com/skygenesisenterprise/zenthcloud)
+- [Add tweak_new_upstream_tcp_connection hook to invoke logic on new upstream TCP sockets prior to connection](https://github.com/skygenesisenterprise/aether-identity)
+- [Add ability to configure max retries for upstream proxy failures](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow tcp user timeout to be configurable](https://github.com/skygenesisenterprise/aether-identity)
+- [Add peer address to downstream handshake error logs](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow proxy to set stream level downstream read timeout](https://github.com/skygenesisenterprise/aether-identity)
+- [Improve support for sending custom response headers and bodies for error messages](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow configuring multiple listener tasks per endpoint](https://github.com/skygenesisenterprise/aether-identity)
+- [Add get_stale and get_stale_while_update for memory-cache](https://github.com/skygenesisenterprise/aether-identity)
 
 ### 🐛 Bug Fixes
 
-- [Fix deadloop if proxy_handle_upstream exits earlier than proxy_handle_downstream](https://github.com/skygenesisenterprise/zenthcloud)
-- [Check on h2 stream end if error occurred for forwarding HTTP tasks](https://github.com/skygenesisenterprise/zenthcloud)
-- [Check for content-length underflow on end of stream h2 header](https://github.com/skygenesisenterprise/zenthcloud)
-- [Correctly send empty h2 data frames prior to capacity polling](https://github.com/skygenesisenterprise/zenthcloud)
-- [Signal that the response is done when body write finishes to avoid h1 downstream/h2 upstream errors](https://github.com/skygenesisenterprise/zenthcloud)
-- [Ignore h2 pipe error when finishing an H2 upstream](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add finish_request_body() for HTTP healthchecks so that H2 healthchecks succeed](https://github.com/skygenesisenterprise/zenthcloud)
-- [Fix Windows compile errors by updating `impl<T> UniqueID` to use correct return type](https://github.com/skygenesisenterprise/zenthcloud)
-- [Fixed compilation errors on Windows](https://github.com/skygenesisenterprise/zenthcloud)
-- [Poll for H2 capacity before sending H2 body to propagate backpressure](https://github.com/skygenesisenterprise/zenthcloud)
-- [Fix for write_error_response for http2 downstreams to set EOS](https://github.com/skygenesisenterprise/zenthcloud)
-- [Always drain v1 request body before session reuse](https://github.com/skygenesisenterprise/zenthcloud)
-- [Fixes HTTP1 client reads to properly timeout on initial read](https://github.com/skygenesisenterprise/zenthcloud)
-- [Fixes issue where if TLS client never sends any bytes, hangs forever](https://github.com/skygenesisenterprise/zenthcloud)
+- [Fix deadloop if proxy_handle_upstream exits earlier than proxy_handle_downstream](https://github.com/skygenesisenterprise/aether-identity)
+- [Check on h2 stream end if error occurred for forwarding HTTP tasks](https://github.com/skygenesisenterprise/aether-identity)
+- [Check for content-length underflow on end of stream h2 header](https://github.com/skygenesisenterprise/aether-identity)
+- [Correctly send empty h2 data frames prior to capacity polling](https://github.com/skygenesisenterprise/aether-identity)
+- [Signal that the response is done when body write finishes to avoid h1 downstream/h2 upstream errors](https://github.com/skygenesisenterprise/aether-identity)
+- [Ignore h2 pipe error when finishing an H2 upstream](https://github.com/skygenesisenterprise/aether-identity)
+- [Add finish_request_body() for HTTP healthchecks so that H2 healthchecks succeed](https://github.com/skygenesisenterprise/aether-identity)
+- [Fix Windows compile errors by updating `impl<T> UniqueID` to use correct return type](https://github.com/skygenesisenterprise/aether-identity)
+- [Fixed compilation errors on Windows](https://github.com/skygenesisenterprise/aether-identity)
+- [Poll for H2 capacity before sending H2 body to propagate backpressure](https://github.com/skygenesisenterprise/aether-identity)
+- [Fix for write_error_response for http2 downstreams to set EOS](https://github.com/skygenesisenterprise/aether-identity)
+- [Always drain v1 request body before session reuse](https://github.com/skygenesisenterprise/aether-identity)
+- [Fixes HTTP1 client reads to properly timeout on initial read](https://github.com/skygenesisenterprise/aether-identity)
+- [Fixes issue where if TLS client never sends any bytes, hangs forever](https://github.com/skygenesisenterprise/aether-identity)
 
 ### Everything Else
 
-- [Add builder api for pingora listeners](https://github.com/skygenesisenterprise/zenthcloud)
-- [Better handling for h1 requests that contain both transfer-encoding and content-length](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow setting raw path in request to support non-UTF8 use cases](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow reusing session on errors prior to proxy upstream](https://github.com/skygenesisenterprise/zenthcloud)
-- [Avoid allocating large buffer in the accept() loop](https://github.com/skygenesisenterprise/zenthcloud)
-- [Ensure HTTP/1.1 when forcing chunked encoding](https://github.com/skygenesisenterprise/zenthcloud)
-- [Reject if the HTTP header contains duplicated Content-Length values](https://github.com/skygenesisenterprise/zenthcloud)
-- [proxy_upstream_filter tries to reuse downstream by default](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow building server that avoids std::process::exit during shutdown](https://github.com/skygenesisenterprise/zenthcloud)
-- [Update Sentry crate to 0.36](https://github.com/skygenesisenterprise/zenthcloud)
-- [Update the bounds on `MemoryCache` methods to accept broader key types](https://github.com/skygenesisenterprise/zenthcloud)
-- [Flush already received data if upstream write errors](https://github.com/skygenesisenterprise/zenthcloud)
-- [Allow modules to receive HttpTask::Done, flush response compression on receiving Done task](https://github.com/skygenesisenterprise/zenthcloud)
+- [Add builder api for pingora listeners](https://github.com/skygenesisenterprise/aether-identity)
+- [Better handling for h1 requests that contain both transfer-encoding and content-length](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow setting raw path in request to support non-UTF8 use cases](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow reusing session on errors prior to proxy upstream](https://github.com/skygenesisenterprise/aether-identity)
+- [Avoid allocating large buffer in the accept() loop](https://github.com/skygenesisenterprise/aether-identity)
+- [Ensure HTTP/1.1 when forcing chunked encoding](https://github.com/skygenesisenterprise/aether-identity)
+- [Reject if the HTTP header contains duplicated Content-Length values](https://github.com/skygenesisenterprise/aether-identity)
+- [proxy_upstream_filter tries to reuse downstream by default](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow building server that avoids std::process::exit during shutdown](https://github.com/skygenesisenterprise/aether-identity)
+- [Update Sentry crate to 0.36](https://github.com/skygenesisenterprise/aether-identity)
+- [Update the bounds on `MemoryCache` methods to accept broader key types](https://github.com/skygenesisenterprise/aether-identity)
+- [Flush already received data if upstream write errors](https://github.com/skygenesisenterprise/aether-identity)
+- [Allow modules to receive HttpTask::Done, flush response compression on receiving Done task](https://github.com/skygenesisenterprise/aether-identity)
 - API signature changes as part of experimental proxy cache support
 - Note MSRV was effectively bumped to 1.82 from 1.72 due to a dependency update, though older compilers may still be able to build by pinning dependencies, e.g. `cargo update -p backtrace --precise 0.3.74`.
 
-## [0.4.0](https://github.com/skygenesisenterprise/zenthcloud) - 2024-11-01
+## [0.4.0](https://github.com/skygenesisenterprise/aether-identity) - 2024-11-01
 
 ### 🚀 Features
-- [Add preliminary rustls support](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add experimental support for windows](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the option to use no TLS implementation](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add support for gRPC-web module to bridge gRPC-web client requests to gRPC server requests](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the support for h2c and http1 to coexist](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the support for custom L4 connector](https://github.com/skygenesisenterprise/zenthcloud)
-- [Support opaque extension field in Backend](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the ability to ignore informational responses when proxying downstream](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add un-gzip support and allow decompress by algorithm](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the ability to observe backend health status](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the support for passing sentry release](https://github.com/skygenesisenterprise/zenthcloud)
-- [Add the support for binding to local port ranges](https://github.com/skygenesisenterprise/zenthcloud)
-- [Support retrieving rx timestamp for TcpStream](https://github.com/skygenesisenterprise/zenthcloud)
+- [Add preliminary rustls support](https://github.com/skygenesisenterprise/aether-identity)
+- [Add experimental support for windows](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the option to use no TLS implementation](https://github.com/skygenesisenterprise/aether-identity)
+- [Add support for gRPC-web module to bridge gRPC-web client requests to gRPC server requests](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the support for h2c and http1 to coexist](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the support for custom L4 connector](https://github.com/skygenesisenterprise/aether-identity)
+- [Support opaque extension field in Backend](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the ability to ignore informational responses when proxying downstream](https://github.com/skygenesisenterprise/aether-identity)
+- [Add un-gzip support and allow decompress by algorithm](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the ability to observe backend health status](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the support for passing sentry release](https://github.com/skygenesisenterprise/aether-identity)
+- [Add the support for binding to local port ranges](https://github.com/skygenesisenterprise/aether-identity)
+- [Support retrieving rx timestamp for TcpStream](https://github.com/skygenesisenterprise/aether-identity)
 
 ### 🐛 Bug Fixes
-- [Handle bare IPv6 address in raw connect Host](https://github.com/skygenesisenterprise/zenthcloud)
-- [Set proper response headers when compression is enabled](https://github.com/skygenesisenterprise/zenthcloud)
-- [Check the current advertised h2 max streams](https://github.com/skygenesisenterprise/zenthcloud)
+- [Handle bare IPv6 address in raw connect Host](https://github.com/skygenesisenterprise/aether-identity)
+- [Set proper response headers when compression is enabled](https://github.com/skygenesisenterprise/aether-identity)
+- [Check the current advertised h2 max streams](https://github.com/skygenesisenterprise/aether-identity)
 - Other bug fixes and improvements
 
 
 ### ⚙️ Changes and Miscellaneous Tasks
-- [Make sentry an optional feature](https://github.com/skygenesisenterprise/zenthcloud)
-- [Make timeouts Sync](https://github.com/skygenesisenterprise/zenthcloud)
-- [Retry all h2 connection when encountering graceful shutdown](https://github.com/skygenesisenterprise/zenthcloud)
-- [Make l4 module pub to expose Connect](https://github.com/skygenesisenterprise/zenthcloud)
-- [Auto snake case set-cookie header when downgrade to from h2 to http1.1](https://github.com/skygenesisenterprise/zenthcloud)
-- [shutdown h2 connection gracefully with GOAWAYs](https://github.com/skygenesisenterprise/zenthcloud)
+- [Make sentry an optional feature](https://github.com/skygenesisenterprise/aether-identity)
+- [Make timeouts Sync](https://github.com/skygenesisenterprise/aether-identity)
+- [Retry all h2 connection when encountering graceful shutdown](https://github.com/skygenesisenterprise/aether-identity)
+- [Make l4 module pub to expose Connect](https://github.com/skygenesisenterprise/aether-identity)
+- [Auto snake case set-cookie header when downgrade to from h2 to http1.1](https://github.com/skygenesisenterprise/aether-identity)
+- [shutdown h2 connection gracefully with GOAWAYs](https://github.com/skygenesisenterprise/aether-identity)
 - Other API signature updates
 
-## [0.3.0](https://github.com/skygenesisenterprise/zenthcloud) - 2024-07-12
+## [0.3.0](https://github.com/skygenesisenterprise/aether-identity) - 2024-07-12
 
 ### 🚀 Features
 - Add support for HTTP modules. This feature allows users to import modules written by 3rd parties.
@@ -401,7 +401,7 @@ All notable changes to this project will be documented in this file.
 - UDS parsing now requires the path to have `unix:` prefix. The support for the path without prefix is deprecated and will be removed on the next release.
 - Other minor API changes
 
-## [0.2.0](https://github.com/skygenesisenterprise/zenthcloud) - 2024-05-10
+## [0.2.0](https://github.com/skygenesisenterprise/aether-identity) - 2024-05-10
 
 ### 🚀 Features
 - Add support for downstream h2 trailers and add an upstream h2 response trailer filter
@@ -434,7 +434,7 @@ All notable changes to this project will be documented in this file.
 - Code optimization and refactor in a few crates
 - More examples and docs
 
-## [0.1.1](https://github.com/skygenesisenterprise/zenthcloud) - 2024-04-05
+## [0.1.1](https://github.com/skygenesisenterprise/aether-identity) - 2024-04-05
 
 ### 🚀 Features
 - `Server::new` now accepts `Into<Option<T>>`

@@ -1,1 +1,1 @@
-data "zenthcloud_snippets" "%[1]s" {}
+data "aether-identity_snippets" "%[1]s" {}

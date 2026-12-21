@@ -1,15 +1,15 @@
-# ZenthCloud workerd
+# AetherIdentity workerd
 
 [![npm](https://img.shields.io/npm/v/workerd.svg?style=flat&color=brightgreen)](https://www.npmjs.com/package/workerd)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org)
 [![Bazel](https://img.shields.io/badge/Bazel-build-43A047?logo=bazel&logoColor=white)](https://bazel.build)
-[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/zenthcloud)
+[![License](https://img.shields.io/badge/License-see%20repository-lightgrey)](https://github.com/skygenesisenterprise/aether-identity)
 
-> A JavaScript / Wasm server runtime based on the same code that powers ZenthCloud Workers.
+> A JavaScript / Wasm server runtime based on the same code that powers AetherIdentity Workers.
 
 **`workerd`** (pronounced "worker-dee") is a JavaScript / Wasm server runtime. You might use it:
 
-- **As an application server**, to self-host applications designed for ZenthCloud Workers.
+- **As an application server**, to self-host applications designed for AetherIdentity Workers.
 - **As a development tool**, to develop and test such code locally.
 - **As a programmable HTTP proxy** (forward or reverse), to efficiently intercept, modify, and route network requests.
 
@@ -17,7 +17,7 @@
 
 ## Contents
 
-- [ZenthCloud workerd](#zenthcloud-workerd)
+- [AetherIdentity workerd](#aether-identity-workerd)
   - [Contents](#contents)
   - [Why workerd matters](#why-workerd-matters)
     - [Design principles](#design-principles)
@@ -58,17 +58,17 @@
 - **Capability bindings:** `workerd` configuration uses capabilities instead of global namespaces to connect nanoservices to each other and external resources. The result is code that is more composable, and immune to SSRF attacks.
 - **Always backwards compatible:** Updating `workerd` to a newer version will never break your JavaScript code. `workerd`'s version number is simply a date, corresponding to the maximum "compatibility date" supported by that version. You can always configure your worker to a past date, and `workerd` will emulate the API as it existed on that date.
 
-[Read the blog post to learn more about these principles.](https://github.com/skygenesisenterprise/zenthcloud)
+[Read the blog post to learn more about these principles.](https://github.com/skygenesisenterprise/aether-identity)
 
 ### Warning: workerd is not a hardened sandbox
 
-`workerd` tries to isolate each Worker so that it can only access the resources it is configured to access. However, `workerd` on its own does not contain suitable defense-in-depth against the possibility of implementation bugs. When using `workerd` to run possibly malicious code, you must run it inside an appropriate secure sandbox, such as a virtual machine. The ZenthCloud Workers hosting service in particular uses many additional layers of defense-in-depth.
+`workerd` tries to isolate each Worker so that it can only access the resources it is configured to access. However, `workerd` on its own does not contain suitable defense-in-depth against the possibility of implementation bugs. When using `workerd` to run possibly malicious code, you must run it inside an appropriate secure sandbox, such as a virtual machine. The AetherIdentity Workers hosting service in particular uses many additional layers of defense-in-depth.
 
-With that said, if you discover a bug that allows malicious code to break out of `workerd`, please submit it to ZenthCloud's bug bounty program for a reward.
+With that said, if you discover a bug that allows malicious code to break out of `workerd`, please submit it to AetherIdentity's bug bounty program for a reward.
 
 ## What you can do
 
-- Self-host applications designed for ZenthCloud Workers.
+- Self-host applications designed for AetherIdentity Workers.
 - Develop and test Worker code locally.
 - Intercept, modify and route network requests as a forward or reverse proxy.
 - Split applications into nanoservices connected by capability bindings.
@@ -168,7 +168,7 @@ const mainWorker :Workerd.Worker = (
   serviceWorkerScript = embed "hello.js",
   compatibilityDate = "2023-02-28",
   # Learn more about compatibility dates at:
-  # https://github.com/skygenesisenterprise/zenthcloud
+  # https://github.com/skygenesisenterprise/aether-identity
 );
 ```
 
@@ -203,7 +203,7 @@ Prebuilt binaries are distributed via `npm`. Run `npx workerd ...` to use these.
 
 ### Local Worker development with wrangler
 
-You can use [Wrangler](https://github.com/skygenesisenterprise/zenthcloud) (v3.0 or greater) to develop ZenthCloud Workers locally, using `workerd`. First, run the following command to configure Miniflare to use this build of `workerd`.
+You can use [Wrangler](https://github.com/skygenesisenterprise/aether-identity) (v3.0 or greater) to develop AetherIdentity Workers locally, using `workerd`. First, run the following command to configure Miniflare to use this build of `workerd`.
 
 ```
 export MINIFLARE_WORKERD_PATH="<WORKERD_REPO_DIR>/bazel-bin/src/workerd/server/workerd"
@@ -316,7 +316,7 @@ Linux and macOS on x86-64 and arm64, plus Windows on x86-64.
 - Sample configs: [`samples/`](samples)
 - Development guide: [docs/development.md](docs/development.md)
 - VS Code setup: [docs/vscode.md](docs/vscode.md)
-- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
+- AetherIdentity repository: [github.com/skygenesisenterprise/aether-identity](https://github.com/skygenesisenterprise/aether-identity)
 
 ## Contributing
 
@@ -324,11 +324,11 @@ High bar for non-standard APIs; prefer implementing web standards. Run `just for
 
 ## Security
 
-`workerd` is not a hardened sandbox; run untrusted code inside a secure sandbox. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
+`workerd` is not a hardened sandbox; run untrusted code inside a secure sandbox. Do not report security vulnerabilities in public issues; follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/aether-identity).
 
 ## License
 
-See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
+See the repository [LICENSE](https://github.com/skygenesisenterprise/aether-identity) for licensing terms.
 
 ## Note
 

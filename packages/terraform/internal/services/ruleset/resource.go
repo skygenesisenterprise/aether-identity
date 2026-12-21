@@ -10,13 +10,13 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/rulesets"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijsoncustom"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/rulesets"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijsoncustom"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -35,7 +35,7 @@ func NewResource() resource.Resource {
 
 // RulesetResource defines the resource implementation.
 type RulesetResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *RulesetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -47,12 +47,12 @@ func (r *RulesetResource) Configure(ctx context.Context, req resource.ConfigureR
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -80,9 +80,9 @@ func (r *RulesetResource) Create(ctx context.Context, req resource.CreateRequest
 	params := rulesets.RulesetNewParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err = r.client.Rulesets.New(
@@ -132,9 +132,9 @@ func (r *RulesetResource) Update(ctx context.Context, req resource.UpdateRequest
 	params := rulesets.RulesetUpdateParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err = r.client.Rulesets.Update(
@@ -176,9 +176,9 @@ func (r *RulesetResource) Read(ctx context.Context, req resource.ReadRequest, re
 	params := rulesets.RulesetGetParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	_, err := r.client.Rulesets.Get(
@@ -227,9 +227,9 @@ func (r *RulesetResource) Delete(ctx context.Context, req resource.DeleteRequest
 	params := rulesets.RulesetDeleteParams{}
 
 	if !data.AccountID.IsNull() {
-		params.AccountID = zenthcloud.F(data.AccountID.ValueString())
+		params.AccountID = aether-identity.F(data.AccountID.ValueString())
 	} else {
-		params.ZoneID = zenthcloud.F(data.ZoneID.ValueString())
+		params.ZoneID = aether-identity.F(data.ZoneID.ValueString())
 	}
 
 	err := r.client.Rulesets.Delete(
@@ -262,10 +262,10 @@ func (r *RulesetResource) ImportState(ctx context.Context, req resource.ImportSt
 	resp.Diagnostics.Append(diags...)
 	switch path_accounts_or_zones {
 	case "accounts":
-		params.AccountID = zenthcloud.F(path_account_id_or_zone_id)
+		params.AccountID = aether-identity.F(path_account_id_or_zone_id)
 		data.AccountID = types.StringValue(path_account_id_or_zone_id)
 	case "zones":
-		params.ZoneID = zenthcloud.F(path_account_id_or_zone_id)
+		params.ZoneID = aether-identity.F(path_account_id_or_zone_id)
 		data.ZoneID = types.StringValue(path_account_id_or_zone_id)
 	default:
 		resp.Diagnostics.AddError("invalid discriminator segment - <{accounts|zones}/{account_id|zone_id}>", "expected discriminator to be one of {accounts|zones}")
@@ -515,9 +515,9 @@ func (r *RulesetResource) validateWithDryRun(
 
 		params := rulesets.RulesetNewParams{}
 		if !plan.AccountID.IsNull() {
-			params.AccountID = zenthcloud.F(plan.AccountID.ValueString())
+			params.AccountID = aether-identity.F(plan.AccountID.ValueString())
 		} else {
-			params.ZoneID = zenthcloud.F(plan.ZoneID.ValueString())
+			params.ZoneID = aether-identity.F(plan.ZoneID.ValueString())
 		}
 
 		_, err = r.client.Rulesets.New(ctx, params,
@@ -542,9 +542,9 @@ func (r *RulesetResource) validateWithDryRun(
 
 		params := rulesets.RulesetUpdateParams{}
 		if !plan.AccountID.IsNull() {
-			params.AccountID = zenthcloud.F(plan.AccountID.ValueString())
+			params.AccountID = aether-identity.F(plan.AccountID.ValueString())
 		} else {
-			params.ZoneID = zenthcloud.F(plan.ZoneID.ValueString())
+			params.ZoneID = aether-identity.F(plan.ZoneID.ValueString())
 		}
 
 		_, err = r.client.Rulesets.Update(ctx, plan.ID.ValueString(), params,
@@ -557,7 +557,7 @@ func (r *RulesetResource) validateWithDryRun(
 		return
 	}
 
-	var apiErr *zenthcloud.Error
+	var apiErr *aether-identity.Error
 	if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusBadRequest || len(apiErr.Errors) == 0 {
 		diagnostics.AddWarning("failed to make http request for the dry run", err.Error())
 		return

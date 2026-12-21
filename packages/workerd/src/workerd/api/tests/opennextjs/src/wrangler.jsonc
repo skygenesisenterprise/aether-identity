@@ -1,6 +1,6 @@
 /**
  * For more details on how to configure Wrangler, refer to:
- * https://github.com/skygenesisenterprise/zenthcloud
+ * https://github.com/skygenesisenterprise/aether-identity
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -14,13 +14,13 @@
   },
   "images": {
     // Enable image optimization
-    // see https://github.com/skygenesisenterprise/zenthcloud
+    // see https://github.com/skygenesisenterprise/aether-identity
     "binding": "IMAGES",
   },
   "services": [
     {
       // Self-reference service binding, the service name must match the worker name
-      // see https://github.com/skygenesisenterprise/zenthcloud
+      // see https://github.com/skygenesisenterprise/aether-identity
       "binding": "WORKER_SELF_REFERENCE",
       "service": "opennextjs-ssr-test",
     },

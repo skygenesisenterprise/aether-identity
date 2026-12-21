@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_web3_hostname Data Source - Zenthcloud"
+page_title: "aether-identity_web3_hostname Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Web3 Hostnames ReadWeb3 Hostnames Write
 ---
 
-# zenthcloud_web3_hostname (Data Source)
+# aether-identity_web3_hostname (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_web3_hostname" "example_web3_hostname" {
+data "aether-identity_web3_hostname" "example_web3_hostname" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
   identifier = "023e105f4ecef8ad9ca31a8372d0c353"
 }

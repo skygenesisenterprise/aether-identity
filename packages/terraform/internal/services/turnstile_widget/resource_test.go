@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	cfv1 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	cfv1 "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -20,20 +20,20 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_turnstile_widget", &resource.Sweeper{
-		Name: "zenthcloud_turnstile_widget",
+	resource.AddTestSweepers("aether-identity_turnstile_widget", &resource.Sweeper{
+		Name: "aether-identity_turnstile_widget",
 		F: func(region string) error {
 			ctx := context.Background()
 			client, err := acctest.SharedV1Client() // TODO(terraform): replace with SharedV2Clent
-			accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+			accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 			if err != nil {
-				tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", err))
+				tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", err))
 				return fmt.Errorf("error establishing client: %w", err)
 			}
 
 			if accountID == "" {
-				tflog.Info(ctx, "Skipping turnstile widgets sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+				tflog.Info(ctx, "Skipping turnstile widgets sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 				return nil
 			}
 
@@ -66,17 +66,17 @@ func init() {
 	})
 }
 
-func TestAccZenthcloudTurnstileWidget_Basic(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_turnstile_widget." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -98,17 +98,17 @@ func TestAccZenthcloudTurnstileWidget_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTurnstileWidget_Minimum(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_Minimum(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_turnstile_widget." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetMinimum(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetMinimum(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -130,17 +130,17 @@ func TestAccZenthcloudTurnstileWidget_Minimum(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTurnstileWidget_NoDomains(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_NoDomains(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_turnstile_widget." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetNoDomains(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetNoDomains(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -161,17 +161,17 @@ func TestAccZenthcloudTurnstileWidget_NoDomains(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTurnstileWidget_Update(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_turnstile_widget." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetBasic(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetBasic(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -181,7 +181,7 @@ func TestAccZenthcloudTurnstileWidget_Update(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetUpdated(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetUpdated(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd+"-updated"),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -201,17 +201,17 @@ func TestAccZenthcloudTurnstileWidget_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudTurnstileWidget_NonInteractiveMode(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_NonInteractiveMode(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_turnstile_widget." + rnd
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudTurnstileWidgetNonInteractive(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetNonInteractive(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", rnd),
 					resource.TestCheckResourceAttr(resourceName, consts.AccountIDSchemaKey, accountID),
@@ -231,17 +231,17 @@ func TestAccZenthcloudTurnstileWidget_NonInteractiveMode(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudTurnstileWidget_DomainsOrderNoDrift verifies that a widget
+// TestAccAetherIdentityTurnstileWidget_DomainsOrderNoDrift verifies that a widget
 // whose domains are declared in a non-alphabetical order does NOT produce drift
 // on a no-op re-apply. The Turnstile API canonically returns domains sorted
 // alphabetically; without reordering the API response back to the planned
 // order, Terraform sees the reordered list as a change on every plan
 // (GitHub #7028).
-func TestAccZenthcloudTurnstileWidget_DomainsOrderNoDrift(t *testing.T) {
+func TestAccAetherIdentityTurnstileWidget_DomainsOrderNoDrift(t *testing.T) {
 	t.Parallel()
 	rnd := utils.GenerateRandomResourceName()
-	name := "zenthcloud_turnstile_widget." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_turnstile_widget." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -249,7 +249,7 @@ func TestAccZenthcloudTurnstileWidget_DomainsOrderNoDrift(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				// Step 1: create a widget with domains in non-alphabetical order.
-				Config: testAccCheckZenthcloudTurnstileWidgetConfigDomainsOrder(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetConfigDomainsOrder(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, "domains.#", "3"),
 					// Planned (non-alphabetical) order must be preserved in state.
@@ -262,7 +262,7 @@ func TestAccZenthcloudTurnstileWidget_DomainsOrderNoDrift(t *testing.T) {
 				// Step 2: re-apply identical config. Must be a no-op. Without
 				// the response reordering, this would plan an in-place update
 				// because the API returns domains sorted alphabetically.
-				Config: testAccCheckZenthcloudTurnstileWidgetConfigDomainsOrder(rnd, accountID),
+				Config: testAccCheckAetherIdentityTurnstileWidgetConfigDomainsOrder(rnd, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(name, plancheck.ResourceActionNoop),
@@ -273,26 +273,26 @@ func TestAccZenthcloudTurnstileWidget_DomainsOrderNoDrift(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudTurnstileWidgetConfigDomainsOrder(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetConfigDomainsOrder(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetconfigdomainsorder.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTurnstileWidgetBasic(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetBasic(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetbasic.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTurnstileWidgetMinimum(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetMinimum(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetminimum.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTurnstileWidgetNoDomains(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetNoDomains(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetnodomains.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTurnstileWidgetUpdated(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetUpdated(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetupdated.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudTurnstileWidgetNonInteractive(rnd, accountID string) string {
+func testAccCheckAetherIdentityTurnstileWidgetNonInteractive(rnd, accountID string) string {
 	return acctest.LoadTestCase("turnstilewidgetnoninteractive.tf", rnd, accountID)
 }

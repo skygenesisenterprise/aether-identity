@@ -54,7 +54,7 @@ http.file(
     name = "clang-format-darwin-arm64",
     executable = True,
     sha256 = "08c90dad18580c61caed43b249704f4e8b1ca3dee6abb197185ecaef298149af",
-    url = "https://github.com/skygenesisenterprise/zenthcloud",
+    url = "https://github.com/skygenesisenterprise/aether-identity",
 )
 use_repo(http, "clang-format-darwin-arm64")
 
@@ -63,7 +63,7 @@ http.file(
     name = "clang-format-linux-amd64",
     executable = True,
     sha256 = "34677b7593943121858197358481d6941d9be1977e024c9e21862bddef62c762",
-    url = "https://github.com/skygenesisenterprise/zenthcloud",
+    url = "https://github.com/skygenesisenterprise/aether-identity",
 )
 use_repo(http, "clang-format-linux-amd64")
 
@@ -72,7 +72,7 @@ http.file(
     name = "clang-format-linux-arm64",
     executable = True,
     sha256 = "e1eb317d1ccceb3d1b544a841bfb7a74a52969d8aa033f40b1796af3821c2a96",
-    url = "https://github.com/skygenesisenterprise/zenthcloud",
+    url = "https://github.com/skygenesisenterprise/aether-identity",
 )
 use_repo(http, "clang-format-linux-arm64")
 
@@ -120,6 +120,6 @@ http.archive(
     sha256 = "13178cd609d76494a3f04a7a6c3ab13d4b9c07b519b70b7b1388e6acf1e58636",
     strip_prefix = "wpt-2e4dc257c",
     type = "tgz",
-    url = "https://github.com/skygenesisenterprise/zenthcloud",
+    url = "https://github.com/skygenesisenterprise/aether-identity",
 )
 use_repo(http, "wpt")

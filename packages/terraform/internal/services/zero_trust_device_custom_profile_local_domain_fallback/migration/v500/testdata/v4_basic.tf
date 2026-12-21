@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_device_profiles" "%[1]s_profile" {
+resource "aether-identity_zero_trust_device_profiles" "%[1]s_profile" {
   account_id  = "%[2]s"
   name        = "Test Custom Profile Basic"
   description = "Custom profile for migration testing"
@@ -6,9 +6,9 @@ resource "zenthcloud_zero_trust_device_profiles" "%[1]s_profile" {
   precedence  = %[3]d
 }
 
-resource "zenthcloud_zero_trust_local_fallback_domain" "%[1]s" {
+resource "aether-identity_zero_trust_local_fallback_domain" "%[1]s" {
   account_id = "%[2]s"
-  policy_id  = zenthcloud_zero_trust_device_profiles.%[1]s_profile.id
+  policy_id  = aether-identity_zero_trust_device_profiles.%[1]s_profile.id
 
   domains {
     suffix = "example.com"

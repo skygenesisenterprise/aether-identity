@@ -5,7 +5,7 @@ export default defineConfig({
     name: 'docs',
     compatibilityDate: '2026-07-21',
     compatibilityFlags: ['nodejs_compat'],
-    domains: ['docs.experiments.devprod.zenthcloud.dev'],
+    domains: ['docs.experiments.devprod.aether-identity.dev'],
     // Serve Worker Previews at <preview-name>-docs.<subdomain>.workers.dev.
     // Takes effect once a production deploy applies it.
     previewUrls: true,

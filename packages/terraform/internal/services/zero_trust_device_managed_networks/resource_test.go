@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -25,21 +25,21 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_zero_trust_device_managed_networks", &resource.Sweeper{
-		Name: "zenthcloud_zero_trust_device_managed_networks",
-		F:    testSweepZenthcloudZeroTrustDeviceManagedNetworks,
+	resource.AddTestSweepers("aether-identity_zero_trust_device_managed_networks", &resource.Sweeper{
+		Name: "aether-identity_zero_trust_device_managed_networks",
+		F:    testSweepAetherIdentityZeroTrustDeviceManagedNetworks,
 	})
 }
 
-func testSweepZenthcloudZeroTrustDeviceManagedNetworks(r string) error {
+func testSweepAetherIdentityZeroTrustDeviceManagedNetworks(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	networksResp, err := client.ZeroTrust.Devices.Networks.List(
 		ctx,
 		zero_trust.DeviceNetworkListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		},
 	)
 	if err != nil {
@@ -57,7 +57,7 @@ func testSweepZenthcloudZeroTrustDeviceManagedNetworks(r string) error {
 			ctx,
 			network.NetworkID,
 			zero_trust.DeviceNetworkDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err != nil {
@@ -68,20 +68,20 @@ func testSweepZenthcloudZeroTrustDeviceManagedNetworks(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudDeviceManagedNetworks(t *testing.T) {
+func TestAccAetherIdentityDeviceManagedNetworks(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_device_managed_networks.%s", rnd)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_device_managed_networks.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudDeviceManagedNetworksDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityDeviceManagedNetworksDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudDeviceManagedNetworks(accountID, rnd),
+				Config: testAccAetherIdentityDeviceManagedNetworks(accountID, rnd),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(consts.AccountIDSchemaKey), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("name"), knownvalue.StringExact(rnd)),
@@ -100,22 +100,22 @@ func TestAccZenthcloudDeviceManagedNetworks(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudDeviceManagedNetworks(accountID, rnd string) string {
+func testAccAetherIdentityDeviceManagedNetworks(accountID, rnd string) string {
 	return acctest.LoadTestCase("devicemanagednetworks.tf", rnd, accountID)
 }
 
-func testAccCheckZenthcloudDeviceManagedNetworksDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityDeviceManagedNetworksDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_zero_trust_device_managed_networks" {
+		if rs.Type != "aether-identity_zero_trust_device_managed_networks" {
 			continue
 		}
 
 		accountID := rs.Primary.Attributes[consts.AccountIDSchemaKey]
 		networkID := rs.Primary.ID
 		_, err := client.ZeroTrust.Devices.Networks.Get(context.Background(), networkID, zero_trust.DeviceNetworkGetParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err == nil {
 			return fmt.Errorf("device managed network still exists: %s", networkID)
@@ -127,9 +127,9 @@ func testAccCheckZenthcloudDeviceManagedNetworksDestroy(s *terraform.State) erro
 
 func TestAccUpgradeZeroTrustDeviceManagedNetworks_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testAccZenthcloudDeviceManagedNetworks(accountID, rnd)
+	config := testAccAetherIdentityDeviceManagedNetworks(accountID, rnd)
 
 	// Stepping-stone upgrade: 5.16.0 → 5.17.0 → latest.
 	//
@@ -146,8 +146,8 @@ func TestAccUpgradeZeroTrustDeviceManagedNetworks_FromPublishedV5(t *testing.T) 
 			// Step 1: create with v5.16.0 (schema_version=0, config as object)
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -156,8 +156,8 @@ func TestAccUpgradeZeroTrustDeviceManagedNetworks_FromPublishedV5(t *testing.T) 
 			// Step 2: upgrade to v5.17.0 (bumps schema_version 0→1, no-op transform)
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.17.0",
 					},
 				},

@@ -1,11 +1,11 @@
 [package]
 name = "TinyUFO"
 version = "0.9.0"
-authors = ["Yuchen Wu <yuchen@zenthcloud.com>"]
+authors = ["Yuchen Wu <yuchen@aether-identity.com>"]
 edition = "2021"
 license = "Apache-2.0"
 description = "In-memory cache implementation with TinyLFU as the admission policy and S3-FIFO as the eviction policy"
-repository = "https://github.com/skygenesisenterprise/zenthcloud"
+repository = "https://github.com/skygenesisenterprise/aether-identity"
 categories = ["algorithms", "caching"]
 keywords = ["cache", "pingora"]
 

@@ -20,7 +20,7 @@ description: |-
 
 ```terraform
 # Upload from a local file.
-resource "zenthcloud_image" "example_image" {
+resource "aether-identity_image" "example_image" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   id         = "my-image"
   file       = filebase64("${path.module}/logo.png")
@@ -30,7 +30,7 @@ resource "zenthcloud_image" "example_image" {
 }
 
 # Alternatively, fetch from a URL server-side.
-resource "zenthcloud_image" "example_image_from_url" {
+resource "aether-identity_image" "example_image_from_url" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   id         = "my-image-from-url"
   url        = "https://example.com/path/to/logo.png"

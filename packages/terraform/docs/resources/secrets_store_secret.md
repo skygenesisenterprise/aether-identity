@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_secrets_store_secret Resource - Zenthcloud"
+page_title: "aether-identity_secrets_store_secret Resource - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Secrets Store ReadSecrets Store Write
 ---
 
-# zenthcloud_secrets_store_secret (Resource)
+# aether-identity_secrets_store_secret (Resource)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-resource "zenthcloud_secrets_store_secret" "example_secrets_store_secret" {
+resource "aether-identity_secrets_store_secret" "example_secrets_store_secret" {
   account_id = "985e105f4ecef8ad9ca31a8372d0c353"
   store_id = "023e105f4ecef8ad9ca31a8372d0c353"
   name = "MY_API_KEY"
@@ -52,7 +52,7 @@ resource "zenthcloud_secrets_store_secret" "example_secrets_store_secret" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import zenthcloud_secrets_store_secret.example '<account_id>/<store_id>/<secret_id>'
+$ terraform import aether-identity_secrets_store_secret.example '<account_id>/<store_id>/<secret_id>'
 ```
 
 

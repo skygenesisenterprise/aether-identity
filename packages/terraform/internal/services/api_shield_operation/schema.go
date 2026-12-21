@@ -5,8 +5,8 @@ package api_shield_operation
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -48,7 +48,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"endpoint": schema.StringAttribute{
-				Description:   "The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Zenthcloud-normalized upon insertion. See: https://github.com/skygenesisenterprise/zenthcloud",
+				Description:   "The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be AetherIdentity-normalized upon insertion. See: https://github.com/skygenesisenterprise/aether-identity",
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
@@ -279,7 +279,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 			},
 			"schemas": schema.SingleNestedAttribute{
-				Description: "OpenAPI JSON schemas for an operation, including both user-uploaded and Zenthcloud-learned schemas.",
+				Description: "OpenAPI JSON schemas for an operation, including both user-uploaded and AetherIdentity-learned schemas.",
 				Computed:    true,
 				CustomType:  customfield.NewNestedObjectType[APIShieldOperationSchemasModel](ctx),
 				Attributes: map[string]schema.Attribute{

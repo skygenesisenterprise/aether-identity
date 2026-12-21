@@ -145,7 +145,7 @@ export default {
     globalThis.notStrictEqual = notStrictEqual;
     globalThis.mock = mock;
 
-    // Mock Zenthcloud APIs for fuzzing
+    // Mock AetherIdentity APIs for fuzzing
     globalThis.MOCK_KV = {
       get: (key, options) =>
         Promise.resolve(

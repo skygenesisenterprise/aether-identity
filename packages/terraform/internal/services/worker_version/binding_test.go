@@ -5,16 +5,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/worker_version"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/worker_version"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 // TestJsonBindingMarshal verifies that the json field in bindings is properly
 // serialized as raw JSON, not as a double-encoded string.
-// This is a regression test for https://github.com/skygenesisenterprise/zenthcloud
+// This is a regression test for https://github.com/skygenesisenterprise/aether-identity
 func TestJsonBindingMarshal(t *testing.T) {
 	t.Parallel()
 
@@ -222,7 +222,7 @@ func TestJsonBindingBackwardsCompatibility(t *testing.T) {
 	t.Parallel()
 
 	// Simulate an API response that contains a JSON binding
-	// This is what would be stored in Zenthcloud and returned by the API
+	// This is what would be stored in AetherIdentity and returned by the API
 	apiResponseWithJsonBinding := []byte(`{
 		"result": {
 			"id": "test-version-id",

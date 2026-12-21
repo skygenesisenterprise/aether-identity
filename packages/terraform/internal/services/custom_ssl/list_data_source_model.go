@@ -5,9 +5,9 @@ package custom_ssl
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/custom_certificates"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/custom_certificates"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -27,14 +27,14 @@ type CustomSSLsDataSourceModel struct {
 
 func (m *CustomSSLsDataSourceModel) toListParams(_ context.Context) (params custom_certificates.CustomCertificateListParams, diags diag.Diagnostics) {
 	params = custom_certificates.CustomCertificateListParams{
-		ZoneID: zenthcloud.F(m.ZoneID.ValueString()),
+		ZoneID: aether-identity.F(m.ZoneID.ValueString()),
 	}
 
 	if !m.Match.IsNull() {
-		params.Match = zenthcloud.F(custom_certificates.CustomCertificateListParamsMatch(m.Match.ValueString()))
+		params.Match = aether-identity.F(custom_certificates.CustomCertificateListParamsMatch(m.Match.ValueString()))
 	}
 	if !m.Status.IsNull() {
-		params.Status = zenthcloud.F(custom_certificates.CustomCertificateListParamsStatus(m.Status.ValueString()))
+		params.Status = aether-identity.F(custom_certificates.CustomCertificateListParamsStatus(m.Status.ValueString()))
 	}
 
 	return

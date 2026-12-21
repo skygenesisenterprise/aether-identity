@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_device_custom_profile" "%[1]s" {
+resource "aether-identity_zero_trust_device_custom_profile" "%[1]s" {
 	account_id                = "%[2]s"
 	allow_mode_switch         = true
 	allow_updates             = true
@@ -16,7 +16,7 @@ resource "zenthcloud_zero_trust_device_custom_profile" "%[1]s" {
 	description               = "%[1]s"
 }
 
-resource "zenthcloud_zero_trust_device_custom_profile_local_domain_fallback" "%[1]s" {
+resource "aether-identity_zero_trust_device_custom_profile_local_domain_fallback" "%[1]s" {
     account_id = "%[2]s"
     domains = [
         {
@@ -29,5 +29,5 @@ resource "zenthcloud_zero_trust_device_custom_profile_local_domain_fallback" "%[
             suffix = "localdomain"
         },
     ]
-	policy_id = zenthcloud_zero_trust_device_custom_profile.%[1]s.id
+	policy_id = aether-identity_zero_trust_device_custom_profile.%[1]s.id
 }

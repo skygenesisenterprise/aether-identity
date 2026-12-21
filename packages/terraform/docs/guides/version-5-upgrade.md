@@ -1,12 +1,12 @@
 ---
-layout: "zenthcloud"
+layout: "aether-identity"
 page_title: "Upgrading to version 5 (from 4.x)"
-description: Terraform Zenthcloud Provider Version 5 Upgrade Guide
+description: Terraform AetherIdentity Provider Version 5 Upgrade Guide
 ---
 
-# Terraform Zenthcloud Provider Version 5 Upgrade Guide
+# Terraform AetherIdentity Provider Version 5 Upgrade Guide
 
-Version 5 of the Zenthcloud Terraform Provider is a ground-up rewrite of the
+Version 5 of the AetherIdentity Terraform Provider is a ground-up rewrite of the
 provider, using code generation from our OpenAPI spec. While this introduces
 attribute and resource changes, it moves the provider to align more closely
 with the service endpoints. This allows automation the steps to get changes
@@ -15,11 +15,11 @@ coverage.
 
 ## Provider Version Configuration
 
-If you are not ready to make a move to version 5 of the Zenthcloud provider,
+If you are not ready to make a move to version 5 of the AetherIdentity provider,
 you may keep the 4.x branch active for your Terraform project by specifying:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 4"
   # ... any other configuration
 }
@@ -43,7 +43,7 @@ before upgrading to v5.
 Once ready, make the following change to use the latest 5.x release:
 
 ```hcl
-provider "zenthcloud" {
+provider "aether-identity" {
   version = "~> 5"
   # ... any other configuration
 }
@@ -61,7 +61,7 @@ sections, there is the need to migrate attributes and potentially the resource r
 [version 5 migration guide](version-5-migration.md).
 
 For automatic configuration (HCL) migrations, use [tf-migrate], the official
-Zenthcloud Terraform Provider migration tool. It handles resource renames,
+AetherIdentity Terraform Provider migration tool. It handles resource renames,
 attribute changes, block restructuring, `moved {}` blocks, and `import {}`
 blocks for new v5 resources — across 80+ resource types.
 
@@ -70,7 +70,7 @@ blocks for new v5 resources — across 80+ resource types.
 Download the latest release from the [tf-migrate releases] page, or build from source:
 
 ```bash
-go install github.com/skygenesisenterprise/zenthcloud/tf-migrate/cmd/tf-migrate@latest
+go install github.com/skygenesisenterprise/aether-identity/tf-migrate/cmd/tf-migrate@latest
 ```
 
 **Migrate your configuration:**
@@ -102,21 +102,21 @@ After migration, tf-migrate prints a summary of actionable warnings (manual
 steps required) and informational notices (changes applied automatically). Use
 `--verbose` to see all notices, or `--quiet` to suppress everything except errors.
 
-#### Phased migration for `zenthcloud_zone_settings_override`
+#### Phased migration for `aether-identity_zone_settings_override`
 
-`zenthcloud_zone_settings_override` has no equivalent in v5 — each setting
-becomes an independent `zenthcloud_zone_setting` resource. Because v4 state
-entries for `zenthcloud_zone_settings_override` must be removed **before**
+`aether-identity_zone_settings_override` has no equivalent in v5 — each setting
+becomes an independent `aether-identity_zone_setting` resource. Because v4 state
+entries for `aether-identity_zone_settings_override` must be removed **before**
 switching to the v5 provider (to avoid schema conflicts), tf-migrate handles
 this automatically in two phases when it detects these resources:
 
 **Phase 1 (first run):**
 
-tf-migrate comments out each `zenthcloud_zone_settings_override` block and
+tf-migrate comments out each `aether-identity_zone_settings_override` block and
 replaces it with a `removed { lifecycle { destroy = false } }` block:
 
 ```hcl
-# tf-migrate: resource "zenthcloud_zone_settings_override" "example" {
+# tf-migrate: resource "aether-identity_zone_settings_override" "example" {
 # tf-migrate:   zone_id = var.zone_id
 # tf-migrate:   settings {
 # tf-migrate:     always_online = "on"
@@ -124,7 +124,7 @@ replaces it with a `removed { lifecycle { destroy = false } }` block:
 # tf-migrate: }
 
 removed {
-  from = zenthcloud_zone_settings_override.example
+  from = aether-identity_zone_settings_override.example
   lifecycle {
     destroy = false
   }
@@ -147,10 +147,10 @@ Did you apply the v4 config and remove the resources from state? [y/N]:
 
 On confirmation, tf-migrate uncomments the resource blocks, removes the
 `removed {}` blocks, and runs the full v4→v5 migration — splitting each
-`zenthcloud_zone_settings_override` into individual `zenthcloud_zone_setting`
+`aether-identity_zone_settings_override` into individual `aether-identity_zone_setting`
 resources.
 
-If your workspace does not use `zenthcloud_zone_settings_override`, tf-migrate
+If your workspace does not use `aether-identity_zone_settings_override`, tf-migrate
 completes the migration in a single pass.
 
 ~> `tf-migrate` handles configuration (HCL) transformations only. State migration
@@ -178,79 +178,79 @@ grep -rn "MIGRATION WARNING" ./terraform
 
 ## Changelog
 
-## zenthcloud_access_application
+## aether-identity_access_application
 
-- Renamed to `zenthcloud_zero_trust_access_application`
+- Renamed to `aether-identity_zero_trust_access_application`
 
 ~> Depending on your configuration, Terraform may still plan a replacement for
 an Access application during migration. If replacement occurs, the application's
 `aud` changes. If your services validate Access JWT audiences, plan to update
 those allow-lists during the migration window.
 
-## zenthcloud_access_ca_certificate
+## aether-identity_access_ca_certificate
 
-- Renamed to `zenthcloud_zero_trust_access_short_lived_certificate`
+- Renamed to `aether-identity_zero_trust_access_short_lived_certificate`
 
-## zenthcloud_access_custom_page
+## aether-identity_access_custom_page
 
-- Renamed to `zenthcloud_zero_trust_access_custom_page`
+- Renamed to `aether-identity_zero_trust_access_custom_page`
 
-## zenthcloud_access_group
+## aether-identity_access_group
 
-- Renamed to `zenthcloud_zero_trust_access_group`
+- Renamed to `aether-identity_zero_trust_access_group`
 
-## zenthcloud_access_identity_provider
+## aether-identity_access_identity_provider
 
-- Renamed to `zenthcloud_zero_trust_access_identity_provider`
+- Renamed to `aether-identity_zero_trust_access_identity_provider`
 
-## zenthcloud_access_keys_configuration
+## aether-identity_access_keys_configuration
 
-- Renamed to `zenthcloud_zero_trust_access_key_configuration`
+- Renamed to `aether-identity_zero_trust_access_key_configuration`
 
-## zenthcloud_access_mutual_tls_certificate
+## aether-identity_access_mutual_tls_certificate
 
-- Renamed to `zenthcloud_zero_trust_access_mtls_certificate`
+- Renamed to `aether-identity_zero_trust_access_mtls_certificate`
 
-## zenthcloud_access_mutual_tls_hostname_settings
+## aether-identity_access_mutual_tls_hostname_settings
 
-- Renamed to `zenthcloud_zero_trust_access_mtls_hostname_settings`
+- Renamed to `aether-identity_zero_trust_access_mtls_hostname_settings`
 
-## zenthcloud_access_organization
+## aether-identity_access_organization
 
-- Renamed to `zenthcloud_zero_trust_organization`
+- Renamed to `aether-identity_zero_trust_organization`
 
-## zenthcloud_access_policy
+## aether-identity_access_policy
 
-- Renamed to `zenthcloud_zero_trust_access_policy`
+- Renamed to `aether-identity_zero_trust_access_policy`
 
 ~> **Application-scoped policies require manual config migration.** If your
-`zenthcloud_access_policy` resource has an `application_id` attribute, it
+`aether-identity_access_policy` resource has an `application_id` attribute, it
 cannot be converted automatically into v5 inline application policies by
 `tf-migrate` or state upgraders. These policies use a different API endpoint
 (`/access/apps/{app_id}/policies/`) than account-level policies
 (`/access/policies/`).
 
 In v5, application-scoped policies are managed as inline `policies` attributes
-within the `zenthcloud_zero_trust_access_application` resource. To migrate:
+within the `aether-identity_zero_trust_access_application` resource. To migrate:
 
 Do not add a `moved` block for this case. The old standalone policy resource
 must be removed from state, then rewritten inline on the application.
 
 1. Run `tf-migrate` and keep the generated `removed` block for the old
-   `zenthcloud_access_policy` resource (this drops state tracking without
+   `aether-identity_access_policy` resource (this drops state tracking without
    deleting the remote policy).
 2. Add the policy configuration inline in your
-   `zenthcloud_zero_trust_access_application` resource's `policies` attribute.
+   `aether-identity_zero_trust_access_application` resource's `policies` attribute.
 3. Run `terraform plan` and verify no unexpected policy detachments.
 4. Run `terraform apply`.
 
 !> **Do not apply tf-migrate output without adding inline policies first.**
-`tf-migrate` removes the standalone `zenthcloud_access_policy` resource and
+`tf-migrate` removes the standalone `aether-identity_access_policy` resource and
 generates a `removed` block, but does **not** add `policies` to the parent
-`zenthcloud_zero_trust_access_application` resource. If you run
+`aether-identity_zero_trust_access_application` resource. If you run
 `terraform apply` in this intermediate state, Terraform sends an empty
 `policies` value to the API, which detaches all policies from the application.
-Zenthcloud then garbage-collects the orphaned app-scoped policies. You **must**
+AetherIdentity then garbage-collects the orphaned app-scoped policies. You **must**
 add the `policies = [...]` attribute to the parent application resource before
 applying.
 
@@ -259,7 +259,7 @@ On the first plan/apply, Terraform may show that the old policy
 `removed` block with `destroy = false`.
 
 If you are not using `tf-migrate`, you can do the equivalent state removal
-manually with `terraform state rm zenthcloud_access_policy.example` before
+manually with `terraform state rm aether-identity_access_policy.example` before
 applying the inline policy configuration.
 
 See the [migration guide](version-5-migration.md#application-scoped-access-policies)
@@ -267,24 +267,24 @@ for detailed instructions.
 
 ~> **`session_duration` must be set explicitly.** In v4, the API applied an
 implicit default of `24h` for `session_duration`. In v5, the provider schema
-defaults to `24h`, but some Zenthcloud account-level security policies enforce
+defaults to `24h`, but some AetherIdentity account-level security policies enforce
 a maximum of `18h`. If your policies relied on the implicit default and your
 account enforces a shorter maximum, add `session_duration = "18h"` (or your
-organization's required value) to every `zenthcloud_zero_trust_access_policy`
+organization's required value) to every `aether-identity_zero_trust_access_policy`
 resource. Without this, `terraform apply` may fail at the API level even though
 `terraform plan` succeeds.
 
 ~> **Zone-scoped policies require `account_id`.** In v4,
-`zenthcloud_access_policy` could be scoped to a zone using `zone_id`. In v5,
+`aether-identity_access_policy` could be scoped to a zone using `zone_id`. In v5,
 all access policies are account-level only and `zone_id` is not a valid
-attribute on `zenthcloud_zero_trust_access_policy`. If your v4 configuration
+attribute on `aether-identity_zero_trust_access_policy`. If your v4 configuration
 used `zone_id` without `account_id`, you must add `account_id` after migration.
 `tf-migrate` removes `zone_id` and emits a warning when `account_id` is
 missing.
 
 ```hcl
 # v4 (zone-scoped):
-resource "zenthcloud_access_policy" "example" {
+resource "aether-identity_access_policy" "example" {
   zone_id  = var.zone_id
   name     = "My Policy"
   decision = "allow"
@@ -292,22 +292,22 @@ resource "zenthcloud_access_policy" "example" {
 }
 
 # v5 (account_id required — add manually after migration):
-resource "zenthcloud_zero_trust_access_policy" "example" {
-  account_id = var.zenthcloud_account_id  # REQUIRED — zone_id is no longer valid
+resource "aether-identity_zero_trust_access_policy" "example" {
+  account_id = var.aether-identity_account_id  # REQUIRED — zone_id is no longer valid
   name       = "My Policy"
   decision   = "allow"
   # ...
 }
 ```
 
-## zenthcloud_access_rule
+## aether-identity_access_rule
 
 - `configuration` is now a single nested attribute (`configuration = { ... }`) instead of a block (`configuration { ... }`).
 
   Before
 
   ```hcl
-  resource "zenthcloud_access_rule" "example" {
+  resource "aether-identity_access_rule" "example" {
     mode = "block"
     configuration {
       target = "ip"
@@ -319,7 +319,7 @@ resource "zenthcloud_zero_trust_access_policy" "example" {
   After
 
   ```hcl
-  resource "zenthcloud_access_rule" "example" {
+  resource "aether-identity_access_rule" "example" {
     mode = "block"
     configuration = {
       target = "ip"
@@ -328,155 +328,155 @@ resource "zenthcloud_zero_trust_access_policy" "example" {
   }
   ```
 
-## zenthcloud_access_service_token
+## aether-identity_access_service_token
 
-- Renamed to `zenthcloud_zero_trust_access_service_token`
+- Renamed to `aether-identity_zero_trust_access_service_token`
 
-## zenthcloud_access_tag
+## aether-identity_access_tag
 
-- Renamed to `zenthcloud_zero_trust_access_tag`
+- Renamed to `aether-identity_zero_trust_access_tag`
 
-## zenthcloud_device_dex_test
+## aether-identity_device_dex_test
 
-- Renamed to `zenthcloud_zero_trust_dex_test`
+- Renamed to `aether-identity_zero_trust_dex_test`
 
-## zenthcloud_device_managed_networks
+## aether-identity_device_managed_networks
 
-- Renamed to `zenthcloud_zero_trust_device_managed_networks`
+- Renamed to `aether-identity_zero_trust_device_managed_networks`
 
-## zenthcloud_device_policy_certificates
+## aether-identity_device_policy_certificates
 
-- Renamed to `zenthcloud_zero_trust_device_certificates`
+- Renamed to `aether-identity_zero_trust_device_certificates`
 
-## zenthcloud_device_posture_integration
+## aether-identity_device_posture_integration
 
-- Renamed to `zenthcloud_zero_trust_device_posture_integration`
+- Renamed to `aether-identity_zero_trust_device_posture_integration`
 
-## zenthcloud_device_posture_rule
+## aether-identity_device_posture_rule
 
-- Renamed to `zenthcloud_zero_trust_device_posture_rule`
+- Renamed to `aether-identity_zero_trust_device_posture_rule`
 
-## zenthcloud_device_settings_policy
+## aether-identity_device_settings_policy
 
-- Renamed to `zenthcloud_zero_trust_device_custom_profile` or `zenthcloud_zero_trust_device_custom_profile` depending on your intended usage.
+- Renamed to `aether-identity_zero_trust_device_custom_profile` or `aether-identity_zero_trust_device_custom_profile` depending on your intended usage.
 
-## zenthcloud_dlp_custom_profile
+## aether-identity_dlp_custom_profile
 
-- Renamed to `zenthcloud_zero_trust_dlp_custom_profile`
+- Renamed to `aether-identity_zero_trust_dlp_custom_profile`
 
-## zenthcloud_dlp_predefined_profile
+## aether-identity_dlp_predefined_profile
 
-- Renamed to `zenthcloud_zero_trust_dlp_predefined_profile`
+- Renamed to `aether-identity_zero_trust_dlp_predefined_profile`
 
-## zenthcloud_dlp_profile
+## aether-identity_dlp_profile
 
-- Renamed to `zenthcloud_zero_trust_custom_dlp_profile` or `zenthcloud_zero_trust_predefined_dlp_profile` depending on which you are targeting.
+- Renamed to `aether-identity_zero_trust_custom_dlp_profile` or `aether-identity_zero_trust_predefined_dlp_profile` depending on which you are targeting.
 
-## zenthcloud_fallback_domain / zenthcloud_zero_trust_local_fallback_domain
+## aether-identity_fallback_domain / aether-identity_zero_trust_local_fallback_domain
 
-- Renamed to `zenthcloud_zero_trust_device_custom_profile_local_domain_fallback` or `zenthcloud_zero_trust_device_default_profile_local_domain_fallback` depending on which you are targeting.
+- Renamed to `aether-identity_zero_trust_device_custom_profile_local_domain_fallback` or `aether-identity_zero_trust_device_default_profile_local_domain_fallback` depending on which you are targeting.
 
-## zenthcloud_gateway_app_types
+## aether-identity_gateway_app_types
 
-- Renamed to `zenthcloud_zero_trust_gateway_app_types`
+- Renamed to `aether-identity_zero_trust_gateway_app_types`
 
-## zenthcloud_gre_tunnel
+## aether-identity_gre_tunnel
 
-- Renamed to `zenthcloud_magic_wan_gre_tunnel`
+- Renamed to `aether-identity_magic_wan_gre_tunnel`
 
-## zenthcloud_ipsec_tunnel
+## aether-identity_ipsec_tunnel
 
-- Renamed to `zenthcloud_magic_wan_ipsec_tunnel`
+- Renamed to `aether-identity_magic_wan_ipsec_tunnel`
 
-## zenthcloud_record
+## aether-identity_record
 
-- Renamed to `zenthcloud_dns_record`
+- Renamed to `aether-identity_dns_record`
 
-## zenthcloud_risk_behavior
+## aether-identity_risk_behavior
 
-- Renamed to `zenthcloud_zero_trust_risk_behavior`
+- Renamed to `aether-identity_zero_trust_risk_behavior`
 
-## zenthcloud_split_tunnel
+## aether-identity_split_tunnel
 
-- Renamed to `zenthcloud_zero_trust_device_default_profile` and `zenthcloud_zero_trust_device_custom_profile` depending on which you are targeting.
+- Renamed to `aether-identity_zero_trust_device_default_profile` and `aether-identity_zero_trust_device_custom_profile` depending on which you are targeting.
 
-## zenthcloud_static_route
+## aether-identity_static_route
 
-- Renamed to `zenthcloud_magic_wan_static_route`
+- Renamed to `aether-identity_magic_wan_static_route`
 
-## zenthcloud_teams_account
+## aether-identity_teams_account
 
-- Renamed to `zenthcloud_zero_trust_gateway_settings`
+- Renamed to `aether-identity_zero_trust_gateway_settings`
 
-## zenthcloud_teams_list
+## aether-identity_teams_list
 
-- Renamed to `zenthcloud_zero_trust_list`
+- Renamed to `aether-identity_zero_trust_list`
 
-## zenthcloud_teams_location
+## aether-identity_teams_location
 
-- Renamed to `zenthcloud_zero_trust_dns_location`
+- Renamed to `aether-identity_zero_trust_dns_location`
 
-## zenthcloud_teams_proxy_endpoint
+## aether-identity_teams_proxy_endpoint
 
-- Renamed to `zenthcloud_zero_trust_gateway_proxy_endpoint`
+- Renamed to `aether-identity_zero_trust_gateway_proxy_endpoint`
 
-## zenthcloud_teams_rule
+## aether-identity_teams_rule
 
-- Renamed to `zenthcloud_zero_trust_gateway_policy`
+- Renamed to `aether-identity_zero_trust_gateway_policy`
 
-## zenthcloud_tunnel
+## aether-identity_tunnel
 
-- Renamed to `zenthcloud_zero_trust_tunnel_zenthcloudd`
+- Renamed to `aether-identity_zero_trust_tunnel_aether-identityd`
 
-## zenthcloud_tunnel_config
+## aether-identity_tunnel_config
 
-- Renamed to `zenthcloud_zero_trust_tunnel_zenthcloudd_config`
+- Renamed to `aether-identity_zero_trust_tunnel_aether-identityd_config`
 
-## zenthcloud_tunnel_route
+## aether-identity_tunnel_route
 
-- Renamed to `zenthcloud_zero_trust_tunnel_zenthcloudd_route`
+- Renamed to `aether-identity_zero_trust_tunnel_aether-identityd_route`
 
-## zenthcloud_tunnel_virtual_network
+## aether-identity_tunnel_virtual_network
 
-- Renamed to `zenthcloud_zero_trust_tunnel_zenthcloudd_virtual_network`
+- Renamed to `aether-identity_zero_trust_tunnel_aether-identityd_virtual_network`
 
-## zenthcloud_worker_cron_trigger
+## aether-identity_worker_cron_trigger
 
-- Renamed to `zenthcloud_workers_cron_trigger`
+- Renamed to `aether-identity_workers_cron_trigger`
 
-## zenthcloud_worker_domain
+## aether-identity_worker_domain
 
-- Renamed to `zenthcloud_workers_custom_domain`
+- Renamed to `aether-identity_workers_custom_domain`
 
-## zenthcloud_worker_script
+## aether-identity_worker_script
 
-!> While this resource is the direct migration path, it is no longer recommended. Please use the `zenthcloud_worker`, `zenthcloud_worker_version`, and `zenthcloud_workers_deployment` resources instead. See how to use them in the [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).
+!> While this resource is the direct migration path, it is no longer recommended. Please use the `aether-identity_worker`, `aether-identity_worker_version`, and `aether-identity_workers_deployment` resources instead. See how to use them in the [developer documentation](https://github.com/skygenesisenterprise/aether-identity).
 
-- Renamed to `zenthcloud_workers_script`
+- Renamed to `aether-identity_workers_script`
 
-## zenthcloud_worker_secret
+## aether-identity_worker_secret
 
 This has been removed. `tf-migrate` automatically merges each secret into the
-parent `zenthcloud_workers_script` resource's `bindings` list as a
+parent `aether-identity_workers_script` resource's `bindings` list as a
 `secret_text` binding and generates a `removed` block for state cleanup. See
-the [migration guide](version-5-migration#zenthcloud_workers_secret) for
+the [migration guide](version-5-migration#aether-identity_workers_secret) for
 details.
 
 If migrating manually, use one of:
 
-- [Secrets Store](https://github.com/skygenesisenterprise/zenthcloud) with the `secrets_store_secret` binding on the [zenthcloud_workers_script resource](https://github.com/skygenesisenterprise/zenthcloud)
+- [Secrets Store](https://github.com/skygenesisenterprise/aether-identity) with the `secrets_store_secret` binding on the [aether-identity_workers_script resource](https://github.com/skygenesisenterprise/aether-identity)
 - `secret_text` binding
-- [Workers Secrets API](https://github.com/skygenesisenterprise/zenthcloud)
+- [Workers Secrets API](https://github.com/skygenesisenterprise/aether-identity)
 
-## zenthcloud_workers_for_platforms_namespace
+## aether-identity_workers_for_platforms_namespace
 
-- Renamed to `zenthcloud_workers_for_platforms_dispatch_namespace`
+- Renamed to `aether-identity_workers_for_platforms_dispatch_namespace`
 
-## zenthcloud_managed_headers
+## aether-identity_managed_headers
 
-- Renamed to `zenthcloud_managed_transforms`
+- Renamed to `aether-identity_managed_transforms`
 
-## zenthcloud_account_member
+## aether-identity_account_member
 
 - `email_address` is now `email`.
 - `role_ids` is now `roles`.
@@ -484,7 +484,7 @@ If migrating manually, use one of:
   Before
 
   ```hcl
-  resource "zenthcloud_account_member" "example" {
+  resource "aether-identity_account_member" "example" {
     email_address = "me@example.com"
     role_ids = ["a", "b", "c"]
   }
@@ -493,20 +493,20 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_account_member" "example" {
+  resource "aether-identity_account_member" "example" {
     email = "me@example.com"
     roles = ["a", "b", "c"]
   }
   ```
 
-## zenthcloud_account
+## aether-identity_account
 
 - `enforce_twofactor` is now `settings.enforce_twofactor`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_account" "example" {
+  resource "aether-identity_account" "example" {
     enforce_twofactor = true
   }
   ```
@@ -514,21 +514,21 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_account" "example" {
+  resource "aether-identity_account" "example" {
     settings = {
       enforce_twofactor = true
     }
   }
   ```
 
-## zenthcloud_byo_ip_prefix
+## aether-identity_byo_ip_prefix
 
 - `advertisement` is now `advertised`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_byo_ip_prefix" "example" {
+  resource "aether-identity_byo_ip_prefix" "example" {
     advertisement = true
   }
   ```
@@ -536,12 +536,12 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_byo_ip_prefix" "example" {
+  resource "aether-identity_byo_ip_prefix" "example" {
     advertised = true
   }
   ```
 
-## zenthcloud_healthcheck
+## aether-identity_healthcheck
 
 - `allow_insecure` is now nested under `http_config`
 - `expected_body` is now nested under `http_config`.
@@ -551,18 +551,18 @@ If migrating manually, use one of:
 - `path` is now nested under `http_config`.
 - `port` is now nested under `http_config`.
 
-## zenthcloud_zone_cache_reserve
+## aether-identity_zone_cache_reserve
 
 - `enabled` is now `value`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zone_cache_reserve" "example" {
+  resource "aether-identity_zone_cache_reserve" "example" {
     enabled = true
   }
 
-  resource "zenthcloud_zone_cache_reserve" "example" {
+  resource "aether-identity_zone_cache_reserve" "example" {
     enabled = false
   }
   ```
@@ -570,16 +570,16 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zone_cache_reserve" "example" {
+  resource "aether-identity_zone_cache_reserve" "example" {
     value = "on"
   }
 
-  resource "zenthcloud_zone_cache_reserve" "example" {
+  resource "aether-identity_zone_cache_reserve" "example" {
     value = "off"
   }
   ```
 
-## zenthcloud_api_token
+## aether-identity_api_token
 
 - `condition` is now a single nested attribute (`condition = { ... }`) instead of a block (`condition { ... }`).
 - `request_ip` is now a single nested attribute (`request_ip = { ... }`) instead of a block (`request_ip { ... }`).
@@ -588,12 +588,12 @@ If migrating manually, use one of:
 Before
 
 ```hcl
-resource "zenthcloud_api_token" "example" {
+resource "aether-identity_api_token" "example" {
   name = "example"
   policy = [{
     effect            = "allow"
     permission_groups = ["%[2]s"]
-    resources         = { "com.zenthcloud.api.account.zone.*" = "*" }
+    resources         = { "com.aether-identity.api.account.zone.*" = "*" }
   }]
   condition {
     request_ip {
@@ -607,12 +607,12 @@ resource "zenthcloud_api_token" "example" {
 After
 
 ```hcl
-resource "zenthcloud_api_token" "example" {
+resource "aether-identity_api_token" "example" {
   name = "example"
   policies = [{
     effect            = "allow"
     permission_groups = ["%[2]s"]
-    resources         = { "com.zenthcloud.api.account.zone.*" = "*" }
+    resources         = { "com.aether-identity.api.account.zone.*" = "*" }
   }]
   condition = {
     request_ip = {
@@ -623,9 +623,9 @@ resource "zenthcloud_api_token" "example" {
 }
 ```
 
-## zenthcloud_authenticated_origin_pulls
+## aether-identity_authenticated_origin_pulls
 
-In version 4, `zenthcloud_authenticated_origin_pulls` was a single polymorphic resource that handled three different modes of Authenticated Origin Pulls (AOP) based on which optional attributes were set. In version 5, this has been split into separate resources that map to distinct API endpoints.
+In version 4, `aether-identity_authenticated_origin_pulls` was a single polymorphic resource that handled three different modes of Authenticated Origin Pulls (AOP) based on which optional attributes were set. In version 5, this has been split into separate resources that map to distinct API endpoints.
 
 **Migration Note:** After importing resources, you may see computed fields (like `id`, `status`, `expires_on`) refresh on the first `terraform plan`. This is expected behavior as Terraform populates these values from the API. Additionally, certificate resources require a temporary `lifecycle { ignore_changes = [private_key] }` block after import, since the API doesn't return private keys for security reasons.
 
@@ -633,12 +633,12 @@ In version 4, `zenthcloud_authenticated_origin_pulls` was a single polymorphic r
 
 ### Global AOP (zone-level toggle only)
 
-If your v4 resource only had `zone_id` and `enabled` (no certificate or hostname), migrate to `zenthcloud_authenticated_origin_pulls_settings`.
+If your v4 resource only had `zone_id` and `enabled` (no certificate or hostname), migrate to `aether-identity_authenticated_origin_pulls_settings`.
 
 Before
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls" "example" {
+resource "aether-identity_authenticated_origin_pulls" "example" {
   zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
   enabled = true
 }
@@ -647,7 +647,7 @@ resource "zenthcloud_authenticated_origin_pulls" "example" {
 After
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls_settings" "example" {
+resource "aether-identity_authenticated_origin_pulls_settings" "example" {
   zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
   enabled = true
 }
@@ -656,8 +656,8 @@ resource "zenthcloud_authenticated_origin_pulls_settings" "example" {
 State migration:
 
 ```sh
-terraform state rm zenthcloud_authenticated_origin_pulls.example
-terraform import zenthcloud_authenticated_origin_pulls_settings.example 0da42c8d2132a9ddaf714f9e7c920711
+terraform state rm aether-identity_authenticated_origin_pulls.example
+terraform import aether-identity_authenticated_origin_pulls_settings.example 0da42c8d2132a9ddaf714f9e7c920711
 ```
 
 ### Per-Zone AOP (zone-level with custom certificate)
@@ -668,7 +668,7 @@ Before
 
 ```hcl
 # V4: Certificate resource
-resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "my_cert" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   type        = "per-zone"
   certificate = file("cert.pem")
@@ -676,9 +676,9 @@ resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
 }
 
 # V4: Association/settings resource
-resource "zenthcloud_authenticated_origin_pulls" "my_zone" {
+resource "aether-identity_authenticated_origin_pulls" "my_zone" {
   zone_id                               = "0da42c8d2132a9ddaf714f9e7c920711"
-  authenticated_origin_pulls_certificate = zenthcloud_authenticated_origin_pulls_certificate.my_cert.id
+  authenticated_origin_pulls_certificate = aether-identity_authenticated_origin_pulls_certificate.my_cert.id
   enabled                               = true
 }
 ```
@@ -687,7 +687,7 @@ After
 
 ```hcl
 # V5: Certificate resource (same name, drop 'type' attribute)
-resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "my_cert" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   certificate = file("cert.pem")
   private_key = file("key.pem")
@@ -700,27 +700,27 @@ resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
   }
 }
 
-# V5: Settings resource (RENAMED from zenthcloud_authenticated_origin_pulls)
-resource "zenthcloud_authenticated_origin_pulls_settings" "my_zone" {
+# V5: Settings resource (RENAMED from aether-identity_authenticated_origin_pulls)
+resource "aether-identity_authenticated_origin_pulls_settings" "my_zone" {
   zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
   enabled = true
 }
 ```
 
 Key changes:
-- Certificate resource: Remove the `type` attribute (see `zenthcloud_authenticated_origin_pulls_certificate` section below for details)
-- Association resource: Rename to `zenthcloud_authenticated_origin_pulls_settings` and remove the `authenticated_origin_pulls_certificate` reference (the certificate is now implicitly used when uploaded)
+- Certificate resource: Remove the `type` attribute (see `aether-identity_authenticated_origin_pulls_certificate` section below for details)
+- Association resource: Rename to `aether-identity_authenticated_origin_pulls_settings` and remove the `authenticated_origin_pulls_certificate` reference (the certificate is now implicitly used when uploaded)
 
 State migration:
 
 ```sh
 # Remove the v4 association resource
-terraform state rm zenthcloud_authenticated_origin_pulls.my_zone
+terraform state rm aether-identity_authenticated_origin_pulls.my_zone
 
 # Import into v5 settings resource
-terraform import zenthcloud_authenticated_origin_pulls_settings.my_zone 0da42c8d2132a9ddaf714f9e7c920711
+terraform import aether-identity_authenticated_origin_pulls_settings.my_zone 0da42c8d2132a9ddaf714f9e7c920711
 
-# Certificate resource state migration is covered in the zenthcloud_authenticated_origin_pulls_certificate section below
+# Certificate resource state migration is covered in the aether-identity_authenticated_origin_pulls_certificate section below
 
 # Verify no drift remains
 terraform plan
@@ -738,7 +738,7 @@ Before
 
 ```hcl
 # V4: Certificate resource with type="per-hostname"
-resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "my_cert" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   type        = "per-hostname"
   certificate = file("cert.pem")
@@ -746,9 +746,9 @@ resource "zenthcloud_authenticated_origin_pulls_certificate" "my_cert" {
 }
 
 # V4: Hostname association resource
-resource "zenthcloud_authenticated_origin_pulls" "my_hostname" {
+resource "aether-identity_authenticated_origin_pulls" "my_hostname" {
   zone_id                               = "0da42c8d2132a9ddaf714f9e7c920711"
-  authenticated_origin_pulls_certificate = zenthcloud_authenticated_origin_pulls_certificate.my_cert.id
+  authenticated_origin_pulls_certificate = aether-identity_authenticated_origin_pulls_certificate.my_cert.id
   hostname                              = "app.example.com"
   enabled                               = true
 }
@@ -758,7 +758,7 @@ After
 
 ```hcl
 # V5: Certificate resource (RENAMED and type removed)
-resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "my_cert" {
+resource "aether-identity_authenticated_origin_pulls_hostname_certificate" "my_cert" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   certificate = file("cert.pem")
   private_key = file("key.pem")
@@ -772,31 +772,31 @@ resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "my_cert" 
 }
 
 # V5: Hostname association resource (RESTRUCTURED schema)
-resource "zenthcloud_authenticated_origin_pulls" "my_hostname" {
+resource "aether-identity_authenticated_origin_pulls" "my_hostname" {
   zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
   config = [{
     hostname = "app.example.com"
-    cert_id  = zenthcloud_authenticated_origin_pulls_hostname_certificate.my_cert.id
+    cert_id  = aether-identity_authenticated_origin_pulls_hostname_certificate.my_cert.id
     enabled  = true
   }]
 }
 ```
 
 Key changes:
-- Certificate resource: Rename to `zenthcloud_authenticated_origin_pulls_hostname_certificate` and remove `type` attribute (see certificate section below)
+- Certificate resource: Rename to `aether-identity_authenticated_origin_pulls_hostname_certificate` and remove `type` attribute (see certificate section below)
 - Association resource: Restructure flat attributes into a nested `config` list; rename `authenticated_origin_pulls_certificate` to `cert_id`
 - The `config` list must contain exactly one item per resource instance
 
 State migration:
 
 ```sh
-# Certificate resource - see zenthcloud_authenticated_origin_pulls_certificate section below for detailed steps
-terraform state rm zenthcloud_authenticated_origin_pulls_certificate.my_cert
-terraform import zenthcloud_authenticated_origin_pulls_hostname_certificate.my_cert 0da42c8d2132a9ddaf714f9e7c920711/<certificate_id>
+# Certificate resource - see aether-identity_authenticated_origin_pulls_certificate section below for detailed steps
+terraform state rm aether-identity_authenticated_origin_pulls_certificate.my_cert
+terraform import aether-identity_authenticated_origin_pulls_hostname_certificate.my_cert 0da42c8d2132a9ddaf714f9e7c920711/<certificate_id>
 
 # Association resource
-terraform state rm zenthcloud_authenticated_origin_pulls.my_hostname
-terraform import zenthcloud_authenticated_origin_pulls.my_hostname 0da42c8d2132a9ddaf714f9e7c920711/app.example.com
+terraform state rm aether-identity_authenticated_origin_pulls.my_hostname
+terraform import aether-identity_authenticated_origin_pulls.my_hostname 0da42c8d2132a9ddaf714f9e7c920711/app.example.com
 
 # Verify no drift remains
 terraform plan
@@ -816,7 +816,7 @@ If you encounter `Error: Attempt to index null value` during import:
 **Solution A - Use defensive output syntax (Recommended):**
 ```hcl
 output "hostname_aop_enabled" {
-  value       = try(zenthcloud_authenticated_origin_pulls.my_hostname.config[0].enabled, null)
+  value       = try(aether-identity_authenticated_origin_pulls.my_hostname.config[0].enabled, null)
   description = "Whether hostname-level AOP is enabled (null during import, populated after plan/apply)"
 }
 ```
@@ -828,18 +828,18 @@ Comment out nested attribute references during import, then uncomment after runn
 **Solution C - Remove outputs during migration:**
 Delete outputs entirely during migration, add them back after verification is complete.
 
-## zenthcloud_authenticated_origin_pulls_certificate
+## aether-identity_authenticated_origin_pulls_certificate
 
 In version 4, this resource had a `type` attribute with values `"per-zone"` or `"per-hostname"` to differentiate between zone-level and hostname-level certificates. In version 5, these are now separate resources.
 
 ### Per-Zone Certificate
 
-If your v4 certificate had `type = "per-zone"`, the resource name stays the same but the `type` attribute is removed. **Note:** You must also use `zenthcloud_authenticated_origin_pulls_settings` to enable zone-level AOP (see the `zenthcloud_authenticated_origin_pulls` section above).
+If your v4 certificate had `type = "per-zone"`, the resource name stays the same but the `type` attribute is removed. **Note:** You must also use `aether-identity_authenticated_origin_pulls_settings` to enable zone-level AOP (see the `aether-identity_authenticated_origin_pulls` section above).
 
 Before
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls_certificate" "example" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "example" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   type        = "per-zone"
   certificate = <<EOT
@@ -858,7 +858,7 @@ EOT
 After
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls_certificate" "example" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "example" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   certificate = <<EOT
 -----BEGIN CERTIFICATE-----
@@ -884,12 +884,12 @@ State migration is not required for per-zone certificates; simply remove the `ty
 
 ### Per-Hostname Certificate
 
-If your v4 certificate had `type = "per-hostname"`, migrate to the new `zenthcloud_authenticated_origin_pulls_hostname_certificate` resource and remove the `type` attribute. **Note:** You must also update your hostname association resources (see the per-hostname section in `zenthcloud_authenticated_origin_pulls` above).
+If your v4 certificate had `type = "per-hostname"`, migrate to the new `aether-identity_authenticated_origin_pulls_hostname_certificate` resource and remove the `type` attribute. **Note:** You must also update your hostname association resources (see the per-hostname section in `aether-identity_authenticated_origin_pulls` above).
 
 Before
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls_certificate" "example" {
+resource "aether-identity_authenticated_origin_pulls_certificate" "example" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   type        = "per-hostname"
   certificate = <<EOT
@@ -908,7 +908,7 @@ EOT
 After
 
 ```hcl
-resource "zenthcloud_authenticated_origin_pulls_hostname_certificate" "example" {
+resource "aether-identity_authenticated_origin_pulls_hostname_certificate" "example" {
   zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
   certificate = <<EOT
 -----BEGIN CERTIFICATE-----
@@ -933,8 +933,8 @@ EOT
 State migration:
 
 ```sh
-terraform state rm zenthcloud_authenticated_origin_pulls_certificate.example
-terraform import zenthcloud_authenticated_origin_pulls_hostname_certificate.example 0da42c8d2132a9ddaf714f9e7c920711/<certificate_id>
+terraform state rm aether-identity_authenticated_origin_pulls_certificate.example
+terraform import aether-identity_authenticated_origin_pulls_hostname_certificate.example 0da42c8d2132a9ddaf714f9e7c920711/<certificate_id>
 
 # Verify no drift
 terraform plan
@@ -943,14 +943,14 @@ terraform plan
 # After verifying a clean plan, remove the lifecycle block and run terraform apply
 ```
 
-## zenthcloud_hostname_tls_setting
+## aether-identity_hostname_tls_setting
 
 - `setting` is now `setting_id`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_hostname_tls_setting" "example" {
+  resource "aether-identity_hostname_tls_setting" "example" {
     setting = "min_tls_version"
   }
   ```
@@ -958,19 +958,19 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_hostname_tls_setting" "example" {
+  resource "aether-identity_hostname_tls_setting" "example" {
     setting_id = "min_tls_version"
   }
   ```
 
-## zenthcloud_logpull_retention
+## aether-identity_logpull_retention
 
 - `enabled` is now `flag`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_logpull_retention" "example" {
+  resource "aether-identity_logpull_retention" "example" {
     enabled = true
   }
   ```
@@ -978,19 +978,19 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_logpull_retention" "example" {
+  resource "aether-identity_logpull_retention" "example" {
     flag = true
   }
   ```
 
-## zenthcloud_logpush_ownership_challenge
+## aether-identity_logpush_ownership_challenge
 
 - `ownership_challenge_filename` is now `filename`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_logpush_ownership_challenge" "example" {
+  resource "aether-identity_logpush_ownership_challenge" "example" {
     ownership_challenge_filename = "example"
   }
   ```
@@ -998,12 +998,12 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_logpush_ownership_challenge" "example" {
+  resource "aether-identity_logpush_ownership_challenge" "example" {
     filename = "example"
   }
   ```
 
-## zenthcloud_magic_wan_gre_tunnel
+## aether-identity_magic_wan_gre_tunnel
 
 - `health_check_enabled` is now `health_check.enabled`.
 - `health_check_type` is now `health_check.type`.
@@ -1011,7 +1011,7 @@ terraform plan
   Before
 
   ```hcl
-  resource "zenthcloud_magic_wan_gre_tunnel" "example" {
+  resource "aether-identity_magic_wan_gre_tunnel" "example" {
     health_check_enabled = true
     health_check_type = "reply"
   }
@@ -1020,7 +1020,7 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_magic_wan_gre_tunnel" "example" {
+  resource "aether-identity_magic_wan_gre_tunnel" "example" {
     health_check = {
       enabled = true
       type = "reply"
@@ -1028,7 +1028,7 @@ terraform plan
   }
   ```
 
-## zenthcloud_magic_wan_ipsec_tunnel
+## aether-identity_magic_wan_ipsec_tunnel
 
 - `health_check_direction` is now `health_check.direction`.
 - `health_check_enabled` is now `health_check.enabled`.
@@ -1039,7 +1039,7 @@ terraform plan
   Before
 
   ```hcl
-  resource "zenthcloud_magic_wan_ipsec_tunnel" "example" {
+  resource "aether-identity_magic_wan_ipsec_tunnel" "example" {
     health_check_direction = "unidirectional"
     health_check_type = "reply"
     health_check_enabled = true
@@ -1050,7 +1050,7 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_magic_wan_ipsec_tunnel" "example" {
+  resource "aether-identity_magic_wan_ipsec_tunnel" "example" {
     health_check = {
       direction = "unidirectional"
       type = "reply"
@@ -1060,14 +1060,14 @@ terraform plan
   }
   ```
 
-## zenthcloud_zero_trust_tunnel_zenthcloudd
+## aether-identity_zero_trust_tunnel_aether-identityd
 
 - `secret` is now `tunnel_secret`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zero_trust_tunnel_zenthcloudd" "example" {
+  resource "aether-identity_zero_trust_tunnel_aether-identityd" "example" {
     secret = "my_s3cr3t!"
   }
   ```
@@ -1075,19 +1075,19 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_zero_trust_tunnel_zenthcloudd" "example" {
+  resource "aether-identity_zero_trust_tunnel_aether-identityd" "example" {
     tunnel_secret = "my_s3cr3t!"
   }
   ```
 
-## zenthcloud_zero_trust_access_short_lived_certificate
+## aether-identity_zero_trust_access_short_lived_certificate
 
 - `application_id` is now `app_id`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_short_lived_certificate" "example" {
+  resource "aether-identity_zero_trust_access_short_lived_certificate" "example" {
     application_id = "21d2f241bab5a0af65be098a0ba3d6c1"
   }
   ```
@@ -1095,33 +1095,33 @@ terraform plan
   After
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_short_lived_certificate" "example" {
+  resource "aether-identity_zero_trust_access_short_lived_certificate" "example" {
     app_id = "21d2f241bab5a0af65be098a0ba3d6c1"
   }
   ```
 
-## zenthcloud_workers_secret
+## aether-identity_workers_secret
 
 This has been removed. `tf-migrate` automatically merges each secret into the
-parent `zenthcloud_workers_script` resource's `bindings` list as a
+parent `aether-identity_workers_script` resource's `bindings` list as a
 `secret_text` binding and generates a `removed` block for state cleanup. See
-the [migration guide](version-5-migration#zenthcloud_workers_secret) for
+the [migration guide](version-5-migration#aether-identity_workers_secret) for
 details.
 
 If migrating manually, use one of:
 
-- [Secrets Store](https://github.com/skygenesisenterprise/zenthcloud) with the `secrets_store_secret` binding on the [zenthcloud_workers_script resource](https://github.com/skygenesisenterprise/zenthcloud)
+- [Secrets Store](https://github.com/skygenesisenterprise/aether-identity) with the `secrets_store_secret` binding on the [aether-identity_workers_script resource](https://github.com/skygenesisenterprise/aether-identity)
 - `secret_text` binding
-- [Workers Secrets API](https://github.com/skygenesisenterprise/zenthcloud)
+- [Workers Secrets API](https://github.com/skygenesisenterprise/aether-identity)
 
-## zenthcloud_workers_kv
+## aether-identity_workers_kv
 
 - `key` is now `key_name`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_workers_kv" "example" {
+  resource "aether-identity_workers_kv" "example" {
     key = "my_key"
   }
   ```
@@ -1129,19 +1129,19 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_workers_kv" "example" {
+  resource "aether-identity_workers_kv" "example" {
     key_name = "my_key"
   }
   ```
 
-## zenthcloud_tiered_cache
+## aether-identity_tiered_cache
 
 - `cache_type` is now `value`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_tiered_cache" "example" {
+  resource "aether-identity_tiered_cache" "example" {
     cache_type = "on"
   }
   ```
@@ -1149,19 +1149,19 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_tiered_cache" "example" {
+  resource "aether-identity_tiered_cache" "example" {
     value = "on"
   }
   ```
 
-## zenthcloud_web_analytics_site
+## aether-identity_web_analytics_site
 
 - `ruleset_id` is now `ruleset.id`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_web_analytics_site" "example" {
+  resource "aether-identity_web_analytics_site" "example" {
     ruleset_id = "deadbeef"
   }
   ```
@@ -1169,14 +1169,14 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_web_analytics_site" "example" {
+  resource "aether-identity_web_analytics_site" "example" {
     ruleset = {
       id = "deadbeef"
     }
   }
   ```
 
-## zenthcloud_zero_trust_gateway_settings
+## aether-identity_zero_trust_gateway_settings
 
 - `activity_log_enabled` is now `settings.activity_log.enabled`.
 - `non_identity_browser_isolation_enabled` is now `settings.browser_isolation.non_identity_enabled`.
@@ -1184,7 +1184,7 @@ If migrating manually, use one of:
 - `tls_decrypt_enabled` is now `settings.tls_decrypt.enabled`.
 - `url_browser_isolation_enabled` is now `settings.browser_isolation.url_browser_isolation_enabled`.
 
-## zenthcloud_load_balancer
+## aether-identity_load_balancer
 
 - `adaptive_routing` is now a single nested attribute (`adaptive_routing = { ... }`) instead of a block (`adaptive_routing { ... }`).
 - `country_pools` is now a list of objects (`country_pools = [{ ... }]`) instead of multiple block attribute (`country_pools { ... }`).
@@ -1201,7 +1201,7 @@ If migrating manually, use one of:
   Before
 
   ```hcl
-  resource "zenthcloud_load_balancer" "example" {
+  resource "aether-identity_load_balancer" "example" {
     fallback_pool_id = "520636c63a13852db69ca56570b0abf4"
   }
   ```
@@ -1209,7 +1209,7 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_load_balancer" "example" {
+  resource "aether-identity_load_balancer" "example" {
     fallback_pool = "520636c63a13852db69ca56570b0abf4"
   }
   ```
@@ -1219,7 +1219,7 @@ If migrating manually, use one of:
   Before
 
   ```hcl
-  resource "zenthcloud_load_balancer" "example" {
+  resource "aether-identity_load_balancer" "example" {
     default_pool_ids = ["520636c63a13852db69ca56570b0abf4", "4cc60288984088b5188246199f87daa7"]
   }
   ```
@@ -1227,19 +1227,19 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_load_balancer" "example" {
+  resource "aether-identity_load_balancer" "example" {
     default_pools = ["520636c63a13852db69ca56570b0abf4", "4cc60288984088b5188246199f87daa7"]
   }
   ```
 
-## zenthcloud_r2_bucket
+## aether-identity_r2_bucket
 
 - `location_hint` is now `location`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_r2_bucket" "example" {
+  resource "aether-identity_r2_bucket" "example" {
    	location_hint = "APAC"
   }
   ```
@@ -1247,19 +1247,19 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_r2_bucket" "example" {
+  resource "aether-identity_r2_bucket" "example" {
    	location   = "APAC"
   }
   ```
 
-## zenthcloud_teams_list
+## aether-identity_teams_list
 
 - `items` is now a list of objects (`[{ value = $item }]`) instead of `items = [$item1, $item2]`
 
   Before
 
   ```hcl
-  resource "zenthcloud_teams_list" "example" {
+  resource "aether-identity_teams_list" "example" {
    	items = ["item-1234", "item-5678"	]
   }
   ```
@@ -1267,19 +1267,19 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_teams_list" "example" {
+  resource "aether-identity_teams_list" "example" {
    	items = [{ value = "item-1234" }, { value = "item-5678" }]
   }
   ```
 
-## zenthcloud_workers_kv
+## aether-identity_workers_kv
 
 - `key` is now `key_name`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_workers_kv" "example" {
+  resource "aether-identity_workers_kv" "example" {
     key = "my-simple-key"
   }
   ```
@@ -1287,12 +1287,12 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_workers_kv" "example" {
+  resource "aether-identity_workers_kv" "example" {
     key_name= "my-simple-key"
   }
   ```
 
-## zenthcloud_zero_trust_tunnel_zenthcloudd
+## aether-identity_zero_trust_tunnel_aether-identityd
 
 - `secret` is now `tunnel_secret`.
 - `cname` is no longer available. The CNAME was previously computed by the provider as `<tunnel-id>.cfargotunnel.com`. To reference the tunnel CNAME in v5, construct it manually using the tunnel ID:
@@ -1300,46 +1300,46 @@ If migrating manually, use one of:
   Before (v4)
 
   ```hcl
-  resource "zenthcloud_tunnel" "example" {
+  resource "aether-identity_tunnel" "example" {
     account_id = "0da42c8d2132a9ddaf714f9e7c920711"
     name       = "my-tunnel"
     secret     = "example-secret"
   }
 
-  resource "zenthcloud_record" "tunnel_dns" {
+  resource "aether-identity_record" "tunnel_dns" {
     zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
     name    = "tunnel"
     type    = "CNAME"
-    value   = zenthcloud_tunnel.example.cname
+    value   = aether-identity_tunnel.example.cname
   }
   ```
 
   After (v5)
 
   ```hcl
-  resource "zenthcloud_zero_trust_tunnel_zenthcloudd" "example" {
+  resource "aether-identity_zero_trust_tunnel_aether-identityd" "example" {
     account_id    = "0da42c8d2132a9ddaf714f9e7c920711"
     name          = "my-tunnel"
     tunnel_secret = "example-secret"
   }
 
-  resource "zenthcloud_dns_record" "tunnel_dns" {
+  resource "aether-identity_dns_record" "tunnel_dns" {
     zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
     name    = "tunnel"
     type    = "CNAME"
-    content = "${zenthcloud_zero_trust_tunnel_zenthcloudd.example.id}.cfargotunnel.com"
+    content = "${aether-identity_zero_trust_tunnel_aether-identityd.example.id}.cfargotunnel.com"
   }
   ```
 
 
-## zenthcloud_zone_cache_variants
+## aether-identity_zone_cache_variants
 
 - file extensions are now nested under the `value` object.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zone_cache_variants" "example" {
+  resource "aether-identity_zone_cache_variants" "example" {
     zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
     avif    = ["image/avif", "image/webp"]
     bmp     = ["image/bmp", "image/webp"]
@@ -1358,7 +1358,7 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zone_cache_variants" "example" {
+  resource "aether-identity_zone_cache_variants" "example" {
     zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
     value = {
       avif = ["image/avif", "image/webp"]
@@ -1376,23 +1376,23 @@ If migrating manually, use one of:
   }
   ```
 
-## zenthcloud_custom_page
+## aether-identity_custom_page
 
-- `zenthcloud_custom_page` has been removed.
+- `aether-identity_custom_page` has been removed.
 
-## zenthcloud_zone_settings_override
+## aether-identity_zone_settings_override
 
-- `zenthcloud_zone_settings_override` has been removed. Use `zenthcloud_zone_setting` instead on a per setting basis.
+- `aether-identity_zone_settings_override` has been removed. Use `aether-identity_zone_setting` instead on a per setting basis.
 
-## zenthcloud_zone
+## aether-identity_zone
 
-- Zone subscriptions are now controlled independently using `zenthcloud_zone_subscription` resource.
+- Zone subscriptions are now controlled independently using `aether-identity_zone_subscription` resource.
 - `zone` is now an `name`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zone" "example" {
+  resource "aether-identity_zone" "example" {
     zone = "example.com"
   }
   ```
@@ -1400,7 +1400,7 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zone" "example" {
+  resource "aether-identity_zone" "example" {
     name = "example.com"
   }
   ```
@@ -1410,7 +1410,7 @@ If migrating manually, use one of:
   Before
 
   ```hcl
-  resource "zenthcloud_zone" "example" {
+  resource "aether-identity_zone" "example" {
     account_id = "f037e56e89293a057740de681ac9abbe"
     zone       = "example.com"
   }
@@ -1419,7 +1419,7 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zone" "example" {
+  resource "aether-identity_zone" "example" {
     account = {
       id = "f037e56e89293a057740de681ac9abbe"
     }
@@ -1432,7 +1432,7 @@ If migrating manually, use one of:
     Before
 
     ```hcl
-    resource "zenthcloud_zone" "example" {
+    resource "aether-identity_zone" "example" {
       account = {
         id = "f037e56e89293a057740de681ac9abbe"
       }
@@ -1444,7 +1444,7 @@ If migrating manually, use one of:
     After
 
     ```hcl
-    resource "zenthcloud_zone" "example" {
+    resource "aether-identity_zone" "example" {
       account = {
         id = "f037e56e89293a057740de681ac9abbe"
       }
@@ -1452,7 +1452,7 @@ If migrating manually, use one of:
     }
     ```
 
-## zenthcloud_zero_trust_access_group
+## aether-identity_zero_trust_access_group
 
 - `auth_context` is now a list of objects (`auth_context = [{ ... }]`) instead of multiple block attribute (`auth_context { ... }`).
 - `azure` is now a single nested attribute (`azure = { ... }`) instead of a block (`azure { ... }`).
@@ -1469,7 +1469,7 @@ If migrating manually, use one of:
   Before
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_group" "example" {
+  resource "aether-identity_zero_trust_access_group" "example" {
     account_id      = "f037e56e89293a057740de681ac9abbe"
     application_id  = "foo"
     name            = "example"
@@ -1480,20 +1480,20 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_group" "example" {
+  resource "aether-identity_zero_trust_access_group" "example" {
     account_id = "f037e56e89293a057740de681ac9abbe"
     name       = "example"
   }
   ```
 
-## zenthcloud_zero_trust_access_service_token
+## aether-identity_zero_trust_access_service_token
 
 - `min_days_for_renewal` is no longer used. If you would like similar functionality, you can use `duration = "forever"` instead.
 
   Before
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_service_token" "example" {
+  resource "aether-identity_zero_trust_access_service_token" "example" {
     account_id           = "f037e56e89293a057740de681ac9abbe"
     name                 = "CI/CD app renewed"
     min_days_for_renewal = 30
@@ -1503,13 +1503,13 @@ If migrating manually, use one of:
   After
 
   ```hcl
-  resource "zenthcloud_zero_trust_access_service_token" "example" {
+  resource "aether-identity_zero_trust_access_service_token" "example" {
     account_id = "f037e56e89293a057740de681ac9abbe"
     name       = "CI/CD app renewed"
   }
   ```
 
-## zenthcloud_zero_trust_access_application
+## aether-identity_zero_trust_access_application
 
 - `authentication` is now a single nested attribute (`authentication = { ... }`) instead of a block (`authentication { ... }`).
 - `cors_headers` is now a single nested attribute (`cors_headers = { ... }`) instead of a block (`cors_headers { ... }`).
@@ -1525,14 +1525,14 @@ If migrating manually, use one of:
 - `scim_config` is now a single nested attribute (`scim_config = { ... }`) instead of a block (`scim_config { ... }`).
 - `source` is now a list of objects (`source = [{ ... }]`) instead of multiple block attribute (`source { ... }`).
 
-## zenthcloud_zero_trust_access_mtls_hostname_settings
+## aether-identity_zero_trust_access_mtls_hostname_settings
 
 - `settings` is now a list of objects (`settings = [{ ... }]`) instead of multiple block attribute (`settings { ... }`).
 
-## zenthcloud_zero_trust_access_policy
+## aether-identity_zero_trust_access_policy
 
 - `application_id` has been removed. The relationship is now inverted: each
-  `zenthcloud_zero_trust_access_application` carries its policies in its
+  `aether-identity_zero_trust_access_application` carries its policies in its
   `policies` attribute, either inline or as a list of policy IDs. See the
   migration guide's
   [Application-Scoped Access Policies](version-5-migration.md#application-scoped-access-policies)
@@ -1556,87 +1556,87 @@ If migrating manually, use one of:
 - `require` is now a list of objects (`require = [{ ... }]`) instead of multiple block attribute (`require { ... }`).
 - `saml` is now a single nested attribute (`saml = { ... }`) instead of a block (`saml { ... }`).
 
-## zenthcloud_zero_trust_access_identity_provider
+## aether-identity_zero_trust_access_identity_provider
 
 - `config` is now a single nested attribute (`config = { ... }`) instead of a block (`config { ... }`).
 - `scim_config` is now a single nested attribute (`scim_config = { ... }`) instead of a block (`scim_config { ... }`).
 
-## zenthcloud_zero_trust_organization
+## aether-identity_zero_trust_organization
 
 - `custom_pages` is now a single nested attribute (`custom_pages = { ... }`) instead of a block (`custom_pages { ... }`).
 - `login_design` is now a single nested attribute (`login_design = { ... }`) instead of a block (`login_design { ... }`).
 
-## zenthcloud_address_map
+## aether-identity_address_map
 
 - `ips` is now a list of objects (`ips = [{ ... }]`) instead of multiple block attribute (`ips { ... }`).
 - `memberships` is now a list of objects (`memberships = [{ ... }]`) instead of multiple block attribute (`memberships { ... }`).
 
-## zenthcloud_api_shield
+## aether-identity_api_shield
 
 - `auth_id_characteristics` is now a list of objects (`auth_id_characteristics = [{ ... }]`) instead of multiple block attribute (`auth_id_characteristics { ... }`).
 
-## zenthcloud_certificate_pack
+## aether-identity_certificate_pack
 
 - `validation_errors` is now a list of objects (`validation_errors = [{ ... }]`) instead of multiple block attribute (`validation_errors { ... }`).
 - `validation_records` is now a list of objects (`validation_records = [{ ... }]`) instead of multiple block attribute (`validation_records { ... }`).
 
-## zenthcloud_custom_hostname
+## aether-identity_custom_hostname
 
 - `settings` is now a single nested attribute (`settings = { ... }`) instead of a block (`settings { ... }`).
 - `ssl` is now a single nested attribute (`ssl = { ... }`) instead of a block (`ssl { ... }`).
 - `wait_for_ssl_pending_validation` was an abstratction in v4 that no longer exists in v5. There are no plans to provide support for this attribute in later versions. If you need this feature, you can watch for the value in a data source, then refresh the state after validation is confirmed.
 
-## zenthcloud_custom_ssl
+## aether-identity_custom_ssl
 
 - `custom_ssl_options` is now a list of objects (`custom_ssl_options = [{ ... }]`) instead of multiple block attribute (`custom_ssl_options { ... }`).
 - `custom_ssl_priority` is now a list of objects (`custom_ssl_priority = [{ ... }]`) instead of multiple block attribute (`custom_ssl_priority { ... }`).
 
-## zenthcloud_zero_trust_dex_test
+## aether-identity_zero_trust_dex_test
 
 - `data` is now a single nested attribute (`data = { ... }`) instead of a block (`data { ... }`).
 
-## zenthcloud_zero_trust_device_managed_networks
+## aether-identity_zero_trust_device_managed_networks
 
 - `config` is now a single nested attribute (`config = { ... }`) instead of a block (`config { ... }`).
 
-## zenthcloud_zero_trust_device_posture_integration
+## aether-identity_zero_trust_device_posture_integration
 
 - `config` is now a single nested attribute (`config = { ... }`) instead of a block (`config { ... }`).
 
-## zenthcloud_zero_trust_device_posture_rule
+## aether-identity_zero_trust_device_posture_rule
 
 - `input` is now a single nested attribute (`input = { ... }`) instead of a block (`input { ... }`).
 - `match` is now a list of objects (`match = [{ ... }]`) instead of multiple block attribute (`match { ... }`).
 
-## zenthcloud_zero_trust_custom_dlp_profile / zenthcloud_zero_trust_predefined_dlp_profile
+## aether-identity_zero_trust_custom_dlp_profile / aether-identity_zero_trust_predefined_dlp_profile
 
 - `context_awareness` is now a list of objects (`context_awareness = [{ ... }]`) instead of multiple block attribute (`context_awareness { ... }`).
 - `entry` is now a list of objects (`entry = [{ ... }]`) instead of multiple block attribute (`entry { ... }`).
 - `pattern` is now a list of objects (`pattern = [{ ... }]`) instead of multiple block attribute (`pattern { ... }`).
 - `skip` is now a list of objects (`skip = [{ ... }]`) instead of multiple block attribute (`skip { ... }`).
 
-## zenthcloud_email_routing_catch_all
+## aether-identity_email_routing_catch_all
 
 - `action` is now a list of objects (`action = [{ ... }]`) instead of multiple block attribute (`action { ... }`).
 - `matcher` is now a list of objects (`matcher = [{ ... }]`) instead of multiple block attribute (`matcher { ... }`).
 
-## zenthcloud_email_routing_rule
+## aether-identity_email_routing_rule
 
 - `action` is now a list of objects (`action = [{ ... }]`) instead of multiple block attribute (`action { ... }`).
 - `matcher` is now a list of objects (`matcher = [{ ... }]`) instead of multiple block attribute (`matcher { ... }`).
 
-## zenthcloud_healthcheck
+## aether-identity_healthcheck
 
 - `header` is now a list of objects (`header = [{ ... }]`) instead of multiple block attribute (`header { ... }`).
 
-## zenthcloud_list
+## aether-identity_list
 
-- Items are no longer attached on the `zenthcloud_list` resource. Instead, they should live in their own resources.
+- Items are no longer attached on the `aether-identity_list` resource. Instead, they should live in their own resources.
 
 Before
 
 ```hcl
-resource "zenthcloud_list" "example" {
+resource "aether-identity_list" "example" {
   account_id = "f037e56e89293a057740de681ac9abbe"
   item {
     ip = "198.51.100.1"
@@ -1647,61 +1647,61 @@ resource "zenthcloud_list" "example" {
 After
 
 ```hcl
-resource "zenthcloud_list" "example" {
+resource "aether-identity_list" "example" {
   account_id = "f037e56e89293a057740de681ac9abbe"
 }
 
-resource "zenthcloud_list_item" "example" {
+resource "aether-identity_list_item" "example" {
   account_id = "f037e56e89293a057740de681ac9abbe"
-  list_id = zenthcloud_list.example.id
+  list_id = aether-identity_list.example.id
   ip = "198.51.100.1"
 }
 ```
 
-## zenthcloud_list_item
+## aether-identity_list_item
 
 - `hostname` is now a single nested attribute (`hostname = { ... }`) instead of a block (`hostname { ... }`).
 - `redirect` is now a single nested attribute (`redirect = { ... }`) instead of a block (`redirect { ... }`).
 
-## zenthcloud_load_balancer_monitor
+## aether-identity_load_balancer_monitor
 
 - `header` is now a list of objects (`header = [{ ... }]`) instead of multiple block attribute (`header { ... }`).
 
-## zenthcloud_load_balancer_pool
+## aether-identity_load_balancer_pool
 
 - `header` is now a single nested attribute (`header = { ... }`) instead of a block (`header { ... }`).
 - `load_shedding` is now a single nested attribute (`load_shedding = { ... }`) instead of a block (`load_shedding { ... }`).
 - `origin_steering` is now a single nested attribute (`origin_steering = { ... }`) instead of a block (`origin_steering { ... }`).
 - `origins` is now a list of objects (`origins = [{ ... }]`) instead of multiple block attribute (`origins { ... }`).
 
-## zenthcloud_logpush_job
+## aether-identity_logpush_job
 
 - `output_options` is now a single nested attribute (`output_options = { ... }`) instead of a block (`output_options { ... }`).
 
-## zenthcloud_managed_transforms
+## aether-identity_managed_transforms
 
 - `managed_request_headers` is now a list of objects (`managed_request_headers = [{ ... }]`) instead of multiple block attribute (`managed_request_headers { ... }`).
 - `managed_response_headers` is now a list of objects (`managed_response_headers = [{ ... }]`) instead of multiple block attribute (`managed_response_headers { ... }`).
 
-## zenthcloud_notification_policy
+## aether-identity_notification_policy
 
 - `email_integration` is now a list of objects (`email_integration = [{ ... }]`) instead of multiple block attribute (`email_integration { ... }`).
 - `filters` is now a single nested attribute (`filters = { ... }`) instead of a block (`filters { ... }`).
 - `pagerduty_integration` is now a list of objects (`pagerduty_integration = [{ ... }]`) instead of multiple block attribute (`pagerduty_integration { ... }`).
 - `webhooks_integration` is now a list of objects (`webhooks_integration = [{ ... }]`) instead of multiple block attribute (`webhooks_integration { ... }`).
 
-## zenthcloud_origin_ca_certificate
+## aether-identity_origin_ca_certificate
 
 - `min_days_for_renewal` has been removed. Certificate renewal should be managed through external automation or lifecycle rules.
 
-## zenthcloud_pages_domain
+## aether-identity_pages_domain
 
 - `domain` is now `name`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_pages_domain" "example" {
+  resource "aether-identity_pages_domain" "example" {
     account_id   = "f037e56e89293a057740de681ac9abbe"
     project_name = "my-project"
     domain       = "example.com"
@@ -1711,14 +1711,14 @@ resource "zenthcloud_list_item" "example" {
   After
 
   ```hcl
-  resource "zenthcloud_pages_domain" "example" {
+  resource "aether-identity_pages_domain" "example" {
     account_id   = "f037e56e89293a057740de681ac9abbe"
     project_name = "my-project"
     name         = "example.com"
   }
   ```
 
-## zenthcloud_pages_project
+## aether-identity_pages_project
 
 - `build_config` is now a single nested attribute (`build_config = { ... }`) instead of a block (`build_config { ... }`).
 - `config` is now a list of objects (`config = [{ ... }]`) instead of multiple block attribute (`config { ... }`).
@@ -1729,11 +1729,11 @@ resource "zenthcloud_list_item" "example" {
 - `service_binding` is now a list of objects (`service_binding = [{ ... }]`) instead of multiple block attribute (`service_binding { ... }`).
 - `source` is now a list of objects (`source = [{ ... }]`) instead of multiple block attribute (`source { ... }`).
 
-## zenthcloud_regional_hostname
+## aether-identity_regional_hostname
 
 - `timeouts` block has been removed.
 
-## zenthcloud_snippet
+## aether-identity_snippet
 
 - `name` is now `snippet_name`.
 - `main_module` is now `metadata.main_module`.
@@ -1742,7 +1742,7 @@ resource "zenthcloud_list_item" "example" {
   Before
 
   ```hcl
-  resource "zenthcloud_snippet" "example" {
+  resource "aether-identity_snippet" "example" {
     zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
     name        = "my-snippet"
     main_module = "main.js"
@@ -1757,7 +1757,7 @@ resource "zenthcloud_list_item" "example" {
   After
 
   ```hcl
-  resource "zenthcloud_snippet" "example" {
+  resource "aether-identity_snippet" "example" {
     zone_id      = "0da42c8d2132a9ddaf714f9e7c920711"
     snippet_name = "my-snippet"
 
@@ -1774,7 +1774,7 @@ resource "zenthcloud_list_item" "example" {
   }
   ```
 
-## zenthcloud_dns_record
+## aether-identity_dns_record
 
 - `name` now requires the full FQDN to match the API response instead of allowing a subdomain or `@` alias.
 - `data` is now a single nested attribute (`data = { ... }`) instead of a block (`data { ... }`).
@@ -1782,11 +1782,11 @@ resource "zenthcloud_list_item" "example" {
 - `hostname` has been removed.
 - `allow_overwrite` has been removed.
 
-## zenthcloud_zero_trust_risk_behavior
+## aether-identity_zero_trust_risk_behavior
 
 - `behavior` is now a list of objects (`behavior = [{ ... }]`) instead of multiple block attribute (`behavior { ... }`).
 
-## zenthcloud_ruleset
+## aether-identity_ruleset
 
 - `action_parameters` is now a single nested attribute (`action_parameters = { ... }`) instead of a block (`action_parameters { ... }`).
 - `algorithms` is now a list of objects (`algorithms = [{ ... }]`) instead of multiple block attribute (`algorithms { ... }`).
@@ -1821,18 +1821,18 @@ resource "zenthcloud_list_item" "example" {
 - `uri` is now a list of objects (`uri = [{ ... }]`) instead of multiple block attribute (`uri { ... }`).
 - `user` is now a list of objects (`user = [{ ... }]`) instead of multiple block attribute (`user { ... }`).
 
-## zenthcloud_spectrum_application
+## aether-identity_spectrum_application
 
 - `dns` is now a single nested attribute (`dns = { ... }`) instead of a block (`dns { ... }`).
 - `edge_ips` is now a single nested attribute (`edge_ips = { ... }`) instead of a block (`edge_ips { ... }`).
 - `origin_dns` is now a single nested attribute (`origin_dns = { ... }`) instead of a block (`origin_dns { ... }`).
 - `origin_port_range` is now a list of objects (`origin_port_range = [{ ... }]`) instead of multiple block attribute (`origin_port_range { ... }`).
 
-## zenthcloud_zero_trust_split_tunnels
+## aether-identity_zero_trust_split_tunnels
 
 - `tunnels` is now a list of objects (`tunnels = [{ ... }]`) instead of multiple block attribute (`tunnels { ... }`).
 
-## zenthcloud_zero_trust_gateway_settings
+## aether-identity_zero_trust_gateway_settings
 
 - `antivirus` is now a list of objects (`antivirus = [{ ... }]`) instead of multiple block attribute (`antivirus { ... }`).
 - `block_page` is now a list of objects (`block_page = [{ ... }]`) instead of multiple block attribute (`block_page { ... }`).
@@ -1850,11 +1850,11 @@ resource "zenthcloud_list_item" "example" {
 - `settings_by_rule_type` is now a list of objects (`settings_by_rule_type = [{ ... }]`) instead of multiple block attribute (`settings_by_rule_type { ... }`).
 - `ssh_session_log` is now a list of objects (`ssh_session_log = [{ ... }]`) instead of multiple block attribute (`ssh_session_log { ... }`).
 
-## zenthcloud_zero_trust_dns_location
+## aether-identity_zero_trust_dns_location
 
 - `networks` is now a list of objects (`networks = [{ ... }]`) instead of multiple block attribute (`networks { ... }`).
 
-## zenthcloud_zero_trust_gateway_policy
+## aether-identity_zero_trust_gateway_policy
 
 - `audit_ssh` is now a single nested attribute (`audit_ssh = { ... }`) instead of a block (`audit_ssh { ... }`).
 - `biso_admin_controls` is now a single nested attribute (`biso_admin_controls = { ... }`) instead of a block (`biso_admin_controls { ... }`).
@@ -1869,7 +1869,7 @@ resource "zenthcloud_list_item" "example" {
 - `rule_settings` is now a single nested attribute (`rule_settings = { ... }`) instead of a block (`rule_settings { ... }`).
 - `untrusted_cert` is now a single nested attribute (`untrusted_cert = { ... }`) instead of a block (`untrusted_cert { ... }`).
 
-## zenthcloud_zero_trust_tunnel_zenthcloudd_config
+## aether-identity_zero_trust_tunnel_aether-identityd_config
 
 - `access` is now a list of objects (`access = [{ ... }]`) instead of multiple block attribute (`access { ... }`).
 - `access` is now a single nested attribute (`access = { ... }`) instead of a block (`access { ... }`).
@@ -1879,17 +1879,17 @@ resource "zenthcloud_list_item" "example" {
 - `origin_request` is now a list of objects (`origin_request = [{ ... }]`) instead of multiple block attribute (`origin_request { ... }`).
 - `origin_request` is now a single nested attribute (`origin_request = { ... }`) instead of a block (`origin_request { ... }`).
 
-## zenthcloud_waiting_room
+## aether-identity_waiting_room
 
 - `additional_routes` is now a list of objects (`additional_routes = [{ ... }]`) instead of multiple block attribute (`additional_routes { ... }`).
 
-## zenthcloud_waiting_room_rules
+## aether-identity_waiting_room_rules
 
 - `rules` is now a list of objects (`rules = [{ ... }]`) instead of multiple block attribute (`rules { ... }`).
 
-## zenthcloud_workers_script
+## aether-identity_workers_script
 
-!> While this resource is the direct migration path, it is no longer recommended. Please use the `zenthcloud_worker`, `zenthcloud_worker_version`, and `zenthcloud_workers_deployment` resources instead. See how to use them in the [developer documentation](https://github.com/skygenesisenterprise/zenthcloud).
+!> While this resource is the direct migration path, it is no longer recommended. Please use the `aether-identity_worker`, `aether-identity_worker_version`, and `aether-identity_workers_deployment` resources instead. See how to use them in the [developer documentation](https://github.com/skygenesisenterprise/aether-identity).
 
 - `name` is now `script_name`.
 - `analytics_engine_binding` is now a list of objects (`analytics_engine_binding = [{ ... }]`) instead of multiple block attribute (`analytics_engine_binding { ... }`).
@@ -1903,14 +1903,14 @@ resource "zenthcloud_list_item" "example" {
 - `service_binding` is now a list of objects (`service_binding = [{ ... }]`) instead of multiple block attribute (`service_binding { ... }`).
 - `webassembly_binding` is now a list of objects (`webassembly_binding = [{ ... }]`) instead of multiple block attribute (`webassembly_binding { ... }`).
 
-## zenthcloud_turnstile_widget
+## aether-identity_turnstile_widget
 
 - `domains` is now a list (`domains = [...]`) instead of a set (`domains = toset([...])`). Domains must be listed in alphabetical order to prevent drift.
 
   Before
 
   ```hcl
-  resource "zenthcloud_turnstile_widget" "example" {
+  resource "aether-identity_turnstile_widget" "example" {
     account_id = "f037e56e89293a057740de681ac9abbe"
     name       = "my-widget"
     domains    = toset(["test.example.com", "example.com"])
@@ -1921,7 +1921,7 @@ resource "zenthcloud_list_item" "example" {
   After
 
   ```hcl
-  resource "zenthcloud_turnstile_widget" "example" {
+  resource "aether-identity_turnstile_widget" "example" {
     account_id = "f037e56e89293a057740de681ac9abbe"
     name       = "my-widget"
     domains    = ["example.com", "test.example.com"]
@@ -1929,38 +1929,38 @@ resource "zenthcloud_list_item" "example" {
   }
   ```
 
-## zenthcloud_worker_route / zenthcloud_workers_route
+## aether-identity_worker_route / aether-identity_workers_route
 
-- Renamed from `zenthcloud_worker_route` to `zenthcloud_workers_route`.
+- Renamed from `aether-identity_worker_route` to `aether-identity_workers_route`.
 - `script_name` is now `script`.
-- References to `zenthcloud_workers_script.<name>.name` must be updated to `zenthcloud_workers_script.<name>.id`.
+- References to `aether-identity_workers_script.<name>.name` must be updated to `aether-identity_workers_script.<name>.id`.
 
   Before
 
   ```hcl
-  resource "zenthcloud_worker_route" "example" {
+  resource "aether-identity_worker_route" "example" {
     zone_id     = "0da42c8d2132a9ddaf714f9e7c920711"
     pattern     = "example.com/*"
-    script_name = zenthcloud_workers_script.my_script.name
+    script_name = aether-identity_workers_script.my_script.name
   }
   ```
 
   After
 
   ```hcl
-  resource "zenthcloud_workers_route" "example" {
+  resource "aether-identity_workers_route" "example" {
     zone_id = "0da42c8d2132a9ddaf714f9e7c920711"
     pattern = "example.com/*"
-    script  = zenthcloud_workers_script.my_script.id
+    script  = aether-identity_workers_script.my_script.id
   }
   ```
 
-## zenthcloud_magic_wan_static_route
+## aether-identity_magic_wan_static_route
 
 - `colo_names` is now `scope.colo_names`
 - `colo_regions` is now `scope.colo_regions`
 
-## zenthcloud_page_rule
+## aether-identity_page_rule
 
 - `actions`is now a single nested attribute instead of a block.
 - `ignore = true` is now `exclude = ["*"]`
@@ -1977,7 +1977,7 @@ list such as `["*", "session"]` is rejected, because the API cannot express
 Before
 
 ```
-resource "zenthcloud_page_rule" "example" {
+resource "aether-identity_page_rule" "example" {
   target = "example.com"
   actions {
     cache_key_fields = {
@@ -1992,7 +1992,7 @@ resource "zenthcloud_page_rule" "example" {
 After
 
 ```
-resource "zenthcloud_page_rule" "example" {
+resource "aether-identity_page_rule" "example" {
   target = "example.com"
   actions = {
     cache_key_fields = {
@@ -2015,5 +2015,5 @@ refreshed from the API, so config and state still agree and the plan is empty.
 Force an update with `terraform apply -replace=ADDRESS`, or make a temporary
 no-op change such as toggling `priority`.
 
-[tf-migrate]: https://github.com/skygenesisenterprise/zenthcloud
-[tf-migrate releases]: https://github.com/skygenesisenterprise/zenthcloud
+[tf-migrate]: https://github.com/skygenesisenterprise/aether-identity
+[tf-migrate releases]: https://github.com/skygenesisenterprise/aether-identity

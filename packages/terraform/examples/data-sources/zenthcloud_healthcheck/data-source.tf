@@ -1,4 +1,0 @@
-data "zenthcloud_healthcheck" "example_healthcheck" {
-  zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
-  healthcheck_id = "023e105f4ecef8ad9ca31a8372d0c353"
-}

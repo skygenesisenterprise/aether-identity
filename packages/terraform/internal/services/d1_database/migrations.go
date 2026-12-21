@@ -3,13 +3,13 @@ package d1_database
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/d1_database/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/d1_database/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
 var _ resource.ResourceWithUpgradeState = (*D1DatabaseResource)(nil)
 
-// UpgradeState handles schema version upgrades for zenthcloud_d1_database.
+// UpgradeState handles schema version upgrades for aether-identity_d1_database.
 //
 // Schema version history:
 // - v4 (framework): schema_version=0
@@ -20,10 +20,10 @@ var _ resource.ResourceWithUpgradeState = (*D1DatabaseResource)(nil)
 //    - "id" is copied to "uuid" (v5 uses uuid for API calls)
 //    - New computed/optional fields initialized as null
 func (r *D1DatabaseResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
-	sourceSchema := v500.SourceZenthcloudD1DatabaseSchema()
+	sourceSchema := v500.SourceAetherIdentityD1DatabaseSchema()
 
 	return map[int64]resource.StateUpgrader{
-		// Handle state from the legacy framework zenthcloud_d1_database (schema_version=0).
+		// Handle state from the legacy framework aether-identity_d1_database (schema_version=0).
 		// Transforms: id -> uuid (copy).
 		0: {
 			PriorSchema:   &sourceSchema,

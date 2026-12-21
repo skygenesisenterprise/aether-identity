@@ -5,8 +5,8 @@ package zero_trust_tunnel_warp_connector_config
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -20,10 +20,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: schemata.Description{
 			Scopes: []string{
-				"Zenthcloud One Connector: WARP Read",
-				"Zenthcloud One Connector: WARP Write",
-				"Zenthcloud One Connectors Read",
-				"Zenthcloud One Connectors Write",
+				"AetherIdentity One Connector: WARP Read",
+				"AetherIdentity One Connector: WARP Write",
+				"AetherIdentity One Connectors Read",
+				"AetherIdentity One Connectors Write",
 			},
 		}.String(),
 		Attributes: map[string]schema.Attribute{
@@ -71,7 +71,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"vips": schema.ListNestedAttribute{
-						Description: "VIPs to assign on the ZenthcloudWARP interface.",
+						Description: "VIPs to assign on the AetherIdentityWARP interface.",
 						Computed:    true,
 						CustomType:  customfield.NewNestedObjectListType[ZeroTrustTunnelWARPConnectorConfigConfigVipsDataSourceModel](ctx),
 						NestedObject: schema.NestedAttributeObject{

@@ -1,4 +1,4 @@
-resource "zenthcloud_device_posture_rule" "%[1]s" {
+resource "aether-identity_device_posture_rule" "%[1]s" {
   account_id = "%[2]s"
   type       = "os_version"
   schedule   = "5m"

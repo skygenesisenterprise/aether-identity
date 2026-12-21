@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_worker", &resource.Sweeper{
-		Name: "zenthcloud_worker",
-		F:    testSweepZenthcloudWorkers,
+	resource.AddTestSweepers("aether-identity_worker", &resource.Sweeper{
+		Name: "aether-identity_worker",
+		F:    testSweepAetherIdentityWorkers,
 	})
 }
 
-func testSweepZenthcloudWorkers(r string) error {
+func testSweepAetherIdentityWorkers(r string) error {
 	ctx := context.Background()
 	client := acctest.SharedClient()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping workers sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping workers sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	list, err := client.Workers.Beta.Workers.List(ctx, workers.BetaWorkerListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list workers: %s", err))
@@ -61,7 +61,7 @@ func testSweepZenthcloudWorkers(r string) error {
 
 			tflog.Info(ctx, fmt.Sprintf("Deleting worker: %s (account: %s)", worker.ID, accountID))
 			_, err := client.Workers.Beta.Workers.Delete(ctx, worker.ID, workers.BetaWorkerDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete worker %s: %s", worker.ID, err))
@@ -83,18 +83,18 @@ func testSweepZenthcloudWorkers(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudWorker_Basic(t *testing.T) {
+func TestAccAetherIdentityWorker_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	resourceName := resourcePrefix + rnd
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerConfig(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerConfig(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -129,7 +129,7 @@ func TestAccZenthcloudWorker_Basic(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkerConfigUpdate(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerConfigUpdate(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
@@ -166,7 +166,7 @@ func TestAccZenthcloudWorker_Basic(t *testing.T) {
 			{
 				// Import using an import block and assert there are no changes
 				// reported in the import plan.
-				Config:       testAccZenthcloudWorkerConfigUpdate(resourceName, accountID),
+				Config:       testAccAetherIdentityWorkerConfigUpdate(resourceName, accountID),
 				ResourceName: name,
 				ImportStateIdFunc: resource.ImportStateIdFunc(func(state *terraform.State) (string, error) {
 					workerId := state.RootModule().Resources[name].Primary.ID
@@ -193,11 +193,11 @@ func TestAccZenthcloudWorker_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorker_SubdomainDynamicDefault(t *testing.T) {
+func TestAccAetherIdentityWorker_SubdomainDynamicDefault(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	resourceName := resourcePrefix + rnd
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -205,7 +205,7 @@ func TestAccZenthcloudWorker_SubdomainDynamicDefault(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				// Test that when subdomain.enabled = true, previews_enabled defaults to true
-				Config: testAccZenthcloudWorkerConfigSubdomainEnabled(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerConfigSubdomainEnabled(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("subdomain"), knownvalue.ObjectPartial(map[string]knownvalue.Check{
 						"enabled":          knownvalue.Bool(true),
@@ -215,7 +215,7 @@ func TestAccZenthcloudWorker_SubdomainDynamicDefault(t *testing.T) {
 			},
 			{
 				// Test that explicit previews_enabled = false is respected
-				Config: testAccZenthcloudWorkerConfigSubdomainExplicitPreviews(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerConfigSubdomainExplicitPreviews(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("subdomain"), knownvalue.ObjectPartial(map[string]knownvalue.Check{
 						"enabled":          knownvalue.Bool(true),
@@ -227,19 +227,19 @@ func TestAccZenthcloudWorker_SubdomainDynamicDefault(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudWorker_ObservabilityDestinations is a regression test for
-// https://github.com/skygenesisenterprise/zenthcloud
+// TestAccAetherIdentityWorker_ObservabilityDestinations is a regression test for
+// https://github.com/skygenesisenterprise/aether-identity
 // When an observability block is present but `destinations` is omitted, the
 // plan must default to an empty list (not null) so it matches the API response.
 // Without the fix, apply fails with "Provider produced inconsistent result
 // after apply" because the planned value (null) differs from the API return ([]).
-func TestAccZenthcloudWorker_ObservabilityDestinations(t *testing.T) {
+func TestAccAetherIdentityWorker_ObservabilityDestinations(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
 	resourceName := resourcePrefix + rnd
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -249,7 +249,7 @@ func TestAccZenthcloudWorker_ObservabilityDestinations(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerObservabilityLogs(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerObservabilityLogs(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
 					// destinations must be an empty list, not null
@@ -274,20 +274,20 @@ func TestAccZenthcloudWorker_ObservabilityDestinations(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudWorker_ObservabilityTracesDisabled is a regression test for
-// https://github.com/skygenesisenterprise/zenthcloud
+// TestAccAetherIdentityWorker_ObservabilityTracesDisabled is a regression test for
+// https://github.com/skygenesisenterprise/aether-identity
 // When a user sets observability.traces.enabled = false without explicitly
 // configuring propagation_policy, the provider must NOT send propagation_policy
 // in the request body. The API returns 403 ("propagation_policy requires the
 // trace propagation feature to be enabled") when it receives the field on
 // accounts that lack the feature.
-func TestAccZenthcloudWorker_ObservabilityTracesDisabled(t *testing.T) {
+func TestAccAetherIdentityWorker_ObservabilityTracesDisabled(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
 	resourceName := resourcePrefix + rnd
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -297,7 +297,7 @@ func TestAccZenthcloudWorker_ObservabilityTracesDisabled(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerObservabilityTracesDisabled(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerObservabilityTracesDisabled(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
 					statecheck.ExpectKnownValue(name,
@@ -312,7 +312,7 @@ func TestAccZenthcloudWorker_ObservabilityTracesDisabled(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkerObservabilityTracesDisabled(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerObservabilityTracesDisabled(resourceName, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -332,19 +332,19 @@ func TestAccZenthcloudWorker_ObservabilityTracesDisabled(t *testing.T) {
 	})
 }
 
-// TestAccZenthcloudWorker_ObservabilityDisabledWithLogs is a regression test
+// TestAccAetherIdentityWorker_ObservabilityDisabledWithLogs is a regression test
 // for the compound bug described in
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-identity
 // Creating a worker with observability.enabled=false and an explicit logs block
 // (but no destinations) must succeed without the propagation_policy 403 or the
 // destinations null-vs-empty-list inconsistency.
-func TestAccZenthcloudWorker_ObservabilityDisabledWithLogs(t *testing.T) {
+func TestAccAetherIdentityWorker_ObservabilityDisabledWithLogs(t *testing.T) {
 	t.Parallel()
 
 	rnd := utils.GenerateRandomResourceName()
 	resourceName := resourcePrefix + rnd
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -354,7 +354,7 @@ func TestAccZenthcloudWorker_ObservabilityDisabledWithLogs(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerObservabilityDisabledWithLogs(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerObservabilityDisabledWithLogs(resourceName, accountID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, tfjsonpath.New("name"), knownvalue.StringExact(resourceName)),
 					statecheck.ExpectKnownValue(name,
@@ -369,7 +369,7 @@ func TestAccZenthcloudWorker_ObservabilityDisabledWithLogs(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccZenthcloudWorkerObservabilityDisabledWithLogs(resourceName, accountID),
+				Config: testAccAetherIdentityWorkerObservabilityDisabledWithLogs(resourceName, accountID),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectEmptyPlan(),
@@ -382,12 +382,12 @@ func TestAccZenthcloudWorker_ObservabilityDisabledWithLogs(t *testing.T) {
 
 // Regression test for APIX-1801: changing only preview configuration must
 // update the Worker and leave an empty plan after the API response is refreshed.
-func TestAccZenthcloudWorker_PreviewsBaseConfigOnlyUpdate(t *testing.T) {
+func TestAccAetherIdentityWorker_PreviewsBaseConfigOnlyUpdate(t *testing.T) {
 	t.Parallel()
 
 	resourceName := resourcePrefix + utils.GenerateRandomResourceName()
-	name := "zenthcloud_worker." + resourceName
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	name := "aether-identity_worker." + resourceName
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	cpuLimitPath := tfjsonpath.New("previews_base_config").AtMapKey("limits").AtMapKey("cpu_ms")
 
 	resource.Test(t, resource.TestCase{
@@ -398,7 +398,7 @@ func TestAccZenthcloudWorker_PreviewsBaseConfigOnlyUpdate(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkerPreviewsBaseConfig(resourceName, accountID, 100),
+				Config: testAccAetherIdentityWorkerPreviewsBaseConfig(resourceName, accountID, 100),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, cpuLimitPath, knownvalue.Int64Exact(100)),
 				},
@@ -410,7 +410,7 @@ func TestAccZenthcloudWorker_PreviewsBaseConfigOnlyUpdate(t *testing.T) {
 			},
 			{
 				// Only previews_base_config.limits.cpu_ms differs from the first step.
-				Config: testAccZenthcloudWorkerPreviewsBaseConfig(resourceName, accountID, 200),
+				Config: testAccAetherIdentityWorkerPreviewsBaseConfig(resourceName, accountID, 200),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(name, cpuLimitPath, knownvalue.Int64Exact(200)),
 				},
@@ -427,34 +427,34 @@ func TestAccZenthcloudWorker_PreviewsBaseConfigOnlyUpdate(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudWorkerPreviewsBaseConfig(rnd, accountID string, cpuMs int) string {
+func testAccAetherIdentityWorkerPreviewsBaseConfig(rnd, accountID string, cpuMs int) string {
 	return acctest.LoadTestCase("previews_base_config.tf", rnd, accountID, cpuMs)
 }
 
-func testAccZenthcloudWorkerObservabilityLogs(rnd, accountID string) string {
+func testAccAetherIdentityWorkerObservabilityLogs(rnd, accountID string) string {
 	return acctest.LoadTestCase("observability_logs.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerObservabilityTracesDisabled(rnd, accountID string) string {
+func testAccAetherIdentityWorkerObservabilityTracesDisabled(rnd, accountID string) string {
 	return acctest.LoadTestCase("observability_traces_disabled.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerObservabilityDisabledWithLogs(rnd, accountID string) string {
+func testAccAetherIdentityWorkerObservabilityDisabledWithLogs(rnd, accountID string) string {
 	return acctest.LoadTestCase("observability_disabled_with_logs.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerConfig(rnd, accountID string) string {
+func testAccAetherIdentityWorkerConfig(rnd, accountID string) string {
 	return acctest.LoadTestCase("basic.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerConfigUpdate(rnd, accountID string) string {
+func testAccAetherIdentityWorkerConfigUpdate(rnd, accountID string) string {
 	return acctest.LoadTestCase("basic_update.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerConfigSubdomainEnabled(rnd, accountID string) string {
+func testAccAetherIdentityWorkerConfigSubdomainEnabled(rnd, accountID string) string {
 	return acctest.LoadTestCase("subdomain_enabled.tf", rnd, accountID)
 }
 
-func testAccZenthcloudWorkerConfigSubdomainExplicitPreviews(rnd, accountID string) string {
+func testAccAetherIdentityWorkerConfigSubdomainExplicitPreviews(rnd, accountID string) string {
 	return acctest.LoadTestCase("subdomain_explicit_previews.tf", rnd, accountID)
 }

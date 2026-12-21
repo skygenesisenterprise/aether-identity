@@ -6,59 +6,59 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudAccessIdentityProviderDataSource_PreventZoneIdAndAccountIdConflicts(t *testing.T) {
+func TestAccAetherIdentityAccessIdentityProviderDataSource_PreventZoneIdAndAccountIdConflicts(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testZenthcloudAccessIdentityProviderDataSourceConfigConflictingFields(rnd),
+				Config:      testAetherIdentityAccessIdentityProviderDataSourceConfigConflictingFields(rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("Exactly one of these attributes must be configured")),
 			},
 		},
 	})
 }
 
-func testZenthcloudAccessIdentityProviderDataSourceConfigConflictingFields(rnd string) string {
+func testAetherIdentityAccessIdentityProviderDataSourceConfigConflictingFields(rnd string) string {
 	return fmt.Sprintf(`
-data "zenthcloud_zero_trust_access_identity_provider" "%[1]s" {
+data "aether-identity_zero_trust_access_identity_provider" "%[1]s" {
   account_id = "123abc"
   zone_id    = "abc123"
 }
 `, rnd)
 }
 
-func TestAccZenthcloudAccessIdentityProviderDataSource_PreventNoInputSpecify(t *testing.T) {
+func TestAccAetherIdentityAccessIdentityProviderDataSource_PreventNoInputSpecify(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testZenthcloudAccessIdentityProviderDataSourceNoInput(rnd),
+				Config:      testAetherIdentityAccessIdentityProviderDataSourceNoInput(rnd),
 				ExpectError: regexp.MustCompile(regexp.QuoteMeta("Exactly one of these attributes must be configured")),
 			},
 		},
 	})
 }
 
-func testZenthcloudAccessIdentityProviderDataSourceNoInput(rnd string) string {
+func testAetherIdentityAccessIdentityProviderDataSourceNoInput(rnd string) string {
 	return fmt.Sprintf(`
-data "zenthcloud_zero_trust_access_identity_provider" "%[1]s" {
+data "aether-identity_zero_trust_access_identity_provider" "%[1]s" {
 }
 `, rnd)
 }
 
-func TestAccZenthcloudAccessIdentityProviderDataSourceNotFound(t *testing.T) {
+func TestAccAetherIdentityAccessIdentityProviderDataSourceNotFound(t *testing.T) {
 	t.Skip(`FIXME: "message": "access.api.error.not_found"`)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 
 	resource.Test(t, resource.TestCase{
@@ -69,23 +69,23 @@ func TestAccZenthcloudAccessIdentityProviderDataSourceNotFound(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccCheckZenthcloudAccessIdentityProviderDataSource_NotFound(accountID, rnd),
+				Config:      testAccCheckAetherIdentityAccessIdentityProviderDataSource_NotFound(accountID, rnd),
 				ExpectError: regexp.MustCompile(`no Access Identity Providers found|no Access Identity Provider matching name`),
 			},
 		},
 	})
 }
 
-func testAccCheckZenthcloudAccessIdentityProviderDataSource_NotFound(accountID, name string) string {
+func testAccCheckAetherIdentityAccessIdentityProviderDataSource_NotFound(accountID, name string) string {
 	return acctest.LoadTestCase("notfound.tf", name, accountID)
 }
 
-func TestAccZenthcloudAccessIdentityProviderDataSource_GitHub(t *testing.T) {
+func TestAccAetherIdentityAccessIdentityProviderDataSource_GitHub(t *testing.T) {
 	t.Skip(`FIXME: Exactly one of these attributes must be configured: [identity_provider_id,filter]`)
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 
-	name := "data.zenthcloud_zero_trust_access_identity_provider." + rnd
+	name := "data.aether-identity_zero_trust_access_identity_provider." + rnd
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.TestAccPreCheck(t)
@@ -94,7 +94,7 @@ func TestAccZenthcloudAccessIdentityProviderDataSource_GitHub(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudAccessIdentityProviderDataSourceGitHub(accountID, rnd),
+				Config: testAccCheckAetherIdentityAccessIdentityProviderDataSourceGitHub(accountID, rnd),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(name, consts.AccountIDSchemaKey, accountID),
 					resource.TestCheckResourceAttr(name, "type", "github"),
@@ -104,6 +104,6 @@ func TestAccZenthcloudAccessIdentityProviderDataSource_GitHub(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudAccessIdentityProviderDataSourceGitHub(accountID, name string) string {
+func testAccCheckAetherIdentityAccessIdentityProviderDataSourceGitHub(accountID, name string) string {
 	return acctest.LoadTestCase("accessidentityproviderdatasourcegithub.tf", name, accountID)
 }

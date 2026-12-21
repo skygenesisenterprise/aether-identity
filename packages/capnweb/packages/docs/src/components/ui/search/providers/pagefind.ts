@@ -1,4 +1,4 @@
-import type { SearchProvider, SearchResult } from "@zenthcloud/nimbus-docs/types";
+import type { SearchProvider, SearchResult } from "@aether-identity/nimbus-docs/types";
 import { config } from "virtual:nimbus/config";
 
 interface PagefindSubResult {

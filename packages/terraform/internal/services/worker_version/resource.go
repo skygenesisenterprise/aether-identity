@@ -9,18 +9,18 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/workers"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/workers"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -34,7 +34,7 @@ func NewResource() resource.Resource {
 
 // WorkerVersionResource defines the resource implementation.
 type WorkerVersionResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *WorkerVersionResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -46,12 +46,12 @@ func (r *WorkerVersionResource) Configure(ctx context.Context, req resource.Conf
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -70,11 +70,11 @@ func (r *WorkerVersionResource) Create(ctx context.Context, req resource.CreateR
 	}
 
 	params := workers.BetaWorkerVersionNewParams{
-		AccountID: zenthcloud.F(data.AccountID.ValueString()),
+		AccountID: aether-identity.F(data.AccountID.ValueString()),
 	}
 
 	if !data.Deploy.IsNull() && !data.Deploy.IsUnknown() {
-		params.Deploy = zenthcloud.F(data.Deploy.ValueBool())
+		params.Deploy = aether-identity.F(data.Deploy.ValueBool())
 	}
 	var assets *WorkerVersionAssetsModel
 	if !data.Assets.IsNull() && !data.Assets.IsUnknown() {
@@ -177,7 +177,7 @@ func (r *WorkerVersionResource) Create(ctx context.Context, req resource.CreateR
 			data.WorkerID.ValueString(),
 			data.ID.ValueString(),
 			workers.BetaWorkerVersionGetParams{
-				AccountID: zenthcloud.F(data.AccountID.ValueString()),
+				AccountID: aether-identity.F(data.AccountID.ValueString()),
 			},
 			option.WithResponseBodyInto(&getRes),
 			option.WithMiddleware(logging.Middleware(ctx)),
@@ -309,8 +309,8 @@ func (r *WorkerVersionResource) Read(ctx context.Context, req resource.ReadReque
 		data.WorkerID.ValueString(),
 		data.ID.ValueString(),
 		workers.BetaWorkerVersionGetParams{
-			AccountID: zenthcloud.F(data.AccountID.ValueString()),
-			Include:   zenthcloud.F(workers.BetaWorkerVersionGetParamsIncludeModules),
+			AccountID: aether-identity.F(data.AccountID.ValueString()),
+			Include:   aether-identity.F(workers.BetaWorkerVersionGetParamsIncludeModules),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -435,8 +435,8 @@ func (r *WorkerVersionResource) ImportState(ctx context.Context, req resource.Im
 		path_worker_id,
 		path_version_id,
 		workers.BetaWorkerVersionGetParams{
-			AccountID: zenthcloud.F(path_account_id),
-			Include:   zenthcloud.F(workers.BetaWorkerVersionGetParamsIncludeModules),
+			AccountID: aether-identity.F(path_account_id),
+			Include:   aether-identity.F(workers.BetaWorkerVersionGetParamsIncludeModules),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

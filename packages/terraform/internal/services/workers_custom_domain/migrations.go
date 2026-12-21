@@ -5,15 +5,15 @@ package workers_custom_domain
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/workers_custom_domain/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/workers_custom_domain/migration/v500"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 )
 
 var _ resource.ResourceWithUpgradeState = (*WorkersCustomDomainResource)(nil)
 var _ resource.ResourceWithMoveState = (*WorkersCustomDomainResource)(nil)
 
-// MoveState handles state moves from zenthcloud_worker_domain (v4)
-// to zenthcloud_workers_custom_domain (v5).
+// MoveState handles state moves from aether-identity_worker_domain (v4)
+// to aether-identity_workers_custom_domain (v5).
 func (r *WorkersCustomDomainResource) MoveState(ctx context.Context) []resource.StateMover {
 	sourceSchema := v500.SourceSchemaV0()
 

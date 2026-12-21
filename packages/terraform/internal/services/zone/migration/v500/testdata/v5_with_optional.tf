@@ -1,4 +1,4 @@
-resource "zenthcloud_zone" "%[1]s" {
+resource "aether-identity_zone" "%[1]s" {
   name   = "%[2]s"
   paused = false
   type   = "full"

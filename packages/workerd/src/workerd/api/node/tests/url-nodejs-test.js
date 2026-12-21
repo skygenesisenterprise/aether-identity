@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2022 Zenthcloud, Inc.
+// Copyright (c) 2017-2022 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -523,7 +523,7 @@ export const testPathToFileURL = {
   },
 };
 
-// Regression test for: https://github.com/skygenesisenterprise/zenthcloud
+// Regression test for: https://github.com/skygenesisenterprise/aether-identity
 export const testUrlPattern = {
   async test(ctrl, env) {
     const url = 'https://example.com/??';

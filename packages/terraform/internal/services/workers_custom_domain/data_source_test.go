@@ -4,23 +4,23 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-func TestAccZenthcloudWorkersCustomDomainDataSource_ByID(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomainDataSource_ByID(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	hostname := rnd + "." + zoneName
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
-	dataSourceName := "data.zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
+	dataSourceName := "data.aether-identity_workers_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -28,10 +28,10 @@ func TestAccZenthcloudWorkersCustomDomainDataSource_ByID(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainDataSourceByIDConfig(rnd, accountID, hostname, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainDataSourceByIDConfig(rnd, accountID, hostname, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Check the resource was created properly
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -52,15 +52,15 @@ func TestAccZenthcloudWorkersCustomDomainDataSource_ByID(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudWorkersCustomDomainDataSource_ByFilter(t *testing.T) {
+func TestAccAetherIdentityWorkersCustomDomainDataSource_ByFilter(t *testing.T) {
 	t.Parallel()
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	zoneName := os.Getenv("ZENTHCLOUD_DOMAIN")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	zoneName := os.Getenv("AETHERIDENTITY_DOMAIN")
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	hostname := rnd + "." + zoneName
-	resourceName := "zenthcloud_workers_custom_domain." + rnd
-	dataSourceName := "data.zenthcloud_workers_custom_domain." + rnd
+	resourceName := "aether-identity_workers_custom_domain." + rnd
+	dataSourceName := "data.aether-identity_workers_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -68,10 +68,10 @@ func TestAccZenthcloudWorkersCustomDomainDataSource_ByFilter(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudWorkersCustomDomainDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityWorkersCustomDomainDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccZenthcloudWorkersCustomDomainDataSourceByFilterConfig(rnd, accountID, hostname, zoneID),
+				Config: testAccAetherIdentityWorkersCustomDomainDataSourceByFilterConfig(rnd, accountID, hostname, zoneID),
 				ConfigStateChecks: []statecheck.StateCheck{
 					// Check the resource was created properly
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("hostname"), knownvalue.StringExact(hostname)),
@@ -92,10 +92,10 @@ func TestAccZenthcloudWorkersCustomDomainDataSource_ByFilter(t *testing.T) {
 	})
 }
 
-func testAccZenthcloudWorkersCustomDomainDataSourceByIDConfig(rnd, accountID, hostname, zoneID string) string {
+func testAccAetherIdentityWorkersCustomDomainDataSourceByIDConfig(rnd, accountID, hostname, zoneID string) string {
 	return acctest.LoadTestCase("datasource_by_id.tf", rnd, accountID, hostname, zoneID)
 }
 
-func testAccZenthcloudWorkersCustomDomainDataSourceByFilterConfig(rnd, accountID, hostname, zoneID string) string {
+func testAccAetherIdentityWorkersCustomDomainDataSourceByFilterConfig(rnd, accountID, hostname, zoneID string) string {
 	return acctest.LoadTestCase("datasource_by_filter.tf", rnd, accountID, hostname, zoneID)
 }

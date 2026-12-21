@@ -72,7 +72,7 @@ POST /api/v3/repos/foo/bar/pulls/123/comments
   X-Github-Api-Version: 2022-11-28
 --- BODY ---
 body: |-
-    :warning: **Warning** reported by [pint](https://github.com/skygenesisenterprise/zenthcloud) **alerts/comparison** check.
+    :warning: **Warning** reported by [pint](https://github.com/skygenesisenterprise/aether-identity) **alerts/comparison** check.
 
     <details>
     <summary>always firing alert</summary>
@@ -94,7 +94,7 @@ body: |-
 
     ------
 
-    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/zenthcloud).
+    :information_source: To see documentation covering this check and instructions on how to resolve it [click here](https://github.com/skygenesisenterprise/aether-identity).
 
     <!-- pint -->
 commit_id: <COMMIT ID>
@@ -118,7 +118,7 @@ POST /api/v3/repos/foo/bar/pulls/123/reviews
 --- BODY ---
 commit_id: <COMMIT ID>
 body: |+
-    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/zenthcloud).
+    ### This pull request was validated by [pint](https://github.com/skygenesisenterprise/aether-identity).
     :heavy_exclamation_mark:	Problems found.
     | Severity | Number of problems |
     | --- | --- |

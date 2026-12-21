@@ -5,7 +5,7 @@ package address_map
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -36,7 +36,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
 			"account_id": schema.StringAttribute{
-				Description:   "Identifier of a Zenthcloud account.",
+				Description:   "Identifier of a AetherIdentity account.",
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
@@ -66,7 +66,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				PlanModifiers: []planmodifier.List{listplanmodifier.RequiresReplace()},
 			},
 			"default_sni": schema.StringAttribute{
-				Description: "If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Zenthcloud receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.",
+				Description: "If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If AetherIdentity receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.",
 				Optional:    true,
 			},
 			"description": schema.StringAttribute{
@@ -74,17 +74,17 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Optional:    true,
 			},
 			"enabled": schema.BoolAttribute{
-				Description: "Whether the Address Map is enabled or not. Zenthcloud's DNS will not respond with IP addresses on an Address Map until the map is enabled.",
+				Description: "Whether the Address Map is enabled or not. AetherIdentity's DNS will not respond with IP addresses on an Address Map until the map is enabled.",
 				Computed:    true,
 				Optional:    true,
 				Default:     booldefault.StaticBool(false),
 			},
 			"can_delete": schema.BoolAttribute{
-				Description: "If set to false, then the Address Map cannot be deleted via API. This is true for Zenthcloud-managed maps.",
+				Description: "If set to false, then the Address Map cannot be deleted via API. This is true for AetherIdentity-managed maps.",
 				Computed:    true,
 			},
 			"can_modify_ips": schema.BoolAttribute{
-				Description: "If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Zenthcloud-managed maps.",
+				Description: "If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for AetherIdentity-managed maps.",
 				Computed:    true,
 			},
 			"created_at": schema.StringAttribute{

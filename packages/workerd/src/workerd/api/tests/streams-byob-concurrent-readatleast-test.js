@@ -1,8 +1,8 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
-// Regression test for AUTOVULN-ZENTHCLOUD-WORKERD-18:
+// Regression test for AUTOVULN-AETHERIDENTITY-WORKERD-18:
 // Concurrent BYOB readAtLeast() calls with partial enqueues must
 // not trigger an internal ByteQueue invariant failure. The bug was
 // that handlePush() in queue.c++ re-buffered a partially consumed

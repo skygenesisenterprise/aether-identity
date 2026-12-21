@@ -7,21 +7,21 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/services/zero_trust_device_managed_networks/migration/v500"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/services/zero_trust_device_managed_networks/migration/v500"
 )
 
 var _ resource.ResourceWithMoveState = (*ZeroTrustDeviceManagedNetworksResource)(nil)
 var _ resource.ResourceWithUpgradeState = (*ZeroTrustDeviceManagedNetworksResource)(nil)
 
-// MoveState handles moves from zenthcloud_device_managed_networks (v0) to zenthcloud_zero_trust_device_managed_networks (v500).
+// MoveState handles moves from aether-identity_device_managed_networks (v0) to aether-identity_zero_trust_device_managed_networks (v500).
 // This is triggered when users use the `moved` block (Terraform 1.8+):
 //
 //	moved {
-//	    from = zenthcloud_device_managed_networks.example
-//	    to   = zenthcloud_zero_trust_device_managed_networks.example
+//	    from = aether-identity_device_managed_networks.example
+//	    to   = aether-identity_zero_trust_device_managed_networks.example
 //	}
 func (r *ZeroTrustDeviceManagedNetworksResource) MoveState(ctx context.Context) []resource.StateMover {
-	sourceSchema := v500.SourceZenthcloudDeviceManagedNetworksSchema()
+	sourceSchema := v500.SourceAetherIdentityDeviceManagedNetworksSchema()
 	return []resource.StateMover{
 		{
 			SourceSchema: &sourceSchema,
@@ -30,17 +30,17 @@ func (r *ZeroTrustDeviceManagedNetworksResource) MoveState(ctx context.Context) 
 	}
 }
 
-// UpgradeState handles schema version upgrades for zenthcloud_zero_trust_device_managed_networks.
+// UpgradeState handles schema version upgrades for aether-identity_zero_trust_device_managed_networks.
 // This is triggered when users manually run `terraform state mv` (Terraform < 1.8).
 func (r *ZeroTrustDeviceManagedNetworksResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	targetSchema := ResourceSchema(ctx)
 	// Use source schema for v0 - the legacy SDKv2 provider used config as a list block (array in JSON),
 	// not a SingleNestedAttribute (object in JSON) like the v5 schema.
-	sourceSchema := v500.SourceZenthcloudDeviceManagedNetworksSchema()
+	sourceSchema := v500.SourceAetherIdentityDeviceManagedNetworksSchema()
 
 	return map[int64]resource.StateUpgrader{
-		// Handle state moved from legacy zenthcloud_device_managed_networks (schema_version=0 from the SDKv2 provider)
-		// When users run `terraform state mv zenthcloud_device_managed_networks.x zenthcloud_zero_trust_device_managed_networks.x`,
+		// Handle state moved from legacy aether-identity_device_managed_networks (schema_version=0 from the SDKv2 provider)
+		// When users run `terraform state mv aether-identity_device_managed_networks.x aether-identity_zero_trust_device_managed_networks.x`,
 		// the schema_version=0 is preserved, triggering this upgrader.
 		// Must use sourceSchema because v0 state has config as a list block, not a SingleNestedAttribute.
 		0: {

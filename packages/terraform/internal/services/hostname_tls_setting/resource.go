@@ -8,12 +8,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/hostnames"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/option"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/apijson"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/importpath"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/logging"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/hostnames"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/option"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/apijson"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/importpath"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/logging"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -29,7 +29,7 @@ func NewResource() resource.Resource {
 
 // HostnameTLSSettingResource defines the resource implementation.
 type HostnameTLSSettingResource struct {
-	client *zenthcloud.Client
+	client *aether-identity.Client
 }
 
 func (r *HostnameTLSSettingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -41,12 +41,12 @@ func (r *HostnameTLSSettingResource) Configure(ctx context.Context, req resource
 		return
 	}
 
-	client, ok := req.ProviderData.(*zenthcloud.Client)
+	client, ok := req.ProviderData.(*aether-identity.Client)
 
 	if !ok {
 		resp.Diagnostics.AddError(
 			"unexpected resource configure type",
-			fmt.Sprintf("Expected *zenthcloud.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+			fmt.Sprintf("Expected *aether-identity.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
 		)
 
 		return
@@ -76,7 +76,7 @@ func (r *HostnameTLSSettingResource) Create(ctx context.Context, req resource.Cr
 		hostnames.SettingTLSUpdateParamsSettingID(data.SettingID.ValueString()),
 		data.Hostname.ValueString(),
 		hostnames.SettingTLSUpdateParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -127,7 +127,7 @@ func (r *HostnameTLSSettingResource) Update(ctx context.Context, req resource.Up
 		hostnames.SettingTLSUpdateParamsSettingID(data.SettingID.ValueString()),
 		data.Hostname.ValueString(),
 		hostnames.SettingTLSUpdateParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithRequestBody("application/json", dataBytes),
 		option.WithResponseBodyInto(&res),
@@ -165,7 +165,7 @@ func (r *HostnameTLSSettingResource) Read(ctx context.Context, req resource.Read
 		hostnames.SettingTLSGetParamsSettingID(data.SettingID.ValueString()),
 		data.Hostname.ValueString(),
 		hostnames.SettingTLSGetParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),
@@ -205,7 +205,7 @@ func (r *HostnameTLSSettingResource) Delete(ctx context.Context, req resource.De
 		hostnames.SettingTLSDeleteParamsSettingID(data.SettingID.ValueString()),
 		data.Hostname.ValueString(),
 		hostnames.SettingTLSDeleteParams{
-			ZoneID: zenthcloud.F(data.ZoneID.ValueString()),
+			ZoneID: aether-identity.F(data.ZoneID.ValueString()),
 		},
 		option.WithMiddleware(logging.Middleware(ctx)),
 	)
@@ -248,7 +248,7 @@ func (r *HostnameTLSSettingResource) ImportState(ctx context.Context, req resour
 		hostnames.SettingTLSGetParamsSettingID(path_setting_id),
 		path_hostname,
 		hostnames.SettingTLSGetParams{
-			ZoneID: zenthcloud.F(path_zone_id),
+			ZoneID: aether-identity.F(path_zone_id),
 		},
 		option.WithResponseBodyInto(&res),
 		option.WithMiddleware(logging.Middleware(ctx)),

@@ -7,8 +7,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -24,11 +24,11 @@ func generateRandomTunnelSecret(t *testing.T) string {
 	return base64.StdEncoding.EncodeToString(bytes)
 }
 
-func TestAccZenthcloudZeroTrustNetworkHostnameRouteDataSource_Basic(t *testing.T) {
+func TestAccAetherIdentityZeroTrustNetworkHostnameRouteDataSource_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_zero_trust_network_hostname_route." + rnd
-	dataSourceName := "data.zenthcloud_zero_trust_network_hostname_route." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	resourceName := "aether-identity_zero_trust_network_hostname_route." + rnd
+	dataSourceName := "data.aether-identity_zero_trust_network_hostname_route." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	secret := generateRandomTunnelSecret(t)
 
 	resource.Test(t, resource.TestCase{

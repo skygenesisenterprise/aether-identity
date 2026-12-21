@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -19,13 +19,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_r2_bucket_lock", &resource.Sweeper{
-		Name: "zenthcloud_r2_bucket_lock",
-		F:    testSweepZenthcloudR2BucketLock,
+	resource.AddTestSweepers("aether-identity_r2_bucket_lock", &resource.Sweeper{
+		Name: "aether-identity_r2_bucket_lock",
+		F:    testSweepAetherIdentityR2BucketLock,
 	})
 }
 
-func testSweepZenthcloudR2BucketLock(r string) error {
+func testSweepAetherIdentityR2BucketLock(r string) error {
 	ctx := context.Background()
 	// R2 Bucket Lock is a bucket-level configuration setting.
 	// It's a singleton setting per bucket, not something that accumulates.
@@ -34,10 +34,10 @@ func testSweepZenthcloudR2BucketLock(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudR2BucketLock_Basic(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -61,10 +61,10 @@ func TestAccZenthcloudR2BucketLock_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2BucketLock_MultipleRules(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_MultipleRules(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -94,10 +94,10 @@ func TestAccZenthcloudR2BucketLock_MultipleRules(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2BucketLock_JurisdictionEU(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_JurisdictionEU(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -118,10 +118,10 @@ func TestAccZenthcloudR2BucketLock_JurisdictionEU(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2BucketLock_DateCondition(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_DateCondition(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -140,10 +140,10 @@ func TestAccZenthcloudR2BucketLock_DateCondition(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2BucketLock_IndefiniteCondition(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_IndefiniteCondition(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -162,10 +162,10 @@ func TestAccZenthcloudR2BucketLock_IndefiniteCondition(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2BucketLock_MinimalRules(t *testing.T) {
+func TestAccAetherIdentityR2BucketLock_MinimalRules(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := "zenthcloud_r2_bucket_lock." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := "aether-identity_r2_bucket_lock." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

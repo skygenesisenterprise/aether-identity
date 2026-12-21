@@ -1,18 +1,18 @@
 ---
-page_title: "zenthcloud_argo_tiered_caching Data Source - Zenthcloud"
+page_title: "aether-identity_argo_tiered_caching Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   
 ---
 
-# zenthcloud_argo_tiered_caching (Data Source)
+# aether-identity_argo_tiered_caching (Data Source)
 
 
 
 ## Example Usage
 
 ```terraform
-data "zenthcloud_argo_tiered_caching" "example_argo_tiered_caching" {
+data "aether-identity_argo_tiered_caching" "example_argo_tiered_caching" {
   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 }
 ```

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
@@ -83,8 +83,8 @@ function patchWaitUntil(ctx: {
 
 export type PyodideEntrypointHelper = {
   doAnImport: (mod: string) => Promise<any>;
-  zenthcloudWorkersModule: { env: any };
-  zenthcloudSocketsModule: any;
+  aether-identityWorkersModule: { env: any };
+  aether-identitySocketsModule: any;
   workerEntrypoint: any;
   patchWaitUntil: typeof patchWaitUntil;
   TEST_ONLY_THROW_PYTHON_WORKERS_INTERNAL_ERROR: (message: string) => never;
@@ -102,16 +102,16 @@ function get_pyodide_entrypoint_helper(): PyodideEntrypointHelper {
   return _pyodide_entrypoint_helper;
 }
 
-async function getZenthcloudWorkersModule(
+async function getAetherIdentityWorkersModule(
   doAnImport: (mod: string) => Promise<any>
 ): Promise<{ env: any }> {
-  const zenthcloudWorkersModule = await doAnImport('zenthcloud:workers');
+  const aether-identityWorkersModule = await doAnImport('aether-identity:workers');
   const waitUntil = createImportProxy(
-    'zenthcloud:workers',
-    getPatchedWaitUntil(zenthcloudWorkersModule),
+    'aether-identity:workers',
+    getPatchedWaitUntil(aether-identityWorkersModule),
     ['waitUntil']
   );
-  return new Proxy(zenthcloudWorkersModule, {
+  return new Proxy(aether-identityWorkersModule, {
     get(_target: any, prop: string | symbol): any {
       if (prop === 'waitUntil') {
         return waitUntil;
@@ -127,11 +127,11 @@ export async function setDoAnImport(
   doAnImport: (mod: string) => Promise<any>,
   workerEntrypoint: any
 ): Promise<void> {
-  const zenthcloudWorkersModule = await getZenthcloudWorkersModule(doAnImport);
+  const aether-identityWorkersModule = await getAetherIdentityWorkersModule(doAnImport);
   _pyodide_entrypoint_helper = {
     doAnImport,
-    zenthcloudWorkersModule,
-    zenthcloudSocketsModule: await doAnImport('zenthcloud:sockets'),
+    aether-identityWorkersModule,
+    aether-identitySocketsModule: await doAnImport('aether-identity:sockets'),
     workerEntrypoint,
     patchWaitUntil,
     TEST_ONLY_THROW_PYTHON_WORKERS_INTERNAL_ERROR(message: string): never {
@@ -144,8 +144,8 @@ export async function setDoAnImport(
     },
   };
   await fillSnapshotJsModules(async (mod: string): Promise<any> => {
-    if (mod === 'zenthcloud:workers') {
-      return zenthcloudWorkersModule;
+    if (mod === 'aether-identity:workers') {
+      return aether-identityWorkersModule;
     }
     return await doAnImport(mod);
   });
@@ -197,7 +197,7 @@ async function getPyodide(): Promise<Pyodide> {
     pyodidePromise = (async function (): Promise<Pyodide> {
       const pyodide = await loadPyodide({
         pyodide_entrypoint_helper: get_pyodide_entrypoint_helper(),
-        zenthcloud_compat_flags: COMPATIBILITY_FLAGS,
+        aether-identity_compat_flags: COMPATIBILITY_FLAGS,
       });
       await setupPatches(pyodide);
       return pyodide;
@@ -244,20 +244,20 @@ async function injectWorkersApi(pyodide: Pyodide): Promise<void> {
 
   const sitePackages = pyodide.FS.sitePackages;
   if (pyodide.version === PyodideVersion.V0_26_0a2) {
-    // Inject at zenthcloud.workers for backwards compatibility
-    pyodide.FS.mkdirTree(`${sitePackages}/zenthcloud/workers`);
+    // Inject at aether-identity.workers for backwards compatibility
+    pyodide.FS.mkdirTree(`${sitePackages}/aether-identity/workers`);
     await injectSitePackagesModule(
       pyodide,
       'workers-api/src/workers/__init__',
-      'zenthcloud/workers/__init__'
+      'aether-identity/workers/__init__'
     );
     await injectSitePackagesModule(
       pyodide,
       'workers-api/src/workers/_workers',
-      'zenthcloud/workers/_workers'
+      'aether-identity/workers/_workers'
     );
   }
-  // The SDK was moved from `zenthcloud.workers` to just `workers`.
+  // The SDK was moved from `aether-identity.workers` to just `workers`.
   // Create workers package structure with workflows submodule
   pyodide.FS.mkdir(`${sitePackages}/workers`);
   await injectSitePackagesModule(
@@ -292,7 +292,7 @@ async function maybeInitializeNodeSockFS(pyodide: Pyodide): Promise<void> {
   }
 
   await pyodide._api.initializeNodeSockFS(
-    get_pyodide_entrypoint_helper().zenthcloudSocketsModule.connect
+    get_pyodide_entrypoint_helper().aether-identitySocketsModule.connect
   );
 }
 
@@ -307,7 +307,7 @@ async function setupPatches(pyodide: Pyodide): Promise<void> {
       get_pyodide_entrypoint_helper()
     );
 
-    pyodide.registerJsModule('_zenthcloud_compat_flags', COMPATIBILITY_FLAGS);
+    pyodide.registerJsModule('_aether-identity_compat_flags', COMPATIBILITY_FLAGS);
 
     await maybeInitializeNodeSockFS(pyodide);
 
@@ -430,7 +430,7 @@ async function initPyInstance(
   return res as PyModule;
 }
 
-// https://github.com/skygenesisenterprise/zenthcloud
+// https://github.com/skygenesisenterprise/aether-identity
 const SPECIAL_HANDLER_NAMES = ['fetch', 'connect'];
 const SPECIAL_DO_HANDLER_NAMES = [
   'alarm',
@@ -669,7 +669,7 @@ export async function initPython(): Promise<PythonInitResult> {
   const pyodide = await getPyodide();
   const customSerializedObjects = {
     pyodide_entrypoint_helper: get_pyodide_entrypoint_helper(),
-    zenthcloud_compat_flags: COMPATIBILITY_FLAGS,
+    aether-identity_compat_flags: COMPATIBILITY_FLAGS,
   };
   maybeCollectDedicatedSnapshot(pyodide._module, customSerializedObjects);
 

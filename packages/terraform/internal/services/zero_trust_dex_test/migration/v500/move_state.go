@@ -4,22 +4,22 @@ import (
 	"context"
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/migrations"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/migrations"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
-// MoveState handles state moves from zenthcloud_device_dex_test (v0) to zenthcloud_zero_trust_dex_test (v500).
+// MoveState handles state moves from aether-identity_device_dex_test (v0) to aether-identity_zero_trust_dex_test (v500).
 // This is triggered when users use the `moved` block (Terraform 1.8+):
 //
 //	moved {
-//	    from = zenthcloud_device_dex_test.example
-//	    to   = zenthcloud_zero_trust_dex_test.example
+//	    from = aether-identity_device_dex_test.example
+//	    to   = aether-identity_zero_trust_dex_test.example
 //	}
 //
 // For Terraform < 1.8, users must manually run:
 //
-//	terraform state mv zenthcloud_device_dex_test.example zenthcloud_zero_trust_dex_test.example
+//	terraform state mv aether-identity_device_dex_test.example aether-identity_zero_trust_dex_test.example
 //
 // which will preserve the source schema_version and trigger UpgradeFromV4 instead.
 func MoveState(
@@ -27,16 +27,16 @@ func MoveState(
 	req resource.MoveStateRequest,
 	resp *resource.MoveStateResponse,
 ) {
-	// Verify source is zenthcloud_device_dex_test from zenthcloud provider
-	if req.SourceTypeName != "zenthcloud_device_dex_test" {
+	// Verify source is aether-identity_device_dex_test from aether-identity provider
+	if req.SourceTypeName != "aether-identity_device_dex_test" {
 		return
 	}
 
-	if !isZenthcloudProvider(req.SourceProviderAddress) {
+	if !isAetherIdentityProvider(req.SourceProviderAddress) {
 		return
 	}
 
-	tflog.Info(ctx, "Starting state move from zenthcloud_device_dex_test to zenthcloud_zero_trust_dex_test",
+	tflog.Info(ctx, "Starting state move from aether-identity_device_dex_test to aether-identity_zero_trust_dex_test",
 		map[string]interface{}{
 			"source_type":           req.SourceTypeName,
 			"source_schema_version": req.SourceSchemaVersion,
@@ -44,7 +44,7 @@ func MoveState(
 		})
 
 	// Parse the source state
-	var sourceState SourceZenthcloudDeviceDexTestModel
+	var sourceState SourceAetherIdentityDeviceDexTestModel
 	if migrations.DiagnoseMoveStateNilSourceState(req, resp) {
 		return
 	}
@@ -63,10 +63,10 @@ func MoveState(
 	// Set the target state
 	resp.Diagnostics.Append(resp.TargetState.Set(ctx, targetState)...)
 
-	tflog.Info(ctx, "State move from zenthcloud_device_dex_test to zenthcloud_zero_trust_dex_test completed successfully")
+	tflog.Info(ctx, "State move from aether-identity_device_dex_test to aether-identity_zero_trust_dex_test completed successfully")
 }
 
-func isZenthcloudProvider(addr string) bool {
-	return strings.Contains(addr, "zenthcloud/zenthcloud") ||
-		strings.Contains(addr, "registry.terraform.io/zenthcloud")
+func isAetherIdentityProvider(addr string) bool {
+	return strings.Contains(addr, "aether-identity/aether-identity") ||
+		strings.Contains(addr, "registry.terraform.io/aether-identity")
 }

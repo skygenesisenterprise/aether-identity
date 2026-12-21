@@ -1,4 +1,4 @@
-resource "zenthcloud_access_rule" "%[2]s" {
+resource "aether-identity_access_rule" "%[2]s" {
   zone_id = "%[1]s"
   mode    = "challenge"
   notes   = "Challenge suspicious country"

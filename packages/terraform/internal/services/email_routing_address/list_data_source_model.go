@@ -5,9 +5,9 @@ package email_routing_address
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/email_routing"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/email_routing"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -27,14 +27,14 @@ type EmailRoutingAddressesDataSourceModel struct {
 
 func (m *EmailRoutingAddressesDataSourceModel) toListParams(_ context.Context) (params email_routing.AddressListParams, diags diag.Diagnostics) {
 	params = email_routing.AddressListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(email_routing.AddressListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(email_routing.AddressListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.Verified.IsNull() {
-		params.Verified = zenthcloud.F(email_routing.AddressListParamsVerified(m.Verified.ValueBool()))
+		params.Verified = aether-identity.F(email_routing.AddressListParamsVerified(m.Verified.ValueBool()))
 	}
 
 	return

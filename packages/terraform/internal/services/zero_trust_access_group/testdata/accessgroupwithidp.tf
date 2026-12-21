@@ -1,4 +1,4 @@
-resource "zenthcloud_zero_trust_access_identity_provider" "%[2]s" {
+resource "aether-identity_zero_trust_access_identity_provider" "%[2]s" {
   account_id = "%[1]s"
   name = "%[2]s"
   type = "github"
@@ -8,7 +8,7 @@ resource "zenthcloud_zero_trust_access_identity_provider" "%[2]s" {
   }
 }
 
-resource "zenthcloud_zero_trust_access_group" "%[2]s" {
+resource "aether-identity_zero_trust_access_group" "%[2]s" {
   account_id = "%[1]s"
   name = "%[2]s"
 
@@ -16,9 +16,9 @@ resource "zenthcloud_zero_trust_access_group" "%[2]s" {
     github_organization = {
       name                 = "%[3]s"
       team                = "%[4]s"
-      identity_provider_id = zenthcloud_zero_trust_access_identity_provider.%[2]s.id
+      identity_provider_id = aether-identity_zero_trust_access_identity_provider.%[2]s.id
     }
   }]
 
-  depends_on = [zenthcloud_zero_trust_access_identity_provider.%[2]s]
+  depends_on = [aether-identity_zero_trust_access_identity_provider.%[2]s]
 }

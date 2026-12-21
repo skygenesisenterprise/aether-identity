@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_account_subscription Data Source - Zenthcloud"
+page_title: "aether-identity_account_subscription Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Billing ReadBilling Write
 ---
 
-# zenthcloud_account_subscription (Data Source)
+# aether-identity_account_subscription (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_account_subscription" "example_account_subscription" {
+data "aether-identity_account_subscription" "example_account_subscription" {
   account_id = "account_id"
   zone_id = "zone_id"
 }
@@ -49,7 +49,7 @@ Available values: "Trial", "Provisioned", "Paid", "AwaitingPayment", "Cancelled"
 Read-Only:
 
 - `currency` (String) The currency applied to the rate plan subscription.
-- `externally_managed` (Boolean) Whether this rate plan is managed externally from Zenthcloud.
+- `externally_managed` (Boolean) Whether this rate plan is managed externally from AetherIdentity.
 - `id` (String) The ID of the rate plan.
 Available values: "free", "lite", "pro", "pro_plus", "business", "enterprise", "partners_free", "partners_pro", "partners_business", "partners_ent".
 - `is_contract` (Boolean) Whether a rate plan is enterprise-based (or newly adopted term contract).

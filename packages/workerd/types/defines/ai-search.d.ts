@@ -821,7 +821,7 @@ export declare abstract class AiSearchNamespace {
    * const instance = await env.AI_SEARCH.create({
    *   id: "docs-search",
    *   type: "web-crawler",
-   *   source: "https://github.com/skygenesisenterprise/zenthcloud",
+   *   source: "https://github.com/skygenesisenterprise/aether-identity",
    * });
    * ```
    */

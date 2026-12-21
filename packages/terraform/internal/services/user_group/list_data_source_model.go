@@ -5,9 +5,9 @@ package user_group
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/iam"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/iam"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -29,20 +29,20 @@ type UserGroupsDataSourceModel struct {
 
 func (m *UserGroupsDataSourceModel) toListParams(_ context.Context) (params iam.UserGroupListParams, diags diag.Diagnostics) {
 	params = iam.UserGroupListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	if !m.ID.IsNull() {
-		params.ID = zenthcloud.F(m.ID.ValueString())
+		params.ID = aether-identity.F(m.ID.ValueString())
 	}
 	if !m.Direction.IsNull() {
-		params.Direction = zenthcloud.F(iam.UserGroupListParamsDirection(m.Direction.ValueString()))
+		params.Direction = aether-identity.F(iam.UserGroupListParamsDirection(m.Direction.ValueString()))
 	}
 	if !m.FuzzyName.IsNull() {
-		params.FuzzyName = zenthcloud.F(m.FuzzyName.ValueString())
+		params.FuzzyName = aether-identity.F(m.FuzzyName.ValueString())
 	}
 	if !m.Name.IsNull() {
-		params.Name = zenthcloud.F(m.Name.ValueString())
+		params.Name = aether-identity.F(m.Name.ValueString())
 	}
 
 	return

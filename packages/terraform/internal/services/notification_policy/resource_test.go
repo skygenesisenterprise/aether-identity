@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -19,23 +19,23 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_notification_policy", &resource.Sweeper{
-		Name: "zenthcloud_notification_policy",
-		F:    testSweepZenthcloudNotificationPolicies,
+	resource.AddTestSweepers("aether-identity_notification_policy", &resource.Sweeper{
+		Name: "aether-identity_notification_policy",
+		F:    testSweepAetherIdentityNotificationPolicies,
 	})
 }
 
-func testSweepZenthcloudNotificationPolicies(r string) error {
+func testSweepAetherIdentityNotificationPolicies(r string) error {
 	ctx := context.Background()
 	client, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping notification policies sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping notification policies sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -68,18 +68,18 @@ func testSweepZenthcloudNotificationPolicies(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudNotificationPolicy_Basic(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the IP List
+func TestAccAetherIdentityNotificationPolicy_Basic(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the IP List
 	// endpoint does not yet support the API tokens.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_notification_policy." + rnd
+	resourceName := "aether-identity_notification_policy." + rnd
 	updatedPolicyName := "updated test SSL policy from terraform provider"
 	updatedPolicyDesc := "updated description"
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -88,7 +88,7 @@ func TestAccZenthcloudNotificationPolicy_Basic(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testCheckZenthcloudNotificationPolicy(rnd, accountID),
+				Config: testCheckAetherIdentityNotificationPolicy(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", "test SSL policy from terraform provider"),
 					resource.TestCheckResourceAttr(resourceName, "description", "test description"),
@@ -103,7 +103,7 @@ func TestAccZenthcloudNotificationPolicy_Basic(t *testing.T) {
 				),
 			},
 			{
-				Config: testCheckZenthcloudNotificationPolicyUpdated(rnd, updatedPolicyName, updatedPolicyDesc, accountID),
+				Config: testCheckAetherIdentityNotificationPolicyUpdated(rnd, updatedPolicyName, updatedPolicyDesc, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", updatedPolicyName),
 					resource.TestCheckResourceAttr(resourceName, "description", updatedPolicyDesc),
@@ -120,26 +120,26 @@ func TestAccZenthcloudNotificationPolicy_Basic(t *testing.T) {
 	})
 }
 
-func testCheckZenthcloudNotificationPolicy(name, accountID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicy.tf", name, accountID)
+func testCheckAetherIdentityNotificationPolicy(name, accountID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicy.tf", name, accountID)
 }
 
-func testCheckZenthcloudNotificationPolicyUpdated(resName, policyName, policyDesc, accountID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicyupdated.tf", resName, policyName, policyDesc, accountID)
+func testCheckAetherIdentityNotificationPolicyUpdated(resName, policyName, policyDesc, accountID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicyupdated.tf", resName, policyName, policyDesc, accountID)
 }
 
-func TestAccZenthcloudNotificationPolicy_WithFiltersAttribute(t *testing.T) {
-	// Temporarily unset ZENTHCLOUD_API_TOKEN if it is set as the IP List
+func TestAccAetherIdentityNotificationPolicy_WithFiltersAttribute(t *testing.T) {
+	// Temporarily unset AETHERIDENTITY_API_TOKEN if it is set as the IP List
 	// endpoint does not yet support the API tokens.
-	if os.Getenv("ZENTHCLOUD_API_TOKEN") != "" {
-		t.Setenv("ZENTHCLOUD_API_TOKEN", "")
+	if os.Getenv("AETHERIDENTITY_API_TOKEN") != "" {
+		t.Setenv("AETHERIDENTITY_API_TOKEN", "")
 	}
 
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_notification_policy." + rnd
+	resourceName := "aether-identity_notification_policy." + rnd
 	updatedPolicyName := "updated workers usage notification"
 	updatedPolicyDesc := "updated description"
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -148,7 +148,7 @@ func TestAccZenthcloudNotificationPolicy_WithFiltersAttribute(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testCheckZenthcloudNotificationPolicyWithFiltersAttribute(rnd, accountID),
+				Config: testCheckAetherIdentityNotificationPolicyWithFiltersAttribute(rnd, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", "workers usage notification"),
 					resource.TestCheckResourceAttr(resourceName, "description", "test description"),
@@ -160,7 +160,7 @@ func TestAccZenthcloudNotificationPolicy_WithFiltersAttribute(t *testing.T) {
 				),
 			},
 			{
-				Config: testCheckZenthcloudNotificationPolicyWithFiltersAttributeUpdated(rnd, updatedPolicyName, updatedPolicyDesc, accountID),
+				Config: testCheckAetherIdentityNotificationPolicyWithFiltersAttributeUpdated(rnd, updatedPolicyName, updatedPolicyDesc, accountID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", updatedPolicyName),
 					resource.TestCheckResourceAttr(resourceName, "description", updatedPolicyDesc),
@@ -175,11 +175,11 @@ func TestAccZenthcloudNotificationPolicy_WithFiltersAttribute(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudNotificationPolicy_WithSelectorsAttribute(t *testing.T) {
+func TestAccAetherIdentityNotificationPolicy_WithSelectorsAttribute(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_notification_policy." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_notification_policy." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -188,7 +188,7 @@ func TestAccZenthcloudNotificationPolicy_WithSelectorsAttribute(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testCheckZenthcloudNotificationPolicyWithSelectors(rnd, accountID, zoneID),
+				Config: testCheckAetherIdentityNotificationPolicyWithSelectors(rnd, accountID, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", "traffic anomalies alert"),
 					resource.TestCheckResourceAttr(resourceName, "description", "test description"),
@@ -207,12 +207,12 @@ func TestAccZenthcloudNotificationPolicy_WithSelectorsAttribute(t *testing.T) {
 	})
 }
 
-func testCheckZenthcloudNotificationPolicyWithFiltersAttribute(name, accountID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicywithfiltersattribute.tf", name, accountID)
+func testCheckAetherIdentityNotificationPolicyWithFiltersAttribute(name, accountID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicywithfiltersattribute.tf", name, accountID)
 }
 
-func testCheckZenthcloudNotificationPolicyWithFiltersAttributeUpdated(name, policyName, policyDesc, accountID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicywithfiltersattributeupdated.tf", name, policyName, policyDesc, accountID)
+func testCheckAetherIdentityNotificationPolicyWithFiltersAttributeUpdated(name, policyName, policyDesc, accountID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicywithfiltersattributeupdated.tf", name, policyName, policyDesc, accountID)
 }
 
 // func TestFlattenExpandFilters(t *testing.T) {
@@ -229,15 +229,15 @@ func testCheckZenthcloudNotificationPolicyWithFiltersAttributeUpdated(name, poli
 // 	}
 // }
 
-func testCheckZenthcloudNotificationPolicyWithSelectors(name, accountID, zoneID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicywithselectors.tf", name, accountID, zoneID)
+func testCheckAetherIdentityNotificationPolicyWithSelectors(name, accountID, zoneID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicywithselectors.tf", name, accountID, zoneID)
 }
 
-func TestAccZenthcloudNotificationPolicy_RemappingAffectedComponents(t *testing.T) {
+func TestAccAetherIdentityNotificationPolicy_RemappingAffectedComponents(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	resourceName := "zenthcloud_notification_policy." + rnd
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
+	resourceName := "aether-identity_notification_policy." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -246,7 +246,7 @@ func TestAccZenthcloudNotificationPolicy_RemappingAffectedComponents(t *testing.
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testCheckZenthcloudNotificationPolicyWithComponents(rnd, accountID, zoneID),
+				Config: testCheckAetherIdentityNotificationPolicyWithComponents(rnd, accountID, zoneID),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", "traffic anomalies alert"),
 					resource.TestCheckResourceAttr(resourceName, "description", "test description"),
@@ -260,15 +260,15 @@ func TestAccZenthcloudNotificationPolicy_RemappingAffectedComponents(t *testing.
 	})
 }
 
-func testCheckZenthcloudNotificationPolicyWithComponents(name, accountID, zoneID string) string {
-	return acctest.LoadTestCase("checkzenthcloudnotificationpolicywithcomponents.tf", name, accountID, zoneID)
+func testCheckAetherIdentityNotificationPolicyWithComponents(name, accountID, zoneID string) string {
+	return acctest.LoadTestCase("checkaether-identitynotificationpolicywithcomponents.tf", name, accountID, zoneID)
 }
 
 func TestAccUpgradeNotificationPolicy_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
-	config := testCheckZenthcloudNotificationPolicy(rnd, accountID)
+	config := testCheckAetherIdentityNotificationPolicy(rnd, accountID)
 
 	// Stepping-stone upgrade: 5.16.0 → 5.18.0 → latest.
 	//
@@ -284,8 +284,8 @@ func TestAccUpgradeNotificationPolicy_FromPublishedV5(t *testing.T) {
 			// Step 1: create with v5.16.0 (schema_version=0, includes alert_interval)
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},
@@ -294,8 +294,8 @@ func TestAccUpgradeNotificationPolicy_FromPublishedV5(t *testing.T) {
 			// Step 2: upgrade to v5.18.0 (bumps schema_version 0→1, no-op transform)
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.18.0",
 					},
 				},

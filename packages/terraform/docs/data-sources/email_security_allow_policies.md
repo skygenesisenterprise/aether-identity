@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_email_security_allow_policies Data Source - Zenthcloud"
+page_title: "aether-identity_email_security_allow_policies Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Cloud Email Security: ReadCloud Email Security: Write
 ---
 
-# zenthcloud_email_security_allow_policies (Data Source)
+# aether-identity_email_security_allow_policies (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_email_security_allow_policies" "example_email_security_allow_policies" {
+data "aether-identity_email_security_allow_policies" "example_email_security_allow_policies" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   direction = "asc"
   is_acceptable_sender = true

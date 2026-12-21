@@ -5,9 +5,9 @@ package zero_trust_gateway_policy
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/zero_trust"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/zero_trust"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -46,7 +46,7 @@ type ZeroTrustGatewayPolicyDataSourceModel struct {
 
 func (m *ZeroTrustGatewayPolicyDataSourceModel) toReadParams(_ context.Context) (params zero_trust.GatewayRuleGetParams, diags diag.Diagnostics) {
 	params = zero_trust.GatewayRuleGetParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
 	}
 
 	return
@@ -61,18 +61,18 @@ func (m *ZeroTrustGatewayPolicyDataSourceModel) toListParams(_ context.Context) 
 	}
 
 	params = zero_trust.GatewayRuleListParams{
-		AccountID: zenthcloud.F(m.AccountID.ValueString()),
-		Filter:    zenthcloud.F(mFilterFilter),
+		AccountID: aether-identity.F(m.AccountID.ValueString()),
+		Filter:    aether-identity.F(mFilterFilter),
 	}
 
 	if !m.Filter.Direction.IsNull() {
-		params.Direction = zenthcloud.F(zero_trust.GatewayRuleListParamsDirection(m.Filter.Direction.ValueString()))
+		params.Direction = aether-identity.F(zero_trust.GatewayRuleListParamsDirection(m.Filter.Direction.ValueString()))
 	}
 	if !m.Filter.OrderBy.IsNull() {
-		params.OrderBy = zenthcloud.F(zero_trust.GatewayRuleListParamsOrderBy(m.Filter.OrderBy.ValueString()))
+		params.OrderBy = aether-identity.F(zero_trust.GatewayRuleListParamsOrderBy(m.Filter.OrderBy.ValueString()))
 	}
 	if !m.Filter.Search.IsNull() {
-		params.Search = zenthcloud.F(m.Filter.Search.ValueString())
+		params.Search = aether-identity.F(m.Filter.Search.ValueString())
 	}
 
 	return
@@ -110,7 +110,7 @@ type ZeroTrustGatewayPolicyRuleSettingsDataSourceModel struct {
 	Quarantine                      customfield.NestedObject[ZeroTrustGatewayPolicyRuleSettingsQuarantineDataSourceModel]           `tfsdk:"quarantine" json:"quarantine,computed"`
 	Redirect                        customfield.NestedObject[ZeroTrustGatewayPolicyRuleSettingsRedirectDataSourceModel]             `tfsdk:"redirect" json:"redirect,computed"`
 	ResolveDNSInternally            customfield.NestedObject[ZeroTrustGatewayPolicyRuleSettingsResolveDNSInternallyDataSourceModel] `tfsdk:"resolve_dns_internally" json:"resolve_dns_internally,computed"`
-	ResolveDNSThroughZenthcloud     types.Bool                                                                                      `tfsdk:"resolve_dns_through_zenthcloud" json:"resolve_dns_through_zenthcloud,computed"`
+	ResolveDNSThroughAetherIdentity     types.Bool                                                                                      `tfsdk:"resolve_dns_through_aether-identity" json:"resolve_dns_through_aether-identity,computed"`
 	SetHeaders                      customfield.Map[customfield.List[types.String]]                                                 `tfsdk:"set_headers" json:"set_headers,computed"`
 	UntrustedCERT                   customfield.NestedObject[ZeroTrustGatewayPolicyRuleSettingsUntrustedCERTDataSourceModel]        `tfsdk:"untrusted_cert" json:"untrusted_cert,computed"`
 }

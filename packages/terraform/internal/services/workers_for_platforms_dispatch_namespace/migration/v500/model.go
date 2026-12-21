@@ -8,8 +8,8 @@ import (
 )
 
 // SourceWorkersForPlatformsNamespaceModel represents the v4 state structure.
-// Both zenthcloud_workers_for_platforms_namespace (deprecated) and
-// zenthcloud_workers_for_platforms_dispatch_namespace (current v4) had identical schemas.
+// Both aether-identity_workers_for_platforms_namespace (deprecated) and
+// aether-identity_workers_for_platforms_dispatch_namespace (current v4) had identical schemas.
 type SourceWorkersForPlatformsNamespaceModel struct {
 	ID        types.String `tfsdk:"id"`
 	AccountID types.String `tfsdk:"account_id"`

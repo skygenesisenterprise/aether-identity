@@ -5,8 +5,8 @@ package workers_script
 import (
 	"context"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/customfield"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/schemata"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/customfield"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/schemata"
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -54,7 +54,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"cache_options": schema.SingleNestedAttribute{
-							Description: "Global CacheW configuration for the Worker. When caching is on,\nthe platform provisions a `zenthcloud.app` zone for the Worker.\nA `type: worker` entry in the `exports` map can override this\nvalue for a single entrypoint.",
+							Description: "Global CacheW configuration for the Worker. When caching is on,\nthe platform provisions a `aether-identity.app` zone for the Worker.\nA `type: worker` entry in the `exports` map can override this\nvalue for a single entrypoint.",
 							Computed:    true,
 							CustomType:  customfield.NewNestedObjectType[WorkersScriptsCacheOptionsDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
@@ -230,7 +230,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 											Computed:    true,
 										},
 										"invocation_logs": schema.BoolAttribute{
-											Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/zenthcloud) are enabled for the Worker.",
+											Description: "Whether [invocation logs](https://github.com/skygenesisenterprise/aether-identity) are enabled for the Worker.",
 											Computed:    true,
 										},
 										"destinations": schema.ListAttribute{
@@ -288,24 +288,24 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						"placement": schema.SingleNestedAttribute{
-							Description: "Configuration for [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud). Specify mode='smart' for Smart Placement, or one of region/hostname/host.",
+							Description: "Configuration for [Smart Placement](https://github.com/skygenesisenterprise/aether-identity). Specify mode='smart' for Smart Placement, or one of region/hostname/host.",
 							Computed:    true,
 							CustomType:  customfield.NewNestedObjectType[WorkersScriptsPlacementDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"mode": schema.StringAttribute{
-									Description: "Enables [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).\nAvailable values: \"smart\", \"targeted\".",
+									Description: "Enables [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).\nAvailable values: \"smart\", \"targeted\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive("smart", "targeted"),
 									},
 								},
 								"last_analyzed_at": schema.StringAttribute{
-									Description: "The last time the script was analyzed for [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).",
+									Description: "The last time the script was analyzed for [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).",
 									Computed:    true,
 									CustomType:  timetypes.RFC3339Type{},
 								},
 								"status": schema.StringAttribute{
-									Description: "Status of [Smart Placement](https://github.com/skygenesisenterprise/zenthcloud).\nAvailable values: \"SUCCESS\", \"UNSUPPORTED_APPLICATION\", \"INSUFFICIENT_INVOCATIONS\".",
+									Description: "Status of [Smart Placement](https://github.com/skygenesisenterprise/aether-identity).\nAvailable values: \"SUCCESS\", \"UNSUPPORTED_APPLICATION\", \"INSUFFICIENT_INVOCATIONS\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive(
@@ -381,7 +381,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 										Computed:    true,
 									},
 									"pattern": schema.StringAttribute{
-										Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/zenthcloud).",
+										Description: "Pattern to match incoming requests against. [Learn more](https://github.com/skygenesisenterprise/aether-identity).",
 										Computed:    true,
 									},
 									"script": schema.StringAttribute{

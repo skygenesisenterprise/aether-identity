@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/skygenesisenterprise/zenthcloud/pint/internal/log"
+	"github.com/skygenesisenterprise/aether-identity/pint/internal/log"
 )
 
 func initLogger(level string, noColor bool) error {

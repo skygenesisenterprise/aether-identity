@@ -6,7 +6,7 @@
   "variant": "empty",
   "registry": "https://nimbus-docs.com/registry",
   "serverOutput": {
-    "adapter": "zenthcloud"
+    "adapter": "aether-identity"
   },
   "install": {
     "root": "src",

@@ -90,7 +90,7 @@ impl<D> RouteContext<D> {
         self.params.get(key)
     }
 
-    /// Get a [Service Binding](https://github.com/skygenesisenterprise/zenthcloud)
+    /// Get a [Service Binding](https://github.com/skygenesisenterprise/aether-identity)
     /// for Worker-to-Worker communication.
     pub fn service(&self, binding: &str) -> Result<Fetcher> {
         self.env.service(binding)

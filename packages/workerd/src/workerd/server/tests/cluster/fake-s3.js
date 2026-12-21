@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Zenthcloud, Inc.
+// Copyright (c) 2026 AetherIdentity, Inc.
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 //
@@ -13,7 +13,7 @@
 // and whose method is `method` by `delayMs`, then answers `status` instead if
 // given, for the next `times` of them. `GET /_faults` lists them, with `hits`.
 
-import { DurableObject } from 'zenthcloud:workers';
+import { DurableObject } from 'aether-identity:workers';
 
 const PAGE = 1000;
 // Storage values are capped at 128 KiB: a body is stored in chunks, under keys

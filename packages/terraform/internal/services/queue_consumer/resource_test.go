@@ -6,12 +6,12 @@ import (
 	"os"
 	"testing"
 
-	cfv1 "github.com/skygenesisenterprise/zenthcloud/zenthcloud-go"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7"
-	"github.com/skygenesisenterprise/zenthcloud/zenthcloud-go/v7/queues"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/consts"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	cfv1 "github.com/skygenesisenterprise/aether-identity/aether-identity-go"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7"
+	"github.com/skygenesisenterprise/aether-identity/aether-identity-go/v7/queues"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/consts"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -26,24 +26,24 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_queue_consumer", &resource.Sweeper{
-		Name: "zenthcloud_queue_consumer",
-		F:    testSweepZenthcloudQueueConsumers,
+	resource.AddTestSweepers("aether-identity_queue_consumer", &resource.Sweeper{
+		Name: "aether-identity_queue_consumer",
+		F:    testSweepAetherIdentityQueueConsumers,
 	})
 }
 
-func testSweepZenthcloudQueueConsumers(r string) error {
+func testSweepAetherIdentityQueueConsumers(r string) error {
 	ctx := context.Background()
 	clientV1, clientErr := acctest.SharedV1Client()
 	if clientErr != nil {
-		tflog.Error(ctx, fmt.Sprintf("Failed to create Zenthcloud client: %s", clientErr))
+		tflog.Error(ctx, fmt.Sprintf("Failed to create AetherIdentity client: %s", clientErr))
 		return clientErr
 	}
 	clientV6 := acctest.SharedClient()
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping queue consumers sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping queue consumers sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
@@ -67,7 +67,7 @@ func testSweepZenthcloudQueueConsumers(r string) error {
 		}
 
 		consumersPage, err := clientV6.Queues.Consumers.List(ctx, queue.ID, queues.ConsumerListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to fetch consumers for queue %s: %s", queue.Name, err))
@@ -77,7 +77,7 @@ func testSweepZenthcloudQueueConsumers(r string) error {
 		for _, consumer := range consumersPage.Result {
 			tflog.Info(ctx, fmt.Sprintf("Deleting queue consumer: %s (queue: %s, account: %s)", consumer.ConsumerID, queue.Name, accountID))
 			_, err := clientV6.Queues.Consumers.Delete(ctx, queue.ID, consumer.ConsumerID, queues.ConsumerDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete queue consumer %s: %s", consumer.ConsumerID, err))
@@ -90,14 +90,14 @@ func testSweepZenthcloudQueueConsumers(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudQueueConsumer_Worker_UpdateDeadLetterQueue(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_Worker_UpdateDeadLetterQueue(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
 	dlq1 := "dlq-1-" + rnd
 	dlq2 := "dlq-2-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -105,17 +105,17 @@ func TestAccZenthcloudQueueConsumer_Worker_UpdateDeadLetterQueue(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerWithDeadLetter(rnd, accountID, queueName, dlq1),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerWithDeadLetter(rnd, accountID, queueName, dlq1),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("worker")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("dead_letter_queue"), knownvalue.StringExact(dlq1)),
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerWithDeadLetterUpdate(rnd, accountID, queueName, dlq1, dlq2),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerWithDeadLetterUpdate(rnd, accountID, queueName, dlq1, dlq2),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("worker")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("dead_letter_queue"), knownvalue.StringExact(dlq2)),
@@ -125,14 +125,14 @@ func TestAccZenthcloudQueueConsumer_Worker_UpdateDeadLetterQueue(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_HttpPull_UpdateDeadLetterQueue(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_HttpPull_UpdateDeadLetterQueue(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
 	dlq1 := "dlq-1-" + rnd
 	dlq2 := "dlq-2-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -140,17 +140,17 @@ func TestAccZenthcloudQueueConsumer_HttpPull_UpdateDeadLetterQueue(t *testing.T)
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerHttpPullWithDeadLetter(rnd, accountID, queueName, dlq1),
+				Config: testAccCheckAetherIdentityQueueConsumerHttpPullWithDeadLetter(rnd, accountID, queueName, dlq1),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("http_pull")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("dead_letter_queue"), knownvalue.StringExact(dlq1)),
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudQueueConsumerHttpPullWithDeadLetterUpdate(rnd, accountID, queueName, dlq1, dlq2),
+				Config: testAccCheckAetherIdentityQueueConsumerHttpPullWithDeadLetterUpdate(rnd, accountID, queueName, dlq1, dlq2),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("http_pull")),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("dead_letter_queue"), knownvalue.StringExact(dlq2)),
@@ -160,12 +160,12 @@ func TestAccZenthcloudQueueConsumer_HttpPull_UpdateDeadLetterQueue(t *testing.T)
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_HttpPull_UpdateSettings(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_HttpPull_UpdateSettings(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -173,10 +173,10 @@ func TestAccZenthcloudQueueConsumer_HttpPull_UpdateSettings(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerHttpPullWithSettings(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerHttpPullWithSettings(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("http_pull")),
@@ -185,7 +185,7 @@ func TestAccZenthcloudQueueConsumer_HttpPull_UpdateSettings(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudQueueConsumerHttpPullWithSettingsUpdate(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerHttpPullWithSettingsUpdate(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("http_pull")),
@@ -197,24 +197,24 @@ func TestAccZenthcloudQueueConsumer_HttpPull_UpdateSettings(t *testing.T) {
 	})
 }
 
-func testSweepZenthcloudQueueConsumer(r string) error {
+func testSweepAetherIdentityQueueConsumer(r string) error {
 	ctx := context.Background()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	if accountID == "" {
-		tflog.Info(ctx, "Skipping queue consumers sweep: ZENTHCLOUD_ACCOUNT_ID not set")
+		tflog.Info(ctx, "Skipping queue consumers sweep: AETHERIDENTITY_ACCOUNT_ID not set")
 		return nil
 	}
 
 	client := acctest.SharedClient()
 	if client == nil {
-		tflog.Error(ctx, "Failed to create Zenthcloud client")
-		return fmt.Errorf("failed to create Zenthcloud client")
+		tflog.Error(ctx, "Failed to create AetherIdentity client")
+		return fmt.Errorf("failed to create AetherIdentity client")
 	}
 
 	// List all queues first
 	queueList, err := client.Queues.List(ctx, queues.QueueListParams{
-		AccountID: zenthcloud.F(accountID),
+		AccountID: aether-identity.F(accountID),
 	})
 	if err != nil {
 		tflog.Error(ctx, fmt.Sprintf("Failed to list queues: %s", err))
@@ -229,7 +229,7 @@ func testSweepZenthcloudQueueConsumer(r string) error {
 	// For each queue, list and delete consumers
 	for _, queue := range queueList.Result {
 		consumers, err := client.Queues.Consumers.List(ctx, queue.QueueID, queues.ConsumerListParams{
-			AccountID: zenthcloud.F(accountID),
+			AccountID: aether-identity.F(accountID),
 		})
 		if err != nil {
 			tflog.Error(ctx, fmt.Sprintf("Failed to list consumers for queue %s: %s", queue.QueueID, err))
@@ -239,7 +239,7 @@ func testSweepZenthcloudQueueConsumer(r string) error {
 		for _, consumer := range consumers.Result {
 			tflog.Info(ctx, fmt.Sprintf("Deleting queue consumer: %s (queue: %s) (account: %s)", consumer.ConsumerID, queue.QueueID, accountID))
 			_, err := client.Queues.Consumers.Delete(ctx, queue.QueueID, consumer.ConsumerID, queues.ConsumerDeleteParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			})
 			if err != nil {
 				tflog.Error(ctx, fmt.Sprintf("Failed to delete queue consumer %s: %s", consumer.ConsumerID, err))
@@ -252,12 +252,12 @@ func testSweepZenthcloudQueueConsumer(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudQueueConsumer_Worker(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_Worker(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -265,10 +265,10 @@ func TestAccZenthcloudQueueConsumer_Worker(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorker(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorker(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("queue_id"), knownvalue.NotNull()),
@@ -282,12 +282,12 @@ func TestAccZenthcloudQueueConsumer_Worker(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_HttpPull(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_HttpPull(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -295,10 +295,10 @@ func TestAccZenthcloudQueueConsumer_HttpPull(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerHttpPull(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerHttpPull(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("queue_id"), knownvalue.NotNull()),
@@ -311,12 +311,12 @@ func TestAccZenthcloudQueueConsumer_HttpPull(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumerWorker_WithSettings(t *testing.T) {
+func TestAccAetherIdentityQueueConsumerWorker_WithSettings(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -324,10 +324,10 @@ func TestAccZenthcloudQueueConsumerWorker_WithSettings(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerWithSettings(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerWithSettings(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("queue_id"), knownvalue.NotNull()),
@@ -344,12 +344,12 @@ func TestAccZenthcloudQueueConsumerWorker_WithSettings(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_Worker_Update(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_Worker_Update(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -357,10 +357,10 @@ func TestAccZenthcloudQueueConsumer_Worker_Update(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerUpdateStart(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerUpdateStart(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("queue_id"), knownvalue.NotNull()),
@@ -370,7 +370,7 @@ func TestAccZenthcloudQueueConsumer_Worker_Update(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerUpdate(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerUpdate(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("account_id"), knownvalue.StringExact(accountID)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("type"), knownvalue.StringExact("worker")),
@@ -381,13 +381,13 @@ func TestAccZenthcloudQueueConsumer_Worker_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_Worker_NoReplacementOnReplan(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_Worker_NoReplacementOnReplan(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
 
-	config := testAccCheckZenthcloudQueueConsumerWorker(rnd, accountID, queueName)
+	config := testAccCheckAetherIdentityQueueConsumerWorker(rnd, accountID, queueName)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -395,7 +395,7 @@ func TestAccZenthcloudQueueConsumer_Worker_NoReplacementOnReplan(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,
@@ -412,12 +412,12 @@ func TestAccZenthcloudQueueConsumer_Worker_NoReplacementOnReplan(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudQueueConsumer_Worker_UpdateSettings(t *testing.T) {
+func TestAccAetherIdentityQueueConsumer_Worker_UpdateSettings(t *testing.T) {
 	t.Parallel()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 	rnd := utils.GenerateRandomResourceName()
 	queueName := "test-queue-" + rnd
-	resourceName := "zenthcloud_queue_consumer." + rnd
+	resourceName := "aether-identity_queue_consumer." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -425,10 +425,10 @@ func TestAccZenthcloudQueueConsumer_Worker_UpdateSettings(t *testing.T) {
 			acctest.TestAccPreCheck_AccountID(t)
 		},
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
-		CheckDestroy:             testAccCheckZenthcloudQueueConsumerDestroy,
+		CheckDestroy:             testAccCheckAetherIdentityQueueConsumerDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerWithSettingsUpdateStart(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerWithSettingsUpdateStart(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("batch_size"), knownvalue.Float64Exact(10)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("max_retries"), knownvalue.Float64Exact(3)),
@@ -436,7 +436,7 @@ func TestAccZenthcloudQueueConsumer_Worker_UpdateSettings(t *testing.T) {
 				},
 			},
 			{
-				Config: testAccCheckZenthcloudQueueConsumerWorkerWithSettingsUpdate(rnd, accountID, queueName),
+				Config: testAccCheckAetherIdentityQueueConsumerWorkerWithSettingsUpdate(rnd, accountID, queueName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("batch_size"), knownvalue.Float64Exact(20)),
 					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New("settings").AtMapKey("max_retries"), knownvalue.Float64Exact(5)),
@@ -447,11 +447,11 @@ func TestAccZenthcloudQueueConsumer_Worker_UpdateSettings(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudQueueConsumerDestroy(s *terraform.State) error {
+func testAccCheckAetherIdentityQueueConsumerDestroy(s *terraform.State) error {
 	client := acctest.SharedClient()
 
 	for _, rs := range s.RootModule().Resources {
-		if rs.Type != "zenthcloud_queue_consumer" {
+		if rs.Type != "aether-identity_queue_consumer" {
 			continue
 		}
 
@@ -464,7 +464,7 @@ func testAccCheckZenthcloudQueueConsumerDestroy(s *terraform.State) error {
 			queueID,
 			consumerID,
 			queues.ConsumerGetParams{
-				AccountID: zenthcloud.F(accountID),
+				AccountID: aether-identity.F(accountID),
 			},
 		)
 		if err == nil {
@@ -475,54 +475,54 @@ func testAccCheckZenthcloudQueueConsumerDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckZenthcloudQueueConsumerWorker(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorker(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerUpdateStart(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerUpdateStart(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_update_start.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerUpdate(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerUpdate(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_update.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerWithSettings(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerWithSettings(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_with_settings.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerWithSettingsUpdateStart(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerWithSettingsUpdateStart(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_with_settings_update_start.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerWithSettingsUpdate(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerWithSettingsUpdate(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_with_settings_update.tf", accountID, queueName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerHttpPull(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerHttpPull(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_http.tf", accountID, queueName, rnd, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerHttpPullWithSettings(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerHttpPullWithSettings(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_http_with_settings.tf", accountID, queueName, rnd, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerHttpPullWithSettingsUpdate(rnd, accountID, queueName string) string {
+func testAccCheckAetherIdentityQueueConsumerHttpPullWithSettingsUpdate(rnd, accountID, queueName string) string {
 	return acctest.LoadTestCase("queueconsumer_http_with_settings_update.tf", accountID, queueName, rnd, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerWithDeadLetter(rnd, accountID, queueName, dlqName string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerWithDeadLetter(rnd, accountID, queueName, dlqName string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_with_dead_letter.tf", accountID, queueName, accountID, dlqName, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerWorkerWithDeadLetterUpdate(rnd, accountID, queueName, dlqName1, dlqName2 string) string {
+func testAccCheckAetherIdentityQueueConsumerWorkerWithDeadLetterUpdate(rnd, accountID, queueName, dlqName1, dlqName2 string) string {
 	return acctest.LoadTestCase("queueconsumer_worker_with_dead_letter_update.tf", accountID, queueName, accountID, dlqName1, accountID, dlqName2, rnd, accountID, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerHttpPullWithDeadLetter(rnd, accountID, queueName, dlqName string) string {
+func testAccCheckAetherIdentityQueueConsumerHttpPullWithDeadLetter(rnd, accountID, queueName, dlqName string) string {
 	return acctest.LoadTestCase("queueconsumer_http_with_dead_letter.tf", accountID, queueName, accountID, dlqName, rnd, accountID)
 }
 
-func testAccCheckZenthcloudQueueConsumerHttpPullWithDeadLetterUpdate(rnd, accountID, queueName, dlqName1, dlqName2 string) string {
+func testAccCheckAetherIdentityQueueConsumerHttpPullWithDeadLetterUpdate(rnd, accountID, queueName, dlqName1, dlqName2 string) string {
 	return acctest.LoadTestCase("queueconsumer_http_with_dead_letter_update.tf", accountID, queueName, accountID, dlqName1, accountID, dlqName2, rnd, accountID)
 }

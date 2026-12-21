@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_zero_trust_gateway_pacfiles Data Source - Zenthcloud"
+page_title: "aether-identity_zero_trust_gateway_pacfiles Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Zero Trust ReadZero Trust Write
 ---
 
-# zenthcloud_zero_trust_gateway_pacfiles (Data Source)
+# aether-identity_zero_trust_gateway_pacfiles (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_zero_trust_gateway_pacfiles" "example_zero_trust_gateway_pacfiles" {
+data "aether-identity_zero_trust_gateway_pacfiles" "example_zero_trust_gateway_pacfiles" {
   account_id = "699d98642c564d2e855e9661899b7252"
 }
 ```
@@ -26,7 +26,7 @@ data "zenthcloud_zero_trust_gateway_pacfiles" "example_zero_trust_gateway_pacfil
 
 ### Optional
 
-- `account_id` (String) Specify the Zenthcloud account identifier.
+- `account_id` (String) Specify the AetherIdentity account identifier.
 - `max_items` (Number) Max items to fetch, default: 1000
 
 ### Read-Only

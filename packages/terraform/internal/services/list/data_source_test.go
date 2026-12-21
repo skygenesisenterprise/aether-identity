@@ -5,22 +5,22 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestAccZenthcloudListWithItems_IP_Datasource(t *testing.T) {
+func TestAccAetherIdentityListWithItems_IP_Datasource(t *testing.T) {
 
 	rndIP := utils.GenerateRandomResourceName()
 
-	datasourceName := fmt.Sprintf("data.zenthcloud_list.%s", rndIP)
+	datasourceName := fmt.Sprintf("data.aether-identity_list.%s", rndIP)
 
 	descriptionIP := fmt.Sprintf("description.%s", rndIP)
 
 	listNameIP := fmt.Sprintf("%s%s", listTestPrefix, rndIP)
 
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
@@ -30,7 +30,7 @@ func TestAccZenthcloudListWithItems_IP_Datasource(t *testing.T) {
 		ProtoV6ProviderFactories: acctest.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckZenthcloudListWithIPItemsDataSource(rndIP, listNameIP, descriptionIP, accountID, "ip", ""),
+				Config: testAccCheckAetherIdentityListWithIPItemsDataSource(rndIP, listNameIP, descriptionIP, accountID, "ip", ""),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(datasourceName, "name", listNameIP),
 					resource.TestCheckResourceAttr(datasourceName, "account_id", accountID),
@@ -47,7 +47,7 @@ func TestAccZenthcloudListWithItems_IP_Datasource(t *testing.T) {
 			},
 
 			{
-				Config: testAccCheckZenthcloudListWithIPItemsDataSource(rndIP, listNameIP, descriptionIP, accountID, "ip", "1.1.1.1"),
+				Config: testAccCheckAetherIdentityListWithIPItemsDataSource(rndIP, listNameIP, descriptionIP, accountID, "ip", "1.1.1.1"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(datasourceName, "name", listNameIP),
 					resource.TestCheckResourceAttr(datasourceName, "account_id", accountID),
@@ -63,6 +63,6 @@ func TestAccZenthcloudListWithItems_IP_Datasource(t *testing.T) {
 	})
 }
 
-func testAccCheckZenthcloudListWithIPItemsDataSource(resourceName, listName, description, accountID, kind, search string) string {
+func testAccCheckAetherIdentityListWithIPItemsDataSource(resourceName, listName, description, accountID, kind, search string) string {
 	return acctest.LoadTestCase("listwithipitems_datasource.tf", resourceName, listName, description, accountID, kind, search)
 }

@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -20,13 +20,13 @@ func TestMain(m *testing.M) {
 }
 
 func init() {
-	resource.AddTestSweepers("zenthcloud_r2_custom_domain", &resource.Sweeper{
-		Name: "zenthcloud_r2_custom_domain",
-		F:    testSweepZenthcloudR2CustomDomain,
+	resource.AddTestSweepers("aether-identity_r2_custom_domain", &resource.Sweeper{
+		Name: "aether-identity_r2_custom_domain",
+		F:    testSweepAetherIdentityR2CustomDomain,
 	})
 }
 
-func testSweepZenthcloudR2CustomDomain(r string) error {
+func testSweepAetherIdentityR2CustomDomain(r string) error {
 	ctx := context.Background()
 	// R2 Custom Domain is a bucket-level configuration.
 	// When R2 buckets are swept, custom domains are cleaned up automatically.
@@ -35,12 +35,12 @@ func testSweepZenthcloudR2CustomDomain(r string) error {
 	return nil
 }
 
-func TestAccZenthcloudR2CustomDomain_Basic(t *testing.T) {
+func TestAccAetherIdentityR2CustomDomain_Basic(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domainName := rnd + "." + os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_r2_custom_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domainName := rnd + "." + os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_r2_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -89,12 +89,12 @@ func TestAccZenthcloudR2CustomDomain_Basic(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2CustomDomain_Update(t *testing.T) {
+func TestAccAetherIdentityR2CustomDomain_Update(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domainName := rnd + "." + os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_r2_custom_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domainName := rnd + "." + os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_r2_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -149,12 +149,12 @@ func TestAccZenthcloudR2CustomDomain_Update(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2CustomDomain_JurisdictionEU(t *testing.T) {
+func TestAccAetherIdentityR2CustomDomain_JurisdictionEU(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domainName := rnd + "." + os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_r2_custom_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domainName := rnd + "." + os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_r2_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -182,12 +182,12 @@ func TestAccZenthcloudR2CustomDomain_JurisdictionEU(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2CustomDomain_JurisdictionFedramp(t *testing.T) {
+func TestAccAetherIdentityR2CustomDomain_JurisdictionFedramp(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domainName := rnd + "." + os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_r2_custom_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domainName := rnd + "." + os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_r2_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },
@@ -215,12 +215,12 @@ func TestAccZenthcloudR2CustomDomain_JurisdictionFedramp(t *testing.T) {
 	})
 }
 
-func TestAccZenthcloudR2CustomDomain_Minimal(t *testing.T) {
+func TestAccAetherIdentityR2CustomDomain_Minimal(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	zoneID := os.Getenv("ZENTHCLOUD_ZONE_ID")
-	domainName := rnd + "." + os.Getenv("ZENTHCLOUD_DOMAIN")
-	resourceName := "zenthcloud_r2_custom_domain." + rnd
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	zoneID := os.Getenv("AETHERIDENTITY_ZONE_ID")
+	domainName := rnd + "." + os.Getenv("AETHERIDENTITY_DOMAIN")
+	resourceName := "aether-identity_r2_custom_domain." + rnd
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.TestAccPreCheck(t) },

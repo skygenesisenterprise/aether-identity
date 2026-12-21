@@ -3,7 +3,7 @@
 > **Experimental Preview**
 
 ```sh
-git clone https://github.com/skygenesisenterprise/zenthcloud
+git clone https://github.com/skygenesisenterprise/aether-identity
 cd workers-rs/examples/emscripten-incoming-tcp
 npx wrangler dev
 ```

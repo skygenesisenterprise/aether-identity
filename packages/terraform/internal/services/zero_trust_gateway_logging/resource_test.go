@@ -5,18 +5,18 @@ import (
 	"os"
 	"testing"
 
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/acctest"
-	"github.com/skygenesisenterprise/zenthcloud/terraform-provider-zenthcloud/internal/utils"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/acctest"
+	"github.com/skygenesisenterprise/aether-identity/terraform-provider-aether-identity/internal/utils"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
 func TestAccUpgradeZeroTrustGatewayLogging_FromPublishedV5(t *testing.T) {
 	rnd := utils.GenerateRandomResourceName()
-	accountID := os.Getenv("ZENTHCLOUD_ACCOUNT_ID")
-	resourceName := fmt.Sprintf("zenthcloud_zero_trust_gateway_logging.%s", rnd)
+	accountID := os.Getenv("AETHERIDENTITY_ACCOUNT_ID")
+	resourceName := fmt.Sprintf("aether-identity_zero_trust_gateway_logging.%s", rnd)
 
 	config := fmt.Sprintf(`
-resource "zenthcloud_zero_trust_gateway_logging" "%[1]s" {
+resource "aether-identity_zero_trust_gateway_logging" "%[1]s" {
   account_id = "%[2]s"
 }
 `, rnd, accountID)
@@ -29,8 +29,8 @@ resource "zenthcloud_zero_trust_gateway_logging" "%[1]s" {
 		Steps: []resource.TestStep{
 			{
 				ExternalProviders: map[string]resource.ExternalProvider{
-					"zenthcloud": {
-						Source:            "zenthcloud/zenthcloud",
+					"aether-identity": {
+						Source:            "aether-identity/aether-identity",
 						VersionConstraint: "5.16.0",
 					},
 				},

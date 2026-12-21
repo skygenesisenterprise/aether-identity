@@ -1,10 +1,10 @@
-resource "zenthcloud_account_dns_settings_internal_view" "%[1]s_view" {
+resource "aether-identity_account_dns_settings_internal_view" "%[1]s_view" {
   account_id = "%[2]s"
   name       = "%[1]s-view"
   zones      = []  # Create view without zones first
 }
 
-resource "zenthcloud_zero_trust_gateway_policy" "%[1]s" {
+resource "aether-identity_zero_trust_gateway_policy" "%[1]s" {
   account_id  = "%[2]s"
   name        = "%[1]s"
   description = "Internal DNS resolve policy with view"
@@ -14,7 +14,7 @@ resource "zenthcloud_zero_trust_gateway_policy" "%[1]s" {
 
   rule_settings = {
     resolve_dns_internally = {
-      view_id  = zenthcloud_account_dns_settings_internal_view.%[1]s_view.id
+      view_id  = aether-identity_account_dns_settings_internal_view.%[1]s_view.id
       fallback = "public_dns"
     }
   }

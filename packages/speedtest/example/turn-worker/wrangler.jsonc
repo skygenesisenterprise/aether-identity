@@ -1,5 +1,5 @@
 /**
- * https://github.com/skygenesisenterprise/zenthcloud
+ * https://github.com/skygenesisenterprise/aether-identity
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",

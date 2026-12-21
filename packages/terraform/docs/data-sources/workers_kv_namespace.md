@@ -1,12 +1,12 @@
 ---
-page_title: "zenthcloud_workers_kv_namespace Data Source - Zenthcloud"
+page_title: "aether-identity_workers_kv_namespace Data Source - AetherIdentity"
 subcategory: ""
 description: |-
   Accepted Permissions
   Workers KV Storage ReadWorkers KV Storage Write
 ---
 
-# zenthcloud_workers_kv_namespace (Data Source)
+# aether-identity_workers_kv_namespace (Data Source)
 
 Accepted Permissions
 
@@ -16,7 +16,7 @@ Accepted Permissions
 ## Example Usage
 
 ```terraform
-data "zenthcloud_workers_kv_namespace" "example_workers_kv_namespace" {
+data "aether-identity_workers_kv_namespace" "example_workers_kv_namespace" {
   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
   namespace_id = "0f2ac74b498b48028cb68387c421e279"
 }
@@ -27,7 +27,7 @@ data "zenthcloud_workers_kv_namespace" "example_workers_kv_namespace" {
 
 ### Optional
 
-- `account_id` (String) ID of the Zenthcloud account that owns the Workers KV namespaces.
+- `account_id` (String) ID of the AetherIdentity account that owns the Workers KV namespaces.
 - `filter` (Attributes) (see [below for nested schema](#nestedatt--filter))
 - `namespace_id` (String) ID of the Workers KV namespace.
 
