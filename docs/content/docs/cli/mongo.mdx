@@ -1,0 +1,284 @@
+---
+title: "MongoDB"
+description: "Provision and operate MongoDB databases, including backups and external ports. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Provision and operate MongoDB databases, including backups and external ports.
+
+`aether-mailer mongo` exposes **16 commands**. They map one-to-one onto the `mongo.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer mongo --help` to list these commands in your terminal, or
+	`aether-mailer mongo <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer mongo change-password`
+
+Calls `POST /api/trpc/mongo.changePassword`.
+
+```bash
+aether-mailer mongo change-password --mongoId <value> --password <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--password <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo change-status`
+
+Calls `POST /api/trpc/mongo.changeStatus`.
+
+```bash
+aether-mailer mongo change-status --mongoId <value> --applicationStatus <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo create`
+
+Calls `POST /api/trpc/mongo.create`.
+
+```bash
+aether-mailer mongo create --name <value> --environmentId <value> --databaseUser <value> --databasePassword <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--appName <value>` | string | No | — |
+| `--dockerImage <value>` | string | No | — |
+| `--environmentId <value>` | string | Yes | — |
+| `--description <value>` | string | No | — |
+| `--databaseUser <value>` | string | Yes | — |
+| `--databasePassword <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--replicaSets [boolean]` | boolean | No | — |
+| `--no-replicaSets` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo deploy`
+
+Calls `POST /api/trpc/mongo.deploy`.
+
+```bash
+aether-mailer mongo deploy --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo move`
+
+Calls `POST /api/trpc/mongo.move`.
+
+```bash
+aether-mailer mongo move --mongoId <value> --targetEnvironmentId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--targetEnvironmentId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo one`
+
+Calls `GET /api/trpc/mongo.one`.
+
+```bash
+aether-mailer mongo one --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo read-logs`
+
+Calls `GET /api/trpc/mongo.readLogs`.
+
+```bash
+aether-mailer mongo read-logs --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--tail <value>` | number | No | — |
+| `--since <value>` | string | No | — |
+| `--search <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo rebuild`
+
+Calls `POST /api/trpc/mongo.rebuild`.
+
+```bash
+aether-mailer mongo rebuild --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo reload`
+
+Calls `POST /api/trpc/mongo.reload`.
+
+```bash
+aether-mailer mongo reload --mongoId <value> --appName <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--appName <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo remove`
+
+Calls `POST /api/trpc/mongo.remove`.
+
+```bash
+aether-mailer mongo remove --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo save-environment`
+
+Calls `POST /api/trpc/mongo.saveEnvironment`.
+
+```bash
+aether-mailer mongo save-environment --mongoId <value> --env <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--env <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo save-external-port`
+
+Calls `POST /api/trpc/mongo.saveExternalPort`.
+
+```bash
+aether-mailer mongo save-external-port --mongoId <value> --externalPort <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--externalPort <value>` | number | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo search`
+
+Calls `GET /api/trpc/mongo.search`.
+
+```bash
+aether-mailer mongo search [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--q <value>` | string | No | — |
+| `--name <value>` | string | No | — |
+| `--appName <value>` | string | No | — |
+| `--description <value>` | string | No | — |
+| `--projectId <value>` | string | No | — |
+| `--environmentId <value>` | string | No | — |
+| `--limit <value>` | number | No | — |
+| `--offset <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo start`
+
+Calls `POST /api/trpc/mongo.start`.
+
+```bash
+aether-mailer mongo start --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo stop`
+
+Calls `POST /api/trpc/mongo.stop`.
+
+```bash
+aether-mailer mongo stop --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer mongo update`
+
+Calls `POST /api/trpc/mongo.update`.
+
+```bash
+aether-mailer mongo update --mongoId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--mongoId <value>` | string | Yes | — |
+| `--name <value>` | string | No | — |
+| `--appName <value>` | string | No | — |
+| `--description <value>` | string | No | — |
+| `--databaseUser <value>` | string | No | — |
+| `--databasePassword <value>` | string | No | — |
+| `--dockerImage <value>` | string | No | — |
+| `--command <value>` | string | No | — |
+| `--args <json>` | array | No | — |
+| `--env <value>` | string | No | — |
+| `--memoryReservation <value>` | string | No | — |
+| `--memoryLimit <value>` | string | No | — |
+| `--cpuReservation <value>` | string | No | — |
+| `--cpuLimit <value>` | string | No | — |
+| `--externalPort <value>` | number | No | — |
+| `--applicationStatus <value>` | string | No | `idle`, `running`, `done`, `error` |
+| `--healthCheckSwarm <json>` | object | No | — |
+| `--restartPolicySwarm <json>` | object | No | — |
+| `--placementSwarm <json>` | object | No | — |
+| `--updateConfigSwarm <json>` | object | No | — |
+| `--rollbackConfigSwarm <json>` | object | No | — |
+| `--modeSwarm <json>` | object | No | — |
+| `--labelsSwarm <json>` | object | No | — |
+| `--networkSwarm <json>` | array | No | — |
+| `--stopGracePeriodSwarm <value>` | number | No | — |
+| `--endpointSpecSwarm <json>` | object | No | — |
+| `--ulimitsSwarm <json>` | array | No | — |
+| `--replicas <value>` | number | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--environmentId <value>` | string | No | — |
+| `--replicaSets [boolean]` | boolean | No | — |
+| `--no-replicaSets` | boolean | No | — |
+| `--networkIds <json>` | array | No | — |
+| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--profile <name>` | string | No | — |

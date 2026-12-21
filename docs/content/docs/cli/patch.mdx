@@ -1,0 +1,199 @@
+---
+title: "Patches"
+description: "Versioned file overrides applied to an application at deploy time. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Versioned file overrides applied to an application at deploy time.
+
+`aether-mailer patch` exposes **12 commands**. They map one-to-one onto the `patch.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer patch --help` to list these commands in your terminal, or
+	`aether-mailer patch <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer patch by-entity-id`
+
+Calls `GET /api/trpc/patch.byEntityId`.
+
+```bash
+aether-mailer patch by-entity-id --id <value> --type <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch clean-patch-repos`
+
+Calls `POST /api/trpc/patch.cleanPatchRepos`.
+
+```bash
+aether-mailer patch clean-patch-repos [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch create`
+
+Calls `POST /api/trpc/patch.create`.
+
+```bash
+aether-mailer patch create --filePath <value> --content <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--filePath <value>` | string | Yes | — |
+| `--content <value>` | string | Yes | — |
+| `--type <value>` | string | No | `create`, `update`, `delete` |
+| `--enabled [boolean]` | boolean | No | — |
+| `--no-enabled` | boolean | No | — |
+| `--applicationId <value>` | string | No | — |
+| `--composeId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch delete`
+
+Calls `POST /api/trpc/patch.delete`.
+
+```bash
+aether-mailer patch delete --patchId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--patchId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch ensure-repo`
+
+Calls `POST /api/trpc/patch.ensureRepo`.
+
+```bash
+aether-mailer patch ensure-repo --id <value> --type <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch mark-file-for-deletion`
+
+Calls `POST /api/trpc/patch.markFileForDeletion`.
+
+```bash
+aether-mailer patch mark-file-for-deletion --id <value> --type <value> --filePath <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--filePath <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch one`
+
+Calls `GET /api/trpc/patch.one`.
+
+```bash
+aether-mailer patch one --patchId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--patchId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch read-repo-directories`
+
+Calls `GET /api/trpc/patch.readRepoDirectories`.
+
+```bash
+aether-mailer patch read-repo-directories --id <value> --type <value> --repoPath <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--repoPath <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch read-repo-file`
+
+Calls `GET /api/trpc/patch.readRepoFile`.
+
+```bash
+aether-mailer patch read-repo-file --id <value> --type <value> --filePath <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--filePath <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch save-file-as-patch`
+
+Calls `POST /api/trpc/patch.saveFileAsPatch`.
+
+```bash
+aether-mailer patch save-file-as-patch --id <value> --type <value> --filePath <value> --content <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--id <value>` | string | Yes | — |
+| `--type <value>` | string | Yes | `application`, `compose` |
+| `--filePath <value>` | string | Yes | — |
+| `--content <value>` | string | Yes | — |
+| `--patchType <value>` | string | No | `create`, `update` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch toggle-enabled`
+
+Calls `POST /api/trpc/patch.toggleEnabled`.
+
+```bash
+aether-mailer patch toggle-enabled --patchId <value> --enabled [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--patchId <value>` | string | Yes | — |
+| `--enabled [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer patch update`
+
+Calls `POST /api/trpc/patch.update`.
+
+```bash
+aether-mailer patch update --patchId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--patchId <value>` | string | Yes | — |
+| `--type <value>` | string | No | `create`, `update`, `delete` |
+| `--filePath <value>` | string | No | — |
+| `--enabled [boolean]` | boolean | No | — |
+| `--no-enabled` | boolean | No | — |
+| `--content <value>` | string | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--updatedAt <value>` | string | No | — |
+| `--profile <name>` | string | No | — |

@@ -1,0 +1,291 @@
+---
+title: "Registries"
+description: "Container registries used to pull private images. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Container registries used to pull private images.
+
+`aether-mailer registry` exposes **17 commands**. They map one-to-one onto the `registry.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer registry --help` to list these commands in your terminal, or
+	`aether-mailer registry <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer registry all`
+
+Calls `GET /api/trpc/registry.all`.
+
+```bash
+aether-mailer registry all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry capabilities`
+
+Calls `GET /api/trpc/registry.capabilities`.
+
+```bash
+aether-mailer registry capabilities --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry create`
+
+Calls `POST /api/trpc/registry.create`.
+
+```bash
+aether-mailer registry create --registryName <value> --registryUrl <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryName <value>` | string | Yes | — |
+| `--providerType <value>` | string | No | `docker-hub`, `ghcr`, `gitlab`, `ecr`, `gar`, `acr`, `quay`, `artifactory`, `harbor`, `zot`, `distribution`, `nexus`, `generic-oci` |
+| `--username <value>` | string | No | — |
+| `--password <value>` | string | No | — |
+| `--registryUrl <value>` | string | Yes | — |
+| `--namespace <value>` | string | No | — |
+| `--imagePrefix <value>` | string | No | — |
+| `--authMethod <value>` | string | No | `none`, `basic`, `token` |
+| `--credentialSource <value>` | string | No | `secret`, `inline` |
+| `--vaultSecretId <value>` | string | No | — |
+| `--allowAnonymous [boolean]` | boolean | No | — |
+| `--no-allowAnonymous` | boolean | No | — |
+| `--registryType <value>` | string | No | `cloud`, `selfHosted` |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry delete-image`
+
+Calls `POST /api/trpc/registry.deleteImage`.
+
+```bash
+aether-mailer registry delete-image --registryId <value> --repository <value> --digest <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--repository <value>` | string | Yes | — |
+| `--digest <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry descriptors`
+
+Calls `GET /api/trpc/registry.descriptors`.
+
+```bash
+aether-mailer registry descriptors [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry get-digest`
+
+Calls `GET /api/trpc/registry.getDigest`.
+
+```bash
+aether-mailer registry get-digest --registryId <value> --repository <value> --reference <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--repository <value>` | string | Yes | — |
+| `--reference <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry get-manifest`
+
+Calls `GET /api/trpc/registry.getManifest`.
+
+```bash
+aether-mailer registry get-manifest --registryId <value> --repository <value> --reference <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--repository <value>` | string | Yes | — |
+| `--reference <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry health`
+
+Calls `GET /api/trpc/registry.health`.
+
+```bash
+aether-mailer registry health --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry list-repositories`
+
+Calls `GET /api/trpc/registry.listRepositories`.
+
+```bash
+aether-mailer registry list-repositories --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry list-tags`
+
+Calls `GET /api/trpc/registry.listTags`.
+
+```bash
+aether-mailer registry list-tags --registryId <value> --repository <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--repository <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry one`
+
+Calls `GET /api/trpc/registry.one`.
+
+```bash
+aether-mailer registry one --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry remove`
+
+Calls `POST /api/trpc/registry.remove`.
+
+```bash
+aether-mailer registry remove --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry secret-options`
+
+Calls `GET /api/trpc/registry.secretOptions`.
+
+```bash
+aether-mailer registry secret-options [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry test-connection`
+
+Calls `POST /api/trpc/registry.testConnection`.
+
+```bash
+aether-mailer registry test-connection [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | No | — |
+| `--providerType <value>` | string | No | `docker-hub`, `ghcr`, `gitlab`, `ecr`, `gar`, `acr`, `quay`, `artifactory`, `harbor`, `zot`, `distribution`, `nexus`, `generic-oci` |
+| `--registryUrl <value>` | string | No | — |
+| `--namespace <value>` | string | No | — |
+| `--authMethod <value>` | string | No | `none`, `basic`, `token` |
+| `--credentialSource <value>` | string | No | `secret`, `inline` |
+| `--vaultSecretId <value>` | string | No | — |
+| `--username <value>` | string | No | — |
+| `--password <value>` | string | No | — |
+| `--allowAnonymous [boolean]` | boolean | No | — |
+| `--no-allowAnonymous` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry test-registry`
+
+Calls `POST /api/trpc/registry.testRegistry`.
+
+```bash
+aether-mailer registry test-registry [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | No | — |
+| `--providerType <value>` | string | No | `docker-hub`, `ghcr`, `gitlab`, `ecr`, `gar`, `acr`, `quay`, `artifactory`, `harbor`, `zot`, `distribution`, `nexus`, `generic-oci` |
+| `--registryUrl <value>` | string | No | — |
+| `--namespace <value>` | string | No | — |
+| `--authMethod <value>` | string | No | `none`, `basic`, `token` |
+| `--credentialSource <value>` | string | No | `secret`, `inline` |
+| `--vaultSecretId <value>` | string | No | — |
+| `--username <value>` | string | No | — |
+| `--password <value>` | string | No | — |
+| `--allowAnonymous [boolean]` | boolean | No | — |
+| `--no-allowAnonymous` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry test-registry-by-id`
+
+Calls `POST /api/trpc/registry.testRegistryById`.
+
+```bash
+aether-mailer registry test-registry-by-id --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer registry update`
+
+Calls `POST /api/trpc/registry.update`.
+
+```bash
+aether-mailer registry update --registryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--registryId <value>` | string | Yes | — |
+| `--registryName <value>` | string | No | — |
+| `--providerType <value>` | string | No | `docker-hub`, `ghcr`, `gitlab`, `ecr`, `gar`, `acr`, `quay`, `artifactory`, `harbor`, `zot`, `distribution`, `nexus`, `generic-oci` |
+| `--registryUrl <value>` | string | No | — |
+| `--namespace <value>` | string | No | — |
+| `--imagePrefix <value>` | string | No | — |
+| `--authMethod <value>` | string | No | `none`, `basic`, `token` |
+| `--credentialSource <value>` | string | No | `secret`, `inline` |
+| `--vaultSecretId <value>` | string | No | — |
+| `--username <value>` | string | No | — |
+| `--password <value>` | string | No | — |
+| `--allowAnonymous [boolean]` | boolean | No | — |
+| `--no-allowAnonymous` | boolean | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--registryType <value>` | string | No | `cloud`, `selfHosted` |
+| `--organizationId <value>` | string | No | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |

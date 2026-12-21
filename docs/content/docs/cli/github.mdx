@@ -1,0 +1,99 @@
+---
+title: "GitHub"
+description: "GitHub app connections, plus branch and repository lookups. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+GitHub app connections, plus branch and repository lookups.
+
+`aether-mailer github` exposes **6 commands**. They map one-to-one onto the `github.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer github --help` to list these commands in your terminal, or
+	`aether-mailer github <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer github get-github-branches`
+
+Calls `GET /api/trpc/github.getGithubBranches`.
+
+```bash
+aether-mailer github get-github-branches --repo <value> --owner <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--repo <value>` | string | Yes | — |
+| `--owner <value>` | string | Yes | — |
+| `--githubId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer github get-github-repositories`
+
+Calls `GET /api/trpc/github.getGithubRepositories`.
+
+```bash
+aether-mailer github get-github-repositories --githubId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--githubId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer github github-providers`
+
+Calls `GET /api/trpc/github.githubProviders`.
+
+```bash
+aether-mailer github github-providers [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer github one`
+
+Calls `GET /api/trpc/github.one`.
+
+```bash
+aether-mailer github one --githubId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--githubId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer github test-connection`
+
+Calls `POST /api/trpc/github.testConnection`.
+
+```bash
+aether-mailer github test-connection --githubId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--githubId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer github update`
+
+Calls `POST /api/trpc/github.update`.
+
+```bash
+aether-mailer github update --githubId <value> --name <value> --gitProviderId <value> --githubAppName <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--githubId <value>` | string | Yes | — |
+| `--name <value>` | string | Yes | — |
+| `--gitProviderId <value>` | string | Yes | — |
+| `--githubAppName <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |

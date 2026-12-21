@@ -1,0 +1,278 @@
+---
+title: "Redis"
+description: "Provision and operate Redis instances, including backups and external ports. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Provision and operate Redis instances, including backups and external ports.
+
+`aether-mailer redis` exposes **16 commands**. They map one-to-one onto the `redis.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer redis --help` to list these commands in your terminal, or
+	`aether-mailer redis <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer redis change-password`
+
+Calls `POST /api/trpc/redis.changePassword`.
+
+```bash
+aether-mailer redis change-password --redisId <value> --password <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--password <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis change-status`
+
+Calls `POST /api/trpc/redis.changeStatus`.
+
+```bash
+aether-mailer redis change-status --redisId <value> --applicationStatus <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis create`
+
+Calls `POST /api/trpc/redis.create`.
+
+```bash
+aether-mailer redis create --name <value> --databasePassword <value> --environmentId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--appName <value>` | string | No | — |
+| `--databasePassword <value>` | string | Yes | — |
+| `--dockerImage <value>` | string | No | — |
+| `--environmentId <value>` | string | Yes | — |
+| `--description <value>` | string | No | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis deploy`
+
+Calls `POST /api/trpc/redis.deploy`.
+
+```bash
+aether-mailer redis deploy --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis move`
+
+Calls `POST /api/trpc/redis.move`.
+
+```bash
+aether-mailer redis move --redisId <value> --targetEnvironmentId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--targetEnvironmentId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis one`
+
+Calls `GET /api/trpc/redis.one`.
+
+```bash
+aether-mailer redis one --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis read-logs`
+
+Calls `GET /api/trpc/redis.readLogs`.
+
+```bash
+aether-mailer redis read-logs --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--tail <value>` | number | No | — |
+| `--since <value>` | string | No | — |
+| `--search <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis rebuild`
+
+Calls `POST /api/trpc/redis.rebuild`.
+
+```bash
+aether-mailer redis rebuild --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis reload`
+
+Calls `POST /api/trpc/redis.reload`.
+
+```bash
+aether-mailer redis reload --redisId <value> --appName <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--appName <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis remove`
+
+Calls `POST /api/trpc/redis.remove`.
+
+```bash
+aether-mailer redis remove --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis save-environment`
+
+Calls `POST /api/trpc/redis.saveEnvironment`.
+
+```bash
+aether-mailer redis save-environment --redisId <value> --env <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--env <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis save-external-port`
+
+Calls `POST /api/trpc/redis.saveExternalPort`.
+
+```bash
+aether-mailer redis save-external-port --redisId <value> --externalPort <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--externalPort <value>` | number | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis search`
+
+Calls `GET /api/trpc/redis.search`.
+
+```bash
+aether-mailer redis search [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--q <value>` | string | No | — |
+| `--name <value>` | string | No | — |
+| `--appName <value>` | string | No | — |
+| `--description <value>` | string | No | — |
+| `--projectId <value>` | string | No | — |
+| `--environmentId <value>` | string | No | — |
+| `--limit <value>` | number | No | — |
+| `--offset <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis start`
+
+Calls `POST /api/trpc/redis.start`.
+
+```bash
+aether-mailer redis start --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis stop`
+
+Calls `POST /api/trpc/redis.stop`.
+
+```bash
+aether-mailer redis stop --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redis update`
+
+Calls `POST /api/trpc/redis.update`.
+
+```bash
+aether-mailer redis update --redisId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redisId <value>` | string | Yes | — |
+| `--name <value>` | string | No | — |
+| `--appName <value>` | string | No | — |
+| `--description <value>` | string | No | — |
+| `--databasePassword <value>` | string | No | — |
+| `--dockerImage <value>` | string | No | — |
+| `--command <value>` | string | No | — |
+| `--args <json>` | array | No | — |
+| `--env <value>` | string | No | — |
+| `--memoryReservation <value>` | string | No | — |
+| `--memoryLimit <value>` | string | No | — |
+| `--cpuReservation <value>` | string | No | — |
+| `--cpuLimit <value>` | string | No | — |
+| `--externalPort <value>` | number | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--applicationStatus <value>` | string | No | `idle`, `running`, `done`, `error` |
+| `--healthCheckSwarm <json>` | object | No | — |
+| `--restartPolicySwarm <json>` | object | No | — |
+| `--placementSwarm <json>` | object | No | — |
+| `--updateConfigSwarm <json>` | object | No | — |
+| `--rollbackConfigSwarm <json>` | object | No | — |
+| `--modeSwarm <json>` | object | No | — |
+| `--labelsSwarm <json>` | object | No | — |
+| `--networkSwarm <json>` | array | No | — |
+| `--stopGracePeriodSwarm <value>` | number | No | — |
+| `--endpointSpecSwarm <json>` | object | No | — |
+| `--ulimitsSwarm <json>` | array | No | — |
+| `--replicas <value>` | number | No | — |
+| `--environmentId <value>` | string | No | — |
+| `--networkIds <json>` | array | No | — |
+| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
+| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--profile <name>` | string | No | — |

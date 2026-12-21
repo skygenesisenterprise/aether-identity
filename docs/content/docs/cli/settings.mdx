@@ -1,0 +1,745 @@
+---
+title: "Settings"
+description: "Instance-wide settings: Traefik, Docker cleanup, monitoring, GPUs, updates and SSH. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Instance-wide settings: Traefik, Docker cleanup, monitoring, GPUs, updates and SSH.
+
+`aether-mailer settings` exposes **57 commands**. They map one-to-one onto the `settings.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer settings --help` to list these commands in your terminal, or
+	`aether-mailer settings <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer settings assign-domain-server`
+
+Calls `POST /api/trpc/settings.assignDomainServer`.
+
+```bash
+aether-mailer settings assign-domain-server --host <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--host <value>` | string | Yes | — |
+| `--certificateType <value>` | string | No | `letsencrypt`, `none`, `custom` |
+| `--customCertResolver <value>` | string | No | — |
+| `--letsEncryptEmail <value>` | string | No | `` |
+| `--https [boolean]` | boolean | No | — |
+| `--no-https` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings check-gpustatus`
+
+Calls `GET /api/trpc/settings.checkGPUStatus`.
+
+```bash
+aether-mailer settings check-gpustatus [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings check-infrastructure-health`
+
+Calls `GET /api/trpc/settings.checkInfrastructureHealth`.
+
+```bash
+aether-mailer settings check-infrastructure-health [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-all`
+
+Calls `POST /api/trpc/settings.cleanAll`.
+
+```bash
+aether-mailer settings clean-all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-all-deployment-queue`
+
+Calls `POST /api/trpc/settings.cleanAllDeploymentQueue`.
+
+```bash
+aether-mailer settings clean-all-deployment-queue [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-docker-builder`
+
+Calls `POST /api/trpc/settings.cleanDockerBuilder`.
+
+```bash
+aether-mailer settings clean-docker-builder [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-docker-prune`
+
+Calls `POST /api/trpc/settings.cleanDockerPrune`.
+
+```bash
+aether-mailer settings clean-docker-prune [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-monitoring`
+
+Calls `POST /api/trpc/settings.cleanMonitoring`.
+
+```bash
+aether-mailer settings clean-monitoring [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-sshprivate-key`
+
+Calls `POST /api/trpc/settings.cleanSSHPrivateKey`.
+
+```bash
+aether-mailer settings clean-sshprivate-key [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-stopped-containers`
+
+Calls `POST /api/trpc/settings.cleanStoppedContainers`.
+
+```bash
+aether-mailer settings clean-stopped-containers [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-unused-images`
+
+Calls `POST /api/trpc/settings.cleanUnusedImages`.
+
+```bash
+aether-mailer settings clean-unused-images [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings clean-unused-volumes`
+
+Calls `POST /api/trpc/settings.cleanUnusedVolumes`.
+
+```bash
+aether-mailer settings clean-unused-volumes [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-control-plane-runtime`
+
+Calls `GET /api/trpc/settings.getControlPlaneRuntime`.
+
+```bash
+aether-mailer settings get-control-plane-runtime [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-docker-disk-usage`
+
+Calls `GET /api/trpc/settings.getDockerDiskUsage`.
+
+```bash
+aether-mailer settings get-docker-disk-usage [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-ip`
+
+Calls `GET /api/trpc/settings.getIp`.
+
+```bash
+aether-mailer settings get-ip [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-log-cleanup-status`
+
+Calls `GET /api/trpc/settings.getLogCleanupStatus`.
+
+```bash
+aether-mailer settings get-log-cleanup-status [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-aether-mailer-cloud-ips`
+
+Calls `GET /api/trpc/settings.getAetherMailerCloudIps`.
+
+```bash
+aether-mailer settings get-aether-mailer-cloud-ips [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-aether-mailer-version`
+
+Calls `GET /api/trpc/settings.getAetherMailerVersion`.
+
+```bash
+aether-mailer settings get-aether-mailer-version [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-open-api-document`
+
+Calls `GET /api/trpc/settings.getOpenApiDocument`.
+
+```bash
+aether-mailer settings get-open-api-document [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-product`
+
+Calls `GET /api/trpc/settings.getProduct`.
+
+```bash
+aether-mailer settings get-product [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-release-tag`
+
+Calls `GET /api/trpc/settings.getReleaseTag`.
+
+```bash
+aether-mailer settings get-release-tag [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-traefik-overview`
+
+Calls `GET /api/trpc/settings.getTraefikOverview`.
+
+```bash
+aether-mailer settings get-traefik-overview [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-traefik-ports`
+
+Calls `GET /api/trpc/settings.getTraefikPorts`.
+
+```bash
+aether-mailer settings get-traefik-ports [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-update-data`
+
+Calls `POST /api/trpc/settings.getUpdateData`.
+
+```bash
+aether-mailer settings get-update-data [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-update-status`
+
+Calls `GET /api/trpc/settings.getUpdateStatus`.
+
+```bash
+aether-mailer settings get-update-status [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-web-server-ip-candidates`
+
+Calls `GET /api/trpc/settings.getWebServerIpCandidates`.
+
+```bash
+aether-mailer settings get-web-server-ip-candidates [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings get-web-server-settings`
+
+Calls `GET /api/trpc/settings.getWebServerSettings`.
+
+```bash
+aether-mailer settings get-web-server-settings [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings have-activate-requests`
+
+Calls `GET /api/trpc/settings.haveActivateRequests`.
+
+```bash
+aether-mailer settings have-activate-requests [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings have-traefik-dashboard-port-enabled`
+
+Calls `GET /api/trpc/settings.haveTraefikDashboardPortEnabled`.
+
+```bash
+aether-mailer settings have-traefik-dashboard-port-enabled [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings health`
+
+Calls `GET /api/trpc/settings.health`.
+
+```bash
+aether-mailer settings health [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings is-cloud`
+
+Calls `GET /api/trpc/settings.isCloud`.
+
+```bash
+aether-mailer settings is-cloud [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings is-user-subscribed`
+
+Calls `GET /api/trpc/settings.isUserSubscribed`.
+
+```bash
+aether-mailer settings is-user-subscribed [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-directories`
+
+Calls `GET /api/trpc/settings.readDirectories`.
+
+```bash
+aether-mailer settings read-directories [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-middleware-traefik-config`
+
+Calls `GET /api/trpc/settings.readMiddlewareTraefikConfig`.
+
+```bash
+aether-mailer settings read-middleware-traefik-config [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-traefik-config`
+
+Calls `GET /api/trpc/settings.readTraefikConfig`.
+
+```bash
+aether-mailer settings read-traefik-config [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-traefik-env`
+
+Calls `GET /api/trpc/settings.readTraefikEnv`.
+
+```bash
+aether-mailer settings read-traefik-env [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-traefik-file`
+
+Calls `GET /api/trpc/settings.readTraefikFile`.
+
+```bash
+aether-mailer settings read-traefik-file --path <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--path <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings read-web-server-traefik-config`
+
+Calls `GET /api/trpc/settings.readWebServerTraefikConfig`.
+
+```bash
+aether-mailer settings read-web-server-traefik-config [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings reload-server`
+
+Calls `POST /api/trpc/settings.reloadServer`.
+
+```bash
+aether-mailer settings reload-server [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings reload-traefik`
+
+Calls `POST /api/trpc/settings.reloadTraefik`.
+
+```bash
+aether-mailer settings reload-traefik [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings save-sshprivate-key`
+
+Calls `POST /api/trpc/settings.saveSSHPrivateKey`.
+
+```bash
+aether-mailer settings save-sshprivate-key --sshPrivateKey <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sshPrivateKey <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings setup-gpu`
+
+Calls `POST /api/trpc/settings.setupGPU`.
+
+```bash
+aether-mailer settings setup-gpu [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings toggle-dashboard`
+
+Calls `POST /api/trpc/settings.toggleDashboard`.
+
+```bash
+aether-mailer settings toggle-dashboard [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--enableDashboard [boolean]` | boolean | No | — |
+| `--no-enableDashboard` | boolean | No | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings toggle-requests`
+
+Calls `POST /api/trpc/settings.toggleRequests`.
+
+```bash
+aether-mailer settings toggle-requests --enable [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--enable [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-builds-concurrency`
+
+Calls `POST /api/trpc/settings.updateBuildsConcurrency`.
+
+```bash
+aether-mailer settings update-builds-concurrency --buildsConcurrency <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--buildsConcurrency <value>` | number | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-docker-cleanup`
+
+Calls `POST /api/trpc/settings.updateDockerCleanup`.
+
+```bash
+aether-mailer settings update-docker-cleanup --enableDockerCleanup [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--enableDockerCleanup [boolean]` | boolean | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-enforce-sso`
+
+Calls `POST /api/trpc/settings.updateEnforceSSO`.
+
+```bash
+aether-mailer settings update-enforce-sso --enforceSSO [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--enforceSSO [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-log-cleanup`
+
+Calls `POST /api/trpc/settings.updateLogCleanup`.
+
+```bash
+aether-mailer settings update-log-cleanup --cronExpression <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--cronExpression <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-middleware-traefik-config`
+
+Calls `POST /api/trpc/settings.updateMiddlewareTraefikConfig`.
+
+```bash
+aether-mailer settings update-middleware-traefik-config --traefikConfig <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--traefikConfig <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-remote-servers-only`
+
+Calls `POST /api/trpc/settings.updateRemoteServersOnly`.
+
+```bash
+aether-mailer settings update-remote-servers-only --remoteServersOnly [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--remoteServersOnly [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-server`
+
+Calls `POST /api/trpc/settings.updateServer`.
+
+```bash
+aether-mailer settings update-server [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-server-ip`
+
+Calls `POST /api/trpc/settings.updateServerIp`.
+
+```bash
+aether-mailer settings update-server-ip --serverIp <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverIp <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-traefik-config`
+
+Calls `POST /api/trpc/settings.updateTraefikConfig`.
+
+```bash
+aether-mailer settings update-traefik-config --traefikConfig <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--traefikConfig <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-traefik-file`
+
+Calls `POST /api/trpc/settings.updateTraefikFile`.
+
+```bash
+aether-mailer settings update-traefik-file --path <value> --traefikConfig <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--path <value>` | string | Yes | — |
+| `--traefikConfig <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-traefik-ports`
+
+Calls `POST /api/trpc/settings.updateTraefikPorts`.
+
+```bash
+aether-mailer settings update-traefik-ports --additionalPorts <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--serverId <value>` | string | No | — |
+| `--additionalPorts <json>` | array | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings update-web-server-traefik-config`
+
+Calls `POST /api/trpc/settings.updateWebServerTraefikConfig`.
+
+```bash
+aether-mailer settings update-web-server-traefik-config --traefikConfig <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--traefikConfig <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer settings write-traefik-env`
+
+Calls `POST /api/trpc/settings.writeTraefikEnv`.
+
+```bash
+aether-mailer settings write-traefik-env --env <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--env <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |

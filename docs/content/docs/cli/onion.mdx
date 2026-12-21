@@ -1,0 +1,144 @@
+---
+title: "Onion services"
+description: "Tor onion services attached to a Compose stack: create, start, stop and inspect their status. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Tor onion services attached to a Compose stack: create, start, stop and inspect their status.
+
+`aether-mailer onion` exposes **9 commands**. They map one-to-one onto the `onion.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer onion --help` to list these commands in your terminal, or
+	`aether-mailer onion <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer onion create`
+
+Calls `POST /api/trpc/onion.create`.
+
+```bash
+aether-mailer onion create --name <value> --composeId <value> --serviceName <value> --targetPort <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--composeId <value>` | string | Yes | — |
+| `--serviceName <value>` | string | Yes | — |
+| `--targetPort <value>` | number | Yes | — |
+| `--virtualPort <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion delete`
+
+Calls `POST /api/trpc/onion.delete`.
+
+```bash
+aether-mailer onion delete --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--deleteIdentity [boolean]` | boolean | No | — |
+| `--no-deleteIdentity` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion list`
+
+Calls `GET /api/trpc/onion.list`.
+
+```bash
+aether-mailer onion list --composeId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--composeId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion one`
+
+Calls `GET /api/trpc/onion.one`.
+
+```bash
+aether-mailer onion one --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion restart`
+
+Calls `POST /api/trpc/onion.restart`.
+
+```bash
+aether-mailer onion restart --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion start`
+
+Calls `POST /api/trpc/onion.start`.
+
+```bash
+aether-mailer onion start --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion status`
+
+Calls `GET /api/trpc/onion.status`.
+
+```bash
+aether-mailer onion status --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion stop`
+
+Calls `POST /api/trpc/onion.stop`.
+
+```bash
+aether-mailer onion stop --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer onion update`
+
+Calls `POST /api/trpc/onion.update`.
+
+```bash
+aether-mailer onion update --onionServiceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | No | — |
+| `--serviceName <value>` | string | No | — |
+| `--targetPort <value>` | number | No | — |
+| `--virtualPort <value>` | number | No | — |
+| `--onionServiceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |

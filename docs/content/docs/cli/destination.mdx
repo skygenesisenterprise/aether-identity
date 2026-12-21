@@ -1,0 +1,135 @@
+---
+title: "Destinations"
+description: "S3-compatible storage destinations that backups are uploaded to. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+S3-compatible storage destinations that backups are uploaded to.
+
+`aether-mailer destination` exposes **7 commands**. They map one-to-one onto the `destination.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer destination --help` to list these commands in your terminal, or
+	`aether-mailer destination <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer destination all`
+
+Calls `GET /api/trpc/destination.all`.
+
+```bash
+aether-mailer destination all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination create`
+
+Calls `POST /api/trpc/destination.create`.
+
+```bash
+aether-mailer destination create --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--provider <value>` | string | Yes | — |
+| `--accessKey <value>` | string | Yes | — |
+| `--bucket <value>` | string | Yes | — |
+| `--region <value>` | string | Yes | — |
+| `--endpoint <value>` | string | Yes | — |
+| `--secretAccessKey <value>` | string | Yes | — |
+| `--additionalFlags <json>` | array | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--objectStorageBucketId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination from-object-storage-bucket`
+
+Calls `POST /api/trpc/destination.fromObjectStorageBucket`.
+
+```bash
+aether-mailer destination from-object-storage-bucket --objectStorageBucketId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--objectStorageBucketId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination one`
+
+Calls `GET /api/trpc/destination.one`.
+
+```bash
+aether-mailer destination one --destinationId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--destinationId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination remove`
+
+Calls `POST /api/trpc/destination.remove`.
+
+```bash
+aether-mailer destination remove --destinationId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--destinationId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination test-connection`
+
+Calls `POST /api/trpc/destination.testConnection`.
+
+```bash
+aether-mailer destination test-connection --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--provider <value>` | string | Yes | — |
+| `--accessKey <value>` | string | Yes | — |
+| `--bucket <value>` | string | Yes | — |
+| `--region <value>` | string | Yes | — |
+| `--endpoint <value>` | string | Yes | — |
+| `--secretAccessKey <value>` | string | Yes | — |
+| `--additionalFlags <json>` | array | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--objectStorageBucketId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer destination update`
+
+Calls `POST /api/trpc/destination.update`.
+
+```bash
+aether-mailer destination update --name <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --destinationId <value> --provider <value> --additionalFlags <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--accessKey <value>` | string | Yes | — |
+| `--bucket <value>` | string | Yes | — |
+| `--region <value>` | string | Yes | — |
+| `--endpoint <value>` | string | Yes | — |
+| `--secretAccessKey <value>` | string | Yes | — |
+| `--destinationId <value>` | string | Yes | — |
+| `--provider <value>` | string | Yes | — |
+| `--additionalFlags <json>` | array | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--objectStorageBucketId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |

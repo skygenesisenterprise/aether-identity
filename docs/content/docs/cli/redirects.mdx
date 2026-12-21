@@ -1,0 +1,75 @@
+---
+title: "Redirects"
+description: "HTTP redirects served by Traefik for an application's domains. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+HTTP redirects served by Traefik for an application's domains.
+
+`aether-mailer redirects` exposes **4 commands**. They map one-to-one onto the `redirects.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer redirects --help` to list these commands in your terminal, or
+	`aether-mailer redirects <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer redirects create`
+
+Calls `POST /api/trpc/redirects.create`.
+
+```bash
+aether-mailer redirects create --regex <value> --replacement <value> --permanent --applicationId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--regex <value>` | string | Yes | — |
+| `--replacement <value>` | string | Yes | — |
+| `--permanent [boolean]` | boolean | Yes | — |
+| `--applicationId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redirects delete`
+
+Calls `POST /api/trpc/redirects.delete`.
+
+```bash
+aether-mailer redirects delete --redirectId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redirectId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redirects one`
+
+Calls `GET /api/trpc/redirects.one`.
+
+```bash
+aether-mailer redirects one --redirectId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redirectId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer redirects update`
+
+Calls `POST /api/trpc/redirects.update`.
+
+```bash
+aether-mailer redirects update --redirectId <value> --regex <value> --replacement <value> --permanent [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--redirectId <value>` | string | Yes | — |
+| `--regex <value>` | string | Yes | — |
+| `--replacement <value>` | string | Yes | — |
+| `--permanent [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |

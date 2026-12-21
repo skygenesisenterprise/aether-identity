@@ -1,0 +1,243 @@
+---
+title: "SSO"
+description: "Single sign-on providers, enforcement and trusted origins. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Single sign-on providers, enforcement and trusted origins.
+
+`aether-mailer sso` exposes **16 commands**. They map one-to-one onto the `sso.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer sso --help` to list these commands in your terminal, or
+	`aether-mailer sso <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer sso add-trusted-origin`
+
+Calls `POST /api/trpc/sso.addTrustedOrigin`.
+
+```bash
+aether-mailer sso add-trusted-origin --origin <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--origin <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso delete-provider`
+
+Calls `POST /api/trpc/sso.deleteProvider`.
+
+```bash
+aether-mailer sso delete-provider --providerId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso descriptors`
+
+Calls `GET /api/trpc/sso.descriptors`.
+
+```bash
+aether-mailer sso descriptors [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso enforce-sso`
+
+Calls `GET /api/trpc/sso.enforceSSO`.
+
+```bash
+aether-mailer sso enforce-sso [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso get-trusted-origins`
+
+Calls `GET /api/trpc/sso.getTrustedOrigins`.
+
+```bash
+aether-mailer sso get-trusted-origins [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso health`
+
+Calls `GET /api/trpc/sso.health`.
+
+```bash
+aether-mailer sso health --providerId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso list-providers`
+
+Calls `GET /api/trpc/sso.listProviders`.
+
+```bash
+aether-mailer sso list-providers [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso one`
+
+Calls `GET /api/trpc/sso.one`.
+
+```bash
+aether-mailer sso one --providerId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso provider-kind`
+
+Calls `GET /api/trpc/sso.providerKind`.
+
+```bash
+aether-mailer sso provider-kind --email <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--email <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso register`
+
+Calls `POST /api/trpc/sso.register`.
+
+```bash
+aether-mailer sso register --providerId <value> --issuer <value> --domains <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | Yes | — |
+| `--issuer <value>` | string | Yes | — |
+| `--domains <json>` | array | Yes | — |
+| `--oidcConfig <json>` | object | No | — |
+| `--samlConfig <json>` | object | No | — |
+| `--ldapConfig <json>` | object | No | — |
+| `--oauthConfig <json>` | object | No | — |
+| `--organizationId <value>` | string | No | — |
+| `--overrideUserInfo [boolean]` | boolean | No | — |
+| `--no-overrideUserInfo` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso remove-trusted-origin`
+
+Calls `POST /api/trpc/sso.removeTrustedOrigin`.
+
+```bash
+aether-mailer sso remove-trusted-origin --origin <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--origin <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso show-sign-in-with-sso`
+
+Calls `GET /api/trpc/sso.showSignInWithSSO`.
+
+```bash
+aether-mailer sso show-sign-in-with-sso [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso social-provider`
+
+Calls `GET /api/trpc/sso.socialProvider`.
+
+```bash
+aether-mailer sso social-provider [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso test-connection`
+
+Calls `POST /api/trpc/sso.testConnection`.
+
+```bash
+aether-mailer sso test-connection --issuer <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | No | — |
+| `--issuer <value>` | string | Yes | — |
+| `--oidcConfig <json>` | object | No | — |
+| `--samlConfig <json>` | object | No | — |
+| `--ldapConfig <json>` | object | No | — |
+| `--oauthConfig <json>` | object | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso update`
+
+Calls `POST /api/trpc/sso.update`.
+
+```bash
+aether-mailer sso update --providerId <value> --issuer <value> --domains <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providerId <value>` | string | Yes | — |
+| `--issuer <value>` | string | Yes | — |
+| `--domains <json>` | array | Yes | — |
+| `--oidcConfig <json>` | object | No | — |
+| `--samlConfig <json>` | object | No | — |
+| `--ldapConfig <json>` | object | No | — |
+| `--oauthConfig <json>` | object | No | — |
+| `--organizationId <value>` | string | No | — |
+| `--overrideUserInfo [boolean]` | boolean | No | — |
+| `--no-overrideUserInfo` | boolean | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer sso update-trusted-origin`
+
+Calls `POST /api/trpc/sso.updateTrustedOrigin`.
+
+```bash
+aether-mailer sso update-trusted-origin --oldOrigin <value> --newOrigin <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--oldOrigin <value>` | string | Yes | — |
+| `--newOrigin <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |

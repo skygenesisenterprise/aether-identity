@@ -1,163 +1,203 @@
-# ══════════════════════════════════════════════════════════════════════════════
-# Aether Identity — unified image (dev + production)
-# A single image that supports every role. The entrypoint.sh switches behaviour
-# based on NODE_ENV (development: Next.js dev + Air hot-reload; production:
-# static frontend via http-server + compiled Go binary).
-# ══════════════════════════════════════════════════════════════════════════════
+# syntax=docker/dockerfile:1
+#
+# Aether Mailer — single canonical Dockerfile for the main product.
+#
+# Built from the repository root: the whole monorepo is one pnpm workspace with
+# a single `pnpm-lock.yaml`, so only the root context is ever used.
+#
+#   docker build -t aether-mailer .                  # the single platform image (default)
+#   docker build --target dev -t aether-mailer:dev . # same image, dev mode
+#
+# Stages / targets
+#   base           Node + pnpm toolchain
+#   dev            sources + dependencies + deployment tooling, no production build
+#   builder        installs + compiles the app, deploys a pruned /prod/aether-mailer
+#   platform       the ONE production image: client AND api (LAST => default)
+#
+# Two editions only: `self` and `cloud`. They share the SAME image — no
+# `aether-mailer-cloud` artifact. The edition is selected at runtime by AETHER_MAILER_FLAVOR
+# / AETHER_MAILER_PRODUCT / IS_CLOUD (Compose, installer or orchestrator), and so is
+# the container role (AETHER_MAILER_ROLE):
+#
+#   AETHER_MAILER_ROLE=client   `next start`                     (port 3000)
+#   AETHER_MAILER_ROLE=api      `node dist/server.mjs`           (port 4000, DNS 53)
+#   AETHER_MAILER_ROLE=migrate  one-shot migrations, then exit
+#
+# Aether Mailer-specific requirement kept from the previous architecture: the control
+# plane manages the host Docker Engine through the mounted /var/run/docker.sock
+# (not DinD) and writes instance identity + Traefik config to /etc/aether-mailer. The
+# `api` role therefore runs as root; the `client` role drops to an unprivileged
+# user in entrypoint.sh. The deployment tooling is installed by
+# docker/install-deploy-tooling.sh in both `dev` and `platform`, so the one image
+# can serve either edition.
 
-# ══════════════════════════════════════════════════════════════════════════════
-# Stage 1 — Go builder (API/worker binary + Air for hot-reload)
-# ══════════════════════════════════════════════════════════════════════════════
-FROM golang:1.26-alpine AS go-builder
+# ---------------------------------------------------------------------------
+# Toolchain
+# ---------------------------------------------------------------------------
+FROM node:24.4.0-slim AS base
+ENV PNPM_HOME="/pnpm"
+# pnpm 12 puts globally installed binaries in $PNPM_HOME/bin (not $PNPM_HOME),
+# and refuses `pnpm install -g` if that directory is missing from PATH.
+ENV PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
+# Compile native addons (node-pty, bcrypt, ssh2, cpu-features) against the
+# headers already shipped in the Node image. Without this node-gyp downloads
+# node-v24.4.0-headers.tar.gz from nodejs.org during pnpm install, which fails
+# on networks that only allow the npm registry and breaks the dev build.
+ENV npm_config_nodedir=/usr/local
+# Matches the `packageManager` field of the root package.json, and therefore the
+# lockfile validated by `--frozen-lockfile`.
+ARG PNPM_VERSION=12.23.0
+RUN npm install -g pnpm@${PNPM_VERSION}
+# openssl signs the local instance identity at container start (entrypoint.sh
+# sources install.sh); ca-certificates and curl keep outbound HTTPS working.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssl ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN apk add --no-cache gcc musl-dev
+# ---------------------------------------------------------------------------
+# Development image (sources + dependencies + deployment tooling; never runs a
+# production build). Compose bind-mounts apps/aether-mailer and packages over these
+# sources, so the dev servers always run the code from the host.
+# ---------------------------------------------------------------------------
+FROM base AS native
+WORKDIR /usr/src/app
+ARG TARGETARCH
 
-WORKDIR /app
+# Build toolchain (native modules) plus the deployment tooling, so a dev
+# container drives Docker exactly like the self-hosted one.
+RUN apt-get update && apt-get install -y python3 make g++ git python3-pip pkg-config libsecret-1-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-COPY go.mod go.sum ./
-RUN go mod download
+FROM native AS dev
+COPY --chmod=0755 docker/install-deploy-tooling.sh /tmp/install-deploy-tooling.sh
+RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
 
-RUN go install github.com/air-verse/air@latest
+COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
 
-COPY server/ ./server/
+COPY . .
+RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
 
-RUN CGO_ENABLED=1 GOOS=linux \
-    go build -ldflags="-s -w" -o /app/tmp/aether-server ./server/
+ENV NODE_ENV=development
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# ══════════════════════════════════════════════════════════════════════════════
-# Stage 2 — Node / pnpm (frontend deps + optional static export)
-# ══════════════════════════════════════════════════════════════════════════════
-FROM node:25-alpine AS node-builder
+# Browser-facing API origin. WebSockets are served by the API role, not by the
+# client that serves the page, so the browser needs this value. Next inlines
+# NEXT_PUBLIC_* at build time; in development the page is compiled on demand,
+# so the value must be in the image environment as well.
+ARG NEXT_PUBLIC_API_URL=http://localhost:4000
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
-ARG NODE_ENV=production
-ARG BUILD_STATIC
+# All launch logic (identity, wait for DB, migrations, server) lives here.
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
+# install.sh doubles as a library (AETHER_MAILER_SOURCE_ONLY=1): the entrypoint sources
+# it to bootstrap the instance identity with a single source of truth.
+COPY --chmod=0755 install.sh /usr/local/bin/aether-mailer-install.sh
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
-WORKDIR /app
-
-RUN npm install -g corepack --force \
-    && corepack enable \
-    && corepack prepare pnpm@9.15.4 --activate
-
+# ---------------------------------------------------------------------------
+# Builder (production artifacts)
+# ---------------------------------------------------------------------------
+FROM native AS builder
+# Keep the native dependency layer independent of application source edits.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-COPY apps/package.json ./apps/
+COPY apps/aether-mailer/package.json apps/aether-mailer/
+COPY packages/server/package.json packages/server/
+COPY packages/status/package.json packages/status/
+COPY packages/sdk/package.json packages/sdk/
+RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store pnpm install --frozen-lockfile
+COPY . .
 
-RUN mkdir -p apps/next/fond/google && \
-    printf 'module.exports = {};\n' > apps/next/fond/google/index.js && \
-    printf '{"name":"google","version":"0.0.0"}\n' > apps/next/fond/google/package.json && \
-    pnpm install --filter @aether-identity/apps... --no-frozen-lockfile
+# Next.js otherwise phones home during the build; disabling it removes a network
+# round-trip from every CI build without changing the produced artifacts.
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
-COPY apps/ ./apps/
+# The browser bundle needs the API origin: WebSockets connect to the API role,
+# not to the client that serves the page. Next inlines NEXT_PUBLIC_* at build
+# time, so a runtime variable is too late. The URL keeps the page host and takes
+# only its port, so `http://localhost:4000` means "port 4000 on this host".
+ARG NEXT_PUBLIC_API_URL=http://localhost:4000
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
-RUN     if [ "${BUILD_STATIC:-0}" = "1" ] || { [ -z "${BUILD_STATIC:-}" ] && [ "${NODE_ENV}" = "production" ]; }; then \
-        BUILD_WEB_STATIC=true pnpm --dir apps build:web; \
-    else \
-        echo "Skipping static web export (BUILD_STATIC != 1)"; \
-    fi
+# Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …), the status
+# engine used by the dashboard, then the Next build of the main app. There is no
+# standalone status page/image: everything ships in this one platform image.
+RUN pnpm --filter=@aether-mailer/server build
+RUN pnpm --filter=@aether-mailer/status build
+RUN --mount=type=cache,id=aether-mailer-next-${TARGETARCH},target=/usr/src/app/apps/aether-mailer/.next/cache \
+    pnpm --filter=./apps/aether-mailer run build
 
-# Ensure /app/apps/out always exists (dev builds skip the static export)
-RUN mkdir -p /app/apps/out
+# Pruned production deployment: package.json + the node_modules subset needed at
+# runtime, with the workspace packages resolved.
+RUN --mount=type=cache,id=aether-mailer-${TARGETARCH},target=/pnpm/store \
+    pnpm --filter=./apps/aether-mailer --prod deploy --legacy /prod/aether-mailer
 
-# ══════════════════════════════════════════════════════════════════════════════
-# Stage 3 — Prisma client generation
-# ══════════════════════════════════════════════════════════════════════════════
-FROM node:25-alpine AS prisma-builder
-
-ARG DATABASE_URL
-
-WORKDIR /tmp/prisma
-
-COPY server/prisma/package.json ./
-RUN npm install --no-audit --no-fund
-
-COPY server/prisma/schema.prisma server/prisma/prisma.config.ts ./
-
-RUN if [ -n "${DATABASE_URL:-}" ]; then \
-        DATABASE_URL="${DATABASE_URL}" npx prisma generate; \
-    else \
-        echo "DATABASE_URL not provided; skipping Prisma client generation"; \
-    fi
-
-# ══════════════════════════════════════════════════════════════════════════════
-# Stage final — unified runtime (development superset + production runtime)
-# ══════════════════════════════════════════════════════════════════════════════
-FROM node:25-alpine
-
-ARG NODE_ENV=production
-ENV NODE_ENV=${NODE_ENV}
-
-RUN apk add --no-cache \
-    ca-certificates \
-    tzdata \
-    curl \
-    bash \
-    git \
-    wget \
-    build-base \
-    libc6-compat \
-    postgresql \
-    postgresql-client \
-    openssl \
-    npm \
-    gosu \
-    coreutils \
-    inotify-tools \
-    netcat-openbsd
-
-ENV GOPATH="/go"
-ENV PATH="/usr/local/go/bin:/go/bin:/root/go/bin:/root/.local/share/corepack:/usr/local/bin:/usr/bin:/bin:${PATH}"
-ENV SCHEMA_PATH=/app/server/prisma/schema.prisma
-ENV PRISMA_DIR=/app/server/prisma
-ENV DEPLOY_SCRIPT=/usr/local/bin/deploy-schema.sh
-
-RUN npm install -g corepack --force && corepack enable && corepack prepare pnpm@9.15.4 --activate && \
-    ln -sf /root/.local/share/corepack/pnpm /usr/local/bin/pnpm
-
-RUN npm install -g http-server@14
-
+# ---------------------------------------------------------------------------
+# Platform — the single image of an edition, shared by `client` and `api`.
+#
+#   client role   `.next`, `public`, `next.config.mjs`. `next start` serves the UI
+#                 and proxies `/api/*` to the API service (API_INTERNAL_URL).
+#   api role      `dist/` + `drizzle/`: tRPC/OpenAPI, better-auth, WebSockets,
+#                 workers and the internal DNS server. Only this role receives
+#                 the database/Redis credentials and applies the migrations.
+#
+# Root is kept for the api role (identity + Traefik config in /etc/aether-mailer and
+# Docker socket access); entrypoint.sh drops to `aether-mailer` for the client role.
+# ---------------------------------------------------------------------------
+FROM base AS platform
 WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+# Default port of the api role; Compose sets PORT=3000 for the client role.
+ENV PORT=4000
 
-RUN mkdir -p /certs /templates
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tini curl unzip zip apache2-utils gosu \
+    && rm -rf /var/lib/apt/lists/*
 
-# ── Go toolchain + Air (dev hot-reload) ─────────────────────────────────────
-COPY --from=go-builder /go/bin/air /go/bin/air
-COPY --from=go-builder /usr/local/go /usr/local/go
-COPY --from=go-builder /app/server/ ./server/
-COPY --from=go-builder /app/tmp/aether-server /app/tmp/aether-server
-COPY --from=go-builder /app/tmp/aether-server /app/server/aether-server
+# rclone (backup destinations) and tsx (runtime scripts) are shared by both
+# editions. The deployment tooling is too: the SAME image must be able to run
+# as self-hosted or as cloud, depending on the runtime environment.
+RUN curl -fsSL --retry 4 https://rclone.org/install.sh -o /tmp/rclone.sh \
+    && bash /tmp/rclone.sh && rm /tmp/rclone.sh && pnpm install -g tsx@4.22.4
 
-# ── Frontend (node_modules for dev + static export for prod) ────────────────
-COPY --from=node-builder /app/node_modules ./node_modules/
-COPY --from=node-builder /app/apps/node_modules ./apps/node_modules/
-COPY --from=node-builder /app/apps/out ./out
+COPY --chmod=0755 docker/install-deploy-tooling.sh /tmp/install-deploy-tooling.sh
+RUN /tmp/install-deploy-tooling.sh && rm -f /tmp/install-deploy-tooling.sh
+COPY --from=buildpacksio/pack:0.39.1 /usr/local/bin/pack /usr/local/bin/pack
 
-# ── Prisma ──────────────────────────────────────────────────────────────────
-COPY --from=prisma-builder /tmp/prisma/ ./prisma/
-COPY server/prisma/ ./server/prisma/
-RUN cd server/prisma && npm install --no-audit --no-fund
+# Unprivileged user used by the client role. The api role needs root.
+RUN groupadd --system --gid 1001 aether-mailer \
+    && useradd --system --uid 1001 --gid aether-mailer --home-dir /app aether-mailer \
+    && chown aether-mailer:aether-mailer /app
 
-# ── Frontend sources (écrasées par le volume mount en dev) ──────────────────
-COPY apps/package.json         ./apps/
-COPY apps/tsconfig.json        ./apps/
-COPY apps/next.config.ts       ./apps/
-COPY apps/postcss.config.mjs   ./apps/
-COPY apps/components.json      ./apps/
-COPY apps/eslint.config.mjs    ./apps/
-COPY apps/app/                 ./apps/app/
-COPY apps/components/          ./apps/components/
-COPY apps/context/             ./apps/context/
-COPY apps/hooks/               ./apps/hooks/
-COPY apps/lib/                 ./apps/lib/
-COPY apps/public/              ./apps/public/
-COPY apps/styles/              ./apps/styles/
-COPY middleware.ts             ./apps/middleware.ts
+COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/package.json ./package.json
+COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/node_modules ./node_modules
+COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/drizzle ./drizzle
+COPY --from=builder --chown=aether-mailer:aether-mailer /usr/src/app/apps/aether-mailer/dist ./dist
+COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/next.config.mjs ./next.config.mjs
+COPY --from=builder --chown=aether-mailer:aether-mailer /prod/aether-mailer/public ./public
+COPY --from=builder --chown=aether-mailer:aether-mailer /usr/src/app/apps/aether-mailer/.next ./.next
 
-# ── Config ──────────────────────────────────────────────────────────────────
-COPY .air.toml   ./
-COPY .env.example ./
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+# No edition is baked in: AETHER_MAILER_FLAVOR / AETHER_MAILER_PRODUCT / IS_CLOUD come from
+# the runtime environment (Compose, installer or orchestrator).
+ARG AETHER_MAILER_VERSION=dev
+ENV AETHER_MAILER_ROLE=api
+LABEL org.opencontainers.image.title="aether-mailer" \
+      org.opencontainers.image.description="Aether Mailer — dashboard, server and build tooling" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-mailer" \
+      org.opencontainers.image.version="${AETHER_MAILER_VERSION}" \
+      org.opencontainers.image.licenses="Apache-2.0"
 
-EXPOSE 3000
-EXPOSE 8080
+# Client (3000), API (4000) and the internal DNS server (53/udp + 53/tcp).
+EXPOSE 3000 4000 53/udp 53/tcp
 
-ENTRYPOINT ["/entrypoint.sh"]
+# Role-aware probe: `client` checks `/`, `api` checks `/api/health`.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
+  CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
+
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
+# install.sh doubles as the identity bootstrap library for the api role.
+COPY --chmod=0755 install.sh /usr/local/bin/aether-mailer-install.sh
+
+# tini reaps child processes left defunct by the server.
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

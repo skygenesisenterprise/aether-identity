@@ -1,0 +1,128 @@
+---
+title: "Tags"
+description: "Label projects and filter the dashboard by tag. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Label projects and filter the dashboard by tag.
+
+`aether-mailer tag` exposes **8 commands**. They map one-to-one onto the `tag.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer tag --help` to list these commands in your terminal, or
+	`aether-mailer tag <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer tag all`
+
+Calls `GET /api/trpc/tag.all`.
+
+```bash
+aether-mailer tag all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag assign-to-project`
+
+Calls `POST /api/trpc/tag.assignToProject`.
+
+```bash
+aether-mailer tag assign-to-project --projectId <value> --tagId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--projectId <value>` | string | Yes | — |
+| `--tagId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag bulk-assign`
+
+Calls `POST /api/trpc/tag.bulkAssign`.
+
+```bash
+aether-mailer tag bulk-assign --projectId <value> --tagIds <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--projectId <value>` | string | Yes | — |
+| `--tagIds <json>` | array | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag create`
+
+Calls `POST /api/trpc/tag.create`.
+
+```bash
+aether-mailer tag create --name <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--color <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag one`
+
+Calls `GET /api/trpc/tag.one`.
+
+```bash
+aether-mailer tag one --tagId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--tagId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag remove`
+
+Calls `POST /api/trpc/tag.remove`.
+
+```bash
+aether-mailer tag remove --tagId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--tagId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag remove-from-project`
+
+Calls `POST /api/trpc/tag.removeFromProject`.
+
+```bash
+aether-mailer tag remove-from-project --projectId <value> --tagId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--projectId <value>` | string | Yes | — |
+| `--tagId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer tag update`
+
+Calls `POST /api/trpc/tag.update`.
+
+```bash
+aether-mailer tag update --tagId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--tagId <value>` | string | Yes | — |
+| `--name <value>` | string | No | — |
+| `--color <value>` | string | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--organizationId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |

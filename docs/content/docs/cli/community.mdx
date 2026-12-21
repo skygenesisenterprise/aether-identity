@@ -1,0 +1,215 @@
+---
+title: "Community"
+description: "Community sources, repositories, releases and the health report of the instance's community presence. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Community sources, repositories, releases and the health report of the instance's community presence.
+
+`aether-mailer community` exposes **14 commands**. They map one-to-one onto the `community.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer community --help` to list these commands in your terminal, or
+	`aether-mailer community <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer community activity`
+
+Calls `GET /api/trpc/community.activity`.
+
+```bash
+aether-mailer community activity [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--preset <value>` | string | No | `24h`, `7d`, `30d`, `90d`, `custom` |
+| `--from <value>` | string | No | — |
+| `--to <value>` | string | No | — |
+| `--repositoryIds <json>` | array | No | — |
+| `--types <json>` | array | No | — |
+| `--limit <value>` | number | No | — |
+| `--offset <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community attention`
+
+Calls `GET /api/trpc/community.attention`.
+
+```bash
+aether-mailer community attention [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--repositoryIds <json>` | array | No | — |
+| `--limit <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community available-repositories`
+
+Calls `GET /api/trpc/community.availableRepositories`.
+
+```bash
+aether-mailer community available-repositories --sourceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community create-source`
+
+Calls `POST /api/trpc/community.createSource`.
+
+```bash
+aether-mailer community create-source --gitProviderId <value> --owner <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--gitProviderId <value>` | string | Yes | — |
+| `--owner <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community health`
+
+Calls `GET /api/trpc/community.health`.
+
+```bash
+aether-mailer community health [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--repositoryIds <json>` | array | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community overview`
+
+Calls `GET /api/trpc/community.overview`.
+
+```bash
+aether-mailer community overview [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--preset <value>` | string | No | `24h`, `7d`, `30d`, `90d`, `custom` |
+| `--from <value>` | string | No | — |
+| `--to <value>` | string | No | — |
+| `--repositoryIds <json>` | array | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community releases`
+
+Calls `GET /api/trpc/community.releases`.
+
+```bash
+aether-mailer community releases [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--repositoryIds <json>` | array | No | — |
+| `--limit <value>` | number | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community remove-source`
+
+Calls `POST /api/trpc/community.removeSource`.
+
+```bash
+aether-mailer community remove-source --sourceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community repositories`
+
+Calls `GET /api/trpc/community.repositories`.
+
+```bash
+aether-mailer community repositories [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | No | — |
+| `--search <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community sources`
+
+Calls `GET /api/trpc/community.sources`.
+
+```bash
+aether-mailer community sources [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community sync-now`
+
+Calls `POST /api/trpc/community.syncNow`.
+
+```bash
+aether-mailer community sync-now --sourceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | Yes | — |
+| `--repositoryId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community track-repository`
+
+Calls `POST /api/trpc/community.trackRepository`.
+
+```bash
+aether-mailer community track-repository --sourceId <value> --fullName <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | Yes | — |
+| `--fullName <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community untrack-repository`
+
+Calls `POST /api/trpc/community.untrackRepository`.
+
+```bash
+aether-mailer community untrack-repository --repositoryId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--repositoryId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer community update-source`
+
+Calls `POST /api/trpc/community.updateSource`.
+
+```bash
+aether-mailer community update-source --sourceId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--sourceId <value>` | string | Yes | — |
+| `--enabled [boolean]` | boolean | No | — |
+| `--no-enabled` | boolean | No | — |
+| `--profile <name>` | string | No | — |

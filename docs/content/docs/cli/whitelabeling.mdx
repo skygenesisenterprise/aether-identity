@@ -1,0 +1,66 @@
+---
+title: "Whitelabeling"
+description: "Rebrand the instance: application name, logos, favicon and links. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Rebrand the instance: application name, logos, favicon and links.
+
+`aether-mailer whitelabeling` exposes **4 commands**. They map one-to-one onto the `whitelabeling.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer whitelabeling --help` to list these commands in your terminal, or
+	`aether-mailer whitelabeling <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer whitelabeling get`
+
+Calls `GET /api/trpc/whitelabeling.get`.
+
+```bash
+aether-mailer whitelabeling get [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer whitelabeling get-public`
+
+Calls `GET /api/trpc/whitelabeling.getPublic`.
+
+```bash
+aether-mailer whitelabeling get-public [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer whitelabeling reset`
+
+Calls `POST /api/trpc/whitelabeling.reset`.
+
+```bash
+aether-mailer whitelabeling reset [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer whitelabeling update`
+
+Calls `POST /api/trpc/whitelabeling.update`.
+
+```bash
+aether-mailer whitelabeling update --whitelabelingConfig <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--whitelabelingConfig <json>` | object | Yes | — |
+| `--profile <name>` | string | No | — |

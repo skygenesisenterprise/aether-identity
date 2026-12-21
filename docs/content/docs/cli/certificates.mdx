@@ -1,0 +1,133 @@
+---
+title: "Certificates"
+description: "Custom TLS certificates loaded by Traefik alongside automatic Let's Encrypt ones. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Custom TLS certificates loaded by Traefik alongside automatic Let's Encrypt ones.
+
+`aether-mailer certificates` exposes **8 commands**. They map one-to-one onto the `certificates.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer certificates --help` to list these commands in your terminal, or
+	`aether-mailer certificates <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer certificates all`
+
+Calls `GET /api/trpc/certificates.all`.
+
+```bash
+aether-mailer certificates all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates chain`
+
+Calls `GET /api/trpc/certificates.chain`.
+
+```bash
+aether-mailer certificates chain --certificateId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates covers`
+
+Calls `GET /api/trpc/certificates.covers`.
+
+```bash
+aether-mailer certificates covers --certificateId <value> --hostname <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | Yes | — |
+| `--hostname <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates create`
+
+Calls `POST /api/trpc/certificates.create`.
+
+```bash
+aether-mailer certificates create --name <value> --certificateData <value> --privateKey <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | No | — |
+| `--name <value>` | string | Yes | — |
+| `--certificateData <value>` | string | Yes | — |
+| `--privateKey <value>` | string | Yes | — |
+| `--certificatePath <value>` | string | No | — |
+| `--autoRenew [boolean]` | boolean | No | — |
+| `--no-autoRenew` | boolean | No | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates one`
+
+Calls `GET /api/trpc/certificates.one`.
+
+```bash
+aether-mailer certificates one --certificateId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates remove`
+
+Calls `POST /api/trpc/certificates.remove`.
+
+```bash
+aether-mailer certificates remove --certificateId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates update`
+
+Calls `POST /api/trpc/certificates.update`.
+
+```bash
+aether-mailer certificates update --certificateId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateId <value>` | string | Yes | — |
+| `--name <value>` | string | No | — |
+| `--certificateData <value>` | string | No | — |
+| `--privateKey <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer certificates validate`
+
+Calls `POST /api/trpc/certificates.validate`.
+
+```bash
+aether-mailer certificates validate --certificateData <value> --privateKey <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--certificateData <value>` | string | Yes | — |
+| `--privateKey <value>` | string | Yes | — |
+| `--requiredHostnames <json>` | array | No | — |
+| `--profile <name>` | string | No | — |

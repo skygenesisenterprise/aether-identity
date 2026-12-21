@@ -1,0 +1,224 @@
+---
+title: "AI"
+description: "AI providers and models, plus log analysis and configuration suggestions. Generated from the `aether-mailer` command surface."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+AI providers and models, plus log analysis and configuration suggestions.
+
+`aether-mailer ai` exposes **14 commands**. They map one-to-one onto the `ai.*` API operations, so anything reachable from the dashboard is reachable from here.
+
+<Callout>
+	Run `aether-mailer ai --help` to list these commands in your terminal, or
+	`aether-mailer ai <command> --help` for a single command.
+</Callout>
+
+## Commands
+
+### `aether-mailer ai analyze-logs`
+
+Calls `POST /api/trpc/ai.analyzeLogs`.
+
+```bash
+aether-mailer ai analyze-logs --aiId <value> --logs <value> --context <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--logs <value>` | string | Yes | — |
+| `--context <value>` | string | Yes | `build`, `runtime` |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai create`
+
+Calls `POST /api/trpc/ai.create`.
+
+```bash
+aether-mailer ai create --name <value> --apiUrl <value> --apiKey <value> --model <value> --isEnabled [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--name <value>` | string | Yes | — |
+| `--apiUrl <value>` | string | Yes | — |
+| `--apiKey <value>` | string | Yes | — |
+| `--model <value>` | string | Yes | — |
+| `--isEnabled [boolean]` | boolean | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai delete`
+
+Calls `POST /api/trpc/ai.delete`.
+
+```bash
+aether-mailer ai delete --aiId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai deploy`
+
+Calls `POST /api/trpc/ai.deploy`.
+
+```bash
+aether-mailer ai deploy --environmentId <value> --id <value> --dockerCompose <value> --envVariables <value> --name <value> --description <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--environmentId <value>` | string | Yes | — |
+| `--id <value>` | string | Yes | — |
+| `--dockerCompose <value>` | string | Yes | — |
+| `--envVariables <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--name <value>` | string | Yes | — |
+| `--description <value>` | string | Yes | — |
+| `--domains <json>` | array | No | — |
+| `--configFiles <json>` | array | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai get`
+
+Calls `GET /api/trpc/ai.get`.
+
+```bash
+aether-mailer ai get --aiId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai get-all`
+
+Calls `GET /api/trpc/ai.getAll`.
+
+```bash
+aether-mailer ai get-all [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai get-custom-providers`
+
+Calls `GET /api/trpc/ai.getCustomProviders`.
+
+```bash
+aether-mailer ai get-custom-providers [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai get-enabled-providers`
+
+Calls `GET /api/trpc/ai.getEnabledProviders`.
+
+```bash
+aether-mailer ai get-enabled-providers [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai get-models`
+
+Calls `GET /api/trpc/ai.getModels`.
+
+```bash
+aether-mailer ai get-models [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--apiUrl <value>` | string | No | — |
+| `--apiKey <value>` | string | No | — |
+| `--aiId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai one`
+
+Calls `GET /api/trpc/ai.one`.
+
+```bash
+aether-mailer ai one --aiId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai save-custom-providers`
+
+Calls `POST /api/trpc/ai.saveCustomProviders`.
+
+```bash
+aether-mailer ai save-custom-providers --providers <json> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--providers <json>` | array | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai suggest`
+
+Calls `POST /api/trpc/ai.suggest`.
+
+```bash
+aether-mailer ai suggest --aiId <value> --input <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--input <value>` | string | Yes | — |
+| `--serverId <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai test-connection`
+
+Calls `POST /api/trpc/ai.testConnection`.
+
+```bash
+aether-mailer ai test-connection --model <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | No | — |
+| `--apiUrl <value>` | string | No | — |
+| `--apiKey <value>` | string | No | — |
+| `--model <value>` | string | Yes | — |
+| `--profile <name>` | string | No | — |
+
+### `aether-mailer ai update`
+
+Calls `POST /api/trpc/ai.update`.
+
+```bash
+aether-mailer ai update --aiId <value> [options]
+```
+
+| Option | Type | Required | Allowed values |
+| --- | --- | --- | --- |
+| `--aiId <value>` | string | Yes | — |
+| `--name <value>` | string | No | — |
+| `--apiUrl <value>` | string | No | — |
+| `--apiKey <value>` | string | No | — |
+| `--model <value>` | string | No | — |
+| `--isEnabled [boolean]` | boolean | No | — |
+| `--no-isEnabled` | boolean | No | — |
+| `--createdAt <value>` | string | No | — |
+| `--profile <name>` | string | No | — |
