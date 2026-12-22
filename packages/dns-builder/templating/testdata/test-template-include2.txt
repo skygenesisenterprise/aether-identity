@@ -1,3 +1,0 @@
-[Second include start]
-@EXEC echo "Hello world!"
-[Second include end]

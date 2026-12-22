@@ -1,1 +1,0 @@
-../remote_logger_pool.hh

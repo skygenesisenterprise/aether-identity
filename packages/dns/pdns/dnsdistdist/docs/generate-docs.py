@@ -1,1 +1,0 @@
-../../../docs/generate-docs.py

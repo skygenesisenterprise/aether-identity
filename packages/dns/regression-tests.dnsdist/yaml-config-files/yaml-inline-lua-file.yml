@@ -1,7 +1,0 @@
-return function(dr)
-  local rd = dr:getHeader():getRD()
-  if not rd then
-    return true
-  end
-  return false
-end

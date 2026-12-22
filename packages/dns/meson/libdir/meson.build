@@ -1,1 +1,0 @@
-conf.set_quoted('PKGLIBDIR', join_paths(get_option('prefix'), get_option('libdir'), 'pdns'), description: 'Modules directory')
