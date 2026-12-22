@@ -22,7 +22,7 @@
     "@cloudflare/computer": "^0.10.0",
     "@cloudflare/think": "workspace:*",
     "@cloudflare/workspace": "https://pkg.pr.new/cloudflare/workspace/@cloudflare/workspace@98b74eb",
-    "@platformatic/vfs": "^0.4.0",
+    "@platformatic/vfs": "^0.5.0",
     "agents": "workspace:*",
     "ai": "^7.0.0",
     "diff": "^9.0.0",
