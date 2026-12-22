@@ -1,0 +1,10 @@
+{
+  "name": "@better-auth-test/fixtures-ipv6",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "better-auth": "workspace:*",
+    "hono": "^5.0.3"
+  }
+}

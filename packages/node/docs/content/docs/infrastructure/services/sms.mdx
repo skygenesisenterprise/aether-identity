@@ -1,0 +1,235 @@
+---
+icon: infrastructureServicesSMS
+sidebarTitle: "SMS"
+title: SMS Service
+description: Better Auth Infrastructure provides a managed SMS service for sending OTP codes for phone verification and two-factor authentication. Send verification codes without managing SMS providers.
+---
+
+## Overview
+
+The SMS service offers:
+
+* Pre-built templates for phone verification, two-factor, and sign-in OTP
+* E.164 phone numbers
+* Managed delivery
+
+<Callout type="warn">
+  Call `sendSMS` and `createSMSSender` from server code only. They authenticate with your Infrastructure API key. SMS delivery is intended only for authentication flows.
+</Callout>
+
+## Installation
+
+The SMS service is included in `@better-auth/infra`. Install the package and set `BETTER_AUTH_API_KEY` as described in [Getting Started](/docs/infrastructure/getting-started).
+
+```ts
+import { sendSMS } from "@better-auth/infra";
+```
+
+## Quick Start
+
+```ts
+import { sendSMS } from "@better-auth/infra";
+
+const result = await sendSMS({
+  to: "+1234567890",
+  code: "123456",
+  template: "phone-verification",
+});
+
+if (!result.success) {
+  console.error("Failed to send SMS:", result.error);
+}
+```
+
+These helpers return a result instead of throwing when delivery fails. Check `result.success` when the caller needs to know whether the message was sent.
+
+To reuse credentials across calls:
+
+```ts
+import { createSMSSender } from "@better-auth/infra";
+
+const smsSender = createSMSSender({
+  apiKey: process.env.BETTER_AUTH_API_KEY,
+});
+
+await smsSender.send({
+  to: "+1234567890",
+  code: "123456",
+  template: "two-factor",
+});
+```
+
+## Use with Better Auth
+
+`dash()` does not send SMS for you. Pass `sendSMS` into the plugin callback that already receives the OTP, such as [`phoneNumber.sendOTP`](/docs/plugins/phone-number). Keep `sendOTP` `async` and `await` the send:
+
+```ts title="auth.ts"
+import { betterAuth } from "better-auth";
+import { phoneNumber } from "better-auth/plugins";
+import { sendSMS } from "@better-auth/infra";
+
+export const auth = betterAuth({
+  plugins: [
+    phoneNumber({
+      sendOTP: async ({ phoneNumber, code }) => {
+        const result = await sendSMS({
+          to: phoneNumber,
+          code,
+          template: "phone-verification",
+        });
+        if (!result.success) {
+          console.error("Failed to send SMS:", result.error);
+        }
+      },
+    }),
+  ],
+});
+```
+
+<Callout type="info">
+  On serverless, set [`advanced.backgroundTasks.handler`](/docs/reference/options#backgroundtasks) to your platform's `waitUntil`. Better Auth then passes the `sendOTP` promise to the handler, so the HTTP response does not wait for delivery.
+</Callout>
+
+## Available Templates
+
+### phone-verification
+
+Sends a verification code for phone number verification.
+
+```ts
+await sendSMS({
+  to: "+1234567890",
+  code: "123456",
+  template: "phone-verification",
+});
+```
+
+**Example message:**
+
+> Your verification code is 123456. It expires in 10 minutes.
+
+### two-factor
+
+Sends a two-factor authentication code.
+
+```ts
+await sendSMS({
+  to: "+1234567890",
+  code: "123456",
+  template: "two-factor",
+});
+```
+
+**Example message:**
+
+> Your two-factor authentication code is 123456. Do not share this code with anyone.
+
+### sign-in-otp
+
+Sends a one-time password for passwordless sign-in.
+
+```ts
+await sendSMS({
+  to: "+1234567890",
+  code: "123456",
+  template: "sign-in-otp",
+});
+```
+
+**Example message:**
+
+> Your sign-in code is 123456. It expires in 10 minutes.
+
+### Default (No Template)
+
+If you don't specify a template, a generic verification message is sent:
+
+```ts
+await sendSMS({
+  to: "+1234567890",
+  code: "123456",
+});
+```
+
+**Example message:**
+
+> Your verification code is 123456.
+
+## Phone Number Format
+
+Phone numbers must be in E.164 format:
+
+```
++[country code][number]
+```
+
+**Examples:**
+
+* US: `+14155551234`
+* UK: `+447911123456`
+* Germany: `+4915112345678`
+* Japan: `+819012345678`
+
+**Common mistakes:**
+
+* Missing `+` prefix: `14155551234` ❌
+* Including spaces: `+1 415 555 1234` ❌
+* Including dashes: `+1-415-555-1234` ❌
+* Including parentheses: `+1 (415) 555-1234` ❌
+
+## Configuration
+
+| Option       | Type     | Description                                                                                                  |
+| ------------ | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `apiKey`     | `string` | Your API key. Falls back to `BETTER_AUTH_API_KEY`.                                                           |
+| `apiUrl`     | `string` | Better Auth Infrastructure API URL. Default: `https://dash.better-auth.com`                                  |
+| `apiOptions` | `object` | HTTP client options. Accepts `timeout?: number` (ms, default `3000`) and `headers?: Record<string, string>`. |
+| `apiTimeout` | `number` | Deprecated alias for `apiOptions.timeout`.                                                                   |
+
+Pass this object to `createSMSSender`, or as the second argument to `sendSMS`. If you omit `apiKey` or `apiUrl`, the client reads `BETTER_AUTH_API_KEY` and `BETTER_AUTH_API_URL`.
+
+## API Reference
+
+### sendSMS
+
+```ts
+async function sendSMS(
+  options: SendSMSOptions,
+  config?: SMSConfig
+): Promise<SendSMSResult>
+```
+
+| Property   | Type            | Required | Description                                                                                                                                                         |
+| ---------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `to`       | `string`        | Yes      | Phone number in E.164 format                                                                                                                                        |
+| `code`     | `string`        | Yes      | The OTP code to send                                                                                                                                                |
+| `template` | `SMSTemplateId` | No       | `phone-verification`, `two-factor`, or `sign-in-otp`. Omit for a generic verification message.                                                                      |
+| `clientIp` | `string`        | No       | End-user IP for abuse limits. Omit in Better Auth callbacks. If you send outside a request, pass only an IP your server determined — never a client-supplied value. |
+
+### createSMSSender
+
+```ts
+const smsSender = createSMSSender(config?: SMSConfig);
+
+await smsSender.send(options);
+```
+
+### Results
+
+```ts
+interface SendSMSResult {
+  success: boolean;
+  messageId?: string;
+  error?: string;
+}
+```
+
+Treat `error` as an opaque string.
+
+## Plan Requirements
+
+| Feature           | Starter | Pro | Business | Enterprise |
+| ----------------- | ------- | --- | -------- | ---------- |
+| Transactional SMS | -       | Yes | Yes      | Yes        |
+
+Transactional SMS is available on Pro plans and above.
