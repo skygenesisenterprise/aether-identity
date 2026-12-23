@@ -190,7 +190,7 @@ jobs:
 
       - name: Create the GitHub Release
         if: steps.release.outputs.publish == 'true' && steps.package.outcome == 'success'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: aether-identity Browser ${{ steps.release.outputs.version }}
