@@ -161,7 +161,7 @@
 		"shell-quote": "^1.8.4",
 		"slugify": "^1.6.6",
 		"sonner": "^1.7.4",
-		"ssh2": "~1.16.0",
+		"ssh2": "~2.0.0",
 		"stripe": "17.2.0",
 		"superjson": "^2.2.6",
 		"swagger-ui-react": "^5.32.6",
